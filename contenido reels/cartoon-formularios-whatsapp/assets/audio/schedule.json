@@ -1,0 +1,63 @@
+{
+  "slug": "cartoon-formularios-whatsapp",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transition_dur": 0.35,
+  "gap": 0.16,
+  "end_hold": 1.4,
+  "total_duration": 42.523,
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_multilingual_v2"
+  },
+  "bgm": "assets/bgm/bgm-cartoon-3.mp3",
+  "scenes": {
+    "scene1-gancho": {
+      "start": 0.0,
+      "duration": 7.91,
+      "end": 7.91,
+      "vo_id": "vo-1",
+      "vo_start": 0.08,
+      "vo_duration": 7.57,
+      "vo_end": 7.65
+    },
+    "scene2-fuga": {
+      "start": 7.56,
+      "duration": 10.123,
+      "end": 17.683,
+      "vo_id": "vo-2",
+      "vo_start": 7.81,
+      "vo_duration": 9.613,
+      "vo_end": 17.423
+    },
+    "scene3-jaula": {
+      "start": 17.333,
+      "duration": 8.405,
+      "end": 25.738,
+      "vo_id": "vo-3",
+      "vo_start": 17.583,
+      "vo_duration": 7.895,
+      "vo_end": 25.478
+    },
+    "scene4-solucion": {
+      "start": 25.388,
+      "duration": 9.705,
+      "end": 35.093,
+      "vo_id": "vo-4",
+      "vo_start": 25.638,
+      "vo_duration": 9.195,
+      "vo_end": 34.833
+    },
+    "scene5-cta": {
+      "start": 34.743,
+      "duration": 7.78,
+      "end": 42.523,
+      "vo_id": "vo-5",
+      "vo_start": 34.993,
+      "vo_duration": 6.13,
+      "vo_end": 41.123
+    }
+  }
+}

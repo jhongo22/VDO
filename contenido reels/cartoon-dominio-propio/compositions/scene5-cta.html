@@ -1,0 +1,400 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: #F1E6D0;
+      color: #14213D;
+      font-family: 'EB Garamond', Georgia, serif;
+    }
+
+    #v5-bg-parallax {
+      position: absolute;
+      inset: -80px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .v5-halftone-tr {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      width: 520px;
+      height: 520px;
+      background-image: radial-gradient(rgba(20, 33, 61, 0.18) 4px, transparent 4.5px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(225deg, #000 12%, transparent 74%);
+      -webkit-mask-image: linear-gradient(225deg, #000 12%, transparent 74%);
+    }
+    .v5-paper-lines {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        0deg,
+        transparent 0px,
+        transparent 59px,
+        rgba(20, 33, 61, 0.055) 60px
+      );
+    }
+
+    #cam {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      z-index: 5;
+      transform-origin: 540px 680px;
+    }
+
+    /* BEAT 1: Warning Poster + Kraft Double-Strike */
+    #v5-beat1 {
+      position: absolute;
+      top: 280px;
+      left: 120px;
+      width: 840px;
+      height: 760px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 32px;
+      z-index: 6;
+    }
+    #v5-warn-card {
+      background: #FBF7EE;
+      border: 4px solid #14213D;
+      border-radius: 8px;
+      padding: 38px 38px;
+      box-shadow: 12px 14px 0 #14213D;
+      clip-path: polygon(
+        0% 0%, 15% 3px, 32% 0%, 51% 3px, 69% 0%, 87% 3px, 100% 0%,
+        100% 97%, 86% 100%, 67% 97%, 49% 100%, 30% 97%, 12% 100%, 0% 97%
+      );
+    }
+    .v5-warn-h {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 98px;
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: #14213D;
+    }
+    .v5-warn-hl-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 2px 12px;
+      margin-top: 8px;
+      isolation: isolate;
+    }
+    #v5-warn-hl {
+      position: absolute;
+      inset: 6px 0 4px 0;
+      background: #F2C230;
+      z-index: -1;
+      transform-origin: left center;
+    }
+
+    #v5-cheap-clip {
+      position: relative;
+      background: #C8A27A;
+      border: 4px solid #14213D;
+      border-radius: 6px;
+      padding: 28px 34px;
+      box-shadow: 10px 10px 0 #B8312A;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .v5-cheap-txt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 34px;
+      font-weight: 700;
+      color: #2B180A;
+    }
+    .v5-cheap-tag {
+      background: #B8312A;
+      color: #FBF7EE;
+      border-radius: 4px;
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 42px;
+      padding: 8px 20px;
+      text-transform: uppercase;
+    }
+    #v5-slash-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* BEAT 2: Autonomek Agency Close (Safe Zone y=280..1220, x=120..960 centered!) */
+    #v5-beat2 {
+      position: absolute;
+      top: 280px;
+      left: 120px;
+      width: 840px;
+      height: 940px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 7;
+    }
+
+    #v5-brand-band {
+      background: #14213D;
+      border: 4px solid #14213D;
+      border-radius: 10px;
+      padding: 26px 32px;
+      box-shadow: 10px 10px 0 #F2C230;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .v5-brand-logo {
+      width: 560px;
+      height: auto;
+      display: block;
+    }
+
+    /* Stacked capability strips (arrive right on spoken word, zero "SERVICIO 01/02/03"!) */
+    .v5-services {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .v5-srv-card {
+      background: #FBF7EE;
+      border: 3.5px solid #14213D;
+      border-radius: 8px;
+      padding: 16px 24px;
+      box-shadow: 8px 8px 0 rgba(20, 33, 61, 0.24);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .v5-srv-title {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: #14213D;
+    }
+    .v5-srv-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #B8312A;
+    }
+
+    #v5-cta-strip {
+      background: #F2C230;
+      border: 4px solid #14213D;
+      border-radius: 10px;
+      padding: 16px 28px;
+      box-shadow: 10px 10px 0 #B8312A;
+      text-align: center;
+    }
+    .v5-cta-txt {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 66px;
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: #14213D;
+    }
+
+    #p5-contact-card {
+      background: #14213D;
+      border: 4px solid #14213D;
+      border-radius: 10px;
+      padding: 18px 24px;
+      box-shadow: 10px 10px 0 #F2C230;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .v5-cnt-col {
+      background: rgba(251, 247, 238, 0.08);
+      border: 2px solid rgba(242, 194, 48, 0.55);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .v5-cnt-lbl {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 28px;
+      text-transform: uppercase;
+      color: #F2C230;
+    }
+    .v5-cnt-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #FBF7EE;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5-cta" data-width="1080" data-height="1920">
+    <div id="v5-bg-parallax" data-layout-ignore="true">
+      <div class="v5-paper-lines"></div>
+      <div class="v5-halftone-tr"></div>
+    </div>
+
+    <div id="cam">
+      <!-- BEAT 1: Warning Poster + Double Strike -->
+      <div id="v5-beat1">
+        <div id="v5-warn-card" data-ui="true">
+          <div class="v5-warn-h">
+            NO PIERDAS<br />
+            <span class="v5-warn-hl-wrap">CLIENTES SERIOS<span id="v5-warn-hl"></span></span>
+          </div>
+        </div>
+
+        <div id="v5-cheap-clip" data-ui="true">
+          <span class="v5-cheap-txt">empresa99@gmail.com</span>
+          <span class="v5-cheap-tag">BARATO</span>
+          <svg id="v5-slash-svg" viewBox="0 0 840 116" fill="none" data-layout-ignore="true">
+            <path id="v5-slash-1" d="M 22 92 L 818 22" stroke="#B8312A" stroke-width="12" stroke-linecap="round" stroke-dasharray="840" stroke-dashoffset="840" />
+            <path id="v5-slash-2" d="M 800 84 L 34 32" stroke="#B8312A" stroke-width="10" stroke-linecap="round" stroke-dasharray="840" stroke-dashoffset="840" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- BEAT 2: Autonomek Agency Closing Stack -->
+      <div id="v5-beat2">
+        <div id="v5-brand-band" data-ui="true">
+          <img class="v5-brand-logo" src="assets/brand/lockup-horizontal-white.svg" alt="Autonomek" />
+        </div>
+
+        <div class="v5-services">
+          <div class="v5-srv-card" id="v5-srv-1" data-ui="true">
+            <span class="v5-srv-title">DOMINIO PROPIO</span>
+            <span class="v5-srv-val">tumarca.com</span>
+          </div>
+          <div class="v5-srv-card" id="v5-srv-2" data-ui="true">
+            <span class="v5-srv-title">SITIO WEB</span>
+            <span class="v5-srv-val">Listo para vender</span>
+          </div>
+          <div class="v5-srv-card" id="v5-srv-3" data-ui="true">
+            <span class="v5-srv-title">CORREOS CORP.</span>
+            <span class="v5-srv-val">hola@tumarca.com</span>
+          </div>
+        </div>
+
+        <div id="v5-cta-strip" data-ui="true">
+          <div class="v5-cta-txt">ESCRÍBENOS HOY</div>
+        </div>
+
+        <div id="p5-contact-card" data-ui="true">
+          <div class="v5-cnt-col">
+            <span class="v5-cnt-lbl">SITIO WEB</span>
+            <span class="v5-cnt-val">autonomek.com</span>
+          </div>
+          <div class="v5-cnt-col">
+            <span class="v5-cnt-lbl">WHATSAPP</span>
+            <span class="v5-cnt-val">+57 301 014 7443</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const { curve, arc, wipe, spring, exitTo } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fxCam = FX.ensureLayer('#cam', 'v5-fx-cam', 1080, 1920);
+      const fxScreen = FX.ensureLayer('#root', 'v5-fx-screen', 1080, 1920);
+
+      gsap.set('#v5-warn-card', { rotation: -0.8, opacity: 1, y: 0 });
+      gsap.set('#v5-warn-hl', { scaleX: 0 });
+      gsap.set('#v5-cheap-clip', { opacity: 0, x: 180, y: 30, rotation: 1.2 });
+
+      gsap.set('#v5-beat2', { opacity: 1 });
+      gsap.set('#v5-brand-band', { opacity: 0, y: -220, scale: 0.90 });
+      gsap.set('#v5-srv-1', { opacity: 0, x: -240, rotation: -1.0 });
+      gsap.set('#v5-srv-2', { opacity: 0, x: 240, rotation: 0.8 });
+      gsap.set('#v5-srv-3', { opacity: 0, x: -240, rotation: -0.6 });
+      gsap.set('#v5-cta-strip', { opacity: 0, scale: 0.85, y: 40, rotation: -0.6 });
+      gsap.set('#p5-contact-card', { opacity: 0, y: 80 });
+
+      // Parallax background drift (stops cleanly at 10.10s so end-hold is ~1.05s)
+      tl.fromTo('#v5-bg-parallax', { x: 0, y: 0 }, { x: -32, y: -44, duration: 10.10, ease: 'none' }, 0);
+
+      // Local 0.00s: Warning card lands from Seam 4-5 LEFT
+      tl.fromTo('#v5-warn-card', { x: 60 }, { x: 0, duration: 0.34, ease: curve('kit.land') }, 0.00);
+      FX.speedLines(tl, fxScreen, 0.00, { mode: 'horizontal', dir: -1, count: 16, color: '#14213D', opacity: 0.22, duration: 0.28, seed: 9 });
+
+      // Word anchor: "clientes serios" (0.71..1.10s)
+      wipe(tl, '#v5-warn-hl', 0.68, { duration: 0.30, ease: curve('kit.whip') });
+      FX.cameraPunch(tl, '#cam', 0.82, { scale: 1.07, returnScale: 1.01, intensity: 9, duration: 0.30, seed: 11 });
+
+      // Word anchor: "detalle barato" (1.66..2.18s) -> Kraft clip drops + double-pass red strike!
+      tl.set('#v5-cheap-clip', { opacity: 1 }, 1.48);
+      arc(tl, '#v5-cheap-clip', { x: 180, y: -90 }, { x: 0, y: 0 }, 1.48, { duration: 0.28, weight: 0.9 });
+      FX.squashImpact(tl, '#v5-cheap-clip', 1.84, { dropY: -18, scaleX: 1.12, scaleY: 0.86, duration: 0.28 });
+      tl.to('#v5-slash-1', { strokeDashoffset: 0, duration: 0.22, ease: curve('kit.whip') }, 2.12);
+      tl.to('#v5-slash-2', { strokeDashoffset: 0, duration: 0.20, ease: curve('kit.whip') }, 2.28);
+      FX.burst(tl, fxCam, 540, 815, 2.26, { count: 12, radius: 165, colors: ['#B8312A', '#14213D', '#F2C230'], duration: 0.42, seed: 15 });
+      FX.cameraPunch(tl, '#cam', 2.26, { scale: 1.06, returnScale: 1.0, intensity: 9, duration: 0.30, seed: 16 });
+
+      // Clear Beat 1 cleanly upward before Beat 2 (3.08s)
+      exitTo(tl, '#v5-beat1', { y: -720, opacity: 0 }, 3.08, { weight: 0.75 });
+
+      // Beat 2: "En Autonomek" (3.55..4.20s) -> Official brand band lands with spring + shockwave!
+      const spBrand = spring({ response: 0.46, damping: 0.74 });
+      tl.fromTo('#v5-brand-band', { opacity: 0, y: -220, scale: 0.90 }, { opacity: 1, y: 0, scale: 1, duration: spBrand.duration, ease: spBrand.ease }, 3.45);
+      FX.burst(tl, fxCam, 540, 265, 3.78, { count: 14, radius: 195, colors: ['#F2C230', '#FBF7EE', '#14213D'], duration: 0.46, seed: 22 });
+      FX.shockwave(tl, fxCam, 540, 265, 3.78, { rings: 2, fromR: 24, toR: 250, color: '#F2C230', duration: 0.48 });
+      FX.cameraPunch(tl, '#cam', 3.78, { scale: 1.08, returnScale: 1.0, intensity: 10, duration: 0.32, seed: 23 });
+
+      // Word anchors: "tu dominio" (5.38s), "tu web" (6.19s), "y tus correos corporativos" (6.94s)
+      tl.set('#v5-srv-1', { opacity: 1 }, 5.34);
+      arc(tl, '#v5-srv-1', { x: -260, y: 30 }, { x: 0, y: 0 }, 5.34, { duration: 0.42, weight: 0.9 });
+      tl.to('#v5-srv-1', { rotation: -0.4, duration: 0.42, ease: curve('kit.land') }, 5.34);
+      FX.burst(tl, fxCam, 845, 465, 5.55, { count: 8, radius: 100, colors: ['#F2C230', '#B8312A'], duration: 0.32, seed: 31 });
+
+      tl.set('#v5-srv-2', { opacity: 1 }, 6.18);
+      arc(tl, '#v5-srv-2', { x: 260, y: 30 }, { x: 0, y: 0 }, 6.18, { duration: 0.42, weight: 0.9 });
+      tl.to('#v5-srv-2', { rotation: 0.4, duration: 0.42, ease: curve('kit.land') }, 6.18);
+      FX.burst(tl, fxCam, 175, 580, 6.40, { count: 8, radius: 100, colors: ['#F2C230', '#14213D'], duration: 0.32, seed: 32 });
+
+      tl.set('#v5-srv-3', { opacity: 1 }, 6.96);
+      arc(tl, '#v5-srv-3', { x: -260, y: 30 }, { x: 0, y: 0 }, 6.96, { duration: 0.42, weight: 0.9 });
+      tl.to('#v5-srv-3', { rotation: -0.3, duration: 0.42, ease: curve('kit.land') }, 6.96);
+      FX.burst(tl, fxCam, 845, 695, 7.18, { count: 8, radius: 100, colors: ['#F2C230', '#B8312A'], duration: 0.32, seed: 33 });
+
+      // Smooth camera track downward during the 3 capability drops (5.20..7.80s)
+      tl.to('#cam', { y: -35, scale: 1.03, duration: 2.20, ease: curve('kit.heavy') }, 5.25);
+
+      // Word anchor: "Escríbenos hoy" (8.63..9.32s) -> CTA slam + Contact card!
+      tl.set('#v5-cta-strip', { opacity: 1 }, 8.48);
+      FX.squashImpact(tl, '#v5-cta-strip', 8.48, { dropY: -42, scaleX: 1.15, scaleY: 0.84, duration: 0.34 });
+      FX.burst(tl, fxCam, 540, 860, 8.60, { count: 14, radius: 190, colors: ['#F2C230', '#B8312A', '#14213D'], duration: 0.45, seed: 41 });
+      FX.shockwave(tl, fxCam, 540, 860, 8.60, { rings: 2, fromR: 22, toR: 240, color: '#B8312A', duration: 0.46 });
+      FX.cameraPunch(tl, '#cam', 8.60, { scale: 1.08, returnScale: 1.01, intensity: 10, duration: 0.32, seed: 42 });
+
+      tl.fromTo('#p5-contact-card', { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: 0.40, ease: curve('kit.land') }, 8.75);
+
+      // Keep active ink underline & camera settle through 10.05s so final still end-hold is ~1.10s (<= 1.4s Gate G3!)
+      FX.accentUnderline(tl, fxCam, 165, 1188, 425, 1188, 9.55, { color: '#F2C230', strokeWidth: 7, curve: 8, duration: 0.40 });
+      tl.to('#cam', { scale: 1.0, y: 0, duration: 0.55, ease: curve('kit.land') }, 9.55);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene5-cta'] = tl;
+    })();
+  </script>
+</template>

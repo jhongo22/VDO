@@ -1,0 +1,63 @@
+{
+  "slug": "cartoon-restaurante-viernes-ia",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transition_dur": 0.35,
+  "gap": 0.16,
+  "end_hold": 1.4,
+  "total_duration": 41.966,
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_multilingual_v2"
+  },
+  "bgm": "assets/bgm/bgm-cartoon-dynamic.mp3",
+  "scenes": {
+    "scene1-resultado": {
+      "start": 0.0,
+      "duration": 8.142,
+      "end": 8.142,
+      "vo_id": "vo-1",
+      "vo_start": 0.08,
+      "vo_duration": 7.802,
+      "vo_end": 7.882
+    },
+    "scene2-caos": {
+      "start": 7.792,
+      "duration": 8.637,
+      "end": 16.429,
+      "vo_id": "vo-2",
+      "vo_start": 8.042,
+      "vo_duration": 8.127,
+      "vo_end": 16.169
+    },
+    "scene3-agente": {
+      "start": 16.079,
+      "duration": 10.123,
+      "end": 26.202,
+      "vo_id": "vo-3",
+      "vo_start": 16.329,
+      "vo_duration": 9.613,
+      "vo_end": 25.942
+    },
+    "scene4-calma": {
+      "start": 25.852,
+      "duration": 7.987,
+      "end": 33.839,
+      "vo_id": "vo-4",
+      "vo_start": 26.102,
+      "vo_duration": 7.477,
+      "vo_end": 33.579
+    },
+    "scene5-cta": {
+      "start": 33.489,
+      "duration": 8.477,
+      "end": 41.966,
+      "vo_id": "vo-5",
+      "vo_start": 33.739,
+      "vo_duration": 6.827,
+      "vo_end": 40.566
+    }
+  }
+}

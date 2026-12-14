@@ -1,0 +1,279 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mono';
+      src: url('../assets/fonts/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0B1D26;
+      font-family: 'Figtree', sans-serif;
+    }
+    .bg-flow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(16, 185, 129, 0.18) 0%, rgba(11, 38, 48, 0.92) 58%, #06131A 100%);
+    }
+    .bg-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(16, 185, 129, 0.14) 2px, transparent 2px);
+      background-size: 38px 38px;
+      opacity: 0.5;
+    }
+    .cam-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 780px;
+    }
+    .hero-card {
+      position: absolute;
+      left: 76px;
+      top: 185px;
+      width: 928px;
+      background: #FFF8EE;
+      border: 4.5px solid #0A1820;
+      border-radius: 30px;
+      padding: 24px 32px 26px;
+      box-shadow: 0 11px 0 #061117, 0 24px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-block;
+      background: #059669;
+      color: #FFF8EE;
+      font-family: 'Mono', monospace;
+      font-size: 21px;
+      letter-spacing: 0.12em;
+      padding: 7px 22px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 50px;
+      line-height: 1.08;
+      color: #0A1820;
+    }
+    .pipe-step {
+      position: absolute;
+      left: 110px;
+      width: 860px;
+      height: 146px;
+      background: #FFF8EE;
+      border: 4.5px solid #0A1820;
+      border-radius: 24px;
+      box-shadow: 0 9px 0 #061117;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+    }
+    .step-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .step-num {
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #0A1820;
+      color: #22D3EE;
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #22D3EE;
+    }
+    .step-name {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 34px;
+      color: #0A1820;
+    }
+    .step-sub {
+      font-family: 'Figtree', sans-serif;
+      font-size: 22px;
+      color: #475569;
+    }
+    .step-status {
+      font-family: 'Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 14px;
+      border: 3.5px solid #0A1820;
+      background: #E2E8F0;
+      color: #475569;
+      white-space: nowrap;
+    }
+    .step-status.done {
+      background: #10B981;
+      color: #FFF8EE;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4-flujo" data-width="1080" data-height="1920">
+    <div class="bg-flow"></div>
+    <div class="bg-dots"></div>
+
+    <div id="cam" class="cam-stage">
+      <!-- Top Title -->
+      <div id="s4-hero" class="hero-card">
+        <div class="hero-pill">FLUJO AUTOMATIZADO</div>
+        <h1 class="hero-title">TODO CORRE SOLO,<br>EN SEGUNDOS</h1>
+      </div>
+
+      <!-- Vertical Conduit Spine -->
+      <svg style="position:absolute;left:0;top:0;width:1080px;height:1400px;pointer-events:none" viewBox="0 0 1080 1400" fill="none">
+        <line x1="166" y1="420" x2="166" y2="1030" stroke="#061117" stroke-width="20" stroke-linecap="round"/>
+        <line id="s4-track" x1="166" y1="420" x2="166" y2="1030" stroke="#22D3EE" stroke-width="8" stroke-linecap="round" stroke-dasharray="620" stroke-dashoffset="620"/>
+        <circle id="s4-capsule" cx="166" cy="435" r="20" fill="#22D3EE" stroke="#FFF8EE" stroke-width="5"/>
+      </svg>
+
+      <!-- 4 Pipeline Stations -->
+      <div id="st-1" class="pipe-step" style="top:365px;background:#ECFDF5;">
+        <div class="step-left">
+          <div class="step-num" style="color:#25D366;border-color:#25D366;">1</div>
+          <div>
+            <div class="step-name">Cliente escribe</div>
+            <div class="step-sub">Mensaje recibido en WhatsApp</div>
+          </div>
+        </div>
+        <div id="st1-badge" class="step-status">RECIBIDO ✓</div>
+      </div>
+
+      <div id="st-2" class="pipe-step" style="top:545px;background:#F0F9FF;">
+        <div class="step-left">
+          <div class="step-num" style="color:#38BDF8;border-color:#38BDF8;">2</div>
+          <div>
+            <div class="step-name">CRM crea ficha</div>
+            <div class="step-sub">Datos guardados sin teclear</div>
+          </div>
+        </div>
+        <div id="st2-badge" class="step-status">ESPERANDO</div>
+      </div>
+
+      <div id="st-3" class="pipe-step" style="top:725px;background:#FFFBEB;">
+        <div class="step-left">
+          <div class="step-num" style="color:#FBBF24;border-color:#FBBF24;">3</div>
+          <div>
+            <div class="step-name">Inventario</div>
+            <div class="step-sub">Stock actualizado al instante</div>
+          </div>
+        </div>
+        <div id="st3-badge" class="step-status">STOCK: 48</div>
+      </div>
+
+      <div id="st-4" class="pipe-step" style="top:905px;background:#F5F3FF;">
+        <div class="step-left">
+          <div class="step-num" style="color:#A78BFA;border-color:#A78BFA;">4</div>
+          <div>
+            <div class="step-name">Factura lista</div>
+            <div class="step-sub">Enviada automáticamente</div>
+          </div>
+        </div>
+        <div id="st4-badge" class="step-status">PENDIENTE</div>
+      </div>
+
+      <!-- Tito Chilling with Coffee Mug (Bottom Right above Caption Zone) -->
+      <div id="tito-chill" style="position:absolute;left:280px;top:1095px;width:520px;height:190px;background:#0F2C38;border:4px solid #10B981;border-radius:26px;box-shadow:0 8px 0 #040E14;display:flex;align-items:center;gap:22px;padding:0 28px;">
+        <svg viewBox="0 0 120 120" width="110" height="110" style="flex-shrink:0">
+          <circle cx="60" cy="60" r="52" fill="#133B4B" stroke="#10B981" stroke-width="4"/>
+          <!-- Tito relaxed with sunglasses & coffee -->
+          <rect x="34" y="64" width="52" height="40" rx="16" fill="#0D9488" stroke="#0A1820" stroke-width="4"/>
+          <circle cx="60" cy="46" r="24" fill="#F4B692" stroke="#0A1820" stroke-width="4"/>
+          <!-- Cool Sunglasses -->
+          <rect x="40" y="38" width="18" height="11" rx="4" fill="#0A1820"/>
+          <rect x="62" y="38" width="18" height="11" rx="4" fill="#0A1820"/>
+          <line x1="58" y1="43" x2="62" y2="43" stroke="#0A1820" stroke-width="3"/>
+          <!-- Big Happy Smile -->
+          <path d="M51 56 Q60 64 69 56" stroke="#0A1820" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <!-- Hard Hat tilted back -->
+          <path d="M35 34 C35 14, 85 14, 85 34 Z" fill="#FBBF24" stroke="#0A1820" stroke-width="4"/>
+          <rect x="31" y="31" width="58" height="8" rx="4" fill="#F59E0B" stroke="#0A1820" stroke-width="3.5"/>
+          <!-- Steaming Coffee Mug -->
+          <rect x="82" y="68" width="22" height="24" rx="5" fill="#FFF8EE" stroke="#0A1820" stroke-width="3.5"/>
+          <path d="M88 60 Q91 53 88 47 M96 60 Q99 53 96 47" stroke="#22D3EE" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div>
+          <div style="font-family:'Mono',monospace;font-size:18px;color:#10B981;margin-bottom:4px;">MODO AUTOMÁTICO</div>
+          <div style="font-family:'Bricolage',sans-serif;font-size:28px;color:#FFF8EE;line-height:1.15;">Sin teclear lo mismo dos veces</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Studio Horizon -->
+    <svg style="position:absolute;left:0;right:0;bottom:0;height:360px;pointer-events:none" viewBox="0 0 1080 360" preserveAspectRatio="none">
+      <path d="M0 105 Q270 55 540 100 T1080 90 L1080 360 L0 360 Z" fill="#071922"/>
+      <path d="M0 155 Q340 120 680 160 T1080 140 L1080 360 L0 360 Z" fill="#040E14"/>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+
+      // Cut-the-curve LEFT entry from Scene 3
+      tl.fromTo('#cam', { x: 260 }, { x: 0, duration: 0.36, ease: curve('kit.land') }, 0);
+      gsap.set('#tito-chill', { y: 40, autoAlpha: 0 });
+
+      // 1. "Un cliente escribe" @ 0.45s
+      tl.to('#st-1', { scale: 1.04, duration: 0.22, ease: curve('kit.whip') }, 0.38);
+      tl.to('#st-1', { scale: 1, duration: 0.32, ease: 'back.out(1.6)' }, 0.60);
+      tl.to('#st1-badge', { backgroundColor: '#10B981', color: '#FFF8EE', duration: 0.15 }, 0.45);
+
+      // 2. "el CRM crea su ficha" @ 1.45s
+      tl.to('#s4-track', { strokeDashoffset: 410, duration: 0.45, ease: curve('kit.whip') }, 1.25);
+      tl.to('#s4-capsule', { attr: { cy: 618 }, duration: 0.45, ease: curve('kit.whip') }, 1.25);
+      tl.to('#st-2', { scale: 1.04, duration: 0.22, ease: curve('kit.whip') }, 1.65);
+      tl.to('#st-2', { scale: 1, duration: 0.32, ease: 'back.out(1.6)' }, 1.87);
+      tl.set('#st2-badge', { textContent: 'FICHA CREADA ✓', backgroundColor: '#10B981', color: '#FFF8EE' }, 1.70);
+
+      // 3. "el inventario se descuenta" @ 3.25s
+      tl.to('#s4-track', { strokeDashoffset: 205, duration: 0.45, ease: curve('kit.whip') }, 3.10);
+      tl.to('#s4-capsule', { attr: { cy: 798 }, duration: 0.45, ease: curve('kit.whip') }, 3.10);
+      tl.to('#st-3', { scale: 1.04, duration: 0.22, ease: curve('kit.whip') }, 3.50);
+      tl.to('#st-3', { scale: 1, duration: 0.32, ease: 'back.out(1.6)' }, 3.72);
+      tl.set('#st3-badge', { textContent: 'STOCK: 47 (-1) ✓', backgroundColor: '#10B981', color: '#FFF8EE' }, 3.55);
+
+      // 4. "y la factura sale sola" @ 4.70s
+      tl.to('#s4-track', { strokeDashoffset: 0, duration: 0.45, ease: curve('kit.whip') }, 4.55);
+      tl.to('#s4-capsule', { attr: { cy: 978 }, duration: 0.45, ease: curve('kit.whip') }, 4.55);
+      tl.to('#st-4', { scale: 1.04, duration: 0.22, ease: curve('kit.whip') }, 4.95);
+      tl.to('#st-4', { scale: 1, duration: 0.32, ease: 'back.out(1.6)' }, 5.17);
+      tl.set('#st4-badge', { textContent: 'EMITIDA ✓', backgroundColor: '#10B981', color: '#FFF8EE' }, 5.00);
+
+      // 5. "sin que nadie vuelva a teclear..." @ 6.00s -> Tito chill card pops!
+      tl.to('#tito-chill', { y: 0, autoAlpha: 1, duration: 0.45, ease: 'back.out(1.5)' }, 6.00);
+
+      // Cut-the-curve LEFT exit @ 8.45s -> 8.75s
+      tl.to('#cam', { x: -280, duration: 0.30, ease: curve('kit.leave') }, 8.45);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene4-flujo'] = tl;
+    })();
+  </script>
+</template>

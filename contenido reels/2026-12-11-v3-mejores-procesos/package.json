@@ -1,0 +1,11 @@
+{
+  "name": "2026-12-11-v3-mejores-procesos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.36 preview",
+    "check": "npx --yes hyperframes@0.10.36 check",
+    "render": "npx --yes hyperframes@0.10.36 render --output \"../../videos/2026-12-11-v3-mejores-procesos.mp4\"",
+    "share": "npx --yes hyperframes@0.10.36 share"
+  }
+}

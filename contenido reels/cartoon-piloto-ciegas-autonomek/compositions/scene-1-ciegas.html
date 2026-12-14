@@ -1,0 +1,649 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #1E293B;
+      font-family: 'Nunito', sans-serif;
+    }
+    .s1-stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s1-svg {
+      display: block;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s1-banner-plaque {
+      position: absolute;
+      left: 140px;
+      top: 1185px;
+      width: 800px;
+      height: 100px;
+      background: #7F1D1D;
+      border: 5px solid #0F172A;
+      border-radius: 18px;
+      box-shadow: 0 8px 0 #0F172A, inset 0 4px 0 rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 0 22px;
+      box-sizing: border-box;
+    }
+    .s1-alarm-led {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #EF4444;
+      border: 4px solid #0F172A;
+      flex-shrink: 0;
+      box-shadow: 0 0 18px #EF4444;
+    }
+    .s1-banner-text {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 34px;
+      letter-spacing: -0.01em;
+      color: #FEF08A;
+      text-shadow: 0 3px 0 #0F172A;
+      white-space: nowrap;
+      line-height: 1;
+    }
+    /* Comic speech bubbles positioned cleanly above characters with zero overlap */
+    .s1-bubble-wrap {
+      position: absolute;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .s1-bubble-roberto {
+      left: 84px;
+      top: 192px;
+      width: 565px;
+    }
+    .s1-bubble-copiloto {
+      left: 380px;
+      top: 382px;
+      width: 585px;
+    }
+    .s1-bubble-card {
+      position: relative;
+      background: #FFFFFF;
+      border: 5px solid #0F172A;
+      border-radius: 26px;
+      padding: 18px 24px;
+      box-shadow: 8px 10px 0 #0F172A;
+    }
+    .s1-bubble-card.panic {
+      background: #FEF9C3;
+    }
+    .s1-bubble-tag {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #DC2626;
+      margin-bottom: 4px;
+      line-height: 1.05;
+    }
+    .s1-bubble-copy {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 38px;
+      line-height: 1.1;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+    }
+    .s1-tail-left {
+      position: absolute;
+      left: 110px;
+      bottom: -32px;
+      width: 48px;
+      height: 36px;
+    }
+    .s1-tail-right {
+      position: absolute;
+      right: 120px;
+      bottom: -32px;
+      width: 48px;
+      height: 36px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-1-ciegas" data-width="1080" data-height="1920">
+    <div id="s1-camera" class="s1-stage">
+      <svg class="s1-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow>
+        <defs>
+          <linearGradient id="s1-skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E293B"/>
+            <stop offset="55%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <linearGradient id="s1-metalGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#475569"/>
+            <stop offset="100%" stop-color="#1E293B"/>
+          </linearGradient>
+          <linearGradient id="s1-dashGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+          <linearGradient id="s1-jacketGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#B45309"/>
+            <stop offset="100%" stop-color="#78350F"/>
+          </linearGradient>
+          <clipPath id="s1-windshieldClip">
+            <path d="M 48 165 Q 540 90 1032 165 L 1052 980 Q 540 930 28 980 Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- ===== LAYER 1: STORMY SKY & PARALLAX CLOUDS INSIDE WINDSHIELD ===== -->
+        <rect x="0" y="0" width="1080" height="1920" fill="#1E293B"/>
+
+        <g clip-path="url(#s1-windshieldClip)">
+          <rect x="0" y="0" width="1080" height="1060" fill="url(#s1-skyGrad)"/>
+          <!-- Lightning Flash Wash -->
+          <rect id="s1-flash" x="0" y="0" width="1080" height="1060" fill="#FEF08A" opacity="0"/>
+
+          <!-- Far Parallax Clouds (slow) -->
+          <g id="s1-clouds-far">
+            <path d="M -180 340 Q -120 260 -20 280 Q 40 210 150 250 Q 240 220 310 290 Q 380 285 410 350 Z" fill="#475569" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 480 290 Q 550 200 670 230 Q 750 175 860 220 Q 950 200 1020 270 Q 1120 270 1160 340 L 450 340 Z" fill="#475569" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 1180 330 Q 1260 245 1370 270 Q 1460 215 1560 265 Q 1640 260 1690 340 Z" fill="#475569" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Yellow Alert Lightning Bolts -->
+          <g id="s1-bolt-left" opacity="0">
+            <polygon points="270,190 220,360 275,360 215,540 330,330 272,330 325,190" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="282,210 242,348 278,348 242,480 308,338 272,338 308,210" fill="#FEF9C3"/>
+          </g>
+          <g id="s1-bolt-right" opacity="0">
+            <polygon points="820,170 765,335 815,335 745,515 875,305 818,305 872,170" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+            <polygon points="834,190 792,324 824,324 780,455 855,314 820,314 854,190" fill="#FEF9C3"/>
+          </g>
+
+          <!-- Mid Parallax Storm Clouds -->
+          <g id="s1-clouds-mid">
+            <g transform="translate(-140, 420)">
+              <path d="M 0 110 Q 30 30 120 45 Q 180 -20 290 15 Q 370 -10 430 60 Q 500 60 510 130 L -20 130 Z" fill="#64748B" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M 20 110 Q 140 85 260 105 Q 380 85 480 112 L 495 128 L -10 128 Z" fill="#334155"/>
+            </g>
+            <g transform="translate(560, 380)">
+              <path d="M 0 120 Q 45 20 155 45 Q 230 -25 340 20 Q 430 0 490 75 Q 560 80 570 140 L -15 140 Z" fill="#64748B" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M 20 122 Q 180 95 330 115 Q 450 95 550 125 L 560 138 L -5 138 Z" fill="#334155"/>
+            </g>
+            <g transform="translate(1220, 410)">
+              <path d="M 0 110 Q 40 25 140 45 Q 210 -20 320 20 Q 400 0 460 70 Q 520 75 530 130 L -10 130 Z" fill="#64748B" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+            </g>
+          </g>
+
+          <!-- Airplane Nose Cowling & Spinning Propeller seen outside windshield -->
+          <g id="s1-nose-prop">
+            <!-- Cowling -->
+            <path d="M 300 960 Q 540 810 780 960 Z" fill="#DC2626" stroke="#0F172A" stroke-width="4"/>
+            <path d="M 380 945 Q 540 845 700 945 Z" fill="#F8FAFC" opacity="0.22"/>
+            <!-- Propeller blur disk -->
+            <g id="s1-propeller" transform="translate(540, 845)">
+              <ellipse cx="0" cy="0" rx="230" ry="26" fill="#E2E8F0" opacity="0.28" stroke="#0F172A" stroke-width="3" stroke-dasharray="30 18"/>
+              <path d="M -215 -10 Q -80 -22 0 0 Q 80 22 215 10 Q 80 6 0 0 Q -80 -6 -215 -10 Z" fill="#CBD5E1" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="0" cy="0" r="24" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="-6" cy="-6" r="7" fill="#FEF9C3"/>
+            </g>
+          </g>
+
+          <!-- Diagonal Storm Rain Streaks -->
+          <g id="s1-rain" stroke="#94A3B8" stroke-width="4" stroke-linecap="round" opacity="0.55">
+            <line x1="120" y1="210" x2="70" y2="320"/>
+            <line x1="290" y1="260" x2="235" y2="380"/>
+            <line x1="470" y1="190" x2="420" y2="305"/>
+            <line x1="650" y1="240" x2="595" y2="365"/>
+            <line x1="840" y1="200" x2="785" y2="320"/>
+            <line x1="970" y1="280" x2="915" y2="400"/>
+            <line x1="190" y1="490" x2="140" y2="610"/>
+            <line x1="420" y1="530" x2="365" y2="650"/>
+            <line x1="710" y1="510" x2="655" y2="635"/>
+            <line x1="900" y1="540" x2="845" y2="660"/>
+          </g>
+
+          <!-- Fast Near Parallax Cloud rushing right across front of windshield -->
+          <g id="s1-cloud-near" opacity="0.88">
+            <path d="M -320 640 Q -250 510 -100 545 Q -10 455 130 510 Q 250 475 340 565 Q 430 570 460 660 L -340 660 Z" fill="#94A3B8" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+          </g>
+        </g>
+
+        <!-- ===== LAYER 2: COCKPIT FRAME & TURBULENT CABIN ===== -->
+        <g id="s1-cabin">
+          <!-- Cockpit metal roof & side pillars -->
+          <path d="M 0 0 L 1080 0 L 1080 1050 L 1035 1050 L 1022 170 Q 540 98 58 170 L 45 1050 L 0 1050 Z" fill="url(#s1-metalGrad)" stroke="#0F172A" stroke-width="5"/>
+          <!-- Center windshield strut -->
+          <path d="M 526 118 L 554 118 L 560 950 L 520 950 Z" fill="#334155" stroke="#0F172A" stroke-width="4"/>
+          <!-- Rivets along cockpit upper frame -->
+          <g fill="#94A3B8" stroke="#0F172A" stroke-width="2.5">
+            <circle cx="130" cy="118" r="6"/><circle cx="250" cy="102" r="6"/><circle cx="380" cy="94" r="6"/>
+            <circle cx="700" cy="94" r="6"/><circle cx="830" cy="102" r="6"/><circle cx="950" cy="118" r="6"/>
+          </g>
+
+          <!-- Overhead Red Emergency Beacon Light -->
+          <g id="s1-beacon">
+            <rect x="488" y="62" width="104" height="32" rx="10" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+            <path d="M 505 94 L 575 94 L 568 138 Q 540 152 512 138 Z" fill="#EF4444" stroke="#0F172A" stroke-width="4"/>
+            <ellipse id="s1-beacon-glow" cx="540" cy="118" rx="72" ry="42" fill="#EF4444" opacity="0.5"/>
+          </g>
+
+          <!-- ===== CHARACTER 2: EL COPILOTO ESTRESADO (RIGHT SEAT) ===== -->
+          <g id="s1-copiloto">
+            <!-- Copilot seat backrest -->
+            <rect x="650" y="750" width="270" height="370" rx="44" fill="#475569" stroke="#0F172A" stroke-width="5"/>
+            <rect x="678" y="775" width="214" height="320" rx="30" fill="#64748B" stroke="#0F172A" stroke-width="3.5"/>
+
+            <!-- Body / wrinkled white shirt -->
+            <path d="M 655 1130 L 675 900 Q 785 865 895 900 L 920 1130 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+            <!-- Shirt collar -->
+            <polygon points="738,885 785,935 752,955 720,902" fill="#E2E8F0" stroke="#0F172A" stroke-width="4"/>
+            <polygon points="832,885 785,935 818,955 850,902" fill="#E2E8F0" stroke="#0F172A" stroke-width="4"/>
+            <!-- Crooked flapping red tie -->
+            <g id="s1-copiloto-tie">
+              <polygon points="774,926 798,926 842,1055 812,1085 782,1055" fill="#EF4444" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+              <rect x="768" y="914" width="34" height="26" rx="8" fill="#DC2626" stroke="#0F172A" stroke-width="4"/>
+            </g>
+
+            <!-- Copilot Head (panicking) -->
+            <g id="s1-copiloto-head">
+              <!-- Neck -->
+              <rect x="762" y="852" width="46" height="44" rx="14" fill="#FDBA74" stroke="#0F172A" stroke-width="4"/>
+              <!-- Ears -->
+              <circle cx="705" cy="788" r="20" fill="#FDBA74" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="865" cy="788" r="20" fill="#FDBA74" stroke="#0F172A" stroke-width="4"/>
+              <!-- Face -->
+              <rect x="710" y="692" width="150" height="175" rx="68" fill="#FED7AA" stroke="#0F172A" stroke-width="5"/>
+              <!-- Tousled stressed hair -->
+              <path d="M 702 760 Q 690 680 745 660 Q 775 632 818 656 Q 875 650 875 725 Q 888 748 864 762 Q 845 715 805 718 Q 760 705 724 745 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+              <!-- Dark under-eye stress rings -->
+              <path d="M 734 786 Q 752 798 770 786" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M 800 786 Q 818 798 836 786" fill="none" stroke="#64748B" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Giant panicked eyes -->
+              <circle cx="752" cy="764" r="21" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="818" cy="764" r="23" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="756" cy="756" r="6" fill="#0F172A"/>
+              <circle cx="815" cy="755" r="6" fill="#0F172A"/>
+              <!-- Frantic eyebrows -->
+              <path d="M 728 732 Q 752 720 774 736" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 796 736 Q 818 720 844 730" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+              <!-- Screaming stressed mouth -->
+              <path d="M 754 818 Q 785 802 818 818 Q 825 848 785 852 Q 748 848 754 818 Z" fill="#7F1D1D" stroke="#0F172A" stroke-width="4"/>
+              <path d="M 762 820 L 810 820" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+              <!-- Sweat drops -->
+              <path d="M 885 725 Q 900 748 885 758 Q 870 748 885 725 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="3"/>
+              <path d="M 688 740 Q 699 758 688 766 Q 677 758 688 740 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="3"/>
+            </g>
+
+            <!-- Juggling Arms -->
+            <g id="s1-copiloto-arm-l">
+              <path d="M 678 930 Q 618 965 628 892" fill="none" stroke="#F8FAFC" stroke-width="32" stroke-linecap="round"/>
+              <path d="M 678 930 Q 618 965 628 892" fill="none" stroke="#0F172A" stroke-width="40" stroke-linecap="round" opacity="0"/>
+              <path d="M 678 920 Q 615 955 625 885" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 688 948 Q 625 990 645 896" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="630" cy="878" r="22" fill="#FED7AA" stroke="#0F172A" stroke-width="4.5"/>
+            </g>
+            <g id="s1-copiloto-arm-r">
+              <path d="M 896 930 Q 960 965 950 886" fill="none" stroke="#F8FAFC" stroke-width="32" stroke-linecap="round"/>
+              <path d="M 896 920 Q 965 955 952 882" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 884 948 Q 950 990 932 894" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="948" cy="874" r="22" fill="#FED7AA" stroke="#0F172A" stroke-width="4.5"/>
+            </g>
+          </g>
+
+          <!-- ===== 3 JUGGLED SMOKING CALCULATORS ===== -->
+          <g id="s1-calc-1">
+            <!-- Smoke puff -->
+            <path d="M 0 -58 Q -18 -82 4 -98 Q 22 -118 4 -138" fill="none" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+            <path d="M 0 -58 Q -18 -82 4 -98 Q 22 -118 4 -138" fill="none" stroke="#0F172A" stroke-width="3" stroke-linecap="round" stroke-dasharray="10 8"/>
+            <rect x="-34" y="-48" width="68" height="92" rx="12" fill="#94A3B8" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-24" y="-36" width="48" height="22" rx="4" fill="#86EFAC" stroke="#0F172A" stroke-width="3"/>
+            <text x="0" y="-20" text-anchor="middle" font-family="Archivo Black" font-size="14" fill="#0F172A" data-layout-ignore>ERR!</text>
+            <g fill="#1E293B">
+              <rect x="-22" y="-4" width="12" height="10" rx="2"/><rect x="-6" y="-4" width="12" height="10" rx="2"/><rect x="10" y="-4" width="12" height="10" rx="2"/>
+              <rect x="-22" y="12" width="12" height="10" rx="2"/><rect x="-6" y="12" width="12" height="10" rx="2"/><rect x="10" y="12" width="12" height="10" rx="2"/>
+              <rect x="-22" y="28" width="12" height="10" rx="2"/><rect x="-6" y="28" width="12" height="10" rx="2"/><rect x="10" y="28" width="12" height="10" rx="2" fill="#EF4444"/>
+            </g>
+          </g>
+          <g id="s1-calc-2">
+            <path d="M 4 -56 Q 22 -84 -4 -102 Q -18 -122 8 -142" fill="none" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+            <rect x="-34" y="-48" width="68" height="92" rx="12" fill="#64748B" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-24" y="-36" width="48" height="22" rx="4" fill="#FDE047" stroke="#0F172A" stroke-width="3"/>
+            <text x="0" y="-20" text-anchor="middle" font-family="Archivo Black" font-size="14" fill="#0F172A" data-layout-ignore>???</text>
+            <g fill="#0F172A">
+              <rect x="-22" y="-4" width="12" height="10" rx="2"/><rect x="-6" y="-4" width="12" height="10" rx="2"/><rect x="10" y="-4" width="12" height="10" rx="2"/>
+              <rect x="-22" y="12" width="12" height="10" rx="2"/><rect x="-6" y="12" width="12" height="10" rx="2"/><rect x="10" y="12" width="12" height="10" rx="2"/>
+              <rect x="-22" y="28" width="12" height="10" rx="2"/><rect x="-6" y="28" width="12" height="10" rx="2"/><rect x="10" y="28" width="12" height="10" rx="2" fill="#FACC15"/>
+            </g>
+          </g>
+          <g id="s1-calc-3">
+            <path d="M -2 -56 Q -20 -80 8 -98 Q 20 -116 -2 -136" fill="none" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round" opacity="0.85"/>
+            <rect x="-34" y="-48" width="68" height="92" rx="12" fill="#94A3B8" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-24" y="-36" width="48" height="22" rx="4" fill="#FCA5A5" stroke="#0F172A" stroke-width="3"/>
+            <text x="0" y="-20" text-anchor="middle" font-family="Archivo Black" font-size="14" fill="#0F172A" data-layout-ignore>#REF</text>
+            <g fill="#1E293B">
+              <rect x="-22" y="-4" width="12" height="10" rx="2"/><rect x="-6" y="-4" width="12" height="10" rx="2"/><rect x="10" y="-4" width="12" height="10" rx="2"/>
+              <rect x="-22" y="12" width="12" height="10" rx="2"/><rect x="-6" y="12" width="12" height="10" rx="2"/><rect x="10" y="12" width="12" height="10" rx="2"/>
+              <rect x="-22" y="28" width="12" height="10" rx="2"/><rect x="-6" y="28" width="12" height="10" rx="2"/><rect x="10" y="28" width="12" height="10" rx="2" fill="#EF4444"/>
+            </g>
+          </g>
+
+          <!-- Flying Paper Receipts in the Cabin -->
+          <g id="s1-paper-1">
+            <path d="M -32 -42 L 32 -34 L 26 42 L 10 34 L -4 44 L -18 34 L -36 42 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+            <line x1="-20" y1="-20" x2="18" y2="-16" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+            <line x1="-20" y1="-4" x2="12" y2="-1" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+            <line x1="-20" y1="12" x2="16" y2="15" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <g id="s1-paper-2">
+            <path d="M -28 -36 L 34 -40 L 30 38 L -30 40 Z" fill="#FEF9C3" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+            <line x1="-16" y1="-16" x2="18" y2="-18" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="-16" y1="0" x2="14" y2="-2" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="-16" y1="16" x2="20" y2="14" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>
+          </g>
+
+          <!-- ===== CHARACTER 1: ROBERTO (EL GERENTE PILOTO CON VENDA) ===== -->
+          <g id="s1-roberto">
+            <!-- Pilot seat backrest -->
+            <rect x="135" y="705" width="335" height="430" rx="52" fill="#334155" stroke="#0F172A" stroke-width="5"/>
+            <rect x="165" y="735" width="275" height="370" rx="36" fill="#475569" stroke="#0F172A" stroke-width="3.5"/>
+
+            <!-- Leather Aviator Jacket Torso -->
+            <path d="M 118 1150 L 145 880 Q 305 835 468 880 L 495 1150 Z" fill="url(#s1-jacketGrad)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+            <!-- Jacket center zipper & lapel highlights -->
+            <line x1="305" y1="900" x2="305" y2="1145" stroke="#0F172A" stroke-width="5"/>
+            <path d="M 210 960 L 258 960 L 258 1020 L 210 1020 Z" fill="#78350F" stroke="#0F172A" stroke-width="3.5" rx="6"/>
+            <path d="M 352 960 L 400 960 L 400 1020 L 352 1020 Z" fill="#78350F" stroke="#0F172A" stroke-width="3.5" rx="6"/>
+            <!-- Fluffy Cream Shearling Aviator Collar -->
+            <path d="M 192 868 Q 225 832 268 864 Q 305 896 342 864 Q 385 832 418 868 Q 432 912 375 930 Q 305 948 235 930 Q 178 912 192 868 Z" fill="#FEF3C7" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+
+            <!-- Roberto Head -->
+            <g id="s1-roberto-head">
+              <!-- Neck -->
+              <rect x="275" y="818" width="60" height="54" rx="18" fill="#FDBA74" stroke="#0F172A" stroke-width="4.5"/>
+              <!-- Ears -->
+              <circle cx="206" cy="744" r="24" fill="#FDBA74" stroke="#0F172A" stroke-width="4.5"/>
+              <circle cx="404" cy="744" r="24" fill="#FDBA74" stroke="#0F172A" stroke-width="4.5"/>
+              <!-- Face / Jaw -->
+              <rect x="214" y="625" width="182" height="210" rx="78" fill="#FED7AA" stroke="#0F172A" stroke-width="5"/>
+              <!-- Expressive Cartoon Nose -->
+              <path d="M 304 745 Q 324 762 302 772" fill="#FDBA74" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Stressed Shouting Mouth -->
+              <path id="s1-roberto-mouth" d="M 264 788 Q 305 774 346 788 Q 354 818 305 822 Q 256 818 264 788 Z" fill="#7F1D1D" stroke="#0F172A" stroke-width="4.5"/>
+              <path d="M 274 792 L 336 792" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+
+              <!-- THICK BLACK BLINDFOLD OVER EYES -->
+              <g id="s1-blindfold">
+                <!-- Fluttering cloth tails on the right -->
+                <path id="s1-blindfold-tail" d="M 404 714 Q 452 695 478 725 Q 450 742 406 732 Z" fill="#0F172A" stroke="#0F172A" stroke-width="3"/>
+                <path d="M 404 726 Q 446 742 462 774 Q 430 778 400 742 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+                <!-- Main blindfold band -->
+                <path d="M 204 696 Q 305 680 406 696 L 408 748 Q 305 760 202 748 Z" fill="#0F172A" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+                <!-- Fold creases so it clearly reads as cloth blindfold -->
+                <path d="M 230 714 Q 305 706 382 714" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 244 734 Q 305 728 368 734" fill="none" stroke="#334155" stroke-width="3.5" stroke-linecap="round"/>
+                <!-- Knot -->
+                <circle cx="404" cy="722" r="16" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+              </g>
+
+              <!-- PILOT CAP (Navy + Gold Wing Badge) -->
+              <g id="s1-pilot-cap">
+                <!-- Cap Crown -->
+                <path d="M 192 652 Q 204 574 305 568 Q 406 574 418 652 Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+                <!-- Gold Braid Band -->
+                <path d="M 202 642 Q 305 628 408 642 L 412 664 Q 305 650 198 664 Z" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+                <!-- Cap Visor / Brim -->
+                <path d="M 194 662 Q 305 642 416 662 Q 395 692 305 688 Q 215 692 194 662 Z" fill="#0F172A" stroke="#0F172A" stroke-width="4"/>
+                <!-- Gold Aviation Wing Emblem -->
+                <path d="M 272 612 L 295 604 L 305 594 L 315 604 L 338 612 L 318 622 L 305 616 L 292 622 Z" fill="#FACC15" stroke="#0F172A" stroke-width="3"/>
+                <circle cx="305" cy="610" r="8" fill="#FEF08A" stroke="#0F172A" stroke-width="2.5"/>
+              </g>
+
+              <!-- Cartoon Sweat Drops on Roberto -->
+              <path d="M 184 690 Q 170 714 184 724 Q 198 714 184 690 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="3.5"/>
+              <path d="M 432 678 Q 446 700 432 710 Q 418 700 432 678 Z" fill="#38BDF8" stroke="#0F172A" stroke-width="3.5"/>
+            </g>
+
+            <!-- Roberto Arms reaching forward to grip the shaking yoke -->
+            <path d="M 162 935 Q 140 1070 205 1135" fill="none" stroke="#92400E" stroke-width="48" stroke-linecap="round"/>
+            <path d="M 162 935 Q 140 1070 205 1135" fill="none" stroke="#0F172A" stroke-width="58" stroke-linecap="round" opacity="0"/>
+            <path d="M 448 935 Q 470 1070 405 1135" fill="none" stroke="#92400E" stroke-width="48" stroke-linecap="round"/>
+            <!-- Outlines for arms -->
+            <path d="M 138 945 Q 116 1080 185 1152" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 185 950 Q 170 1055 224 1118" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 472 945 Q 494 1080 425 1152" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 425 950 Q 440 1055 386 1118" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+          </g>
+
+          <!-- ===== LAYER 3: COCKPIT INSTRUMENT CONSOLE & SHAKING YOKE ===== -->
+          <g id="s1-console">
+            <!-- Main Dashboard Top Hood -->
+            <path d="M -20 1120 Q 540 1055 1100 1120 L 1100 1940 L -20 1940 Z" fill="url(#s1-dashGrad)" stroke="#0F172A" stroke-width="6"/>
+            <path d="M -10 1142 Q 540 1082 1090 1142" fill="none" stroke="#64748B" stroke-width="5" opacity="0.6"/>
+
+            <!-- Lower decorative broken dials (below 1330 safe zone) -->
+            <g transform="translate(210, 1490)" data-layout-ignore>
+              <circle cx="0" cy="0" r="88" fill="#1E293B" stroke="#0F172A" stroke-width="5"/>
+              <circle cx="0" cy="0" r="72" fill="#E2E8F0" stroke="#0F172A" stroke-width="4"/>
+              <text x="0" y="22" text-anchor="middle" font-family="Archivo Black" font-size="68" fill="#EF4444" data-layout-ignore>?</text>
+              <line x1="0" y1="0" x2="45" y2="-38" stroke="#EF4444" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="10" fill="#0F172A"/>
+            </g>
+            <g transform="translate(540, 1465)" data-layout-ignore>
+              <circle cx="0" cy="0" r="96" fill="#1E293B" stroke="#0F172A" stroke-width="5"/>
+              <circle cx="0" cy="0" r="80" fill="#FEF9C3" stroke="#0F172A" stroke-width="4"/>
+              <text x="0" y="24" text-anchor="middle" font-family="Archivo Black" font-size="74" fill="#DC2626" data-layout-ignore>?</text>
+              <path d="M -45 -50 L 10 -8 L -15 35" fill="none" stroke="#0F172A" stroke-width="3.5"/>
+            </g>
+            <g transform="translate(865, 1490)" data-layout-ignore>
+              <circle cx="0" cy="0" r="88" fill="#1E293B" stroke="#0F172A" stroke-width="5"/>
+              <circle cx="0" cy="0" r="72" fill="#E2E8F0" stroke="#0F172A" stroke-width="4"/>
+              <text x="0" y="22" text-anchor="middle" font-family="Archivo Black" font-size="68" fill="#EF4444" data-layout-ignore>?</text>
+              <line x1="0" y1="0" x2="-48" y2="-28" stroke="#EF4444" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="0" cy="0" r="10" fill="#0F172A"/>
+            </g>
+
+            <!-- Blinking Warning Lights Row (below 1600) -->
+            <g transform="translate(180, 1665)">
+              <rect x="0" y="0" width="720" height="86" rx="18" fill="#0F172A" stroke="#475569" stroke-width="4"/>
+              <circle cx="95" cy="43" r="22" fill="#EF4444" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="215" cy="43" r="22" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="360" cy="43" r="22" fill="#EF4444" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="505" cy="43" r="22" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="625" cy="43" r="22" fill="#EF4444" stroke="#0F172A" stroke-width="4"/>
+            </g>
+
+            <!-- SHAKING AIRPLANE YOKE (TIMÓN) & GLOVED HANDS -->
+            <g id="s1-yoke" transform="translate(305, 1140)">
+              <!-- Steering column -->
+              <rect x="-22" y="20" width="44" height="190" rx="12" fill="#475569" stroke="#0F172A" stroke-width="5"/>
+              <!-- Twin-horn airplane yoke -->
+              <path d="M -140 -75 L -140 25 Q -140 62 -95 62 L 95 62 Q 140 62 140 25 L 140 -75" fill="none" stroke="#0F172A" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M -140 -75 L -140 25 Q -140 62 -95 62 L 95 62 Q 140 62 140 25 L 140 -75" fill="none" stroke="#334155" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Center cap -->
+              <rect x="-42" y="34" width="84" height="52" rx="14" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="0" cy="60" r="14" fill="#EF4444" stroke="#0F172A" stroke-width="3"/>
+              <!-- Roberto's Gloved Hands gripping tight -->
+              <rect x="-166" y="-56" width="54" height="72" rx="22" fill="#78350F" stroke="#0F172A" stroke-width="5"/>
+              <line x1="-162" y1="-34" x2="-116" y2="-34" stroke="#0F172A" stroke-width="4"/>
+              <line x1="-162" y1="-12" x2="-116" y2="-12" stroke="#0F172A" stroke-width="4"/>
+              <rect x="112" y="-56" width="54" height="72" rx="22" fill="#78350F" stroke="#0F172A" stroke-width="5"/>
+              <line x1="116" y1="-34" x2="162" y2="-34" stroke="#0F172A" stroke-width="4"/>
+              <line x1="116" y1="-12" x2="162" y2="-12" stroke="#0F172A" stroke-width="4"/>
+            </g>
+          </g>
+        </g>
+      </svg>
+
+      <!-- PHYSICAL BOLTED ALARM PLAQUE (HTML text for razor-sharp rendering inside 168-1330 safe zone) -->
+      <div id="s1-plaque" class="s1-banner-plaque">
+        <div id="s1-led-l" class="s1-alarm-led"></div>
+        <div class="s1-banner-text" data-var-text="s1Alert">MODO: ADIVINANDO SIN DATOS</div>
+        <div id="s1-led-r" class="s1-alarm-led"></div>
+      </div>
+
+      <!-- COMIC SPEECH BUBBLE 1: ROBERTO -->
+      <div id="s1-bubble-1" class="s1-bubble-wrap s1-bubble-roberto">
+        <div class="s1-bubble-card">
+          <div class="s1-bubble-tag">ROBERTO · GERENTE</div>
+          <div class="s1-bubble-copy">“¿CUÁNTO VENDIMOS AYER?!”</div>
+          <svg class="s1-tail-left" viewBox="0 0 48 36">
+            <polygon points="8,0 44,0 4,34" fill="#FFFFFF" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+            <line x1="6" y1="0" x2="44" y2="0" stroke="#FFFFFF" stroke-width="7"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- COMIC SPEECH BUBBLE 2: COPILOTO -->
+      <div id="s1-bubble-2" class="s1-bubble-wrap s1-bubble-copiloto">
+        <div class="s1-bubble-card panic">
+          <div class="s1-bubble-tag">COPILOTO · EXCEL</div>
+          <div class="s1-bubble-copy">“¡TE LO TENGO EN 3 DÍAS!”</div>
+          <svg class="s1-tail-right" viewBox="0 0 48 36">
+            <polygon points="4,0 40,0 44,34" fill="#FEF9C3" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+            <line x1="4" y1="0" x2="40" y2="0" stroke="#FEF9C3" stroke-width="7"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DUR = 13.0;
+    const tl = gsap.timeline({ paused: true });
+
+    // Initial hidden states for comic bubbles (outside timeline so Frame 0 renders hidden cleanly!)
+    gsap.set("#s1-bubble-1", { opacity: 0, scale: 0.45, y: 24, transformOrigin: "20% 100%" });
+    gsap.set("#s1-bubble-2", { opacity: 0, scale: 0.45, y: 24, transformOrigin: "80% 100%" });
+    gsap.set("#s1-camera", { x: 0, y: 0, filter: "blur(0px)" });
+
+    // Lightning strike #1 at 2.4s (early storm drama)
+    tl.fromTo("#s1-bolt-left", { opacity: 0 }, { opacity: 1, duration: 0.08, ease: "none" }, 2.35)
+      .to("#s1-bolt-left", { opacity: 0, duration: 0.14, ease: "power2.out" }, 2.48)
+      .fromTo("#s1-flash", { opacity: 0 }, { opacity: 0.42, duration: 0.07 }, 2.35)
+      .to("#s1-flash", { opacity: 0, duration: 0.25 }, 2.42);
+
+    // Lightning strike #2 at 3.85s ("pilotear un avión con los ojos vendados")
+    tl.fromTo("#s1-bolt-right", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 3.82)
+      .to("#s1-bolt-right", { opacity: 0, duration: 0.16 }, 3.96)
+      .fromTo("#s1-bolt-left", { opacity: 0 }, { opacity: 1, duration: 0.07, immediateRender: false }, 3.90)
+      .to("#s1-bolt-left", { opacity: 0, duration: 0.18 }, 4.02)
+      .fromTo("#s1-flash", { opacity: 0 }, { opacity: 0.55, duration: 0.06, immediateRender: false }, 3.82)
+      .to("#s1-flash", { opacity: 0, duration: 0.30 }, 3.90);
+
+    // Bubble 1 pops on "Preguntas cuánto vendieron ayer..." (voice s1 starts 0.1s + word 6.84s = 6.94s)
+    tl.to("#s1-bubble-1", { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(1.7)" }, 6.90);
+
+    // Bubble 2 pops on "y te responden que el reporte estará listo el viernes" (voice s1 0.1s + 9.28s = 9.38s)
+    tl.to("#s1-bubble-2", { opacity: 1, scale: 1, y: 0, duration: 0.44, ease: "back.out(1.7)" }, 9.42);
+
+    // Whip-pan out at 12.74s -> 13.00s into Scene 2 (keeps frame filled, zero blank gap!)
+    tl.to("#s1-camera", { x: -340, filter: "blur(12px)", duration: 0.26, ease: "power3.in" }, 12.74);
+
+    // Deterministic continuous aviation physics (turbulence, 3-layer cloud parallax, juggling calculators, flashing alarm)
+    const cabin = document.getElementById("s1-cabin");
+    const cloudsFar = document.getElementById("s1-clouds-far");
+    const cloudsMid = document.getElementById("s1-clouds-mid");
+    const cloudNear = document.getElementById("s1-cloud-near");
+    const rain = document.getElementById("s1-rain");
+    const prop = document.getElementById("s1-propeller");
+    const yoke = document.getElementById("s1-yoke");
+    const roberto = document.getElementById("s1-roberto");
+    const robertoHead = document.getElementById("s1-roberto-head");
+    const copiloto = document.getElementById("s1-copiloto");
+    const tie = document.getElementById("s1-copiloto-tie");
+    const calc1 = document.getElementById("s1-calc-1");
+    const calc2 = document.getElementById("s1-calc-2");
+    const calc3 = document.getElementById("s1-calc-3");
+    const paper1 = document.getElementById("s1-paper-1");
+    const paper2 = document.getElementById("s1-paper-2");
+    const beaconGlow = document.getElementById("s1-beacon-glow");
+    const ledL = document.getElementById("s1-led-l");
+    const ledR = document.getElementById("s1-led-r");
+    const plaque = document.getElementById("s1-plaque");
+
+    const clock = { t: 0 };
+    function renderPhysics(t) {
+      // Storm jolt burst around thunder at 2.4s and 3.85s
+      const jolt1 = Math.exp(-Math.pow((t - 2.48) / 0.25, 2));
+      const jolt2 = Math.exp(-Math.pow((t - 3.95) / 0.30, 2));
+      const amp = 1 + 1.45 * (jolt1 + jolt2);
+
+      // Cabin deterministic turbulence roll & bounce
+      const roll = (Math.sin(t * 5.2) * 1.9 + Math.cos(t * 8.7) * 0.9) * amp;
+      const shakeY = (Math.sin(t * 7.4) * 10 + Math.cos(t * 13.1) * 4.5) * amp;
+      const shakeX = (Math.cos(t * 6.1) * 6.5) * amp;
+      cabin.setAttribute("transform", `translate(${shakeX.toFixed(2)}, ${shakeY.toFixed(2)}) rotate(${roll.toFixed(2)}, 540, 960)`);
+      plaque.style.transform = `translate(${(shakeX * 0.85).toFixed(2)}px, ${(shakeY * 0.85).toFixed(2)}px) rotate(${(roll * 0.6).toFixed(2)}deg)`;
+
+      // 3-layer parallax clouds
+      const farX = -((t * 36) % 720);
+      const midX = -((t * 135) % 860);
+      const nearX = 1280 - (((t * 420 + 220) % 1950));
+      cloudsFar.setAttribute("transform", `translate(${farX.toFixed(1)}, ${(Math.sin(t * 1.4) * 8).toFixed(1)})`);
+      cloudsMid.setAttribute("transform", `translate(${midX.toFixed(1)}, ${(Math.cos(t * 2.1) * 12).toFixed(1)})`);
+      cloudNear.setAttribute("transform", `translate(${nearX.toFixed(1)}, ${(Math.sin(t * 3.5) * 16).toFixed(1)})`);
+
+      // Rain streaks fast diagonal loop
+      const rOff = (t * 480) % 180;
+      rain.setAttribute("transform", `translate(${(-rOff * 0.55).toFixed(1)}, ${rOff.toFixed(1)})`);
+
+      // Propeller high-speed spin
+      prop.setAttribute("transform", `translate(540, 845) rotate(${((t * 1080) % 360).toFixed(1)})`);
+
+      // Yoke twisting violently left-right (raised clearly above red alarm plaque!)
+      const yokeRot = Math.sin(t * 6.8) * 19 + Math.cos(t * 11.4) * 6;
+      yoke.setAttribute("transform", `translate(305, 1085) rotate(${yokeRot.toFixed(1)}, 0, 58)`);
+
+      // Roberto body & head slight lag (follow-through)
+      const robY = Math.sin(t * 7.4 - 0.35) * 7 * amp;
+      const headRot = Math.sin(t * 6.8 - 0.5) * 5.5;
+      roberto.setAttribute("transform", `translate(0, ${robY.toFixed(2)})`);
+      robertoHead.setAttribute("transform", `rotate(${headRot.toFixed(2)}, 305, 810)`);
+
+      // Copiloto jitter + flapping tie
+      const copY = Math.sin(t * 8.2 - 0.6) * 9 * amp;
+      copiloto.setAttribute("transform", `translate(0, ${copY.toFixed(2)})`);
+      const tieRot = Math.sin(t * 11.5) * 16 - 8;
+      tie.setAttribute("transform", `rotate(${tieRot.toFixed(1)}, 785, 926)`);
+
+      // 3 Juggled smoking calculators in classic figure-8 cascade above copilot
+      const calcs = [calc1, calc2, calc3];
+      for (let i = 0; i < 3; i++) {
+        const phase = (t * 2.55 + i * 2.094) % (Math.PI * 2);
+        const cx = 788 + Math.sin(phase) * 165;
+        const cy = 620 - Math.abs(Math.cos(phase)) * 160 + Math.sin(t * 5 + i) * 10;
+        const rot = (t * (220 + i * 45) * (i % 2 === 0 ? 1 : -1)) % 360;
+        calcs[i].setAttribute("transform", `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${rot.toFixed(1)})`);
+      }
+
+      // Flying receipts fluttering in cabin
+      const p1x = 520 + Math.sin(t * 2.2) * 130;
+      const p1y = 660 + Math.cos(t * 3.1) * 95;
+      paper1.setAttribute("transform", `translate(${p1x.toFixed(1)}, ${p1y.toFixed(1)}) rotate(${(Math.sin(t * 4.2) * 35).toFixed(1)})`);
+      const p2x = 910 + Math.cos(t * 2.7) * 90;
+      const p2y = 540 + Math.sin(t * 3.4) * 80;
+      paper2.setAttribute("transform", `translate(${p2x.toFixed(1)}, ${p2y.toFixed(1)}) rotate(${(Math.cos(t * 4.8) * 42).toFixed(1)})`);
+
+      // Flashing red alarm beacon & plaque LEDs (~2.5 Hz pulse)
+      const blink = Math.sin(t * 15.5) > 0 ? 1 : 0.22;
+      beaconGlow.setAttribute("opacity", (0.2 + blink * 0.55).toFixed(2));
+      ledL.style.opacity = blink.toFixed(2);
+      ledR.style.opacity = (1.22 - blink).toFixed(2);
+    }
+
+    tl.to(clock, {
+      t: DUR,
+      duration: DUR,
+      ease: "none",
+      onUpdate: () => renderPhysics(clock.t)
+    }, 0);
+    renderPhysics(0);
+
+    window.__timelines["scene-1-ciegas"] = tl;
+  </script>
+</template>

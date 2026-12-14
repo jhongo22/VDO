@@ -1,0 +1,448 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #1E293B;
+      font-family: 'Nunito', sans-serif;
+    }
+    .s2-stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 420px;
+    }
+    .s2-svg {
+      display: block;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s2-top-alert {
+      position: absolute;
+      left: 140px;
+      top: 174px;
+      width: 800px;
+      height: 78px;
+      background: #991B1B;
+      border: 5px solid #0F172A;
+      border-radius: 18px;
+      box-shadow: 0 8px 0 #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .s2-top-alert-txt {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 32px;
+      color: #FEF08A;
+      letter-spacing: -0.01em;
+      text-shadow: 0 3px 0 #0F172A;
+    }
+    .s2-plate {
+      position: absolute;
+      background: #0F172A;
+      border: 4px solid #64748B;
+      border-radius: 14px;
+      padding: 8px 14px;
+      box-shadow: 0 6px 0 #020617;
+      text-align: center;
+      box-sizing: border-box;
+    }
+    .s2-plate-label {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 30px;
+      line-height: 1.1;
+      color: #F8FAFC;
+      letter-spacing: -0.01em;
+    }
+    .s2-plate-q {
+      color: #EF4444;
+    }
+    .s2-plate-ventas {
+      left: 120px;
+      top: 896px;
+      width: 350px;
+    }
+    .s2-plate-gastos {
+      left: 610px;
+      top: 896px;
+      width: 350px;
+    }
+    .s2-plate-cartera {
+      left: 190px;
+      top: 1188px;
+      width: 700px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-2-tormenta" data-width="1080" data-height="1920">
+    <div id="s2-camera" class="s2-stage">
+      <svg class="s2-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow>
+        <defs>
+          <linearGradient id="s2-skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E293B"/>
+            <stop offset="65%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#475569"/>
+          </linearGradient>
+          <linearGradient id="s2-panelGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#334155"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+          <linearGradient id="s2-wingGrad" x1="0" y1="0" x2="1" y2="0.4">
+            <stop offset="0%" stop-color="#F1F5F9"/>
+            <stop offset="100%" stop-color="#94A3B8"/>
+          </linearGradient>
+          <clipPath id="s2-windowClip">
+            <path d="M 38 110 Q 540 48 1042 110 L 1042 630 Q 540 580 38 630 Z"/>
+          </clipPath>
+        </defs>
+
+        <rect x="0" y="0" width="1080" height="1920" fill="#1E293B"/>
+
+        <!-- ===== UPPER WINDSHIELD: WING + GIANT RED DOLLAR STORM CLOUD ===== -->
+        <g clip-path="url(#s2-windowClip)">
+          <rect x="0" y="0" width="1080" height="680" fill="url(#s2-skyGrad)"/>
+          <rect id="s2-flash" x="0" y="0" width="1080" height="680" fill="#FCA5A5" opacity="0"/>
+
+          <!-- Far Storm Clouds -->
+          <g id="s2-clouds-far">
+            <path d="M -120 340 Q -40 245 75 270 Q 150 205 270 250 Q 370 235 430 310 L -140 360 Z" fill="#475569" stroke="#0F172A" stroke-width="4"/>
+            <path d="M 520 320 Q 610 220 740 250 Q 830 190 960 240 Q 1080 230 1150 315 L 490 345 Z" fill="#475569" stroke="#0F172A" stroke-width="4"/>
+          </g>
+
+          <!-- Airplane Wing seen through right side of window -->
+          <g id="s2-wing">
+            <path d="M 1070 475 L 555 540 L 535 588 L 1075 568 Z" fill="url(#s2-wingGrad)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M 1068 505 L 615 552 L 610 572 L 1072 536 Z" fill="#EF4444" stroke="#0F172A" stroke-width="3.5"/>
+            <!-- Wing strut -->
+            <line x1="880" y1="560" x2="1030" y2="660" stroke="#0F172A" stroke-width="14" stroke-linecap="round"/>
+            <line x1="880" y1="560" x2="1030" y2="660" stroke="#64748B" stroke-width="6" stroke-linecap="round"/>
+            <!-- Wingtip red strobe light -->
+            <circle cx="546" cy="563" r="14" fill="#EF4444" stroke="#0F172A" stroke-width="4"/>
+          </g>
+
+          <!-- GIANT MENACING RED DOLLAR-SIGN STORM CLOUD ($) -->
+          <g id="s2-dollar-cloud">
+            <!-- Lightning crackling off the dollar cloud -->
+            <polygon points="-25,135 -60,210 -22,210 -52,275 12,190 -18,190 12,135" fill="#FACC15" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+            <!-- Menacing cloud aura shaped around massive cartoon $ -->
+            <path d="M -135 55 Q -175 -15 -110 -65 Q -95 -145 0 -150 Q 95 -145 120 -70 Q 178 -25 148 48 Q 168 120 92 145 Q 35 182 -48 160 Q -138 148 -135 55 Z" fill="#B91C1C" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M -112 42 Q -142 -10 -92 -52 Q -76 -118 0 -122 Q 76 -118 96 -58 Q 142 -18 118 38 Q 134 95 74 116 Q 26 146 -40 128 Q -114 118 -112 42 Z" fill="#EF4444" stroke="#0F172A" stroke-width="4"/>
+            <!-- Vertical bars of the Dollar Sign -->
+            <rect x="-24" y="-142" width="18" height="295" rx="8" fill="#FEF08A" stroke="#0F172A" stroke-width="4.5"/>
+            <rect x="10" y="-142" width="18" height="295" rx="8" fill="#FEF08A" stroke="#0F172A" stroke-width="4.5"/>
+            <!-- Bold S curve of the Dollar Sign -->
+            <path d="M 68 -70 C 68 -118 -64 -118 -64 -62 C -64 -6 74 -4 74 58 C 74 118 -70 118 -70 62" fill="none" stroke="#0F172A" stroke-width="46" stroke-linecap="round"/>
+            <path d="M 68 -70 C 68 -118 -64 -118 -64 -62 C -64 -6 74 -4 74 58 C 74 118 -70 118 -70 62" fill="none" stroke="#FEF08A" stroke-width="32" stroke-linecap="round"/>
+            <!-- Angry Cartoon Eyes on the $ Cloud -->
+            <circle cx="-32" cy="-54" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+            <circle cx="32" cy="-54" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+            <circle cx="-29" cy="-51" r="5" fill="#0F172A"/>
+            <circle cx="29" cy="-51" r="5" fill="#0F172A"/>
+            <line x1="-54" y1="-78" x2="-12" y2="-62" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+            <line x1="54" y1="-78" x2="12" y2="-62" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+          </g>
+
+          <!-- Fast Near Cloud Swiping Across -->
+          <g id="s2-cloud-near" opacity="0.82">
+            <path d="M -260 470 Q -190 365 -65 395 Q 10 315 135 365 Q 230 345 305 420 Q 370 425 390 490 L -280 490 Z" fill="#94A3B8" stroke="#0F172A" stroke-width="5"/>
+          </g>
+        </g>
+
+        <!-- ===== COCKPIT FRAME + BROKEN ANALOG DASHBOARD ===== -->
+        <g id="s2-dash-group">
+          <!-- Window Frame & Pillars -->
+          <path d="M 0 0 L 1080 0 L 1080 650 L 1038 650 L 1038 112 Q 540 52 42 112 L 42 650 L 0 650 Z" fill="#334155" stroke="#0F172A" stroke-width="5"/>
+
+          <!-- Main Heavy Metal Dashboard Body -->
+          <path d="M -20 590 Q 540 538 1100 590 L 1100 1940 L -20 1940 Z" fill="url(#s2-panelGrad)" stroke="#0F172A" stroke-width="6"/>
+          <!-- Brushed metal highlight rim -->
+          <path d="M 0 612 Q 540 562 1080 612" fill="none" stroke="#64748B" stroke-width="6" opacity="0.55"/>
+          <!-- Dashboard panel rivets -->
+          <g fill="#64748B" stroke="#0F172A" stroke-width="3">
+            <circle cx="52" cy="640" r="8"/><circle cx="1028" cy="640" r="8"/>
+            <circle cx="52" cy="1345" r="8"/><circle cx="1028" cy="1345" r="8"/>
+            <circle cx="540" cy="610" r="8"/>
+          </g>
+
+          <!-- ===== GAUGE 1: VENTAS: ??? (TOP-LEFT, cx=290 cy=758) ===== -->
+          <g id="s2-gauge-ventas" transform="translate(290, 758)">
+            <!-- Alert halo -->
+            <circle id="s2-halo-1" cx="0" cy="0" r="146" fill="#EF4444" opacity="0"/>
+            <!-- Outer riveted steel bezel -->
+            <circle cx="0" cy="0" r="132" fill="#475569" stroke="#0F172A" stroke-width="6"/>
+            <circle cx="-92" cy="-92" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="92" cy="-92" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="-92" cy="92" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="92" cy="92" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <!-- Dial face -->
+            <circle cx="0" cy="0" r="110" fill="#F8FAFC" stroke="#0F172A" stroke-width="4.5"/>
+            <!-- Red danger arc -->
+            <path d="M 55 -78 A 95 95 0 0 1 92 24" fill="none" stroke="#EF4444" stroke-width="18" stroke-linecap="round"/>
+            <path d="M -82 48 A 95 95 0 0 1 -55 -78" fill="none" stroke="#FACC15" stroke-width="14" stroke-linecap="round"/>
+            <!-- Tick marks -->
+            <g stroke="#0F172A" stroke-width="5" stroke-linecap="round">
+              <line x1="0" y1="-98" x2="0" y2="-80"/>
+              <line x1="70" y1="-70" x2="57" y2="-57"/>
+              <line x1="98" y1="0" x2="80" y2="0"/>
+              <line x1="-70" y1="-70" x2="-57" y2="-57"/>
+              <line x1="-98" y1="0" x2="-80" y2="0"/>
+            </g>
+            <!-- Giant Question Mark -->
+            <text x="0" y="34" text-anchor="middle" font-family="Archivo Black" font-size="94" fill="#DC2626" stroke="#0F172A" stroke-width="3">?</text>
+            <!-- Crazy Spinning Needle -->
+            <g id="s2-needle-1">
+              <polygon points="-8,18 0,-92 8,18" fill="#EF4444" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="0" cy="0" r="16" fill="#0F172A" stroke="#F8FAFC" stroke-width="3"/>
+            </g>
+            <!-- Cracked Glass Overlay -->
+            <path d="M -68 -80 L -18 -20 L 24 -44 M -18 -20 L -38 38 M -18 -20 L 66 28" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" opacity="0.78"/>
+          </g>
+
+          <!-- ===== GAUGE 2: GASTOS: ??? (TOP-RIGHT, cx=785 cy=758) ===== -->
+          <g id="s2-gauge-gastos" transform="translate(785, 758)">
+            <circle id="s2-halo-2" cx="0" cy="0" r="146" fill="#EF4444" opacity="0"/>
+            <circle cx="0" cy="0" r="132" fill="#475569" stroke="#0F172A" stroke-width="6"/>
+            <circle cx="-92" cy="-92" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="92" cy="-92" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="-92" cy="92" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="92" cy="92" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="0" cy="0" r="110" fill="#FEF9C3" stroke="#0F172A" stroke-width="4.5"/>
+            <path d="M 20 -92 A 95 95 0 0 1 92 30" fill="none" stroke="#EF4444" stroke-width="20" stroke-linecap="round"/>
+            <g stroke="#0F172A" stroke-width="5" stroke-linecap="round">
+              <line x1="0" y1="-98" x2="0" y2="-80"/>
+              <line x1="70" y1="-70" x2="57" y2="-57"/>
+              <line x1="98" y1="0" x2="80" y2="0"/>
+              <line x1="-70" y1="-70" x2="-57" y2="-57"/>
+              <line x1="-98" y1="0" x2="-80" y2="0"/>
+            </g>
+            <text x="0" y="34" text-anchor="middle" font-family="Archivo Black" font-size="94" fill="#B91C1C" stroke="#0F172A" stroke-width="3">?</text>
+            <g id="s2-needle-2">
+              <polygon points="-8,18 0,-92 8,18" fill="#0F172A" stroke="#EF4444" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="0" cy="0" r="16" fill="#EF4444" stroke="#0F172A" stroke-width="3.5"/>
+            </g>
+            <path d="M 65 -72 L 10 -12 L -52 -32 M 10 -12 L 42 56" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round" opacity="0.78"/>
+          </g>
+
+          <!-- ===== GAUGE 3: CARTERA POR COBRAR: ??? (BOTTOM-CENTER HERO, cx=540 cy=1042) ===== -->
+          <g id="s2-gauge-cartera" transform="translate(540, 1042) scale(0.92)">
+            <circle id="s2-halo-3" cx="0" cy="0" r="154" fill="#FACC15" opacity="0"/>
+            <circle cx="0" cy="0" r="138" fill="#475569" stroke="#0F172A" stroke-width="6"/>
+            <circle cx="-98" cy="-98" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="98" cy="-98" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="-98" cy="98" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="98" cy="98" r="8" fill="#94A3B8" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="0" cy="0" r="116" fill="#F8FAFC" stroke="#0F172A" stroke-width="4.5"/>
+            <path d="M -88 30 A 95 95 0 1 1 88 30" fill="none" stroke="#EF4444" stroke-width="14" stroke-dasharray="18 12"/>
+            <text x="0" y="34" text-anchor="middle" font-family="Archivo Black" font-size="96" fill="#DC2626" stroke="#0F172A" stroke-width="3">?</text>
+            <g id="s2-needle-3">
+              <polygon points="-9,18 0,-96 9,18" fill="#EF4444" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="0" cy="0" r="18" fill="#0F172A" stroke="#FACC15" stroke-width="3.5"/>
+            </g>
+            <!-- Sparking Crack -->
+            <path d="M -78 -56 L -8 0 L 72 -44 M -8 0 L 18 76" fill="none" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+          </g>
+
+          <!-- Electric Sparks popping off broken gauges -->
+          <g id="s2-spark-1" opacity="0">
+            <polygon points="390,710 430,685 415,720 455,725 412,745 432,778 392,750" fill="#FACC15" stroke="#0F172A" stroke-width="3"/>
+          </g>
+          <g id="s2-spark-2" opacity="0">
+            <polygon points="650,1040 695,1010 678,1050 722,1058 674,1076 696,1112 652,1080" fill="#FACC15" stroke="#0F172A" stroke-width="3"/>
+          </g>
+
+          <!-- Decorative Lower Cockpit Throttle Quadrant & Loose Wires (below 1330 safe band) -->
+          <g transform="translate(0, 1380)">
+            <rect x="85" y="30" width="910" height="440" rx="34" fill="#0F172A" stroke="#475569" stroke-width="5"/>
+            <!-- Warning Caution Stripes -->
+            <g clip-path="url(#s2-windowClip)" opacity="0.2"></g>
+            <rect x="120" y="65" width="840" height="48" rx="10" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+            <g stroke="#0F172A" stroke-width="14">
+              <line x1="160" y1="67" x2="130" y2="111"/><line x1="230" y1="67" x2="200" y2="111"/>
+              <line x1="300" y1="67" x2="270" y2="111"/><line x1="370" y1="67" x2="340" y2="111"/>
+              <line x1="440" y1="67" x2="410" y2="111"/><line x1="510" y1="67" x2="480" y2="111"/>
+              <line x1="580" y1="67" x2="550" y2="111"/><line x1="650" y1="67" x2="620" y2="111"/>
+              <line x1="720" y1="67" x2="690" y2="111"/><line x1="790" y1="67" x2="760" y2="111"/>
+              <line x1="860" y1="67" x2="830" y2="111"/><line x1="930" y1="67" x2="900" y2="111"/>
+            </g>
+            <!-- Broken Toggle Switches & Red Alarm Buttons -->
+            <g transform="translate(175, 165)">
+              <rect x="0" y="0" width="145" height="190" rx="18" fill="#1E293B" stroke="#475569" stroke-width="4"/>
+              <circle cx="72" cy="60" r="28" fill="#EF4444" stroke="#0F172A" stroke-width="4"/>
+              <rect x="44" y="112" width="56" height="44" rx="10" fill="#475569" stroke="#0F172A" stroke-width="4"/>
+            </g>
+            <g transform="translate(365, 165)">
+              <rect x="0" y="0" width="350" height="190" rx="18" fill="#1E293B" stroke="#475569" stroke-width="4"/>
+              <!-- Hanging sparking wires -->
+              <path d="M 60 0 Q 90 120 155 110" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 285 0 Q 250 135 190 115" fill="none" stroke="#FACC15" stroke-width="8" stroke-linecap="round"/>
+              <polygon points="175,92 192,108 176,126 158,110" fill="#FEF08A" stroke="#0F172A" stroke-width="3"/>
+            </g>
+            <g transform="translate(760, 165)">
+              <rect x="0" y="0" width="145" height="190" rx="18" fill="#1E293B" stroke="#475569" stroke-width="4"/>
+              <circle cx="72" cy="60" r="28" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+              <rect x="44" y="112" width="56" height="44" rx="10" fill="#475569" stroke="#0F172A" stroke-width="4"/>
+            </g>
+          </g>
+
+          <!-- FLYING LOOSE NUTS, BOLTS & SPRINGS (POPPING ON TURBULENCE DROP) -->
+          <g id="s2-nut-1" opacity="0">
+            <polygon points="-24,-14 0,-28 24,-14 24,14 0,28 -24,14" fill="#94A3B8" stroke="#0F172A" stroke-width="4"/>
+            <circle cx="0" cy="0" r="10" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+          </g>
+          <g id="s2-nut-2" opacity="0">
+            <rect x="-10" y="-26" width="20" height="44" rx="5" fill="#CBD5E1" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-22" y="-32" width="44" height="16" rx="4" fill="#94A3B8" stroke="#0F172A" stroke-width="4"/>
+            <line x1="-8" y1="-2" x2="8" y2="-2" stroke="#0F172A" stroke-width="3"/>
+            <line x1="-8" y1="8" x2="8" y2="8" stroke="#0F172A" stroke-width="3"/>
+          </g>
+          <g id="s2-spring-1" opacity="0">
+            <path d="M -18 -38 C 22 -30 -22 -16 18 -8 C 22 4 -22 14 18 24 C 22 36 -18 42 0 46" fill="none" stroke="#0F172A" stroke-width="11" stroke-linecap="round"/>
+            <path d="M -18 -38 C 22 -30 -22 -16 18 -8 C 22 4 -22 14 18 24 C 22 36 -18 42 0 46" fill="none" stroke="#CBD5E1" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <g id="s2-nut-3" opacity="0">
+            <polygon points="-20,-12 0,-24 20,-12 20,12 0,24 -20,12" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+            <circle cx="0" cy="0" r="8" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- CRISP HTML LABELS (NEVER BOUNCED, ALWAYS >= 31px, STRICTLY IN SAFE ZONE 168-1330) -->
+      <div id="s2-alert-bar" class="s2-top-alert">
+        <div class="s2-top-alert-txt">ALERTA: TABLERO SIN DATOS REALES</div>
+      </div>
+
+      <div id="s2-plate-1" class="s2-plate s2-plate-ventas">
+        <div class="s2-plate-label">VENTAS: <span class="s2-plate-q">???</span></div>
+      </div>
+      <div id="s2-plate-2" class="s2-plate s2-plate-gastos">
+        <div class="s2-plate-label">GASTOS: <span class="s2-plate-q">???</span></div>
+      </div>
+      <div id="s2-plate-3" class="s2-plate s2-plate-cartera">
+        <div class="s2-plate-label">CARTERA POR COBRAR: <span class="s2-plate-q">???</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DUR = 9.6;
+    const tl = gsap.timeline({ paused: true });
+
+    // Whip-pan IN from Scene 1 (0.00s - 0.26s, never shows blank gap!)
+    tl.fromTo("#s2-camera",
+      { x: 340, scale: 1, y: 0, filter: "blur(12px)" },
+      { x: 0, scale: 1, y: 0, filter: "blur(0px)", duration: 0.26, ease: "power3.out" },
+      0
+    );
+
+    // Clean crisp reveal of the 3 riveted gauge plates (NO bounce on text/labels!)
+    tl.fromTo("#s2-plate-1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 0.32);
+    tl.fromTo("#s2-plate-2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 0.44);
+    tl.fromTo("#s2-plate-3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, 0.56);
+
+    // Gauge 1 VENTAS alert pulse on "qué vendedor cerró más" (local ~4.65s)
+    tl.fromTo("#s2-halo-1", { opacity: 0 }, { opacity: 0.42, duration: 0.15 }, 4.65)
+      .to("#s2-halo-1", { opacity: 0, duration: 0.35 }, 5.10)
+      .fromTo("#s2-spark-1", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 4.70)
+      .to("#s2-spark-1", { opacity: 0, duration: 0.22 }, 4.88);
+
+    // Gauge 3 CARTERA alert pulse on "quién te debe plata" (local ~6.40s)
+    tl.fromTo("#s2-halo-3", { opacity: 0 }, { opacity: 0.45, duration: 0.15 }, 6.40)
+      .to("#s2-halo-3", { opacity: 0, duration: 0.35 }, 6.95)
+      .fromTo("#s2-spark-2", { opacity: 0 }, { opacity: 1, duration: 0.08 }, 6.48)
+      .to("#s2-spark-2", { opacity: 0, duration: 0.22 }, 6.68);
+
+    // Gauge 2 GASTOS + Red flash on "por dónde se está fugando el dinero" (local ~7.45s)
+    tl.fromTo("#s2-halo-2", { opacity: 0 }, { opacity: 0.52, duration: 0.14 }, 7.45)
+      .to("#s2-halo-2", { opacity: 0, duration: 0.45 }, 8.15)
+      .fromTo("#s2-flash", { opacity: 0 }, { opacity: 0.48, duration: 0.08 }, 7.48)
+      .to("#s2-flash", { opacity: 0, duration: 0.32 }, 7.60);
+
+    // Loose nuts, bolts & spring pop upward when the plane drops sharply at local 7.45s!
+    tl.fromTo("#s2-nut-1", { opacity: 0, x: 260, y: 740, rotation: 0 }, { opacity: 1, x: 160, y: 450, rotation: 310, duration: 0.55, ease: "power2.out" }, 7.45)
+      .to("#s2-nut-1", { y: 920, rotation: 620, opacity: 0, duration: 0.65, ease: "power2.in" }, 8.00);
+    tl.fromTo("#s2-nut-2", { opacity: 0, x: 810, y: 740, rotation: 0 }, { opacity: 1, x: 920, y: 420, rotation: -340, duration: 0.58, ease: "power2.out" }, 7.48)
+      .to("#s2-nut-2", { y: 940, rotation: -680, opacity: 0, duration: 0.62, ease: "power2.in" }, 8.06);
+    tl.fromTo("#s2-spring-1", { opacity: 0, x: 540, y: 1020, rotation: -20 }, { opacity: 1, x: 460, y: 630, rotation: 240, duration: 0.62, ease: "back.out(1.7)" }, 7.50)
+      .to("#s2-spring-1", { y: 1120, rotation: 500, opacity: 0, duration: 0.62, ease: "power2.in" }, 8.12);
+    tl.fromTo("#s2-nut-3", { opacity: 0, x: 640, y: 880, rotation: 0 }, { opacity: 1, x: 740, y: 510, rotation: 390, duration: 0.55, ease: "power2.out" }, 7.54)
+      .to("#s2-nut-3", { y: 980, rotation: 760, opacity: 0, duration: 0.60, ease: "power2.in" }, 8.09);
+
+    // Cinematic Zoom OUT straight through the storm clouds into Scene 3 (9.18s -> 9.60s)
+    tl.to("#s2-camera", { scale: 2.35, y: 310, filter: "blur(9px)", duration: 0.42, ease: "power3.in" }, 9.18);
+
+    // Deterministic physics for crazy spinning needles, wing flex, dollar-cloud lunge, and sharp plane drop
+    const dashGroup = document.getElementById("s2-dash-group");
+    const wing = document.getElementById("s2-wing");
+    const dollarCloud = document.getElementById("s2-dollar-cloud");
+    const cloudsFar = document.getElementById("s2-clouds-far");
+    const cloudNear = document.getElementById("s2-cloud-near");
+    const n1 = document.getElementById("s2-needle-1");
+    const n2 = document.getElementById("s2-needle-2");
+    const n3 = document.getElementById("s2-needle-3");
+    const plates = [
+      document.getElementById("s2-plate-1"),
+      document.getElementById("s2-plate-2"),
+      document.getElementById("s2-plate-3")
+    ];
+
+    const clock = { t: 0 };
+    function renderPhysics(t) {
+      // Sharp sudden plane drop at t = 7.45s!
+      const dropEnv = Math.exp(-Math.pow((t - 7.62) / 0.34, 2));
+      const dropY = dropEnv * 68;
+      const dropRot = dropEnv * -6.5;
+
+      const turbY = Math.sin(t * 7.8) * 9 + Math.cos(t * 13.5) * 4 + dropY;
+      const turbX = Math.cos(t * 6.4) * 5;
+      const turbRot = Math.sin(t * 5.6) * 1.6 + dropRot;
+      dashGroup.setAttribute("transform", `translate(${turbX.toFixed(1)}, ${turbY.toFixed(1)}) rotate(${turbRot.toFixed(2)}, 540, 960)`);
+
+      // Sync HTML plates lightly to dashboard drop so they stay bolted to the gauges!
+      for (const p of plates) {
+        p.style.transform = `translate(${(turbX * 0.7).toFixed(1)}px, ${(turbY * 0.7).toFixed(1)}px)`;
+      }
+
+      // Wing flex & bounce outside window
+      const wingRot = Math.sin(t * 5.8) * 3.5 + dropEnv * 8.5;
+      wing.setAttribute("transform", `rotate(${wingRot.toFixed(2)}, 1070, 520)`);
+
+      // Giant Red Dollar-Sign Storm Cloud approaches and lunges dangerously close to the wing at t=7.4s!
+      const approach = Math.min(1, Math.max(0, (t - 0.5) / 6.9));
+      const lunge = Math.exp(-Math.pow((t - 7.42) / 0.55, 2));
+      const dx = 180 + approach * 235 + lunge * 115 + Math.sin(t * 3.4) * 18;
+      const dy = 395 - approach * 25 + Math.cos(t * 4.2) * 16 + lunge * 35;
+      const dScale = 0.62 + approach * 0.42 + lunge * 0.24;
+      const dRot = Math.sin(t * 4.8) * 6 + lunge * 10;
+      dollarCloud.setAttribute("transform", `translate(${dx.toFixed(1)}, ${dy.toFixed(1)}) scale(${dScale.toFixed(3)}) rotate(${dRot.toFixed(1)})`);
+
+      // Parallax clouds
+      cloudsFar.setAttribute("transform", `translate(${(-((t * 48) % 640)).toFixed(1)}, 0)`);
+      cloudNear.setAttribute("transform", `translate(${(1220 - ((t * 460 + 300) % 1900)).toFixed(1)}, ${(Math.sin(t * 3.1) * 14).toFixed(1)})`);
+
+      // Crazy spinning broken analog needles (accelerating wildly on their cue!)
+      const boost1 = t > 4.6 ? (t - 4.6) * 520 : 0;
+      const boost3 = t > 6.35 ? (t - 6.35) * 640 : 0;
+      const boost2 = t > 7.4 ? (t - 7.4) * 780 : 0;
+      const ang1 = (t * 410 + Math.sin(t * 18) * 65 + boost1) % 360;
+      const ang2 = (-(t * 490) + Math.cos(t * 21) * 75 - boost2) % 360;
+      const ang3 = (t * 360 + Math.sin(t * 15) * 90 + boost3) % 360;
+      n1.setAttribute("transform", `rotate(${ang1.toFixed(1)})`);
+      n2.setAttribute("transform", `rotate(${ang2.toFixed(1)})`);
+      n3.setAttribute("transform", `rotate(${ang3.toFixed(1)})`);
+    }
+
+    tl.to(clock, {
+      t: DUR,
+      duration: DUR,
+      ease: "none",
+      onUpdate: () => renderPhysics(clock.t)
+    }, 0);
+    renderPhysics(0);
+
+    window.__timelines["scene-2-tormenta"] = tl;
+  </script>
+</template>

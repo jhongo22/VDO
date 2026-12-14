@@ -1,0 +1,1354 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 20,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "missing_gsap_script",
+        "severity": "error",
+        "message": "Composition uses GSAP but no GSAP script is loaded. The animation will not run.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add <script src=\"https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js\"></script> before your animation script."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 369 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "duplicate_audio_track",
+        "severity": "warning",
+        "message": "Audible clips overlap on Studio track 5: assets/sfx/whoosh-cinematic.mp3 at 0.05-4.25s and assets/sfx/impact-bass-1.mp3 at 3.85-5.85s. Both play at once whatever their track (the render mixes every audible clip; data-track-index only picks the Studio lane), and Studio draws them over each other in that lane.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "If both should sound (a whoosh into a hit), give one its own data-track-index; the mix does not change. If one is a leftover duplicate, remove it or move it so the windows do not overlap."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s1-bolt-left\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s1-bolt-left",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-1-ciegas.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.35s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s1-flash\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s1-flash",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-1-ciegas.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 2.35s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s1-bubble-1\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s1-bubble-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-1-ciegas.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s1-bubble-2\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s1-bubble-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-1-ciegas.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 537 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-1-ciegas.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 371 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-2-tormenta.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s3-chip-1\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s3-chip-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-3-radar.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s3-chip-2\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s3-chip-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-3-radar.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s3-chip-3\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s3-chip-3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-3-radar.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s3-phone\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s3-phone",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-3-radar.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s3-msg-1\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s3-msg-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-3-radar.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s3-msg-2\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s3-msg-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-3-radar.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s3-msg-3\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s3-msg-3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-3-radar.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 389 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-3-radar.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s4-lever-badge\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s4-lever-badge",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-4-control.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s4-brand\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s4-brand",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-4-control.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "gsap_timeline_set_initial_hide",
+        "severity": "warning",
+        "message": "Initial hidden state for \"#s4-cta\" is set via tl.set(...) at position 0 inside the paused timeline. A zero-duration set at 0 does not render while the playhead sits exactly at 0, so frame 0 shows the un-hidden state.",
+        "selector": "#s4-cta",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-4-control.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Use gsap.set(...) (immediate, outside the timeline) for initial states, or author the hidden state directly in CSS/attributes."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 324 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-piloto-ciegas-autonomek\\compositions\\scene-4-control.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 5
+  },
+  "runtime": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "page_error",
+        "severity": "error",
+        "message": "Cannot read properties of undefined (reading 'timeline')",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "45.5",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 17,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 22.75,
+        "selector": "#s3-chip-1 > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 185.34,
+          "top": 760,
+          "right": 309.31,
+          "bottom": 798,
+          "width": 123.97,
+          "height": 38
+        },
+        "containerSelector": "div.s3-wa-body",
+        "text": "VENTAS",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-radar.html",
+        "bbox": {
+          "x": 185.34,
+          "y": 760,
+          "width": 123.97,
+          "height": 38
+        },
+        "firstSeen": 22.75,
+        "lastSeen": 32.861,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.75,
+          27.806,
+          32.861
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 22.75,
+        "selector": "#s3-chip-2 > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 429,
+          "top": 760,
+          "right": 650.97,
+          "bottom": 798,
+          "width": 221.97,
+          "height": 38
+        },
+        "containerSelector": "div.s3-wa-body",
+        "text": "FACTURACIÓN",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-radar.html",
+        "bbox": {
+          "x": 429,
+          "y": 760,
+          "width": 221.97,
+          "height": 38
+        },
+        "firstSeen": 22.75,
+        "lastSeen": 32.861,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.75,
+          27.806,
+          32.861
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 22.75,
+        "selector": "#s3-chip-3 > div:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 772.84,
+          "top": 760,
+          "right": 892.47,
+          "bottom": 798,
+          "width": 119.63,
+          "height": 38
+        },
+        "containerSelector": "div.s3-wa-body",
+        "text": "EQUIPO",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-radar.html",
+        "bbox": {
+          "x": 772.84,
+          "y": 760,
+          "width": 119.63,
+          "height": 38
+        },
+        "firstSeen": 22.75,
+        "lastSeen": 32.861,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.75,
+          27.806,
+          32.861
+        ]
+      },
+      {
+        "selector": "#s1-calc-1 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-ciegas.html",
+        "bbox": {
+          "x": -18.28,
+          "y": -34,
+          "width": 36.56,
+          "height": 18
+        },
+        "time": 2.528,
+        "rect": {
+          "left": -18.28,
+          "top": -34,
+          "right": 18.28,
+          "bottom": -16,
+          "width": 36.56,
+          "height": 18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ERR!",
+        "message": "<text> \"ERR!\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.528,
+        "lastSeen": 12.639,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.528,
+          7.583,
+          12.639
+        ]
+      },
+      {
+        "selector": "#s1-calc-2 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-ciegas.html",
+        "bbox": {
+          "x": -12.84,
+          "y": -34,
+          "width": 25.68,
+          "height": 18
+        },
+        "time": 2.528,
+        "rect": {
+          "left": -12.84,
+          "top": -34,
+          "right": 12.84,
+          "bottom": -16,
+          "width": 25.68,
+          "height": 18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "???",
+        "message": "<text> \"???\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.528,
+        "lastSeen": 12.639,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.528,
+          7.583,
+          12.639
+        ]
+      },
+      {
+        "selector": "#s1-calc-3 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-ciegas.html",
+        "bbox": {
+          "x": -19.79,
+          "y": -34,
+          "width": 39.58,
+          "height": 18
+        },
+        "time": 2.528,
+        "rect": {
+          "left": -19.79,
+          "top": -34,
+          "right": 19.79,
+          "bottom": -16,
+          "width": 39.58,
+          "height": 18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "#REF",
+        "message": "<text> \"#REF\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.528,
+        "lastSeen": 12.639,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.528,
+          7.583,
+          12.639
+        ]
+      },
+      {
+        "selector": "#s1-console > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-ciegas.html",
+        "bbox": {
+          "x": 189.22,
+          "y": 1442,
+          "width": 41.56,
+          "height": 91
+        },
+        "time": 2.528,
+        "rect": {
+          "left": 189.22,
+          "top": 1442,
+          "right": 230.78,
+          "bottom": 1533,
+          "width": 41.56,
+          "height": 91
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "?",
+        "message": "<text> \"?\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.528,
+        "lastSeen": 12.639,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.528,
+          7.583,
+          12.639
+        ]
+      },
+      {
+        "selector": "#s1-console > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-ciegas.html",
+        "bbox": {
+          "x": 517.39,
+          "y": 1412,
+          "width": 45.22,
+          "height": 100
+        },
+        "time": 2.528,
+        "rect": {
+          "left": 517.39,
+          "top": 1412,
+          "right": 562.61,
+          "bottom": 1512,
+          "width": 45.22,
+          "height": 100
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "?",
+        "message": "<text> \"?\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.528,
+        "lastSeen": 12.639,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.528,
+          7.583,
+          12.639
+        ]
+      },
+      {
+        "selector": "#s1-console > g:nth-of-type(3) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-ciegas.html",
+        "bbox": {
+          "x": 844.22,
+          "y": 1442,
+          "width": 41.56,
+          "height": 91
+        },
+        "time": 2.528,
+        "rect": {
+          "left": 844.22,
+          "top": 1442,
+          "right": 885.78,
+          "bottom": 1533,
+          "width": 41.56,
+          "height": 91
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "?",
+        "message": "<text> \"?\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.528,
+        "lastSeen": 12.639,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.528,
+          7.583,
+          12.639
+        ]
+      },
+      {
+        "selector": "div.s1-banner-text",
+        "dataAttributes": {
+          "data-var-text": "s1Alert"
+        },
+        "sourceFile": "compositions/scene-1-ciegas.html",
+        "bbox": {
+          "x": 229.53,
+          "y": 1184,
+          "width": 620.94,
+          "height": 48
+        },
+        "time": 2.528,
+        "rect": {
+          "left": 229.53,
+          "top": 1184,
+          "right": 850.47,
+          "bottom": 1232,
+          "width": 620.94,
+          "height": 48
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MODO: ADIVINANDO SIN DATOS",
+        "message": "<div> \"MODO: ADIVINANDO SIN DATOS\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.528,
+        "lastSeen": 12.639,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.528,
+          7.583,
+          12.639
+        ]
+      },
+      {
+        "selector": "#s1-bubble-1 > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-ciegas.html",
+        "bbox": {
+          "x": 109,
+          "y": 230,
+          "width": 311.95,
+          "height": 38
+        },
+        "time": 2.528,
+        "rect": {
+          "left": 109,
+          "top": 230,
+          "right": 420.95,
+          "bottom": 268,
+          "width": 311.95,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ROBERTO · GERENTE",
+        "message": "<div> \"ROBERTO · GERENTE\" is outside the safe area: TikTok (left and top edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.528,
+        "lastSeen": 12.639,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.528,
+          7.583,
+          12.639
+        ]
+      },
+      {
+        "selector": "#s1-bubble-1 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-ciegas.html",
+        "bbox": {
+          "x": 109,
+          "y": 265.8,
+          "width": 497.55,
+          "height": 103.03
+        },
+        "time": 2.528,
+        "rect": {
+          "left": 109,
+          "top": 265.8,
+          "right": 606.55,
+          "bottom": 368.83,
+          "width": 497.55,
+          "height": 103.03
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“¿CUÁNTO VENDIMOS AYER?!”",
+        "message": "<div> \"“¿CUÁNTO VENDIMOS AYER?!”\" is outside the safe area: TikTok (left edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.528,
+        "lastSeen": 12.639,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.528,
+          7.583,
+          12.639
+        ]
+      },
+      {
+        "selector": "div.s2-top-alert-txt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2-tormenta.html",
+        "bbox": {
+          "x": 163.33,
+          "y": 212,
+          "width": 753.34,
+          "height": 48
+        },
+        "time": 17.694,
+        "rect": {
+          "left": 163.33,
+          "top": 212,
+          "right": 916.67,
+          "bottom": 260,
+          "width": 753.34,
+          "height": 48
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ALERTA: TABLERO SIN DATOS REALES",
+        "message": "<div> \"ALERTA: TABLERO SIN DATOS REALES\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.694,
+        "lastSeen": 17.694,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.694
+        ]
+      },
+      {
+        "selector": "#s2-plate-2 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2-tormenta.html",
+        "bbox": {
+          "x": 682.03,
+          "y": 912,
+          "width": 215.94,
+          "height": 42
+        },
+        "time": 17.694,
+        "rect": {
+          "left": 682.03,
+          "top": 912,
+          "right": 897.97,
+          "bottom": 954,
+          "width": 215.94,
+          "height": 42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "GASTOS: ???",
+        "message": "<div> \"GASTOS: ???\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.694,
+        "lastSeen": 17.694,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.694
+        ]
+      },
+      {
+        "selector": "#s2-plate-3 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2-tormenta.html",
+        "bbox": {
+          "x": 302.59,
+          "y": 1238,
+          "width": 474.82,
+          "height": 42
+        },
+        "time": 17.694,
+        "rect": {
+          "left": 302.59,
+          "top": 1238,
+          "right": 777.41,
+          "bottom": 1280,
+          "width": 474.82,
+          "height": 42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CARTERA POR COBRAR: ???",
+        "message": "<div> \"CARTERA POR COBRAR: ???\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.694,
+        "lastSeen": 17.694,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.694
+        ]
+      },
+      {
+        "selector": "#s3-chip-3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-radar.html",
+        "bbox": {
+          "x": 772.84,
+          "y": 760,
+          "width": 119.63,
+          "height": 38
+        },
+        "time": 22.75,
+        "rect": {
+          "left": 772.84,
+          "top": 760,
+          "right": 892.47,
+          "bottom": 798,
+          "width": 119.63,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "EQUIPO",
+        "message": "<div> \"EQUIPO\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.75,
+        "lastSeen": 32.861,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.75,
+          27.806,
+          32.861
+        ]
+      },
+      {
+        "selector": "#s3-wa-clock",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-radar.html",
+        "bbox": {
+          "x": 206.28,
+          "y": 854.86,
+          "width": 667.42,
+          "height": 38
+        },
+        "time": 22.75,
+        "rect": {
+          "left": 206.28,
+          "top": 854.86,
+          "right": 873.7,
+          "bottom": 892.86,
+          "width": 667.42,
+          "height": 38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "07:00 AM · REPORTE DIARIO AUTOMÁTICO",
+        "message": "<div> \"07:00 AM · REPORTE DIARIO AUTOMÁTICO\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.75,
+        "lastSeen": 32.861,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.75,
+          27.806,
+          32.861
+        ]
+      },
+      {
+        "selector": "#s4-chute-1 > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-4-control.html",
+        "bbox": {
+          "x": -20.23,
+          "y": 18.19,
+          "width": 30.73,
+          "height": 18.77
+        },
+        "time": 37.917,
+        "rect": {
+          "left": -20.23,
+          "top": 18.19,
+          "right": 10.5,
+          "bottom": 36.96,
+          "width": 30.73,
+          "height": 18.77
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "BYE!",
+        "message": "<text> \"BYE!\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 37.917,
+        "lastSeen": 42.972,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          37.917,
+          42.972
+        ]
+      },
+      {
+        "selector": "div.s4-lever-txt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-4-control.html",
+        "bbox": {
+          "x": 290.17,
+          "y": 1003,
+          "width": 539.66,
+          "height": 46
+        },
+        "time": 37.917,
+        "rect": {
+          "left": 290.17,
+          "top": 1003,
+          "right": 829.83,
+          "bottom": 1049,
+          "width": 539.66,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CONTROL TOTAL · ACTIVADO",
+        "message": "<div> \"CONTROL TOTAL · ACTIVADO\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 37.917,
+        "lastSeen": 42.972,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          37.917,
+          42.972
+        ]
+      },
+      {
+        "selector": "div.s4-cta-domain",
+        "dataAttributes": {
+          "data-var-text": "ctaUrl"
+        },
+        "sourceFile": "compositions/scene-4-control.html",
+        "bbox": {
+          "x": 364.95,
+          "y": 1180.19,
+          "width": 460.1,
+          "height": 73
+        },
+        "time": 37.917,
+        "rect": {
+          "left": 364.95,
+          "top": 1180.19,
+          "right": 825.05,
+          "bottom": 1253.19,
+          "width": 460.1,
+          "height": 73
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "autonomek.com",
+        "message": "<div> \"autonomek.com\" is outside the safe area: TikTok (right edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 37.917,
+        "lastSeen": 42.972,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          37.917,
+          42.972
+        ]
+      }
+    ],
+    "duration": 45.5,
+    "samples": [
+      2.528,
+      7.583,
+      12.639,
+      17.694,
+      22.75,
+      27.806,
+      32.861,
+      37.917,
+      42.972
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 20,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.06:1; WCAG AA requires 3:1.",
+        "text": "VENTAS",
+        "fg": "rgb(236,253,245)",
+        "bg": "rgb(226,248,238)",
+        "ratio": 1.06,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(133,143,138)",
+        "large": true,
+        "selector": "div > div:nth-of-type(3) > div > div > div:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-radar.html",
+        "bbox": {
+          "x": 126,
+          "y": 760,
+          "width": 242.65625,
+          "height": 38
+        },
+        "time": 22.75,
+        "times": [
+          22.75,
+          32.861
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.06:1; WCAG AA requires 3:1.",
+        "text": "FACTURACIÓN",
+        "fg": "rgb(236,253,245)",
+        "bg": "rgb(226,248,238)",
+        "ratio": 1.06,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(133,143,138)",
+        "large": true,
+        "selector": "div > div:nth-of-type(3) > div > div > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-radar.html",
+        "bbox": {
+          "x": 418.65625,
+          "y": 760,
+          "width": 242.671875,
+          "height": 38
+        },
+        "time": 22.75,
+        "times": [
+          22.75,
+          32.861
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.06:1; WCAG AA requires 3:1.",
+        "text": "EQUIPO",
+        "fg": "rgb(236,253,245)",
+        "bg": "rgb(226,248,238)",
+        "ratio": 1.06,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(133,143,138)",
+        "large": true,
+        "selector": "div > div:nth-of-type(3) > div > div > div:nth-of-type(1) > div:nth-of-type(3) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-radar.html",
+        "bbox": {
+          "x": 711.328125,
+          "y": 760,
+          "width": 242.671875,
+          "height": 38
+        },
+        "time": 22.75,
+        "times": [
+          22.75,
+          32.861
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.54:1; WCAG AA requires 3:1.",
+        "text": "autonomek.com",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(16,185,129)",
+        "ratio": 2.54,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(83,83,83)",
+        "large": true,
+        "selector": "div > div:nth-of-type(4) > div > div > div:nth-of-type(3) > div > div > div:nth-of-type(2)",
+        "dataAttributes": {
+          "data-var-text": "ctaUrl"
+        },
+        "sourceFile": "compositions/scene-4-control.html",
+        "bbox": {
+          "x": 364.953125,
+          "y": 1189.1875,
+          "width": 460.09375,
+          "height": 56.6875
+        },
+        "time": 42.972,
+        "times": [
+          42.972
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.528,
+      12.639,
+      22.75,
+      32.861,
+      42.972
+    ],
+    "checked": 45,
+    "passed": 38
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 12.88 s (0.00–12.88 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "seconds": 12.875,
+        "floorSeconds": 3,
+        "until": 12.875
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 9.50 s (13.00–22.50 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 13,
+        "seconds": 9.5,
+        "floorSeconds": 3,
+        "until": 22.5
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 12.50 s (22.63–35.13 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 22.625,
+        "seconds": 12.5,
+        "floorSeconds": 3,
+        "until": 35.125
+      },
+      {
+        "code": "dead_stretch",
+        "severity": "warning",
+        "message": "Nothing on screen changes for 7.25 s (35.25–42.50 s): start the next move within 3 s, or put data-hold on the element whose stillness is deliberate; see references/motion.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 35.25,
+        "seconds": 7.25,
+        "floorSeconds": 3,
+        "until": 42.5
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"BYE!\" renders at 11 px for 10.25 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "BYE!",
+        "selector": "#s4-chute-1 > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-4-control.html",
+        "bbox": {
+          "x": 0,
+          "y": 18.19,
+          "width": 10.5,
+          "height": 18.77
+        },
+        "time": 35.25,
+        "times": [
+          35.25
+        ],
+        "fontPx": 11,
+        "floorPx": 28,
+        "seconds": 10.25,
+        "elements": [
+          {
+            "selector": "#s4-chute-1 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "BYE!",
+            "fontPx": 11,
+            "time": 35.25,
+            "seconds": 10.25
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 364
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

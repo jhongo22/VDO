@@ -1,0 +1,2127 @@
+b14b41837c7a3683cb6783fa59b5ca658f7301e28244f40ad174c853123fb9a9
+<!DOCTYPE html>
+<html lang="es" data-resolution="portrait">
+<head>
+<meta name="hf-scene-parts" content="{&quot;shared&quot;:&quot;37e36fc5fef4d395&quot;,&quot;scenes&quot;:{&quot;escena&quot;:&quot;5431c38fc89288a8&quot;}}"><script data-hf-gsap-fallback>
+(function(){
+  var cdnBase="/api/vendor/npm/gsap@3.15.0/dist/";
+  var loaded={};
+  function loadFallback(file){
+    if(loaded[file])return loaded[file];
+    return loaded[file]=new Promise(function(ok,fail){
+      var s=document.createElement("script");
+      s.src=cdnBase+file;s.hfGsapFallback=true;s.onload=ok;s.onerror=fail;
+      document.head.appendChild(s);
+    });
+  }
+  document.addEventListener("error",function(e){
+    var t=e.target;
+    if(!t||t.tagName!=="SCRIPT"||!t.src||t.hfGsapFallback||(t.hasAttribute&&t.hasAttribute("data-hf-gsap-plugin")))return;
+    var m=t.src.match(/gsap[^/]*\/dist\/(.+\.js)/);
+    if(m)loadFallback(m[1]).catch(function(){
+      reportError(new Error("GSAP could not load from "+t.src+" or "+cdnBase+m[1]+", so this preview's animations will not play."));
+    });
+  },true);
+})();
+</script>
+<meta name="hyperframes-gsap-base-url" content="/api/vendor/npm"><meta name="hf-no-path-tween">
+<meta name="hyperframes-studio-preview"><script>(function(){var seen=window.__hfPreviewErrors=[],kinds=window.__hfPreviewErrorKinds=[],known={SyntaxError:1,TypeError:1,ReferenceError:1,RangeError:1},runtime="/api/runtime.js";
+addEventListener("error",function(e){var message=e.message||String(e);seen.push(message);
+if(!document.querySelector('meta[name="hyperframes-preview-for-another-site"]'))try{parent.postMessage({source:"hf-preview",type:"preview-error",message:message},"*")}catch(_){}
+var name=e.error&&e.error.constructor&&e.error.constructor.name,path="";
+try{var url=e.filename&&new URL(e.filename,window.location.href);if(url&&url.origin===window.location.origin)path=url.pathname}catch(_){}
+kinds.push({name:known[name]===1?name:"other",origin:!path?"unknown":path===runtime?"runtime":path.indexOf("/api/projects/")===0?"project":"studio"})});})();</script>
+<script data-hyperframes-preview-runtime="1" src="/api/runtime.js"></script>
+<base href="/api/projects/video-autonomek-negocio-invisible/preview/">
+<script type="importmap">{"imports":{"/":"/api/projects/video-autonomek-negocio-invisible/preview/","/api/projects/video-autonomek-negocio-invisible/preview/":"/api/projects/video-autonomek-negocio-invisible/preview/"}}</script><style data-hf-scene-fonts="">@font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+@font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+@font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+@font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }</style><style data-hyperframes-text-rendering="true">html,body,*{text-rendering:geometricPrecision}</style><script data-hf-after-fonts-fallback="">document.addEventListener("DOMContentLoaded", function () {
+  if (window.__hfAfterFontsClaimed) return;
+  var T = "text/hf-after-fonts";
+  var all = [].slice.call(document.querySelectorAll('script[type="text/hf-after-fonts"], script[type="text/hf-after-fonts+module"]'));
+  if (!all.length) return;
+  console.warn("[hyperframes] the runtime has no web-font gate; composition scripts run without waiting for fonts");
+  var late = function (el) { return el.type !== T || el.matches('[defer][src], [defer][data-hf-inlined-src]'); };
+  var queue = all.filter(function (el) { return !late(el); }).concat(all.filter(late));
+  (function next() {
+    var el = queue.shift();
+    if (!el) return;
+    var s = document.createElement("script");
+    for (var i = 0; i < el.attributes.length; i++) s.setAttribute(el.attributes[i].name, el.attributes[i].value);
+    if (el.type === T) s.removeAttribute("type"); else s.type = "module";
+    s.async = el.hasAttribute("async");
+    s.text = el.text;
+    var waits = s.type !== "module" && s.hasAttribute("src") && !s.async && !s.noModule;
+    if (waits) { s.addEventListener("load", next); s.addEventListener("error", next); }
+    el.replaceWith(s);
+    if (!waits) next();
+  })();
+});
+//# sourceURL=hyperframes://after-fonts-fallback</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1080, height=1920">
+  <title>Autonomek · ¿Por qué Google y ChatGPT esconden tu web?</title>
+  <style>/* explica.css · estilo base de los vídeos explicativos (branding Autonomek 03-mineral-jade) */
+:root {
+  /* Paleta oficial Autonomek: branding/03-mineral-jade (Mineral Forest & Jade) */
+  --fondo: #050706; --fondo2: #0B100E; --tarjeta: #121B17;
+  --linea: #FFFFFF; --tenue: #B8C2BD; --sutil: #7D8A84;
+  --tenue2: rgba(255,255,255,.12); --borde-marca: rgba(164,206,187,.35);
+  --primario: #A4CEBB; --secundario: #2C7052; --acento: #55D099;
+  --agua: #58B8FF; --gas: #55D099; --peligro: #FF6B6B; --alerta: #F5B971; --ok: #55D099; --metal: #9BB0A6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fondo); }
+#lienzo { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Figtree', sans-serif; color: var(--linea); }
+.fondo-lienzo { position: absolute; inset: 0; background:
+  radial-gradient(960px 760px at 50% 34%, rgba(44,112,82,.28) 0%, rgba(11,16,14,.86) 56%, var(--fondo) 100%);
+  pointer-events: none; z-index: 0; }
+#mundo-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 1; }
+/* rejilla muy suave de fondo */
+.rejilla { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(var(--tenue2) 1px, transparent 1px), linear-gradient(90deg, var(--tenue2) 1px, transparent 1px);
+  background-size: 60px 60px; opacity: .25; -webkit-mask-image: radial-gradient(700px 900px at 50% 40%, #000 30%, transparent 80%); }
+/* trazos tipo «dibujado a mano limpio» */
+.l { fill: none; stroke: var(--linea); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.lf { fill: none; stroke: var(--linea); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ac { stroke: var(--acento); }
+.t { font-family: 'Figtree'; font-weight: 700; fill: var(--linea); }
+.tm { font-family: 'Mono'; font-weight: 700; fill: var(--tenue); letter-spacing: 2px; }
+/* titular del gancho (centrado y dentro de la zona segura de Reels/TikTok/Shorts) */
+.titular { position: absolute; left: 180px; right: 180px; z-index: 20; text-align: center; font-family: 'Bricolage'; font-weight: 700; font-size: 86px; line-height: 1.02; letter-spacing: -2px; }
+.titular em { font-style: normal; color: var(--acento); }
+/* etiqueta con flecha (HTML encima del SVG) */
+.eti { position: absolute; z-index: 20; padding: 14px 22px; border-radius: 16px; background: rgba(11,16,14,.92); border: 2px solid var(--borde-marca); font-weight: 700; font-size: 40px; white-space: nowrap; }
+.eti.ac { border-color: var(--acento); color: var(--acento); }
+/* subtítulos: centrados, grandes, palabra a palabra, fuera de las zonas de la interfaz de Reels/TikTok/Shorts */
+#subs { position: absolute; left: 120px; right: 120px; z-index: 30; text-align: center; }
+/* dos tipografías: Figtree para lo que se dice, Bricolage (más grande y en acento) para la palabra clave */
+.subs { font-family: 'Figtree'; font-weight: 700; font-size: 74px; line-height: 1.1; letter-spacing: -0.5px; color: #fff;
+  text-shadow: 0 6px 24px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9); }
+.subs span { display: inline-block; }
+.subs .clave { font-family: 'Bricolage'; font-size: 1.22em; letter-spacing: -1.5px; color: var(--acento); }
+/* barra de progreso fina arriba (retención) */
+.progreso { position: absolute; left: 0; top: 0; height: 8px; z-index: 35; background: var(--acento); }
+
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }</style><style data-hf-scene="escena">[data-composition-id="escena"] [data-hf-authored-id="root"] { position: absolute; inset: 0; }
+    [data-composition-id="escena"] .svg-txt { font-family: 'Figtree', sans-serif; font-weight: 700; fill: #FFFFFF; }
+    [data-composition-id="escena"] .svg-head { font-family: 'Bricolage', sans-serif; font-weight: 700; fill: #FFFFFF; letter-spacing: -0.8px; }
+    [data-composition-id="escena"] .svg-mono { font-family: 'Mono', monospace; font-weight: 700; fill: #A4CEBB; letter-spacing: 0.8px; }
+    [data-composition-id="escena"] .svg-muted { font-family: 'Figtree', sans-serif; font-weight: 500; fill: #B8C2BD; }
+    [data-composition-id="escena"] .svg-ink { fill: #050706 !important; }
+    [data-composition-id="escena"] .svg-jade { fill: #55D099 !important; }
+    [data-composition-id="escena"] .svg-sage { fill: #A4CEBB !important; }
+    [data-composition-id="escena"] .svg-alerta { fill: #FF8585 !important; }
+    [data-composition-id="escena"] .svg-ambar { fill: #F5B971 !important; }
+    [data-composition-id="escena"] .svg-azul { fill: #7CC7FF !important; }
+    [data-composition-id="escena"] .svg-blanco { fill: #FFFFFF !important; }
+    [data-composition-id="escena"] .cond-base { fill: none; stroke: #172620; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+    [data-composition-id="escena"] .cond-borde { fill: none; stroke: rgba(164,206,187,.24); stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; }
+    [data-composition-id="escena"] .cond-nucleo { fill: none; stroke: #55D099; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    [data-composition-id="escena"] .pill-top { position: absolute; left: 50%; top: 300px; z-index: 22; transform: translateX(-50%);
+      padding: 12px 26px; border-radius: 999px; background: rgba(11,16,14,.94); border: 2px solid rgba(164,206,187,.45);
+      font-family: 'Mono', monospace; font-weight: 700; font-size: 29px; letter-spacing: 1.2px; color: #A4CEBB; white-space: nowrap; }
+    [data-composition-id="escena"] .titular-gancho { top: 296px; left: 170px; right: 170px; padding: 8px 12px; font-size: 62px; line-height: 1.08;
+      text-shadow: 0 12px 42px rgba(5,7,6,.95); }</style>
+  <script data-hf-inlined-src="assets/voz/timeline.js">window.TIMELINE = { "palabras": [{ "w": "\xBFTienes", "s": 0.035, "e": 0.372 }, { "w": "web...", "s": 0.453, "e": 0.906 }, { "w": "pero", "s": 1.289, "e": 1.509 }, { "w": "Google", "s": 1.567, "e": 1.95 }, { "w": "y", "s": 1.985, "e": 2.055 }, { "w": "ChatGPT", "s": 2.136, "e": 2.786 }, { "w": "te", "s": 2.937, "e": 3.019 }, { "w": "esconden?", "s": 3.042, "e": 3.75 }, { "w": "Buscan", "s": 4.075, "e": 4.4 }, { "w": "Ferreter\xEDa", "s": 4.447, "e": 4.969 }, { "w": "de", "s": 5.016, "e": 5.062 }, { "w": "Pepito", "s": 5.12, "e": 5.48 }, { "w": "en", "s": 5.515, "e": 5.561 }, { "w": "Google,", "s": 5.608, "e": 6.153 }, { "w": "o", "s": 6.397, "e": 6.455 }, { "w": "preguntan", "s": 6.513, "e": 6.908 }, { "w": "en", "s": 6.966, "e": 7.012 }, { "w": "ChatGPT.", "s": 7.059, "e": 7.953 }, { "w": "Tu", "s": 8.336, "e": 8.475 }, { "w": "web", "s": 8.533, "e": 8.684 }, { "w": "no", "s": 8.754, "e": 8.835 }, { "w": "sale...", "s": 8.893, "e": 9.392 }, { "w": "y", "s": 9.636, "e": 9.706 }, { "w": "compran", "s": 9.799, "e": 10.112 }, { "w": "directo", "s": 10.147, "e": 10.472 }, { "w": "en", "s": 10.495, "e": 10.542 }, { "w": "tu", "s": 10.588, "e": 10.658 }, { "w": "competencia.", "s": 10.704, "e": 11.471 }, { "w": "\xBFPor", "s": 11.68, "e": 11.935 }, { "w": "qu\xE9", "s": 11.981, "e": 12.051 }, { "w": "ocurre", "s": 12.074, "e": 12.399 }, { "w": "por", "s": 12.446, "e": 12.574 }, { "w": "dentro?", "s": 12.632, "e": 13.189 }, { "w": "Primero:", "s": 13.468, "e": 14.095 }, { "w": "una", "s": 14.303, "e": 14.466 }, { "w": "plantilla", "s": 14.512, "e": 14.907 }, { "w": "pesada", "s": 14.954, "e": 15.383 }, { "w": "tarda", "s": 15.441, "e": 15.709 }, { "w": "cuatro", "s": 15.767, "e": 16.103 }, { "w": "segundos", "s": 16.138, "e": 16.602 }, { "w": "y", "s": 16.695, "e": 16.73 }, { "w": "carga", "s": 16.823, "e": 17.113 }, { "w": "c\xF3digo", "s": 17.171, "e": 17.496 }, { "w": "basura.", "s": 17.531, "e": 18.054 }, { "w": "Google", "s": 18.565, "e": 19.041 }, { "w": "te", "s": 19.075, "e": 19.18 }, { "w": "hunde...", "s": 19.215, "e": 19.795 }, { "w": "y", "s": 20.12, "e": 20.19 }, { "w": "la", "s": 20.283, "e": 20.329 }, { "w": "inteligencia", "s": 20.364, "e": 20.91 }, { "w": "artificial", "s": 20.933, "e": 21.502 }, { "w": "corta", "s": 21.583, "e": 21.839 }, { "w": "la", "s": 21.885, "e": 21.943 }, { "w": "lectura.", "s": 21.99, "e": 22.512 }, { "w": "Segundo:", "s": 23.116, "e": 23.836 }, { "w": "faltan", "s": 24.532, "e": 25.02 }, { "w": "datos", "s": 25.101, "e": 25.438 }, { "w": "estructurados", "s": 25.507, "e": 26.216 }, { "w": "que", "s": 26.274, "e": 26.343 }, { "w": "expliquen", "s": 26.366, "e": 26.889 }, { "w": "qu\xE9", "s": 27.005, "e": 27.121 }, { "w": "vendes", "s": 27.179, "e": 27.609 }, { "w": "y", "s": 27.702, "e": 27.736 }, { "w": "d\xF3nde", "s": 27.818, "e": 28.085 }, { "w": "est\xE1s.", "s": 28.108, "e": 28.712 }, { "w": "Sin", "s": 29.153, "e": 29.373 }, { "w": "esa", "s": 29.432, "e": 29.571 }, { "w": "ficha", "s": 29.617, "e": 29.873 }, { "w": "t\xE9cnica,", "s": 29.942, "e": 30.616 }, { "w": "el", "s": 30.825, "e": 30.941 }, { "w": "buscador", "s": 30.987, "e": 31.463 }, { "w": "recomienda", "s": 31.521, "e": 32.02 }, { "w": "a", "s": 32.055, "e": 32.079 }, { "w": "otro.", "s": 32.195, "e": 32.636 }, { "w": "En", "s": 33.332, "e": 33.483 }, { "w": "Autonomek", "s": 33.541, "e": 34.168 }, { "w": "hacemos", "s": 34.226, "e": 34.61 }, { "w": "webs", "s": 34.726, "e": 35.004 }, { "w": "a", "s": 35.086, "e": 35.132 }, { "w": "medida", "s": 35.19, "e": 35.585 }, { "w": "de", "s": 35.62, "e": 35.689 }, { "w": "cero", "s": 35.736, "e": 35.98 }, { "w": "coma", "s": 36.026, "e": 36.27 }, { "w": "seis", "s": 36.339, "e": 36.583 }, { "w": "segundos.", "s": 36.606, "e": 37.373 }, { "w": "Optimizadas", "s": 37.814, "e": 38.534 }, { "w": "para", "s": 38.592, "e": 38.766 }, { "w": "Google,", "s": 38.836, "e": 39.416 }, { "w": "citadas", "s": 39.567, "e": 40.043 }, { "w": "en", "s": 40.113, "e": 40.171 }, { "w": "ChatGPT...", "s": 40.229, "e": 41.262 }, { "w": "y", "s": 41.773, "e": 41.854 }, { "w": "conectadas", "s": 41.947, "e": 42.562 }, { "w": "a", "s": 42.632, "e": 42.655 }, { "w": "tu", "s": 42.702, "e": 42.783 }, { "w": "WhatsApp.", "s": 42.853, "e": 43.468 }, { "w": "Entra", "s": 43.747, "e": 44.06 }, { "w": "en", "s": 44.083, "e": 44.13 }, { "w": "autonomek", "s": 44.188, "e": 44.699 }, { "w": "punto", "s": 44.791, "e": 45.105 }, { "w": "com", "s": 45.163, "e": 45.407 }, { "w": "y", "s": 45.732, "e": 45.825 }, { "w": "recupera", "s": 45.918, "e": 46.347 }, { "w": "tus", "s": 46.394, "e": 46.545 }, { "w": "clientes.", "s": 46.591, "e": 47.276 }], "dur": 47.462, "fuente": "elevenlabs" };</script>
+  <script data-hf-inlined-src="assets/motor/explica.js">(function() {
+  const W = 1080, H = 1920;
+  const X = window.X = { W, H, avisos: [], eventos: [] };
+  const TL = X.TL = window.TIMELINE || { palabras: [], dur: 10 };
+  X.dur = (TL.dur || 10) + 0.8;
+  X.limita = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  X.seg = (t, a, b) => X.limita((t - a) / (b - a || 1e-6));
+  X.lerp = (a, b, u) => a + (b - a) * u;
+  function bez(x1, y1, x2, y2) {
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const fx = (u) => ((ax * u + bx) * u + cx) * u, fy = (u) => ((ay * u + by) * u + cy) * u, dx = (u) => (3 * ax * u + 2 * bx) * u + cx;
+    return (x) => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let u = x;
+      for (let i = 0; i < 8; i++) {
+        const d = dx(u);
+        if (Math.abs(d) < 1e-6) break;
+        u -= (fx(u) - x) / d;
+      }
+      return fy(X.limita(u));
+    };
+  }
+  X.C = {
+    out: bez(0.16, 1, 0.3, 1),
+    // entrada rápida con frenada suave (la curva de la marca)
+    in: bez(0.7, 0, 0.84, 0),
+    // salida: arranca suave y se va rápido
+    inOut: bez(0.65, 0, 0.35, 1),
+    // cámara y desplazamientos
+    suave: bez(0.33, 0, 0.2, 1),
+    muelle: (u) => u >= 1 ? 1 : 1 - Math.exp(-6.5 * u) * Math.cos(9.5 * u),
+    // un rebote natural (úsalo poco)
+    lineal: (u) => u
+  };
+  X.resorte = (zeta = 0.7) => {
+    const w = 4.8 / zeta, wd = w * Math.sqrt(1 - zeta * zeta);
+    return (u) => u <= 0 ? 0 : u >= 1.6 ? 1 : 1 - Math.exp(-zeta * w * u) * (Math.cos(wd * u) + zeta / Math.sqrt(1 - zeta * zeta) * Math.sin(wd * u));
+  };
+  X.C.natural = X.resorte(0.74);
+  X.C.blando = X.resorte(0.55);
+  X.C.firme = X.resorte(0.9);
+  const hash = (n) => {
+    const x = Math.sin(n * 127.1) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  X.ruido = (t, semilla = 0) => {
+    const i = Math.floor(t), f = t - i, u = f * f * (3 - 2 * f);
+    return X.lerp(hash(i + semilla * 57.3), hash(i + 1 + semilla * 57.3), u) * 2 - 1;
+  };
+  X.ruidoF = (t, s = 0) => 0.6 * X.ruido(t, s) + 0.3 * X.ruido(t * 2.1, s + 3) + 0.1 * X.ruido(t * 4.3, s + 7);
+  const curva = (c) => typeof c === "function" ? c : X.C[c] || X.C.natural;
+  const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9ñ]/g, "");
+  const P = TL.palabras.map((p) => ({ ...p, k: norm(p.w) }));
+  function busca(frase, n, desde) {
+    const ks = String(frase).split(/\s+/).map(norm).filter(Boolean);
+    let c = 0;
+    for (let i = 0; i < P.length; i++) {
+      if (P[i].s < desde - 1e-3) continue;
+      let ok = true;
+      for (let j = 0; j < ks.length; j++) {
+        const p = P[i + j];
+        if (!p || !(p.k === ks[j] || ks[j].length >= 4 && p.k.startsWith(ks[j]))) {
+          ok = false;
+          break;
+        }
+      }
+      if (ok && ++c === n) return [i, i + ks.length - 1];
+    }
+    return null;
+  }
+  X.dudas = [];
+  const duda = (frase, n, desde) => {
+    if (n === 1 && busca(frase, 2, desde)) X.dudas.push(`\xAB${frase}\xBB sale m\xE1s de una vez: usa X.en('${frase}', 2) si quer\xEDas la segunda`);
+  };
+  X.en = (frase, n = 1, desde = 0) => {
+    duda(frase, n, desde);
+    const r = busca(frase, n, desde);
+    if (!r) {
+      X.avisos.push(`No encuentro \xAB${frase}\xBB en la voz`);
+      return null;
+    }
+    return P[r[0]].s;
+  };
+  X.fin = (frase, n = 1, desde = 0) => {
+    const r = busca(frase, n, desde);
+    if (!r) {
+      X.avisos.push(`No encuentro \xAB${frase}\xBB en la voz`);
+      return null;
+    }
+    return P[r[1]].e;
+  };
+  X.debe = (v, que) => {
+    if (v == null) throw new Error(`Falta el ancla de \xAB${que}\xBB`);
+    return v;
+  };
+  const tf = (el, x, y, s, r) => `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${r.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+  const prep = (el) => {
+    if (el.__prep) return;
+    el.__prep = 1;
+    const cs = getComputedStyle(el).transform;
+    el.__base = cs && cs !== "none" ? cs : "";
+    if (el instanceof SVGElement) {
+      if (!el.__base && el.getAttribute("transform")) el.__base = "";
+      el.style.transformBox = "fill-box";
+      el.style.transformOrigin = el.dataset.origen || "center";
+    }
+  };
+  X.anima = (el, t, o) => {
+    prep(el);
+    const d = Object.assign({ x: 0, y: 40, s: 1, r: 0, o: 0, blur: 14 }, o.desde || {});
+    const dur = o.dur ?? 0.6, durS = o.durSale ?? 0.4;
+    let u = 1;
+    if (o.entra != null) u = curva(o.curva || "natural")((t - o.entra) / dur);
+    if (o.entra != null && t < o.entra) u = 0;
+    if (o.entra != null && o.entra <= 0) u = 1;
+    let v = 0;
+    if (o.sale != null) v = curva(o.curvaSale || "in")(X.seg(t, o.sale, o.sale + durS));
+    const k = Math.min(u, 1 - v);
+    const vis = o.entra == null || t >= o.entra;
+    const x = d.x * (1 - k), y = d.y * (1 - k) * (v > 0 ? -1 : 1), s = X.lerp(d.s, 1, k), r = d.r * (1 - k);
+    const ko = X.limita(k * 1.6), op = vis ? X.lerp(d.o, 1, ko) : 0, b = d.blur * Math.max(0, 1 - X.limita(k));
+    el.style.opacity = op >= 0.999 ? "" : op.toFixed(3);
+    el.style.transform = Math.abs(k - 1) < 1e-4 && !o.mueve ? "" : (el.__base ? el.__base + " " : "") + tf(el, x + (o.mueve?.x || 0), y + (o.mueve?.y || 0), s, r);
+    el.style.filter = b > 0.05 ? `blur(${b.toFixed(2)}px)` : "";
+    return k;
+  };
+  X.traza = (el, t, t0, dur = 0.8, c = "inOut", t1 = null) => {
+    if (!el.__L) {
+      el.__L = el.getTotalLength ? el.getTotalLength() : 1e3;
+      el.style.strokeDasharray = el.__L;
+    }
+    let u = t0 == null ? 1 : curva(c)(X.seg(t, t0, t0 + dur));
+    if (t1 != null) u *= 1 - X.C.inOut(X.seg(t, t1, t1 + 0.5));
+    el.style.strokeDashoffset = (el.__L * (1 - u)).toFixed(2);
+    el.style.opacity = u <= 1e-3 ? "0" : "";
+    return u;
+  };
+  const camCache = /* @__PURE__ */ new WeakMap();
+  X.camara = (el, t, claves, { mano = 1 } = {}) => {
+    let tab = camCache.get(claves);
+    if (!tab) {
+      const dt = 1 / 240, N = Math.ceil((X.dur + 1) / dt), pos = new Float64Array(N * 6);
+      const obj = (tt) => {
+        let b = claves[0];
+        for (let i2 = 0; i2 < claves.length; i2++) if (tt >= claves[i2].t - (claves[i2].dur ?? 1.1) * 0.55) b = claves[i2];
+        return b;
+      };
+      const c = claves[0], p = [c.x, c.y, Math.log(c.z), c.r || 0, c.rx || 0, c.ry || 0], v = [0, 0, 0, 0, 0, 0];
+      for (let i2 = 0; i2 < N; i2++) {
+        const k = obj(i2 * dt), d = k.dur ?? 1.1, w = 7.2 / d, z2 = 0.86;
+        const g = [k.x, k.y, Math.log(k.z), k.r || 0, k.rx || 0, k.ry || 0];
+        for (let j = 0; j < 6; j++) {
+          const acc = w * w * (g[j] - p[j]) - 2 * z2 * w * v[j];
+          v[j] += acc * dt;
+          p[j] += v[j] * dt;
+          pos[i2 * 6 + j] = p[j];
+        }
+      }
+      tab = { dt, N, pos };
+      camCache.set(claves, tab);
+    }
+    const i = Math.min(tab.N - 2, Math.max(0, Math.floor(t / tab.dt))), f = t / tab.dt - i, q = (j) => X.lerp(tab.pos[i * 6 + j], tab.pos[(i + 1) * 6 + j], f);
+    const x = q(0) + 7 * mano * X.ruidoF(t * 0.45, 1), y = q(1) + 6 * mano * X.ruidoF(t * 0.4, 2);
+    const z = Math.exp(q(2)) * (1 + 6e-3 * mano * X.ruidoF(t * 0.3, 3)), r = q(3) + 0.25 * mano * X.ruidoF(t * 0.35, 4);
+    el.setAttribute("transform", `translate(${W / 2},${H / 2}) rotate(${r.toFixed(3)}) scale(${z.toFixed(5)}) translate(${(-x).toFixed(2)},${(-y).toFixed(2)})`);
+    const rx = q(4) + 0.4 * mano * X.ruidoF(t * 0.3, 6), ry = q(5) + 0.5 * mano * X.ruidoF(t * 0.33, 7), svg = el.ownerSVGElement;
+    if (svg) {
+      svg.style.transformOrigin = "50% 50%";
+      svg.style.transform = Math.abs(rx) + Math.abs(ry) < 0.01 ? "" : `perspective(1700px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) scale(1.14)`;
+    }
+    X.__cam = { x, y, z, rx, ry };
+    return { x, y, z };
+  };
+  X.desenfoqueFondo = (el, { base = 0, porZoom = 9, max = 16 } = {}) => {
+    const z = (X.__cam || { z: 1 }).z, b = Math.min(max, base + Math.max(0, z - 0.9) * porZoom);
+    el.style.filter = b > 0.3 ? `blur(${b.toFixed(2)}px)` : "";
+  };
+  X.primerPlano = (cont, { n = 7, tipo = "bokeh", color = "#FFE3C4", semilla = 31, prof = [1.6, 2.6], blur = [16, 34], op = [0.18, 0.4], zona = 2600 } = {}) => {
+    const NS = "http://www.w3.org/2000/svg", r = X.azar(semilla);
+    const svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 1080 1920");
+    svg.setAttribute("data-layout-ignore", "");
+    svg.setAttribute("data-layout-allow-occlusion", "");
+    svg.style.cssText = "position:absolute;inset:0;width:1080px;height:1920px;z-index:40;pointer-events:none;overflow:visible";
+    cont.appendChild(svg);
+    const ps = Array.from({ length: n }, (_, i) => {
+      const g = document.createElementNS(NS, "g"), d = X.lerp(prof[0], prof[1], r());
+      if (typeof tipo === "function") tipo(g, i, r);
+      else {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("r", tipo === "polvo" ? 8 + r() * 14 : 60 + r() * 130);
+        c.setAttribute("fill", color);
+        g.appendChild(c);
+      }
+      g.style.filter = `blur(${X.lerp(blur[0], blur[1], r()).toFixed(1)}px)`;
+      g.setAttribute("opacity", X.lerp(op[0], op[1], r()).toFixed(2));
+      svg.appendChild(g);
+      return { g, d, x: r() * zona - zona / 2 + 540, y: r() * zona - zona / 2 + 960, s: r() * 50 };
+    });
+    return (t) => {
+      const c = X.__cam || { x: 540, y: 960, z: 1 };
+      ps.forEach((p) => {
+        let sx = 540 + (p.x - c.x) * c.z * p.d + 14 * X.ruidoF(t * 0.4 + p.s, 1), sy = 960 + (p.y - c.y) * c.z * p.d + 10 * X.ruidoF(t * 0.35 + p.s, 2);
+        sx = ((sx + 600) % 2280 + 2280) % 2280 - 600;
+        sy = ((sy + 600) % 3120 + 3120) % 3120 - 600;
+        p.g.setAttribute("transform", `translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${(c.z * p.d * 0.6).toFixed(3)})`);
+      });
+    };
+  };
+  X.profundidad = (el, prof = 0.5, desenfoque = 0) => {
+    const c = X.__cam || { x: 540, y: 960, z: 1 };
+    el.setAttribute("transform", `translate(${((c.x - 540) * (1 - prof)).toFixed(1)},${((c.y - 960) * (1 - prof)).toFixed(1)})`);
+    if (desenfoque) el.style.filter = `blur(${desenfoque}px)`;
+  };
+  X.humo = (padre, { ruta, n = 18, vida = 2.4, tam = [26, 70], color = "#8BD96B", op = 0.55, semilla = 5, viento = [0, -20] }) => {
+    const r = X.azar(semilla), NS = "http://www.w3.org/2000/svg", id = "hu" + semilla + Math.floor(r() * 1e6);
+    const defs = document.createElementNS(NS, "defs");
+    defs.innerHTML = `<radialGradient id="${id}"><stop offset="0" stop-color="${color}" stop-opacity="1"/><stop offset=".55" stop-color="${color}" stop-opacity=".5"/><stop offset="1" stop-color="${color}" stop-opacity="0"/></radialGradient>`;
+    padre.appendChild(defs);
+    const ps = Array.from({ length: n }, (_, i) => {
+      const c = document.createElementNS(NS, "ellipse");
+      c.setAttribute("fill", `url(#${id})`);
+      padre.appendChild(c);
+      return { c, f: i / n + r() * 0.3 / n, a: X.lerp(tam[0], tam[1], r()), s: r() * 100 };
+    });
+    return { dibuja(t, t0, t1, { hasta = 1 } = {}) {
+      const A = X.C.suave(X.seg(t, t0, t0 + 0.8)) * (t1 == null ? 1 : 1 - X.C.suave(X.seg(t, t1, t1 + 0.9)));
+      ps.forEach((p) => {
+        if (A <= 1e-3 || t < t0) {
+          p.c.setAttribute("opacity", 0);
+          return;
+        }
+        const edad = (((t - t0) / vida + p.f) % 1 + 1) % 1, [x, y] = ruta(edad * hasta);
+        const tx = x + 26 * X.ruidoF(t * 0.8 + p.s, 1) + viento[0] * edad, ty = y + 18 * X.ruidoF(t * 0.7 + p.s, 2) + viento[1] * edad;
+        const rad = p.a * (0.45 + 0.9 * edad), o = A * op * Math.sin(Math.PI * Math.min(1, edad * 1.15));
+        p.c.setAttribute("cx", tx.toFixed(1));
+        p.c.setAttribute("cy", ty.toFixed(1));
+        p.c.setAttribute("rx", (rad * (1 + 0.25 * X.ruido(t + p.s, 5))).toFixed(1));
+        p.c.setAttribute("ry", (rad * 0.82).toFixed(1));
+        p.c.setAttribute("opacity", Math.max(0, o).toFixed(3));
+      });
+    } };
+  };
+  X.ola = (x0, x1, nivel, fondo, t, { amp = 6, largo = 90, vel = 1.6, pasos = 28 } = {}) => {
+    let d = "";
+    for (let i = 0; i <= pasos; i++) {
+      const x = X.lerp(x0, x1, i / pasos), y = nivel + amp * Math.sin(x / largo * 6.283 + t * vel) + amp * 0.5 * Math.sin(x / (largo * 0.47) * 6.283 - t * vel * 1.7);
+      d += (i ? " L" : "M") + x.toFixed(1) + " " + y.toFixed(1);
+    }
+    return d + ` L${x1} ${fondo} L${x0} ${fondo} Z`;
+  };
+  X.defs = (svg) => {
+    const NS = "http://www.w3.org/2000/svg", d = document.createElementNS(NS, "defs");
+    d.innerHTML = `
+      <linearGradient id="g-ceramica" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E9E4DC"/><stop offset="1" stop-color="#B9B1A6"/></linearGradient>
+      <linearGradient id="g-ceramica-in" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A9A196"/><stop offset=".55" stop-color="#D8D2C8"/><stop offset="1" stop-color="#F1EDE7"/></linearGradient>
+      <linearGradient id="g-cromo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7D8490"/><stop offset=".35" stop-color="#F6F8FB"/><stop offset=".55" stop-color="#B7BDC7"/><stop offset="1" stop-color="#5E646F"/></linearGradient>
+      <linearGradient id="g-agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset=".35" stop-color="#3E9BF0"/><stop offset="1" stop-color="#14549E"/></linearGradient>
+      <linearGradient id="g-madera" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A3B33"/><stop offset="1" stop-color="#2A211D"/></linearGradient>
+      <radialGradient id="g-luz" cx=".5" cy=".25" r=".75"><stop offset="0" stop-color="#FFF1DC" stop-opacity=".28"/><stop offset="1" stop-color="#FFF1DC" stop-opacity="0"/></radialGradient>
+      <filter id="f-sombra" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="16"/><feOffset dy="18"/><feComponentTransfer><feFuncA type="linear" slope=".5"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="f-sombra-s" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur in="SourceAlpha" stdDeviation="6"/><feOffset dy="6"/><feComponentTransfer><feFuncA type="linear" slope=".45"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="f-brillo" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <filter id="f-blando" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>`;
+    svg.insertBefore(d, svg.firstChild);
+  };
+  X.grano = (cont, fuerza = 0.08) => {
+    const tiles = Array.from({ length: 4 }, (_, k) => {
+      const c = document.createElement("canvas");
+      c.width = c.height = 256;
+      const g = c.getContext("2d"), im = g.createImageData(256, 256), r = X.azar(k + 11);
+      for (let i = 0; i < im.data.length; i += 4) {
+        const v2 = r() * 255;
+        im.data[i] = im.data[i + 1] = im.data[i + 2] = v2;
+        im.data[i + 3] = 255 * fuerza;
+      }
+      g.putImageData(im, 0, 0);
+      return c.toDataURL();
+    });
+    const v = document.createElement("div");
+    v.setAttribute("data-layout-ignore", "");
+    v.setAttribute("data-layout-allow-occlusion", "");
+    v.style.cssText = "position:absolute;inset:0;pointer-events:none;z-index:49;background:radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(0,0,0,.55) 100%)";
+    cont.appendChild(v);
+    const d = document.createElement("div");
+    d.setAttribute("data-layout-ignore", "");
+    d.setAttribute("data-layout-allow-occlusion", "");
+    d.style.cssText = "position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;z-index:50";
+    cont.appendChild(d);
+    return (t) => {
+      const u = `url(${tiles[Math.floor(t * 24) % 4]})`;
+      if (d.style.backgroundImage !== u) d.style.backgroundImage = u;
+    };
+  };
+  X.azar = (semilla = 1) => {
+    let s = semilla >>> 0 || 1;
+    return () => (s = s * 1664525 + 1013904223 >>> 0) / 4294967296;
+  };
+  X.particulas = (padre, { n = 20, ruta, vuelta = 2.5, tam = [8, 18], color = "#7BD88F", op = 0.8, semilla = 3, jitter = 18, clase = "" }) => {
+    const r = X.azar(semilla), NS = "http://www.w3.org/2000/svg";
+    const ps = Array.from({ length: n }, () => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("r", X.lerp(tam[0], tam[1], r()));
+      c.setAttribute("fill", color);
+      if (clase) c.setAttribute("class", clase);
+      padre.appendChild(c);
+      return { c, f: r(), jx: (r() - 0.5) * 2 * jitter, jy: (r() - 0.5) * 2 * jitter, w: 0.6 + r() * 0.8 };
+    });
+    return { dibuja(t, t0, t1, { hasta = 1 } = {}) {
+      const a = X.C.suave(X.seg(t, t0, t0 + 0.6)) * (t1 == null ? 1 : 1 - X.C.suave(X.seg(t, t1, t1 + 0.6)));
+      ps.forEach((p) => {
+        const u = ((t - t0) / vuelta * p.w + p.f) % 1;
+        const uu = u * hasta, [x, y] = ruta(uu);
+        const wob = Math.sin(t * 3 + p.f * 20);
+        p.c.setAttribute("cx", (x + p.jx + wob * 5).toFixed(1));
+        p.c.setAttribute("cy", (y + p.jy).toFixed(1));
+        const fade = Math.min(1, u * 6, (1 - u) * 4);
+        p.c.setAttribute("opacity", t < t0 ? 0 : (a * op * fade).toFixed(3));
+      });
+    } };
+  };
+  X.subtitulos = (cont, { max = 3, claves = [], y = 1430 } = {}) => {
+    const K = new Set(claves.map(norm));
+    const trozos = [];
+    let cur = [];
+    P.forEach((p, i) => {
+      cur.push(p);
+      const sig = P[i + 1], fin = /[.,;:!?…]$/.test(p.w) || !sig || sig.s - p.e > 0.35 || cur.length >= max;
+      if (fin) {
+        trozos.push(cur);
+        cur = [];
+      }
+    });
+    cont.style.top = y + "px";
+    const caja = document.createElement("div");
+    caja.className = "subs";
+    cont.appendChild(caja);
+    let ult = -1;
+    return { dibuja(t) {
+      let i = trozos.findIndex((tr, j) => t >= tr[0].s - 0.05 && t < (trozos[j + 1] ? trozos[j + 1][0].s - 0.05 : tr[tr.length - 1].e + 0.6));
+      if (i !== ult) {
+        ult = i;
+        caja.innerHTML = "";
+        if (i >= 0) trozos[i].forEach((p) => {
+          const s = document.createElement("span");
+          s.textContent = p.w.replace(/[.,;:…]$/, "");
+          s.dataset.s = p.s;
+          if (K.has(p.k)) s.className = "clave";
+          caja.appendChild(s);
+          caja.appendChild(document.createTextNode(" "));
+        });
+      }
+      caja.querySelectorAll("span").forEach((s) => {
+        const u = t < +s.dataset.s - 0.05 ? 0 : X.C.blando((t - (+s.dataset.s - 0.05)) / 0.32);
+        s.style.opacity = X.limita(u * 1.8).toFixed(3);
+        s.style.transform = Math.abs(u - 1) < 1e-3 ? "" : `translateY(${(22 * (1 - u)).toFixed(1)}px) scale(${(0.86 + 0.14 * u).toFixed(3)})`;
+      });
+    } };
+  };
+  X.sonido = (t, tipo = "whoosh", ganancia = 1) => {
+    if (t != null) X.eventos.push({ t: +t.toFixed(3), tipo, ganancia });
+  };
+  const _tl = (getDur, onSeek) => {
+    let curT = 0, isPaused = true;
+    const aplicar = (t) => {
+      curT = Math.max(0, Number(t) || 0);
+      onSeek(curT);
+    };
+    const tl = {
+      seek(t) {
+        aplicar(t);
+        return tl;
+      },
+      time(t) {
+        if (t === void 0) return curT;
+        aplicar(t);
+        return tl;
+      },
+      totalTime(t) {
+        if (t === void 0) return curT;
+        aplicar(t);
+        return tl;
+      },
+      progress(p) {
+        const d = getDur();
+        if (p === void 0) return d > 0 ? curT / d : 0;
+        aplicar(p * d);
+        return tl;
+      },
+      totalProgress(p) {
+        return tl.progress(p);
+      },
+      duration() {
+        return getDur();
+      },
+      totalDuration() {
+        return getDur();
+      },
+      pause(t) {
+        isPaused = true;
+        if (t !== void 0) aplicar(t);
+        return tl;
+      },
+      paused(v) {
+        if (v === void 0) return isPaused;
+        isPaused = !!v;
+        return tl;
+      },
+      play() {
+        isPaused = false;
+        return tl;
+      },
+      timeScale() {
+        return 1;
+      }
+    };
+    return { tl, aplicar, getT: () => curT };
+  };
+  X.timelineVacia = (dur) => {
+    const getDur = () => {
+      if (dur > 0) return dur;
+      const r = document.querySelector("[data-composition-id]");
+      const d = r ? parseFloat(r.getAttribute("data-duration")) : NaN;
+      return Number.isFinite(d) && d > 0 ? d : X.dur;
+    };
+    return _tl(getDur, () => {
+    }).tl;
+  };
+  X.listo = (montar, { id = "escena" } = {}) => {
+    let dibuja = null;
+    const getDur = () => {
+      const els = document.querySelectorAll("[data-composition-id]");
+      let r = null;
+      for (let i = 0; i < els.length; i++) if (els[i].getAttribute("data-composition-id") === id) {
+        r = els[i];
+        break;
+      }
+      r = r || els[0];
+      const d = r ? parseFloat(r.getAttribute("data-duration")) : NaN;
+      return Number.isFinite(d) && d > 0 ? d : X.dur;
+    };
+    const { tl, aplicar, getT } = _tl(getDur, (t) => {
+      if (dibuja) dibuja(t);
+    });
+    const ready = (async () => {
+      try {
+        await document.fonts.ready;
+      } catch {
+      }
+      try {
+        dibuja = await montar();
+      } catch (err) {
+        window.__error = err;
+        console.error("[explica] " + (err && err.message ? err.message : err));
+        throw err;
+      }
+      window.seek = (t) => {
+        aplicar(t);
+        return true;
+      };
+      window.__dur = X.dur;
+      window.__eventos = X.eventos;
+      window.__avisos = X.avisos;
+      window.__dudas = X.dudas;
+      aplicar(getT());
+      if (X.avisos.length) console.error("[explica] " + X.avisos.join(" \xB7 "));
+      if (X.dudas.length) console.warn("[explica] " + [...new Set(X.dudas)].join(" | "));
+      window.__listo = true;
+    })();
+    window.__hf = window.__hf || {};
+    window.__hf.buildReady = window.__hf.buildReady || {};
+    window.__hf.buildReady["explica_" + id] = ready;
+    window.addEventListener("hf-seek", (e) => {
+      const t = Math.max(0, Number(e.detail && e.detail.time) || 0);
+      if (dibuja) aplicar(t);
+      else if (e.detail && typeof e.detail.waitUntil === "function") e.detail.waitUntil(ready.then(() => aplicar(t)));
+    });
+    tl.ready = ready;
+    return tl;
+  };
+})();</script>
+  <script data-hf-inlined-src="assets/motor/materiales.js">(function() {
+  const X = window.X, NS = "http://www.w3.org/2000/svg";
+  const LUZ = '<feDistantLight azimuth="235" elevation="42"/>';
+  const tex = (id, freq, oct, seed, { contraste = 0.55, relieve = 3, brillo = 0.55, exp = 18, desenf = 4, tipo = "fractalNoise", mezcla = "overlay" } = {}) => `
+    <filter id="${id}" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="${tipo}" baseFrequency="${freq}" numOctaves="${oct}" seed="${seed}" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+      <feComponentTransfer in="g" result="gc"><feFuncR type="linear" slope="${contraste * 2}" intercept="${0.5 - contraste}"/><feFuncG type="linear" slope="${contraste * 2}" intercept="${0.5 - contraste}"/><feFuncB type="linear" slope="${contraste * 2}" intercept="${0.5 - contraste}"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="gc" mode="${mezcla}" result="t"/>
+      <feComposite in="t" in2="SourceAlpha" operator="in" result="tex"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="${desenf}" result="b"/>
+      <feSpecularLighting in="b" surfaceScale="${relieve}" specularConstant="${brillo}" specularExponent="${exp}" lighting-color="#FFF6EA" result="s">${LUZ}</feSpecularLighting>
+      <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+      <feDiffuseLighting in="b" surfaceScale="${relieve}" diffuseConstant="1" lighting-color="#FFFFFF" result="d">${LUZ}</feDiffuseLighting>
+      <feComposite in="tex" in2="d" operator="arithmetic" k1="0.55" k2="0.55" result="lit"/>
+      <feComposite in="lit" in2="s2" operator="arithmetic" k2="1" k3="1" result="fin"/>
+      <feComposite in="fin" in2="SourceAlpha" operator="in"/>
+    </filter>`;
+  X.materiales = (svg) => {
+    let d = svg.querySelector("defs");
+    if (!d) {
+      d = document.createElementNS(NS, "defs");
+      svg.insertBefore(d, svg.firstChild);
+    }
+    d.insertAdjacentHTML("beforeend", [
+      tex("m-madera", "0.0035 0.09", 4, 3, { contraste: 0.6, relieve: 2, brillo: 0.35, exp: 14 }),
+      tex("m-metal", "0.002 0.55", 2, 8, { contraste: 0.32, relieve: 2.5, brillo: 1.1, exp: 30, desenf: 3 }),
+      tex("m-ceramica", "0.9", 1, 4, { contraste: 0.06, relieve: 5, brillo: 0.9, exp: 34, desenf: 8 }),
+      tex("m-hormigon", "0.55", 4, 12, { contraste: 0.42, relieve: 1.5, brillo: 0.15, exp: 8 }),
+      tex("m-organico", "0.018", 4, 21, { contraste: 0.3, relieve: 4, brillo: 0.7, exp: 22, desenf: 7 }),
+      tex("m-plastico", "0.8", 1, 5, { contraste: 0.04, relieve: 4, brillo: 0.8, exp: 26, desenf: 7 }),
+      tex("m-papel", "0.7", 3, 9, { contraste: 0.18, relieve: 1, brillo: 0.08, exp: 6 }),
+      tex("m-cristal", "0.01", 2, 2, { contraste: 0.08, relieve: 6, brillo: 1.3, exp: 46, desenf: 10, mezcla: "screen" }),
+      tex("m-relieve", "0.5", 1, 1, { contraste: 0, relieve: 4, brillo: 0.7, exp: 24, desenf: 7 }),
+      tex("m-tierra", "0.035", 5, 17, { contraste: 0.55, relieve: 3, brillo: 0.2, exp: 8 }),
+      tex("m-tela", "0.35 0.04", 2, 6, { contraste: 0.3, relieve: 1.5, brillo: 0.15, exp: 8, tipo: "turbulence" }),
+      // sombra de contacto (debajo de los objetos) y oclusión ambiental (oscurece los bordes interiores)
+      `<radialGradient id="g-contacto"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+       <filter id="m-oclusion" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="b"/><feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="1" k3="-1" result="borde"/>
+         <feFlood flood-color="#000" flood-opacity=".55"/><feComposite in2="borde" operator="in" result="sombra"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sombra"/></feMerge></filter>`
+    ].join("\n"));
+  };
+  X.contacto = (padre, x, y, rx, ry = rx * 0.18, op = 1) => {
+    const e = document.createElementNS(NS, "ellipse");
+    Object.entries({ cx: x, cy: y, rx, ry, fill: "url(#g-contacto)", opacity: op }).forEach(([k, v]) => e.setAttribute(k, v));
+    padre.insertBefore(e, padre.firstChild);
+    return e;
+  };
+  let nl = 0;
+  X.lupa = (padre, { fuente = "#contenido", r = 170, zoom = 2.4, aro = "#A4CEBB", fondo = "#050706" } = {}) => {
+    const id = "lupa" + ++nl, g = document.createElementNS(NS, "g");
+    g.innerHTML = `<defs><clipPath id="${id}"><circle r="${r}"/></clipPath></defs>
+      <circle r="${r + 22}" fill="#000" opacity=".45" style="filter:blur(18px)" transform="translate(0 24)"/>
+      <g clip-path="url(#${id})"><rect x="${-r}" y="${-r}" width="${2 * r}" height="${2 * r}" fill="${fondo}"/><g class="dentro"><use href="${fuente}"/></g>
+        <circle r="${r}" fill="url(#g-luz)" opacity=".6"/><path d="M${-r * 0.7} ${-r * 0.35} A${r * 0.85} ${r * 0.85} 0 0 1 ${r * 0.2} ${-r * 0.8}" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".35"/></g>
+      <circle r="${r}" fill="none" stroke="${aro}" stroke-width="12"/><circle r="${r + 7}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="3"/>
+      <line x1="${r * 0.72}" y1="${r * 0.72}" x2="${r * 1.35}" y2="${r * 1.35}" stroke="${aro}" stroke-width="30" stroke-linecap="round"/>`;
+    padre.appendChild(g);
+    const dentro = g.querySelector(".dentro");
+    return { el: g, dibuja(t, { x, y, mira = [x, y], z = zoom, a = 1 }) {
+      const k = Math.max(0, a), s = 0.6 + 0.4 * k;
+      g.setAttribute("transform", `translate(${x} ${y}) scale(${s.toFixed(4)})`);
+      g.setAttribute("opacity", Math.min(1, k * 1.5).toFixed(3));
+      dentro.setAttribute("transform", `scale(${z}) translate(${-mira[0]} ${-mira[1]})`);
+    } };
+  };
+  X.onda = (padre, { x, y, color = "#55D099", radio = 220, ancho = 10 } = {}) => {
+    const cs = [0, 1, 2].map(() => {
+      const c = document.createElementNS(NS, "circle");
+      c.setAttribute("cx", x);
+      c.setAttribute("cy", y);
+      c.setAttribute("fill", "none");
+      c.setAttribute("stroke", color);
+      padre.appendChild(c);
+      return c;
+    });
+    return { dibuja(t, t0) {
+      cs.forEach((c, i) => {
+        const u = X.seg(t, t0 + i * 0.12, t0 + i * 0.12 + 0.9), e = X.C.out(u);
+        c.setAttribute("r", (radio * e).toFixed(1));
+        c.setAttribute("stroke-width", (ancho * (1 - u)).toFixed(2));
+        c.setAttribute("opacity", u <= 0 || u >= 1 ? 0 : (1 - u).toFixed(3));
+      });
+    } };
+  };
+  X.flecha = (padre, { d, color = "#55D099", ancho = 9 } = {}) => {
+    const g = document.createElementNS(NS, "g"), p = document.createElementNS(NS, "path"), h = document.createElementNS(NS, "path");
+    p.setAttribute("d", d);
+    p.setAttribute("fill", "none");
+    p.setAttribute("stroke", color);
+    p.setAttribute("stroke-width", ancho);
+    p.setAttribute("stroke-linecap", "round");
+    h.setAttribute("d", `M${-ancho * 2.4} ${-ancho * 2} L0 0 L${-ancho * 2.4} ${ancho * 2}`);
+    h.setAttribute("fill", "none");
+    h.setAttribute("stroke", color);
+    h.setAttribute("stroke-width", ancho);
+    h.setAttribute("stroke-linecap", "round");
+    h.setAttribute("stroke-linejoin", "round");
+    g.appendChild(p);
+    g.appendChild(h);
+    padre.appendChild(g);
+    const L = p.getTotalLength();
+    p.style.strokeDasharray = L;
+    return { el: g, dibuja(t, t0, dur = 0.7, t1 = null) {
+      let u = t < t0 ? 0 : X.C.firme((t - t0) / dur);
+      if (t1 != null) u *= 1 - X.C.inOut(X.seg(t, t1, t1 + 0.4));
+      const k = X.limita(u);
+      p.style.strokeDashoffset = (L * (1 - k)).toFixed(1);
+      const a = p.getPointAtLength(L * k), b = p.getPointAtLength(Math.max(0, L * k - 2)), ang = Math.atan2(a.y - b.y, a.x - b.x) * 57.2958;
+      h.setAttribute("transform", `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${ang.toFixed(1)})`);
+      g.setAttribute("opacity", k <= 0.01 ? 0 : 1);
+    } };
+  };
+  X.destello = (el) => {
+    const b = document.createElement("div");
+    b.setAttribute("data-layout-ignore", "");
+    b.setAttribute("data-layout-allow-occlusion", "");
+    b.style.cssText = "position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);background-size:250% 100%;background-repeat:no-repeat;opacity:0";
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    el.style.overflow = "hidden";
+    el.appendChild(b);
+    return { dibuja(t, t0, dur = 0.8) {
+      const u = X.seg(t, t0, t0 + dur);
+      b.style.opacity = u <= 0 || u >= 1 ? "0" : "1";
+      b.style.backgroundPosition = `${(120 - 140 * X.C.inOut(u)).toFixed(1)}% 0`;
+    } };
+  };
+  X.contador = (el, { desde = 0, hasta = 100, decimales = 0, sufijo = "", prefijo = "", separador = "." } = {}) => ({ dibuja(t, t0, dur = 1.2) {
+    const dest = el.querySelector(".num") || el;
+    const u = t < t0 ? 0 : X.C.firme((t - t0) / dur), v = desde + (hasta - desde) * X.limita(u);
+    let s = v.toFixed(decimales);
+    const [e, d] = s.split(".");
+    s = e.replace(/\B(?=(\d{3})+(?!\d))/g, separador) + (d ? "," + d : "");
+    const txt = prefijo + s + sufijo;
+    if (dest.textContent !== txt) dest.textContent = txt;
+  } });
+})();</script>
+  
+
+<meta name="hyperframes-project-signature" content="85fb06194424d4a393147099">
+</head>
+<body>
+  <div data-hf-id="hf-a7xb" id="root" data-composition-id="main" data-start="0" data-duration="48.262" data-width="1080" data-height="1920" data-fps="60">
+    <div data-hf-scene-no-swap="a script outside the scene selects escena" data-composition-file="compositions/escena.html" data-hf-scene="escena" data-hf-id="hf-9duu" id="escena" class="clip" data-composition-id="escena" data-track-kind="graphics" data-start="0" data-duration="48.262" data-track-index="0" data-width="1080" data-height="1920"><div style="width:1080px;height:1920px" data-hf-inner-root="true" data-hf-authored-id="root" data-hf-id="hf-auiu" data-width="1080" data-height="1920">
+    <div data-hf-id="hf-dtec" id="lienzo">
+      <div data-hf-id="hf-1gj7" class="fondo-lienzo" data-layout-ignore=""></div>
+      <div data-hf-id="hf-6axw" class="rejilla" data-layout-ignore=""></div>
+
+      <svg data-hf-id="hf-0tpn" id="mundo-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow="">
+        <defs data-hf-id="hf-mh0t">
+          <lineargradient data-hf-id="hf-s9mu" id="g-chasis" x1="0" y1="0" x2="1" y2="1">
+            <stop data-hf-id="hf-lr4f" offset="0%" stop-color="#192721" /><stop data-hf-id="hf-oojw" offset="55%" stop-color="#0E1713" /><stop data-hf-id="hf-ytts" offset="100%" stop-color="#080D0B" />
+          </lineargradient>
+          <lineargradient data-hf-id="hf-yb07" id="g-puerta" x1="0" y1="0" x2="0" y2="1">
+            <stop data-hf-id="hf-4aoz" offset="0%" stop-color="#22342C" /><stop data-hf-id="hf-470s" offset="50%" stop-color="#14211C" /><stop data-hf-id="hf-td4o" offset="100%" stop-color="#0C1411" />
+          </lineargradient>
+          <lineargradient data-hf-id="hf-8rmz" id="g-tarjeta" x1="0" y1="0" x2="0" y2="1">
+            <stop data-hf-id="hf-x311" offset="0%" stop-color="#15221C" /><stop data-hf-id="hf-fx80" offset="100%" stop-color="#0A100D" />
+          </lineargradient>
+          <lineargradient data-hf-id="hf-ug8y" id="g-alerta-card" x1="0" y1="0" x2="0" y2="1">
+            <stop data-hf-id="hf-xgw2" offset="0%" stop-color="#211113" /><stop data-hf-id="hf-hipv" offset="100%" stop-color="#11090B" />
+          </lineargradient>
+          <lineargradient data-hf-id="hf-hmyy" id="g-jade-btn" x1="0" y1="0" x2="1" y2="1">
+            <stop data-hf-id="hf-f8c5" offset="0%" stop-color="#69E0AA" /><stop data-hf-id="hf-ifgj" offset="100%" stop-color="#48CA8E" />
+          </lineargradient>
+          <lineargradient data-hf-id="hf-p64i" id="g-vidrio" x1="0" y1="0" x2="1" y2="1">
+            <stop data-hf-id="hf-4rzk" offset="0%" stop-color="#FFFFFF" stop-opacity=".11" /><stop data-hf-id="hf-5b7m" offset="45%" stop-color="#FFFFFF" stop-opacity=".03" /><stop data-hf-id="hf-24mf" offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </lineargradient>
+          <radialgradient data-hf-id="hf-51sp" id="g-foco-jade" cx="50%" cy="50%" r="50%">
+            <stop data-hf-id="hf-1vk1" offset="0%" stop-color="#2C7052" stop-opacity=".44" /><stop data-hf-id="hf-d6tk" offset="60%" stop-color="#2C7052" stop-opacity=".14" /><stop data-hf-id="hf-2z2v" offset="100%" stop-color="#050706" stop-opacity="0" />
+          </radialgradient>
+          <radialgradient data-hf-id="hf-lsgn" id="g-foco-rojo" cx="50%" cy="50%" r="50%">
+            <stop data-hf-id="hf-69ef" offset="0%" stop-color="#FF5A5F" stop-opacity=".26" /><stop data-hf-id="hf-c2s7" offset="100%" stop-color="#050706" stop-opacity="0" />
+          </radialgradient>
+          <radialgradient data-hf-id="hf-r2hj" id="g-nucleo-luz" cx="50%" cy="50%" r="50%">
+            <stop data-hf-id="hf-m16c" offset="0%" stop-color="#55D099" stop-opacity=".46" /><stop data-hf-id="hf-wg7w" offset="55%" stop-color="#2C7052" stop-opacity=".18" /><stop data-hf-id="hf-boh6" offset="100%" stop-color="#050706" stop-opacity="0" />
+          </radialgradient>
+          <clippath data-hf-id="hf-e4nh" id="clip-st2"><rect data-hf-id="hf-htyb" x="2134" y="552" width="652" height="610" rx="22" /></clippath>
+          <clippath data-hf-id="hf-sbku" id="clip-cta"><rect data-hf-id="hf-qgn2" x="200" y="3886" width="640" height="82" rx="22" /></clippath>
+        </defs>
+
+        <g data-hf-id="hf-y1p0" id="cam">
+          <!-- FONDO ARQUITECTÓNICO CON PARALLAX -->
+          <g data-hf-id="hf-yprs" id="fondo-mundo" data-layout-ignore="">
+            <rect data-hf-id="hf-0nn0" x="-1200" y="-900" width="5600" height="6400" fill="#050706" />
+            <g data-hf-id="hf-ts4y" id="grid-arquitectura" opacity=".55" />
+            <ellipse data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-foco-rojo)&quot;,&quot;after&quot;:&quot;url(#g-foco-rojo)&quot;}]" data-hf-id="hf-njds" cx="540" cy="840" rx="580" ry="500" fill="url(#g-foco-rojo)" />
+            <ellipse data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-foco-rojo)&quot;,&quot;after&quot;:&quot;url(#g-foco-rojo)&quot;}]" data-hf-id="hf-9sd6" cx="2460" cy="840" rx="640" ry="560" fill="url(#g-foco-rojo)" />
+            <ellipse data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-foco-jade)&quot;,&quot;after&quot;:&quot;url(#g-foco-jade)&quot;}]" data-hf-id="hf-0s4t" cx="2460" cy="2490" rx="640" ry="560" fill="url(#g-foco-jade)" opacity=".55" />
+            <ellipse data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-foco-jade)&quot;,&quot;after&quot;:&quot;url(#g-foco-jade)&quot;}]" data-hf-id="hf-sjll" cx="860" cy="2490" rx="700" ry="600" fill="url(#g-foco-jade)" />
+            <ellipse data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-foco-jade)&quot;,&quot;after&quot;:&quot;url(#g-foco-jade)&quot;}]" data-hf-id="hf-4qo5" cx="860" cy="3640" rx="760" ry="640" fill="url(#g-foco-jade)" />
+          </g>
+
+          <!-- MUNDO PRINCIPAL (fuente real para X.lupa) -->
+          <g data-hf-id="hf-h1a0" id="contenido">
+            <!-- CONDUCTOS FÍSICOS ENTRE ESTACIONES -->
+            <g data-hf-id="hf-zhvc" id="conductos" data-layout-ignore="">
+              <path data-hf-id="hf-wdw2" class="cond-borde" d="M 900 840 C 1360 840, 1580 840, 2090 840" />
+              <path data-hf-id="hf-5x2h" class="cond-base" d="M 900 840 C 1360 840, 1580 840, 2090 840" />
+              <path data-hf-id="hf-m2m8" id="c12" class="cond-nucleo" stroke="#FF6B6B" d="M 900 840 C 1360 840, 1580 840, 2090 840" />
+
+              <path data-hf-id="hf-pi83" class="cond-borde" d="M 2460 1205 L 2460 2095" />
+              <path data-hf-id="hf-ka1y" class="cond-base" d="M 2460 1205 L 2460 2095" />
+              <path data-hf-id="hf-40vp" id="c23" class="cond-nucleo" stroke="#F5B971" d="M 2460 1205 L 2460 2095" />
+
+              <path data-hf-id="hf-krqq" class="cond-borde" d="M 2090 2480 C 1800 2480, 1520 2480, 1230 2480" />
+              <path data-hf-id="hf-k003" class="cond-base" d="M 2090 2480 C 1800 2480, 1520 2480, 1230 2480" />
+              <path data-hf-id="hf-hnuq" id="c34" class="cond-nucleo" d="M 2090 2480 C 1800 2480, 1520 2480, 1230 2480" />
+
+              <path data-hf-id="hf-07c9" class="cond-borde" d="M 860 2920 L 860 3260" />
+              <path data-hf-id="hf-1mi4" class="cond-base" d="M 860 2920 L 860 3260" />
+              <path data-hf-id="hf-hnsr" id="c45" class="cond-nucleo" d="M 860 2920 L 860 3260" />
+              <g data-hf-id="hf-te0x" id="part-conductos" />
+            </g>
+
+            <!-- ============================================================
+                 ESTACIÓN 1 · BUSCAN "FERRETERÍA DE PEPITO" EN GOOGLE Y CHATGPT
+                 (ancho compacto 710 px centrado en x=540 -> x:185..895)
+                 ============================================================ -->
+            <g data-hf-id="hf-sm5f" id="st1">
+              <g data-hf-id="hf-camv" id="st1-escena">
+                <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-chasis)&quot;,&quot;after&quot;:&quot;url(#g-chasis)&quot;},{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra)&quot;,&quot;after&quot;:&quot;url(#f-sombra)&quot;}]" data-hf-id="hf-ewpb" x="185" y="458" width="710" height="748" rx="36" fill="url(#g-chasis)" stroke="rgba(164,206,187,.38)" stroke-width="3.5" filter="url(#f-sombra)" />
+                <!-- Barra de búsqueda -->
+                <rect data-hf-id="hf-91fp" x="209" y="482" width="662" height="90" rx="22" fill="#070C0A" stroke="rgba(164,206,187,.42)" stroke-width="2.5" />
+                <circle data-hf-id="hf-pzhq" cx="252" cy="527" r="15" fill="none" stroke="#55D099" stroke-width="4.5" />
+                <line data-hf-id="hf-au97" x1="263" y1="538" x2="274" y2="549" stroke="#55D099" stroke-width="5" stroke-linecap="round" />
+                <text data-hf-id="hf-ektn" id="query-txt" class="svg-head" x="288" y="537" font-size="29">Ferretería Pepito</text>
+                <g data-hf-id="hf-p0cm" id="badge-google-1">
+                  <rect data-hf-id="hf-4y33" x="536" y="500" width="150" height="54" rx="14" fill="#101D26" stroke="#7CC7FF" stroke-width="2" />
+                  <text data-hf-id="hf-20nh" class="svg-mono svg-azul" x="611" y="538" text-anchor="middle" font-size="30">GOOGLE</text>
+                </g>
+                <g data-hf-id="hf-4wmy" id="badge-gpt-1">
+                  <rect data-hf-id="hf-57pv" x="696" y="500" width="166" height="54" rx="14" fill="#10211A" stroke="#55D099" stroke-width="2" />
+                  <text data-hf-id="hf-qt90" class="svg-mono svg-jade" x="779" y="538" text-anchor="middle" font-size="30">CHATGPT</text>
+                </g>
+
+                <!-- RESULTADO #1 ARRIBA: TU COMPETENCIA -->
+                <g data-hf-id="hf-36b5" id="st1-comp">
+                  <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-tarjeta)&quot;,&quot;after&quot;:&quot;url(#g-tarjeta)&quot;},{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra-s)&quot;,&quot;after&quot;:&quot;url(#f-sombra-s)&quot;}]" data-hf-id="hf-3kdp" x="211" y="596" width="658" height="252" rx="26" fill="url(#g-tarjeta)" stroke="#55D099" stroke-width="3" filter="url(#f-sombra-s)" />
+                  <rect data-hf-id="hf-06ca" x="235" y="616" width="322" height="48" rx="14" fill="#123023" stroke="#55D099" stroke-width="2" />
+                  <text data-hf-id="hf-oful" class="svg-mono svg-jade" x="396" y="650" text-anchor="middle" font-size="30">#1 · RECOMENDADA</text>
+                  <rect data-hf-id="hf-w23w" x="634" y="616" width="212" height="48" rx="14" fill="#1A2B23" stroke="#A4CEBB" stroke-width="2" />
+                  <text data-hf-id="hf-bth2" class="svg-mono svg-sage" x="740" y="650" text-anchor="middle" font-size="30">★ CHATGPT</text>
+
+                  <!-- Tienda real iluminada -->
+                  <g data-hf-id="hf-l92m" transform="translate(238 688)">
+                    <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#m-relieve)&quot;,&quot;after&quot;:&quot;url(#m-relieve)&quot;}]" data-hf-id="hf-uehs" x="0" y="34" width="124" height="92" rx="12" fill="#162820" stroke="#55D099" stroke-width="2.5" filter="url(#m-relieve)" />
+                    <path data-hf-id="hf-np0y" d="M -8 34 L 132 34 L 120 4 L 4 4 Z" fill="#2C7052" stroke="#A4CEBB" stroke-width="2" />
+                    <rect data-hf-id="hf-xf9m" x="16" y="62" width="42" height="40" rx="6" fill="#0B1410" stroke="#A4CEBB" stroke-width="2" />
+                    <rect data-hf-id="hf-f1lb" x="72" y="58" width="36" height="68" rx="6" fill="#55D099" />
+                  </g>
+                  <text data-hf-id="hf-xsag" class="svg-head" x="392" y="732" font-size="38">Tu Competencia</text>
+                  <text data-hf-id="hf-wqbn" class="svg-muted" x="392" y="772" font-size="27" data-layout-ignore="">Web rápida · Ficha clara</text>
+                  <rect data-hf-id="hf-lkuz" x="392" y="790" width="186" height="38" rx="12" fill="#132B20" />
+                  <text data-hf-id="hf-78ax" class="svg-mono svg-jade" x="485" y="818" text-anchor="middle" font-size="24" data-layout-ignore="">+$ VENTA</text>
+
+                  <!-- Silueta genérica de cliente comprando -->
+                  <g data-hf-id="hf-rnmc" id="cliente-fuga" transform="translate(768 758)">
+                    <circle data-hf-id="hf-dgas" cx="0" cy="-32" r="21" fill="#E3ECE7" />
+                    <path data-hf-id="hf-yrip" d="M -26 24 C -26 -6, 26 -6, 26 24 Z" fill="#55D099" />
+                    <rect data-hf-id="hf-f1vu" x="20" y="-12" width="32" height="26" rx="6" fill="#A4CEBB" />
+                    <text data-hf-id="hf-7iob" class="svg-mono svg-jade" x="0" y="54" text-anchor="middle" font-size="22" data-layout-ignore="">COMPRA AQUÍ</text>
+                  </g>
+                </g>
+
+                <!-- RESULTADO PERDIDO ABAJO: FERRETERÍA DE PEPITO -->
+                <g data-hf-id="hf-7xa3" id="st1-pepito">
+                  <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-alerta-card)&quot;,&quot;after&quot;:&quot;url(#g-alerta-card)&quot;}]" data-hf-id="hf-j3bd" x="211" y="928" width="658" height="248" rx="26" fill="url(#g-alerta-card)" stroke="#FF6B6B" stroke-width="3" />
+                  <g data-hf-id="hf-f74g" transform="translate(238 994)" opacity=".75">
+                    <rect data-hf-id="hf-5nj9" x="0" y="34" width="124" height="92" rx="12" fill="#1C1012" stroke="#FF6B6B" stroke-width="2.5" />
+                    <path data-hf-id="hf-4l6q" d="M -8 34 L 132 34 L 120 4 L 4 4 Z" fill="#3A1A1E" stroke="#FF6B6B" stroke-width="2" />
+                    <rect data-hf-id="hf-qfau" x="16" y="62" width="42" height="40" rx="6" fill="#0B0607" />
+                    <rect data-hf-id="hf-wfqv" x="72" y="58" width="36" height="68" rx="6" fill="#2A1417" />
+                  </g>
+                  <text data-hf-id="hf-afqe" class="svg-head svg-blanco" x="392" y="1002" font-size="35">Ferretería de Pepito</text>
+                  <text data-hf-id="hf-j71g" class="svg-muted" x="392" y="1044" font-size="27" data-layout-ignore="">Oculta en buscadores</text>
+
+                  <g data-hf-id="hf-91jo" id="sello-invisible">
+                    <rect data-hf-id="hf-htd7" x="392" y="1072" width="290" height="58" rx="16" fill="#301216" stroke="#FF6B6B" stroke-width="2.5" />
+                    <text data-hf-id="hf-3rko" class="svg-mono svg-alerta" x="537" y="1110" text-anchor="middle" font-size="29">✕ NO APARECE</text>
+                  </g>
+
+                  <g data-hf-id="hf-3lak" id="candado-st1" transform="translate(772 1054)">
+                    <path data-hf-id="hf-0ujy" d="M -22 -12 L -22 -28 A 22 22 0 0 1 22 -28 L 22 -12" fill="none" stroke="#FF8585" stroke-width="9" stroke-linecap="round" />
+                    <rect data-hf-id="hf-8jvo" x="-34" y="-12" width="68" height="54" rx="13" fill="#2E1317" stroke="#FF6B6B" stroke-width="3.5" />
+                    <circle data-hf-id="hf-o6ws" cx="0" cy="14" r="8" fill="#FF8585" />
+                  </g>
+                </g>
+
+                <g data-hf-id="hf-jf7m" id="flecha-fuga" />
+                <g data-hf-id="hf-n8wi" id="part-fuga" />
+                <g data-hf-id="hf-5m20" id="onda-st1" />
+                <polygon data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-vidrio)&quot;,&quot;after&quot;:&quot;url(#g-vidrio)&quot;}]" data-hf-id="hf-dv0y" points="185,458 500,458 290,1206 185,1206" fill="url(#g-vidrio)" pointer-events="none" />
+              </g>
+            </g>
+
+            <!-- ============================================================
+                 ESTACIÓN 2 · POR DENTRO #1: PLANTILLA PESADA (4.2 s) + BASURA
+                 (centrada en x=2460, ancho 720 -> x:2100..2820)
+                 ============================================================ -->
+            <g data-hf-id="hf-jy9k" id="st2">
+              <g data-hf-id="hf-ujks" id="st2-chasis">
+                <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-chasis)&quot;,&quot;after&quot;:&quot;url(#g-chasis)&quot;},{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra)&quot;,&quot;after&quot;:&quot;url(#f-sombra)&quot;}]" data-hf-id="hf-af3o" x="2100" y="458" width="720" height="744" rx="36" fill="url(#g-chasis)" stroke="rgba(255,107,107,.45)" stroke-width="3.5" filter="url(#f-sombra)" />
+                <rect data-hf-id="hf-nqr9" x="2124" y="480" width="672" height="56" rx="18" fill="#130C0D" stroke="rgba(255,107,107,.35)" stroke-width="2" />
+                <circle data-hf-id="hf-5m8a" cx="2156" cy="508" r="8" fill="#FF6B6B" />
+                <circle data-hf-id="hf-oev9" cx="2182" cy="508" r="8" fill="#F5B971" />
+                <text data-hf-id="hf-f8r2" class="svg-mono svg-alerta" x="2470" y="518" text-anchor="middle" font-size="27">POR DENTRO · WEB EN PLANTILLA</text>
+
+                <!-- INTERIOR EN SECCIÓN -->
+                <g data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;clip-path&quot;,&quot;localName&quot;:&quot;clip-path&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#clip-st2)&quot;,&quot;after&quot;:&quot;url(#clip-st2)&quot;}]" data-hf-id="hf-t9d5" clip-path="url(#clip-st2)">
+                  <rect data-hf-id="hf-ji52" x="2134" y="552" width="652" height="610" fill="#070A09" />
+
+                  <!-- Velocímetro atascado en rojo (4.2 s) -->
+                  <g data-hf-id="hf-vwi3" id="st2-vel" transform="translate(2302 710)">
+                    <rect data-hf-id="hf-64an" x="-152" y="-134" width="304" height="268" rx="22" fill="#100B0C" stroke="rgba(255,107,107,.45)" stroke-width="2.5" />
+                    <path data-hf-id="hf-qsbu" d="M -104 20 A 104 104 0 0 1 104 20" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round" />
+                    <path data-hf-id="hf-gkxr" id="arco-lento" d="M -104 20 A 104 104 0 0 1 82 -44" fill="none" stroke="#FF6B6B" stroke-width="16" stroke-linecap="round" />
+                    <g data-hf-id="hf-y81g" id="aguja-lenta">
+                      <line data-hf-id="hf-hvv3" x1="0" y1="20" x2="0" y2="-62" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+                      <circle data-hf-id="hf-gxf1" cx="0" cy="20" r="13" fill="#FF6B6B" stroke="#050706" stroke-width="4" />
+                    </g>
+                    <text data-hf-id="hf-cs9x" id="lento-num" class="svg-mono svg-alerta" x="0" y="82" text-anchor="middle" font-size="54">0,8 s</text>
+                    <text data-hf-id="hf-5vh3" class="svg-muted" x="0" y="114" text-anchor="middle" font-size="24" data-layout-ignore="">Carga bloqueada</text>
+                  </g>
+
+                  <!-- Bloques de código basura -->
+                  <g data-hf-id="hf-ysc1" id="st2-basura">
+                    <rect data-hf-id="hf-b78k" x="2472" y="576" width="298" height="268" rx="22" fill="#120C0D" stroke="rgba(245,185,113,.45)" stroke-width="2.5" />
+                    <text data-hf-id="hf-vwuf" class="svg-mono svg-ambar" x="2621" y="616" text-anchor="middle" font-size="26">CÓDIGO PESADO</text>
+                    <g data-hf-id="hf-hfl9" id="bloque-1">
+                      <rect data-hf-id="hf-x8a9" x="2492" y="636" width="258" height="54" rx="12" fill="#2A1417" stroke="#FF6B6B" stroke-width="2" />
+                      <text data-hf-id="hf-g7g3" class="svg-mono svg-alerta" x="2621" y="672" text-anchor="middle" font-size="24">+24 PLUGINS</text>
+                    </g>
+                    <g data-hf-id="hf-ldpa" id="bloque-2">
+                      <rect data-hf-id="hf-nxd9" x="2492" y="704" width="258" height="54" rx="12" fill="#291D11" stroke="#F5B971" stroke-width="2" />
+                      <text data-hf-id="hf-ahad" class="svg-mono svg-ambar" x="2621" y="740" text-anchor="middle" font-size="24">SCRIPTS PESADOS</text>
+                    </g>
+                    <g data-hf-id="hf-pbtb" id="bloque-3">
+                      <rect data-hf-id="hf-xvxl" x="2492" y="772" width="258" height="54" rx="12" fill="#241316" stroke="#FF6B6B" stroke-width="2" />
+                      <text data-hf-id="hf-fsf6" class="svg-mono svg-alerta" x="2621" y="808" text-anchor="middle" font-size="24">HTML BLOQUEADO</text>
+                    </g>
+                  </g>
+
+                  <!-- Googlebot hundiendo + Bot ChatGPT cortando -->
+                  <g data-hf-id="hf-xlnz" id="st2-google-hunde">
+                    <rect data-hf-id="hf-buai" x="2150" y="872" width="304" height="262" rx="22" fill="#0C141A" stroke="rgba(124,199,255,.45)" stroke-width="2.5" />
+                    <text data-hf-id="hf-mbj1" class="svg-mono svg-azul" x="2302" y="914" text-anchor="middle" font-size="27">GOOGLEBOT</text>
+                    <rect data-hf-id="hf-89d6" x="2172" y="936" width="260" height="44" rx="12" fill="#13222B" opacity=".5" />
+                    <text data-hf-id="hf-hlkc" class="svg-muted" x="2302" y="966" text-anchor="middle" font-size="22" data-layout-ignore="">#1 · Otros negocios</text>
+                    <g data-hf-id="hf-dcpu" id="pepito-cae">
+                      <rect data-hf-id="hf-dcgx" x="2172" y="988" width="260" height="60" rx="14" fill="#2A1215" stroke="#FF6B6B" stroke-width="2.5" />
+                      <text data-hf-id="hf-1dbe" class="svg-txt svg-alerta" x="2302" y="1027" text-anchor="middle" font-size="28">Pepito → Pág. 4 ↓</text>
+                    </g>
+                    <text data-hf-id="hf-wptj" class="svg-mono svg-alerta" x="2302" y="1116" text-anchor="middle" font-size="22" data-layout-ignore="">HUNDIDA POR LENTA</text>
+                  </g>
+
+                  <g data-hf-id="hf-loih" id="st2-ia-corta">
+                    <rect data-hf-id="hf-w92j" x="2472" y="872" width="298" height="262" rx="22" fill="#0E1512" stroke="rgba(255,107,107,.5)" stroke-width="2.5" />
+                    <text data-hf-id="hf-0u82" class="svg-mono svg-sage" x="2621" y="914" text-anchor="middle" font-size="27">BOT IA · CHATGPT</text>
+                    <rect data-hf-id="hf-cwrj" x="2496" y="944" width="250" height="24" rx="12" fill="#1A2621" />
+                    <rect data-hf-id="hf-zig8" id="barra-tokens" x="2496" y="944" width="60" height="24" rx="12" fill="#FF6B6B" />
+                    <g data-hf-id="hf-92l3" id="tijera-corte" transform="translate(2621 1034)">
+                      <circle data-hf-id="hf-ttkt" r="36" fill="#2E1317" stroke="#FF6B6B" stroke-width="3" />
+                      <path data-hf-id="hf-ukjq" d="M -14 -14 L 14 14 M 14 -14 L -14 14" stroke="#FF8585" stroke-width="8" stroke-linecap="round" />
+                    </g>
+                    <text data-hf-id="hf-n1id" class="svg-mono svg-alerta" x="2621" y="1110" text-anchor="middle" font-size="26">CORTA LECTURA</text>
+                  </g>
+
+                  <!-- Puertas metálicas en sección -->
+                  <g data-hf-id="hf-i7l5" id="st2-puerta-izq">
+                    <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-puerta)&quot;,&quot;after&quot;:&quot;url(#g-puerta)&quot;}]" data-hf-id="hf-b71e" x="2134" y="552" width="326" height="610" fill="url(#g-puerta)" stroke="rgba(164,206,187,.24)" stroke-width="3" />
+                    <text data-hf-id="hf-9u5v" class="svg-mono svg-sage" x="2297" y="860" text-anchor="middle" font-size="30">TU WEB</text>
+                  </g>
+                  <g data-hf-id="hf-3p0m" id="st2-puerta-der">
+                    <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-puerta)&quot;,&quot;after&quot;:&quot;url(#g-puerta)&quot;}]" data-hf-id="hf-5ydc" x="2460" y="552" width="326" height="610" fill="url(#g-puerta)" stroke="rgba(164,206,187,.24)" stroke-width="3" />
+                    <text data-hf-id="hf-7vrb" class="svg-mono svg-alerta" x="2623" y="860" text-anchor="middle" font-size="30">POR DENTRO</text>
+                  </g>
+                </g>
+
+                <g data-hf-id="hf-dvd3" id="humo-basura" />
+                <g data-hf-id="hf-e9xv" id="onda-st2" />
+                <polygon data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-vidrio)&quot;,&quot;after&quot;:&quot;url(#g-vidrio)&quot;}]" data-hf-id="hf-pl3a" points="2100,458 2420,458 2200,1202 2100,1202" fill="url(#g-vidrio)" pointer-events="none" />
+              </g>
+            </g>
+
+            <!-- ============================================================
+                 ESTACIÓN 3 · POR DENTRO #2: SIN DATOS ESTRUCTURADOS + LUPA
+                 (centrada en x=2460, ancho 720 -> x:2100..2820)
+                 ============================================================ -->
+            <g data-hf-id="hf-kpxd" id="st3">
+              <g data-hf-id="hf-t36d" id="st3-ficha">
+                <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-chasis)&quot;,&quot;after&quot;:&quot;url(#g-chasis)&quot;},{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra)&quot;,&quot;after&quot;:&quot;url(#f-sombra)&quot;}]" data-hf-id="hf-pvej" x="2100" y="2100" width="720" height="728" rx="36" fill="url(#g-chasis)" stroke="rgba(245,185,113,.48)" stroke-width="3.5" filter="url(#f-sombra)" />
+                <rect data-hf-id="hf-cgn2" x="2126" y="2124" width="668" height="62" rx="18" fill="#0B100E" stroke="rgba(164,206,187,.35)" stroke-width="2" />
+                <text data-hf-id="hf-rroi" class="svg-mono svg-ambar" x="2460" y="2165" text-anchor="middle" font-size="29">FICHA TÉCNICA PARA BUSCADORES</text>
+
+                <g data-hf-id="hf-od5x" id="slot-schema">
+                  <rect data-hf-id="hf-5dxx" x="2136" y="2212" width="648" height="138" rx="22" fill="#0D1210" stroke="#F5B971" stroke-width="3" stroke-dasharray="14 10" />
+                  <text data-hf-id="hf-m2ti" class="svg-mono svg-ambar" x="2170" y="2258" font-size="27">SCHEMA.ORG · JSON-LD</text>
+                  <text data-hf-id="hf-gune" class="svg-head" x="2170" y="2312" font-size="37">¿Qué vendes?</text>
+                  <rect data-hf-id="hf-5plv" x="2554" y="2248" width="204" height="62" rx="14" fill="#2A1C10" stroke="#F5B971" stroke-width="2" />
+                  <text data-hf-id="hf-2zrl" class="svg-mono svg-ambar" x="2656" y="2289" text-anchor="middle" font-size="28">SIN DATOS</text>
+                </g>
+
+                <g data-hf-id="hf-al0d" id="slot-ubicacion">
+                  <rect data-hf-id="hf-ipl4" x="2136" y="2374" width="648" height="138" rx="22" fill="#0D1210" stroke="#FF6B6B" stroke-width="3" stroke-dasharray="14 10" />
+                  <text data-hf-id="hf-ndgr" class="svg-mono svg-alerta" x="2170" y="2420" font-size="27">LOCALBUSINESS · MAPA</text>
+                  <text data-hf-id="hf-728n" class="svg-head" x="2170" y="2474" font-size="37">¿Dónde estás?</text>
+                  <rect data-hf-id="hf-at7t" x="2554" y="2410" width="204" height="62" rx="14" fill="#2E1317" stroke="#FF6B6B" stroke-width="2" />
+                  <text data-hf-id="hf-laza" class="svg-mono svg-alerta" x="2656" y="2451" text-anchor="middle" font-size="27">SIN CIUDAD</text>
+                </g>
+
+                <g data-hf-id="hf-zzp4" id="slot-llms">
+                  <rect data-hf-id="hf-oy4u" x="2136" y="2536" width="312" height="140" rx="22" fill="#120C0D" stroke="#FF6B6B" stroke-width="2.5" />
+                  <text data-hf-id="hf-zkmk" class="svg-mono svg-alerta" x="2292" y="2586" text-anchor="middle" font-size="27">/LLMS.TXT</text>
+                  <text data-hf-id="hf-da1l" class="svg-head svg-alerta" x="2292" y="2640" text-anchor="middle" font-size="34">404 VACÍO</text>
+                </g>
+
+                <g data-hf-id="hf-mmrk" id="slot-otro">
+                  <rect data-hf-id="hf-oe77" x="2472" y="2536" width="312" height="140" rx="22" fill="#10211A" stroke="#55D099" stroke-width="3" />
+                  <text data-hf-id="hf-df81" class="svg-mono svg-jade" x="2628" y="2586" text-anchor="middle" font-size="26">BUSCADOR ELIGE</text>
+                  <text data-hf-id="hf-04ve" class="svg-head svg-jade" x="2628" y="2640" text-anchor="middle" font-size="34">→ A OTRO</text>
+                </g>
+
+                <rect data-hf-id="hf-ex0c" x="2136" y="2702" width="648" height="84" rx="20" fill="#1C1113" stroke="rgba(255,107,107,.55)" stroke-width="2.5" />
+                <text data-hf-id="hf-4jqt" class="svg-txt svg-alerta" x="2460" y="2754" text-anchor="middle" font-size="31">Sin ficha técnica → <tspan data-hf-id="hf-l0y5" class="svg-blanco">recomienda a otro</tspan></text>
+                <polygon data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-vidrio)&quot;,&quot;after&quot;:&quot;url(#g-vidrio)&quot;}]" data-hf-id="hf-2848" points="2100,2100 2420,2100 2200,2828 2100,2828" fill="url(#g-vidrio)" pointer-events="none" />
+              </g>
+              <g data-hf-id="hf-k9rl" id="flecha-otro" />
+              <g data-hf-id="hf-abtu" id="onda-st3" />
+            </g>
+
+            <!-- ============================================================
+                 ESTACIÓN 4 · GIRO AUTONOMEK: 0,6 s + #1 GOOGLE + CHATGPT + WHATSAPP
+                 (centrada en x=860, ancho 710 -> x:505..1215)
+                 ============================================================ -->
+            <g data-hf-id="hf-9ufq" id="st4">
+              <!-- Núcleo velocidad 0,6 s -->
+              <g data-hf-id="hf-rwp2" id="st4-motor">
+                <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-chasis)&quot;,&quot;after&quot;:&quot;url(#g-chasis)&quot;},{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra)&quot;,&quot;after&quot;:&quot;url(#f-sombra)&quot;}]" data-hf-id="hf-ensl" x="505" y="2060" width="710" height="314" rx="34" fill="url(#g-chasis)" stroke="#55D099" stroke-width="4" filter="url(#f-sombra)" />
+                <ellipse data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-nucleo-luz)&quot;,&quot;after&quot;:&quot;url(#g-nucleo-luz)&quot;}]" data-hf-id="hf-w1ia" cx="860" cy="2217" rx="280" ry="135" fill="url(#g-nucleo-luz)" />
+
+                <g data-hf-id="hf-oxgk" transform="translate(540 2098) scale(0.20)" fill="#A4CEBB">
+                  <path data-hf-id="hf-l8wg" d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z" />
+                  <path data-hf-id="hf-3ha3" d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z" />
+                </g>
+                <text data-hf-id="hf-5xnf" class="svg-mono svg-sage" x="610" y="2136" font-size="27">AUTONOMEK</text>
+                <text data-hf-id="hf-ktcr" class="svg-head" x="540" y="2196" font-size="38">Web a medida</text>
+                <text data-hf-id="hf-dkul" class="svg-muted" x="540" y="2236" font-size="26" data-layout-ignore="">Next.js + Edge · 99/100</text>
+                <rect data-hf-id="hf-uzsz" x="540" y="2270" width="278" height="58" rx="16" fill="#10251C" stroke="#55D099" stroke-width="2" />
+                <text data-hf-id="hf-pjmx" class="svg-mono svg-jade" x="679" y="2308" text-anchor="middle" font-size="27">JSON-LD + LLMS</text>
+
+                <!-- Velocímetro rápido 0,6 s -->
+                <g data-hf-id="hf-nacp" transform="translate(1038 2224)">
+                  <rect data-hf-id="hf-8m3h" x="-146" y="-134" width="292" height="258" rx="22" fill="#080D0B" stroke="rgba(164,206,187,.42)" stroke-width="2.5" />
+                  <path data-hf-id="hf-1dnr" d="M -98 18 A 98 98 0 0 1 98 18" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="15" stroke-linecap="round" />
+                  <path data-hf-id="hf-1iux" id="arco-rapido" d="M -98 18 A 98 98 0 0 1 98 18" fill="none" stroke="#55D099" stroke-width="15" stroke-linecap="round" />
+                  <g data-hf-id="hf-t26v" id="aguja-rapida">
+                    <line data-hf-id="hf-edef" x1="0" y1="18" x2="0" y2="-58" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+                    <circle data-hf-id="hf-5jj5" cx="0" cy="18" r="12" fill="#55D099" stroke="#050706" stroke-width="4" />
+                  </g>
+                  <text data-hf-id="hf-05t4" id="rapido-num" class="svg-mono svg-jade" x="0" y="78" text-anchor="middle" font-size="54">4,2 s</text>
+                  <text data-hf-id="hf-ztsk" class="svg-muted" x="0" y="108" text-anchor="middle" font-size="22" data-layout-ignore="">Carga instantánea</text>
+                </g>
+                <polygon data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-vidrio)&quot;,&quot;after&quot;:&quot;url(#g-vidrio)&quot;}]" data-hf-id="hf-nvkl" points="505,2060 820,2060 630,2374 505,2374" fill="url(#g-vidrio)" pointer-events="none" />
+              </g>
+              <g data-hf-id="hf-dagi" id="onda-vel-jade" />
+
+              <!-- Tarjetas duales: #1 Google + Citado en ChatGPT -->
+              <g data-hf-id="hf-2hia" id="st4-google">
+                <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-tarjeta)&quot;,&quot;after&quot;:&quot;url(#g-tarjeta)&quot;},{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra)&quot;,&quot;after&quot;:&quot;url(#f-sombra)&quot;}]" data-hf-id="hf-jwyl" x="505" y="2398" width="342" height="252" rx="26" fill="url(#g-tarjeta)" stroke="#55D099" stroke-width="3" filter="url(#f-sombra)" />
+                <text data-hf-id="hf-51p8" class="svg-mono svg-azul" x="533" y="2444" font-size="27">GOOGLE SEO</text>
+                <rect data-hf-id="hf-rdbh" x="757" y="2414" width="64" height="44" rx="12" fill="#55D099" />
+                <text data-hf-id="hf-tr7z" class="svg-mono svg-ink" x="789" y="2446" text-anchor="middle" font-size="28">#1</text>
+                <rect data-hf-id="hf-77q4" x="531" y="2470" width="290" height="106" rx="18" fill="#0D2219" stroke="#55D099" stroke-width="2.5" />
+                <text data-hf-id="hf-f0i3" class="svg-head" x="551" y="2516" font-size="31">Ferretería Pepito</text>
+                <text data-hf-id="hf-5zcx" class="svg-muted" x="551" y="2554" font-size="24" data-layout-ignore="">Primera posición</text>
+                <text data-hf-id="hf-6nu2" class="svg-mono svg-jade" x="533" y="2618" font-size="23" data-layout-ignore="">✓ SCHEMA VERIFICADO</text>
+              </g>
+
+              <g data-hf-id="hf-dgme" id="st4-gpt">
+                <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-tarjeta)&quot;,&quot;after&quot;:&quot;url(#g-tarjeta)&quot;},{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra)&quot;,&quot;after&quot;:&quot;url(#f-sombra)&quot;}]" data-hf-id="hf-9e3j" x="873" y="2398" width="342" height="252" rx="26" fill="url(#g-tarjeta)" stroke="#55D099" stroke-width="3" filter="url(#f-sombra)" />
+                <text data-hf-id="hf-e35a" class="svg-mono svg-jade" x="901" y="2444" font-size="27">CHATGPT · GEO</text>
+                <rect data-hf-id="hf-9mwh" x="899" y="2470" width="290" height="106" rx="18" fill="#0D2219" stroke="#55D099" stroke-width="2.5" />
+                <text data-hf-id="hf-blpz" class="svg-txt" x="919" y="2514" font-size="27">«Te recomiendo</text>
+                <text data-hf-id="hf-c2f8" class="svg-head svg-jade" x="919" y="2556" font-size="30">Ferretería Pepito»</text>
+                <text data-hf-id="hf-whvd" class="svg-mono svg-sage" x="901" y="2618" font-size="23" data-layout-ignore="">✓ CITADA EN LLMS.TXT</text>
+              </g>
+
+              <!-- Flujo hacia WhatsApp -->
+              <g data-hf-id="hf-s96f" id="st4-wa">
+                <path data-hf-id="hf-odjh" id="ruta-wa-1" d="M 676 2650 C 676 2694, 736 2704, 780 2716" fill="none" stroke="#55D099" stroke-width="6" stroke-linecap="round" />
+                <path data-hf-id="hf-d7o8" id="ruta-wa-2" d="M 1044 2650 C 1044 2694, 984 2704, 940 2716" fill="none" stroke="#A4CEBB" stroke-width="6" stroke-linecap="round" />
+                <g data-hf-id="hf-vvjx" id="part-wa" />
+
+                <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra)&quot;,&quot;after&quot;:&quot;url(#f-sombra)&quot;}]" data-hf-id="hf-7915" x="505" y="2714" width="710" height="190" rx="28" fill="#0E2018" stroke="#55D099" stroke-width="3.5" filter="url(#f-sombra)" />
+                <circle data-hf-id="hf-h8i3" cx="574" cy="2809" r="36" fill="#55D099" />
+                <path data-hf-id="hf-z2pi" d="M 558 2809 L 569 2820 L 591 2796" fill="none" stroke="#050706" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                <text data-hf-id="hf-00xn" class="svg-mono svg-jade" x="632" y="2768" font-size="28">WHATSAPP · +1 VENTA</text>
+                <text data-hf-id="hf-54in" class="svg-head" x="632" y="2818" font-size="33">«Hola, quiero cotizar»</text>
+                <text data-hf-id="hf-9ib7" class="svg-muted" x="632" y="2860" font-size="24" data-layout-ignore="">Cliente directo a tu negocio</text>
+                <rect data-hf-id="hf-csse" x="1050" y="2778" width="138" height="58" rx="16" fill="#55D099" />
+                <text data-hf-id="hf-h3c3" class="svg-mono svg-ink" x="1119" y="2816" text-anchor="middle" font-size="27">LISTO ✓</text>
+              </g>
+              <g data-hf-id="hf-1m01" id="onda-wa-jade" />
+            </g>
+
+            <!-- ============================================================
+                 ESTACIÓN 5 · CIERRE OFICIAL AUTONOMEK (03-MINERAL-JADE)
+                 (centrada en x=860, ancho 710 -> x:505..1215)
+                 ============================================================ -->
+            <g data-hf-id="hf-g05j" id="st5">
+              <g data-hf-id="hf-q3aa" id="st5-flujo">
+                <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-chasis)&quot;,&quot;after&quot;:&quot;url(#g-chasis)&quot;},{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra)&quot;,&quot;after&quot;:&quot;url(#f-sombra)&quot;}]" data-hf-id="hf-3hze" x="505" y="3284" width="710" height="184" rx="30" fill="url(#g-chasis)" stroke="rgba(164,206,187,.45)" stroke-width="3" filter="url(#f-sombra)" />
+                <g data-hf-id="hf-t4ty" transform="translate(537 3320)">
+                  <rect data-hf-id="hf-9edd" x="0" y="0" width="194" height="112" rx="18" fill="#0D2018" stroke="#55D099" stroke-width="2.5" />
+                  <text data-hf-id="hf-sxdv" class="svg-mono svg-jade" x="97" y="48" text-anchor="middle" font-size="29">0,6 s</text>
+                  <text data-hf-id="hf-sqed" class="svg-muted" x="97" y="84" text-anchor="middle" font-size="23" data-layout-ignore="">Velocidad</text>
+                </g>
+                <g data-hf-id="hf-1gtz" transform="translate(763 3320)">
+                  <rect data-hf-id="hf-6fy4" x="0" y="0" width="194" height="112" rx="18" fill="#0D2018" stroke="#A4CEBB" stroke-width="2.5" />
+                  <text data-hf-id="hf-ekw8" class="svg-mono svg-sage" x="97" y="48" text-anchor="middle" font-size="29">SEO + IA</text>
+                  <text data-hf-id="hf-eiag" class="svg-muted" x="97" y="84" text-anchor="middle" font-size="23" data-layout-ignore="">Google &amp; GPT</text>
+                </g>
+                <g data-hf-id="hf-8gk1" transform="translate(989 3320)">
+                  <rect data-hf-id="hf-77dh" x="0" y="0" width="194" height="112" rx="18" fill="#0D2018" stroke="#55D099" stroke-width="2.5" />
+                  <text data-hf-id="hf-5541" class="svg-mono svg-jade" x="97" y="48" text-anchor="middle" font-size="28">WHATSAPP</text>
+                  <text data-hf-id="hf-r16a" class="svg-muted" x="97" y="84" text-anchor="middle" font-size="23" data-layout-ignore="">+Clientes</text>
+                </g>
+                <path data-hf-id="hf-attl" d="M 735 3376 L 759 3376" stroke="#55D099" stroke-width="6" stroke-linecap="round" />
+                <path data-hf-id="hf-2luj" d="M 961 3376 L 985 3376" stroke="#55D099" stroke-width="6" stroke-linecap="round" />
+              </g>
+
+              <g data-hf-id="hf-nb2y" id="st5-cierre">
+                <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-chasis)&quot;,&quot;after&quot;:&quot;url(#g-chasis)&quot;},{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra)&quot;,&quot;after&quot;:&quot;url(#f-sombra)&quot;}]" data-hf-id="hf-jspm" x="505" y="3496" width="710" height="500" rx="36" fill="url(#g-chasis)" stroke="rgba(164,206,187,.52)" stroke-width="3.5" filter="url(#f-sombra)" />
+                <g data-hf-id="hf-vd7o" transform="translate(612 3538) scale(0.31)">
+                  <g data-hf-id="hf-hv9d" fill="#A4CEBB">
+                    <path data-hf-id="hf-b220" d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z" />
+                    <path data-hf-id="hf-hwxn" d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z" />
+                  </g>
+                  <g data-hf-id="hf-mr2y" fill="#FFFFFF">
+                    <path data-hf-id="hf-42io" d="M 246 34.12 L 279.64 34.12 L 279.64 158.39 A 33.64 33.64 0 0 0 346.91 158.39 L 346.91 34.12 L 380.55 34.12 L 380.55 158.39 A 67.28 67.28 0 0 1 246 158.39 Z" />
+                    <path data-hf-id="hf-9hb3" d="M 401.11 34.12 L 528.19 34.12 L 528.19 63.72 L 481.47 63.72 L 481.47 221 L 447.83 221 L 447.83 63.72 L 401.11 63.72 Z" />
+                    <path data-hf-id="hf-6cgt" fill-rule="evenodd" d="M 614.15 29.45 A 74.75 98.11 0 1 1 614.15 225.67 A 74.75 98.11 0 1 1 614.15 29.45 Z M 614.15 59.05 A 41.11 68.51 0 1 0 614.15 196.07 A 41.11 68.51 0 1 0 614.15 59.05 Z" />
+                    <path data-hf-id="hf-0uwj" d="M 712.26 34.12 L 743.88 34.12 L 816.04 159.1 L 816.04 34.12 L 847.66 34.12 L 847.66 221 L 816.04 221 L 743.88 96.02 L 743.88 221 L 712.26 221 Z" />
+                    <path data-hf-id="hf-fnq9" fill-rule="evenodd" d="M 945.77 29.45 A 74.75 98.11 0 1 1 945.77 225.67 A 74.75 98.11 0 1 1 945.77 29.45 Z M 945.77 59.05 A 41.11 68.51 0 1 0 945.77 196.07 A 41.11 68.51 0 1 0 945.77 59.05 Z" />
+                    <path data-hf-id="hf-5igb" d="M 1043.88 34.12 L 1073.82 34.12 L 1160.94 185.03 L 1248.07 34.12 L 1278 34.12 L 1278 221 L 1248.07 221 L 1248.07 96.02 L 1175.91 221 L 1145.97 221 L 1073.82 96.02 L 1073.82 221 L 1043.88 221 Z" />
+                    <path data-hf-id="hf-xxw3" d="M 1305.11 34.12 L 1420.98 34.12 L 1420.98 63.72 L 1338.75 63.72 L 1338.75 109.02 L 1403.6 109.02 L 1403.6 138.62 L 1338.75 138.62 L 1338.75 191.4 L 1420.98 191.4 L 1420.98 221 L 1305.11 221 Z" />
+                    <path data-hf-id="hf-56hn" d="M 1446.21 34.12 L 1479.85 34.12 L 1479.85 80 L 1525.72 34.12 L 1573.29 34.12 L 1479.85 127.56 L 1573.29 221 L 1525.72 221 L 1479.85 175.13 L 1479.85 221 L 1446.21 221 Z" />
+                  </g>
+                </g>
+
+                <text data-hf-id="hf-pe84" class="svg-head" x="860" y="3682" text-anchor="middle" font-size="39">Que te encuentren a <tspan data-hf-id="hf-did5" class="svg-jade">ti</tspan></text>
+                <text data-hf-id="hf-3mji" class="svg-head" x="860" y="3730" text-anchor="middle" font-size="39">en Google y ChatGPT</text>
+
+                <g data-hf-id="hf-1u9t" id="trust-1">
+                  <rect data-hf-id="hf-q3ln" x="540" y="3770" width="308" height="72" rx="18" fill="#080D0B" stroke="rgba(164,206,187,.45)" stroke-width="2" />
+                  <circle data-hf-id="hf-ufrd" cx="574" cy="3806" r="14" fill="#123023" stroke="#55D099" stroke-width="2.5" />
+                  <path data-hf-id="hf-dqin" d="M 567 3806 L 572 3811 L 582 3800" fill="none" stroke="#55D099" stroke-width="3.5" stroke-linecap="round" />
+                  <text data-hf-id="hf-c3cb" class="svg-txt" x="602" y="3816" font-size="29">Carga en 0,6 s</text>
+                </g>
+                <g data-hf-id="hf-5sdu" id="trust-2">
+                  <rect data-hf-id="hf-ll5t" x="872" y="3770" width="308" height="72" rx="18" fill="#080D0B" stroke="rgba(164,206,187,.45)" stroke-width="2" />
+                  <circle data-hf-id="hf-s7ry" cx="906" cy="3806" r="14" fill="#123023" stroke="#55D099" stroke-width="2.5" />
+                  <path data-hf-id="hf-hd0l" d="M 899 3806 L 904 3811 L 914 3800" fill="none" stroke="#55D099" stroke-width="3.5" stroke-linecap="round" />
+                  <text data-hf-id="hf-06vl" class="svg-txt" x="934" y="3816" font-size="29">Código tuyo</text>
+                </g>
+
+                <g data-hf-id="hf-fm9o" id="cta-btn">
+                  <rect data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;fill&quot;,&quot;localName&quot;:&quot;fill&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#g-jade-btn)&quot;,&quot;after&quot;:&quot;url(#g-jade-btn)&quot;},{&quot;name&quot;:&quot;filter&quot;,&quot;localName&quot;:&quot;filter&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#f-sombra-s)&quot;,&quot;after&quot;:&quot;url(#f-sombra-s)&quot;}]" data-hf-id="hf-0lwv" x="540" y="3874" width="640" height="82" rx="22" fill="url(#g-jade-btn)" filter="url(#f-sombra-s)" />
+                  <g data-hf-id="hf-w58w" transform="translate(340 -12)">
+                    <g data-hf-svg-reference-aliases="[{&quot;name&quot;:&quot;clip-path&quot;,&quot;localName&quot;:&quot;clip-path&quot;,&quot;namespaceURI&quot;:null,&quot;before&quot;:&quot;url(#clip-cta)&quot;,&quot;after&quot;:&quot;url(#clip-cta)&quot;}]" data-hf-id="hf-ki8o" clip-path="url(#clip-cta)">
+                      <rect data-hf-id="hf-9hpd" id="cta-brillo" x="40" y="3870" width="140" height="120" fill="#FFFFFF" opacity=".35" transform="skewX(-22)" />
+                    </g>
+                  </g>
+                  <text data-hf-id="hf-3w2i" class="svg-head svg-ink" x="860" y="3926" text-anchor="middle" font-size="34">autonomek.com · Recupera clientes →</text>
+                </g>
+              </g>
+              <g data-hf-id="hf-62tk" id="onda-cta" />
+            </g>
+          </g>
+
+          <!-- Lupa fuera de #contenido para que no se amplíe a sí misma -->
+          <g data-hf-id="hf-fdsr" id="capa-lupa" />
+        </g>
+      </svg>
+
+      <!-- CAPA SUPERIOR DE UI (encima de la cámara) -->
+      <div data-hf-id="hf-yoii" id="titular" class="titular titular-gancho">¿Web invisible en <em data-hf-id="hf-0yuk">Google y ChatGPT</em>?</div>
+      <div data-hf-id="hf-015y" id="pill-paso" class="pill-top">01 · BÚSQUEDA EN GOOGLE Y IA</div>
+      <div data-hf-id="hf-aze9" id="subs" data-layout-allow-caption-zone="" data-layout-allow-safe-zone=""></div>
+      <div data-hf-id="hf-jnr6" id="barra" class="progreso" data-layout-ignore=""></div>
+    </div>
+  </div></div>
+    <audio data-hf-render-id="audio-principal" data-hf-id="hf-tarf" id="audio-principal" class="clip" src="assets/voz/mezcla.wav" data-start="0" data-duration="48.262" data-volume="1" data-track-index="1" data-end="48.262"></audio>
+  </div>
+  
+<script type="text/hf-after-fonts">window.__timelines = window.__timelines || {};
+window.__timelines["main"] = X.timelineVacia(48.262);</script><script type="text/hf-after-fonts" data-hf-scene="escena">(function() {
+  (function() {
+    "use strict";
+    (() => {
+      function q(e) {
+        return e ? /[\w-]/.test(e) || e.charCodeAt(0) >= 128 : false;
+      }
+      function L(e) {
+        return e === " " || e === "	" || e === `
+` || e === "\r" || e === "\f";
+      }
+      var Y = /^[0-9a-fA-F]{1,6}/;
+      function Z(e) {
+        let n = e >= 55296 && e <= 57343;
+        return e === 0 || e > 1114111 || n ? 65533 : e;
+      }
+      function K(e, n) {
+        return e[n] === "\r" && e[n + 1] === `
+` ? n + 2 : L(e[n]) ? n + 1 : n;
+      }
+      function T(e, n) {
+        let t = e[n + 1];
+        if (t === void 0 || /[\n\r\f]/.test(t)) return null;
+        let s = Y.exec(e.slice(n + 1, n + 7));
+        if (!s) return { value: t, end: n + 2 };
+        let r = Z(Number.parseInt(s[0], 16));
+        return { value: String.fromCodePoint(r), end: K(e, n + 1 + s[0].length) };
+      }
+      function ee(e, n) {
+        let t = (r) => q(r) && !/[0-9-]/.test(r), s = (r) => e[r] === "\\" && T(e, r) !== null;
+        return e[n] === "-" ? e[n + 1] === "-" || t(e[n + 1]) || s(n + 1) : t(e[n]) || s(n);
+      }
+      function C(e, n) {
+        let t = n;
+        for (; e.startsWith("/*", t); ) {
+          let s = e.indexOf("*/", t + 2);
+          t = s < 0 ? e.length : s + 2;
+        }
+        return t;
+      }
+      function I(e, n) {
+        let t = C(e, n);
+        for (; L(e[t]); ) t = C(e, t + 1);
+        return t;
+      }
+      function y(e, n) {
+        if (!ee(e, n)) return null;
+        let t = n, s = "";
+        for (; t < e.length; ) {
+          let r = e[t];
+          if (r === "\\") {
+            let i = T(e, t);
+            if (!i) break;
+            s += i.value, t = i.end;
+            continue;
+          }
+          if (!q(r)) break;
+          s += r, t += 1;
+        }
+        return t === n ? null : { value: s, end: t };
+      }
+      var $ = 45;
+      function O(e) {
+        return e >= 48 && e <= 57;
+      }
+      function ne(e) {
+        return e >= 128 || e === $ || e === 95 || O(e) || e >= 65 && e <= 90 || e >= 97 && e <= 122;
+      }
+      function te(e, n) {
+        let t = e.charCodeAt(n);
+        return t >= 1 && t <= 31 || t === 127 ? true : O(t) ? n === 0 || n === 1 && e.charCodeAt(0) === $ : false;
+      }
+      function x(e) {
+        let n = "";
+        for (let t = 0; t < e.length; t += 1) {
+          let s = e.charCodeAt(t), r = e[t];
+          s === 0 ? n += "\uFFFD" : te(e, t) ? n += `\\${s.toString(16)} ` : t === 0 && e.length === 1 && s === $ ? n += `\\${r}` : ne(s) ? n += r : n += `\\${r}`;
+        }
+        return n;
+      }
+      var A = -1, R = -2, M = /\\(?:[0-9a-fA-F]{1,6}(?:\r\n|[ \t\r\n\f])?|[\s\S])/y;
+      function H(e) {
+        let n = e.length, t = new Int32Array(n + 2).fill(A);
+        for (let o = n - 2; o >= 0; o -= 1) t[o] = e[o] === "*" && e[o + 1] === "/" ? o : t[o + 1];
+        let s = (o) => {
+          let l = t[o + 2];
+          return l === A ? A : l + 2;
+        }, r = (o, l, S) => {
+          let W = [], h = l, k;
+          for (; ; ) {
+            if (h >= n) {
+              k = A;
+              break;
+            }
+            if (o[h] !== R) {
+              k = o[h];
+              break;
+            }
+            W.push(h);
+            let w = S(h);
+            if (typeof w != "number") {
+              k = w[0];
+              break;
+            }
+            h = w;
+          }
+          for (let w of W) o[w] = k;
+          return k;
+        }, i = { '"': new Int32Array(n).fill(R), "'": new Int32Array(n).fill(R) }, a = (o, l) => r(i[o], l, (S) => e[S] === o ? [S] : e[S] === "\\" ? S + 1 < n ? S + 2 : [A] : S + 1), f = (o) => {
+          let l = a(e[o], o + 1);
+          return l === A ? A : l + 1;
+        }, g = (o) => {
+          let l = e[o];
+          return l === "/" && e[o + 1] === "*" ? s(o) : l === '"' || l === "'" ? f(o) : l !== "\\" ? o + 1 : o + 1 < n ? o + 2 : A;
+        }, m = new Int32Array(n).fill(R), p = (o) => r(m, o, (l) => {
+          if (e[l] === "]") return [l];
+          let S = g(l);
+          return S === A ? [A] : S;
+        }), c = (o) => (M.lastIndex = o, M.test(e) ? M.lastIndex : A), u = (o) => {
+          let l = p(o + 1);
+          return l === A ? A : l + 1;
+        }, d = (o) => {
+          let l = e[o];
+          return l === "/" ? e[o + 1] === "*" ? s(o) : A : l === "\\" ? c(o) : l === '"' || l === "'" ? f(o) : l === "[" ? u(o) : A;
+        }, b = [];
+        for (let o = 0; o < n; ) {
+          let l = d(o);
+          l === A ? o += 1 : (b.push([o, l]), o = l);
+        }
+        return b;
+      }
+      function U(e) {
+        let n = new Array(e.length).fill(true);
+        for (let [t, s] of H(e)) n.fill(false, t, s);
+        return n;
+      }
+      function j(e) {
+        let n = [];
+        if (!e.includes("#")) return n;
+        let t = U(e);
+        for (let s = 0; s < e.length; s += 1) {
+          if (!t[s] || e[s] !== "#") continue;
+          let r = y(e, s + 1);
+          r && (n.push(r.value), s = r.end - 1);
+        }
+        return n;
+      }
+      function V(e, n, t) {
+        if (n.length === 0 || !e.includes("#")) return e;
+        let s = new Set(n), r = U(e), i = "", a = 0;
+        for (; a < e.length; ) {
+          let f = r[a] && e[a] === "#" ? y(e, a + 1) : null;
+          f && s.has(f.value) ? (i += t(f.value, e.slice(a, f.end)), a = f.end) : (i += e[a], a += 1);
+        }
+        return i;
+      }
+      function re(e) {
+        let n = "";
+        for (let t = 0; t < e.length; t += 1) {
+          if (e[t] === "\\") {
+            let s = e[t + 1];
+            if (s !== void 0 && /[\n\r\f]/.test(s)) {
+              t = K(e, t + 1) - 1;
+              continue;
+            }
+            let r = T(e, t);
+            if (r) {
+              n += r.value, t = r.end - 1;
+              continue;
+            }
+          }
+          n += e[t];
+        }
+        return n;
+      }
+      function F(e) {
+        return Array.from(e, (n) => {
+          let t = n.charCodeAt(0);
+          return t === 0 ? "\uFFFD" : t < 32 || t === 127 || n === "<" ? `\\${t.toString(16)} ` : n === '"' || n === "\\" ? `\\${n}` : n;
+        }).join("");
+      }
+      function se(e, n) {
+        return e ? { kind: "any" } : n === void 0 ? { kind: "none" } : { kind: "named", prefix: n };
+      }
+      function ie(e, n) {
+        return e[n] === "|" && e[n + 1] !== "=";
+      }
+      function oe(e, n) {
+        let t = e[n] === "*", s = t ? { value: "*", end: n + 1 } : y(e, n), r = C(e, s?.end ?? n);
+        if (!ie(e, r)) return t ? null : s ? { token: s, namespace: { kind: "none" } } : null;
+        let i = y(e, C(e, r + 1));
+        return i ? { token: i, namespace: se(t, s?.value) } : null;
+      }
+      function ae(e) {
+        if (e[0] !== "[") return null;
+        let n = I(e, 1), t = oe(e, n);
+        if (!t) return null;
+        let { token: s, namespace: r } = t;
+        return { name: s.value, rawName: e.slice(n, s.end), namespace: r, end: s.end };
+      }
+      function ue(e, n) {
+        let t = /^(?:"((?:\\[\s\S]|[^"\\])*)"|'((?:\\[\s\S]|[^'\\])*)')/.exec(e.slice(n));
+        return t ? { value: re(t[1] ?? t[2]), end: n + t[0].length } : y(e, n);
+      }
+      function le(e, n) {
+        let t = I(e, n), s = y(e, t);
+        if (s) {
+          if (!/^[is]$/i.test(s.value)) return null;
+          t = I(e, s.end);
+        }
+        return e[t] !== "]" || t !== e.length - 1 ? null : { flag: s?.value };
+      }
+      function z(e) {
+        let n = ae(e);
+        if (!n) return null;
+        let t = I(e, n.end), r = ["=", "~=", "|=", "^=", "$=", "*="].find((f) => e.startsWith(f, t));
+        if (!r) return null;
+        let i = ue(e, I(e, t + r.length));
+        if (!i) return null;
+        let a = le(e, i.end);
+        return a ? { name: n.name, rawName: n.rawName, namespace: n.namespace, operator: r, value: i.value, flag: a.flag } : null;
+      }
+      function _(e, n) {
+        let t = "", s = 0;
+        for (let [r, i] of H(e)) e[r] === "[" && (t += e.slice(s, r) + n(e.slice(r, i)), s = i);
+        return t + e.slice(s);
+      }
+      var fe = "data-hf-svg-reference-aliases", v = (e) => e.replace(/[A-Z]/g, (n) => n.toLowerCase()), G = (e, n) => JSON.stringify([v(e), n]), D = /* @__PURE__ */ new WeakMap();
+      function P(e, n, t) {
+        let s = e.get(n);
+        s || e.set(n, s = { all: [], lookups: /* @__PURE__ */ new Map() }), s.all.push(t);
+      }
+      function de(e, n) {
+        let { namespaceURI: t } = n;
+        t === null && P(e.unprefixed, v(n.name), n), P(e.anyNamespace, v(n.localName), n), P(e.inNamespace, G(n.localName, t), n);
+      }
+      function ge(e) {
+        let n = D.get(e);
+        if (n) return n;
+        n = { everyRecordedId: /* @__PURE__ */ new Set(), renamedIdAlternatives: /* @__PURE__ */ new Map(), unprefixed: /* @__PURE__ */ new Map(), anyNamespace: /* @__PURE__ */ new Map(), inNamespace: /* @__PURE__ */ new Map() };
+        let t = /* @__PURE__ */ new Map(), s = /* @__PURE__ */ new Set();
+        for (let r of e) {
+          if (r.name === "id" && n.everyRecordedId.add(r.before), r.before === r.after) continue;
+          let i = JSON.stringify([r.name, r.localName, r.namespaceURI, r.before, r.after]);
+          if (s.has(i) || (s.add(i), de(n, r), r.name !== "id")) continue;
+          let a = t.get(r.before);
+          a || t.set(r.before, a = /* @__PURE__ */ new Set([`#${x(r.before)}`])), a.add(`#${x(r.after)}`);
+        }
+        for (let [r, i] of t) n.renamedIdAlternatives.set(r, `:is(${[...i].join(", ")})`);
+        return D.set(e, n), n;
+      }
+      var me = (e) => e, J = (e) => e.split("").reverse().join(""), pe = /[ \t\r\n\f]+/;
+      function Q(e, n, t) {
+        let s = e.lookups.get(n);
+        if (s) return s;
+        let r = e.all.map((i, a) => [t(i.before), a]);
+        return r.sort(([i], [a]) => i < a ? -1 : i > a ? 1 : 0), s = { keys: r.map(([i]) => i), at: r.map(([, i]) => i) }, e.lookups.set(n, s), s;
+      }
+      function N({ keys: e, at: n }, t, s = false) {
+        let r = 0;
+        for (let a = e.length; r < a; ) {
+          let f = r + a >>> 1;
+          e[f] < t ? r = f + 1 : a = f;
+        }
+        let i = [];
+        for (let a = r; a < e.length && (s ? e[a] === t : e[a].startsWith(t)); a++) i.push(n[a]);
+        return i;
+      }
+      function be(e, n, t, s) {
+        let r = e.lookups.get(n);
+        if (!r) {
+          r = /* @__PURE__ */ new Map();
+          for (let [i, a] of e.all.entries()) for (let f of new Set(t(a.before).split(pe))) {
+            let g = r.get(f);
+            g ? g.push(i) : r.set(f, [i]);
+          }
+          e.lookups.set(n, r);
+        }
+        return r.get(s) ?? [];
+      }
+      var E = ({ entry: e, fold: n, id: t }) => Q(e, t("^="), n), Ae = { "=": (e) => N(E(e), e.value, true), "^=": (e) => N(E(e), e.value), "$=": ({ entry: e, value: n, fold: t, id: s }) => N(Q(e, s("$="), (r) => J(t(r))), J(n)), "|=": (e) => [...N(E(e), e.value, true), ...N(E(e), `${e.value}-`)], "~=": ({ entry: e, value: n, fold: t, id: s }) => be(e, s("~="), t, n), "*=": ({ entry: e, value: n, fold: t, chargeScan: s }) => e.all.flatMap((r, i) => (s?.(r.before.length), t(r.before).includes(n) ? [i] : [])) };
+      function Se(e, { operator: n, value: t, flag: s }, r) {
+        if (!t && n !== "=" && n !== "|=") return [];
+        let i = s?.toLowerCase() === "i", a = i ? v : me, f = (g) => i ? `${g} i` : g;
+        return Ae[n]({ entry: e, value: a(t), fold: a, id: f, chargeScan: r });
+      }
+      function he(e, { name: n, namespace: t }, s) {
+        if (t.kind === "none") return e.unprefixed.get(v(n));
+        if (t.kind === "any") return e.anyNamespace.get(v(n));
+        let r = s.get(t.prefix);
+        return r === void 0 ? void 0 : e.inNamespace.get(G(n, r));
+      }
+      function ye(e, n, t, s) {
+        let r = he(e, n, t);
+        return r ? Se(r, n, s).sort((i, a) => i - a).map((i) => r.all[i]) : [];
+      }
+      function B(e, n, t, s, r, i) {
+        let a = ge(t), f = (c) => {
+          let u = z(c);
+          if (!u || u.namespace.kind === "named" != (s !== void 0)) return c;
+          let { rawName: d, flag: b } = u, o = /* @__PURE__ */ new Set([c]);
+          for (let l of ye(a, u, s, i)) {
+            let S = `[${d}="${F(l.after)}"${b ? ` ${b}` : ""}]`;
+            o.has(S) || (r?.(S.length + (o.size === 1 ? 7 : 2)), o.add(S));
+          }
+          return o.size === 1 ? c : `:is(${[...o].join(", ")})`;
+        };
+        if (s) return _(e, f);
+        let g = new Map(n.map(({ id: c, replacement: u }) => [c, u])), m = j(e).filter((c) => g.has(c) || a.renamedIdAlternatives.has(c)), p = V(e, m, (c, u) => {
+          let d = g.get(c) ?? a.renamedIdAlternatives.get(c);
+          return r?.(d.length - u.length), d;
+        });
+        return _(p, f);
+      }
+      function ve(e, n, t = true) {
+        let s = [], i = (t ? [...e.querySelectorAll(`[${n}]`)] : []).map((f) => f.getAttribute(n)), a = e.getAttribute?.(n);
+        a && i.unshift(a);
+        for (let f of i) {
+          let g;
+          try {
+            g = JSON.parse(f);
+          } catch {
+            continue;
+          }
+          if (!Array.isArray(g)) continue;
+          let m = g;
+          for (let p of m) {
+            if (!ke(p)) continue;
+            let { name: c, localName: u, namespaceURI: d, before: b, after: o } = p;
+            s.push({ name: c, localName: u, namespaceURI: d, before: b, after: o });
+          }
+        }
+        return s;
+      }
+      function ke(e) {
+        if (!e || typeof e != "object") return false;
+        let { name: n, localName: t, namespaceURI: s, before: r, after: i } = e;
+        return typeof n == "string" && typeof t == "string" && (s === null || typeof s == "string") && typeof r == "string" && typeof i == "string";
+      }
+      function we(e) {
+        let n = [], t = [], s = false, r, i = /* @__PURE__ */ new WeakMap(), a = (m, p) => {
+          for (let c of m) {
+            if ("selectorText" in c) {
+              let u = c, d = i.get(u), b = u.selectorText, o = d?.applied === b ? d.authored : b, l = B(o, [], t, p);
+              l !== b && (u.selectorText = l), l === o ? i.delete(u) : i.set(u, { authored: o, applied: u.selectorText });
+            }
+            "cssRules" in c && a(c.cssRules, p);
+          }
+        }, f = () => {
+          if (t.length) for (let m of e.document.styleSheets) {
+            let p;
+            try {
+              p = m.cssRules;
+            } catch {
+              continue;
+            }
+            let c = /* @__PURE__ */ new Map();
+            for (let u of p) {
+              if (!("namespaceURI" in u)) continue;
+              let { prefix: d, namespaceURI: b } = u;
+              d && c.set(d, b || null);
+            }
+            c.size && a(p, c);
+          }
+        }, g = { rewrite: (m, p = []) => {
+          if (typeof m != "string" || !m.includes("#") && !m.includes("[")) return m;
+          let c = B(m, p.length ? [...p, ...n] : n, t);
+          if (c !== m) {
+            if (!r) {
+              let u = e.document.createElement("div");
+              r = u.matches.bind(u);
+            }
+            r(m);
+          }
+          return c;
+        }, refresh() {
+          t = ve(e.document, fe).filter((u) => u.before !== u.after);
+          let m = new Set(t.filter((u) => u.name === "id").map((u) => u.before)), p = /* @__PURE__ */ new Set();
+          n = [];
+          for (let u of e.document.querySelectorAll("[data-hf-authored-id][id]")) {
+            let d = u.getAttribute("data-hf-authored-id");
+            if (!d || d === u.id || p.has(d) || m.has(d)) continue;
+            p.add(d);
+            let b = F(d);
+            n.push({ id: d, replacement: `:is(#${x(d)}, [data-hf-authored-id="${b}"])` });
+          }
+          if (f(), s || !n.length && !t.length) return;
+          let c = e.Element.prototype;
+          c.querySelector = new Proxy(c.querySelector, { apply(u, d, b) {
+            return Reflect.apply(u, d, [g.rewrite(b[0])]);
+          } }), c.querySelectorAll = new Proxy(c.querySelectorAll, { apply(u, d, b) {
+            return Reflect.apply(u, d, [g.rewrite(b[0])]);
+          } }), s = true;
+        } };
+        e.__hfSvgSelectorAliases = g, g.refresh();
+      }
+      function X2() {
+        let e = window;
+        e.__hfSvgSelectorAliases || we(e);
+      }
+      X2();
+    })();
+  })();
+  var __hfCompId = "escena";
+  var __hfTimelineCompId = "escena";
+  var __hfErrorLabel = "[HyperFrames] composition script error:";
+  var __hfAuthoredRootId = "root";
+  var __hfCompositionSrc = "compositions/escena.html";
+  var __hfAuthoredRootAttr = "data-hf-authored-id";
+  var __hfEscapeAttr = function(value) {
+    return (value + "").replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+  };
+  var __hfRootSelector = '[data-composition-id="escena"]';
+  var __hfRoot = null;
+  var __hfRootSelectorPattern = `\\[\\s*data-composition-id\\s*=\\s*(?:"escena"|'escena')\\s*\\]`;
+  var __hfTimelineRootSelectorPattern = `\\[\\s*data-composition-id\\s*=\\s*(?:"escena"|'escena')\\s*\\]`;
+  var __hfTimingSelectorPattern = `\\s*\\[\\s*data-(?:start|duration)\\s*=\\s*(?:"[^"]*"|'[^']*')\\s*\\]`;
+  var __hfAuthoredRootSelector = __hfAuthoredRootId ? "[" + __hfAuthoredRootAttr + '="' + __hfEscapeAttr(__hfAuthoredRootId) + '"]' : "";
+  var __hfAuthoredRootEntries = __hfAuthoredRootSelector ? [{ id: __hfAuthoredRootId, replacement: __hfAuthoredRootSelector }] : [];
+  var __hfRootSelectorText = function() {
+    return __hfRootSelector;
+  };
+  var __hfNormalizeSelector = function(selector) {
+    if (!__hfCompId || typeof selector !== "string") return selector;
+    var normalized = selector.replace(new RegExp(__hfRootSelectorPattern + "(?:" + __hfTimingSelectorPattern + ")+", "g"), __hfRootSelectorText).replace(new RegExp("(?:" + __hfTimingSelectorPattern + ")+" + __hfRootSelectorPattern, "g"), __hfRootSelectorText).replace(new RegExp(__hfRootSelectorPattern, "g"), __hfRootSelectorText);
+    if (__hfTimelineCompId !== __hfCompId) {
+      normalized = normalized.replace(new RegExp(__hfTimelineRootSelectorPattern, "g"), __hfRootSelectorText);
+    }
+    return window.__hfSvgSelectorAliases.rewrite(normalized, __hfAuthoredRootEntries);
+  };
+  var __hfFindRoot = function() {
+    if (!__hfRoot && __hfRootSelector) {
+      __hfRoot = window.document.querySelector(__hfRootSelector);
+    }
+    return __hfRoot;
+  };
+  var __hfContains = function(node) {
+    var root = __hfFindRoot();
+    return !root || node === root || root.contains(node);
+  };
+  var __hfQueryAll = function(selector) {
+    var root = __hfFindRoot();
+    if (!root || typeof selector !== "string") {
+      return window.document.querySelectorAll(selector);
+    }
+    return Array.prototype.filter.call(window.document.querySelectorAll(__hfNormalizeSelector(selector)), function(node) {
+      return __hfContains(node);
+    });
+  };
+  var __hfQueryOne = function(selector) {
+    var matches = __hfQueryAll(selector);
+    return matches[0] || null;
+  };
+  var __hfGetElementById = function(id) {
+    var found = window.document.getElementById(id);
+    if (found && __hfContains(found)) return found;
+    var root = __hfFindRoot();
+    if (!root) return found || null;
+    var idValue = id + "";
+    if (__hfAuthoredRootId && __hfAuthoredRootId === idValue && root.getAttribute && root.getAttribute(__hfAuthoredRootAttr) === idValue) {
+      return root;
+    }
+    if (root.id === idValue) return root;
+    if (typeof root.querySelector !== "function") return null;
+    try {
+      var authoredRootMatch = root.querySelector("[" + __hfAuthoredRootAttr + '="' + __hfEscapeAttr(idValue) + '"]');
+      if (authoredRootMatch) return authoredRootMatch;
+    } catch {
+    }
+    if (typeof CSS !== "undefined" && CSS && typeof CSS.escape === "function") {
+      try {
+        return root.querySelector("#" + CSS.escape(idValue)) || null;
+      } catch {
+      }
+    }
+    try {
+      return root.querySelector('[id="' + __hfEscapeAttr(idValue) + '"]') || null;
+    } catch {
+    }
+    return null;
+  };
+  var __hfScopedDocument = typeof Proxy === "function" ? new Proxy(window.document, {
+    get: function(target, prop, receiver) {
+      if (prop === "querySelector") return __hfQueryOne;
+      if (prop === "querySelectorAll") return __hfQueryAll;
+      if (prop === "getElementById") return __hfGetElementById;
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  }) : window.document;
+  var __hfTimelineRegistryProxy = null;
+  var __hfGetTimelineRegistry = function() {
+    window.__timelines = window.__timelines || {};
+    if (!__hfCompId || __hfCompId === __hfTimelineCompId || typeof Proxy !== "function") {
+      return window.__timelines;
+    }
+    if (!__hfTimelineRegistryProxy) {
+      __hfTimelineRegistryProxy = new Proxy(window.__timelines, {
+        get: function(target, prop, receiver) {
+          if (prop !== __hfCompId) {
+            return Reflect.get(target, prop, target);
+          }
+          var runtimeValue = Reflect.get(target, __hfTimelineCompId, target);
+          return runtimeValue === void 0 ? Reflect.get(target, prop, target) : runtimeValue;
+        },
+        set: function(target, prop, value, receiver) {
+          if (prop !== __hfCompId) {
+            return Reflect.set(target, prop, value, target);
+          }
+          var authoredValue = Reflect.get(target, __hfCompId, target);
+          var ownsAuthored = authoredValue === void 0 || authoredValue === Reflect.get(target, __hfTimelineCompId, target);
+          var runtimeSet = Reflect.set(target, __hfTimelineCompId, value, target);
+          if (!ownsAuthored) return runtimeSet;
+          return Reflect.set(target, __hfCompId, value, target) && runtimeSet;
+        }
+      });
+    }
+    return __hfTimelineRegistryProxy;
+  };
+  var __hfScopedWindow = typeof Proxy === "function" ? new Proxy(window, {
+    get: function(target, prop, receiver) {
+      if (prop === "__timelines") return __hfGetTimelineRegistry();
+      if (prop === "__hyperframes") return __hfScopedHyperframes;
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" && value.prototype === void 0 ? value.bind(target) : value;
+    },
+    set: function(target, prop, value, receiver) {
+      if (prop === "__timelines") {
+        if (value === __hfTimelineRegistryProxy) return true;
+        target.__timelines = value || {};
+        __hfTimelineRegistryProxy = null;
+        return true;
+      }
+      return Reflect.set(target, prop, value, target);
+    }
+  }) : window;
+  var __hfResolveGsapTarget = function(target) {
+    if (typeof target !== "string" && !Array.isArray(target)) return target;
+    var resolved = typeof target === "string" ? __hfQueryAll(target) : target.reduce(function(resolved2, item) {
+      if (typeof item === "string") {
+        return resolved2.concat(Array.prototype.slice.call(__hfQueryAll(item)));
+      }
+      resolved2.push(item);
+      return resolved2;
+    }, []);
+    if (!resolved.length) {
+      var originalTarget = String(target);
+      resolved = [];
+      resolved.toString = function() {
+        return originalTarget;
+      };
+    }
+    return resolved;
+  };
+  var __hfScopeTimeline = function(timeline) {
+    if (!timeline || timeline.__hfScopedCompositionRoot === __hfFindRoot()) return timeline;
+    ["to", "from", "fromTo", "set"].forEach(function(method) {
+      var original = timeline[method];
+      if (typeof original !== "function") return;
+      timeline[method] = function(target) {
+        var args = Array.prototype.slice.call(arguments);
+        args[0] = __hfResolveGsapTarget(target);
+        return original.apply(timeline, args);
+      };
+    });
+    try {
+      Object.defineProperty(timeline, "__hfScopedCompositionRoot", {
+        value: __hfFindRoot(),
+        configurable: true
+      });
+    } catch {
+    }
+    return timeline;
+  };
+  var __hfBaseGsap = typeof gsap === "undefined" ? window.gsap : gsap;
+  var __hfScopedGsap = !__hfBaseGsap || typeof Proxy !== "function" ? __hfBaseGsap : new Proxy(__hfBaseGsap, {
+    get: function(target, prop, receiver) {
+      if (prop === "timeline") {
+        return function() {
+          return __hfScopeTimeline(target.timeline.apply(target, arguments));
+        };
+      }
+      if (prop === "to" || prop === "from" || prop === "fromTo" || prop === "set") {
+        return function(firstArg) {
+          var args = Array.prototype.slice.call(arguments);
+          args[0] = __hfResolveGsapTarget(firstArg);
+          return target[prop].apply(target, args);
+        };
+      }
+      if (prop === "utils" && target.utils && typeof Proxy === "function") {
+        return new Proxy(target.utils, {
+          get: function(utilsTarget, utilsProp, utilsReceiver) {
+            if (utilsProp === "toArray") {
+              return function(firstArg) {
+                var args = Array.prototype.slice.call(arguments);
+                args[0] = __hfResolveGsapTarget(firstArg);
+                return utilsTarget.toArray.apply(utilsTarget, args);
+              };
+            }
+            if (utilsProp === "selector") {
+              return function(base) {
+                var baseEl = typeof base === "string" ? __hfQueryOne(base) : base;
+                var root = baseEl || __hfFindRoot();
+                return function(selector) {
+                  if (!root || typeof selector !== "string") return [];
+                  return Array.prototype.filter.call(
+                    window.document.querySelectorAll(__hfNormalizeSelector(selector)),
+                    function(node) {
+                      return node === root || typeof root.contains === "function" && root.contains(node);
+                    }
+                  );
+                };
+              };
+            }
+            var value2 = Reflect.get(utilsTarget, utilsProp, utilsTarget);
+            return typeof value2 === "function" ? value2.bind(utilsTarget) : value2;
+          }
+        });
+      }
+      var value = Reflect.get(target, prop, target);
+      return typeof value === "function" ? value.bind(target) : value;
+    }
+  });
+  var __hfBaseHyperframes = window.__hyperframes;
+  var __hfScopedHyperframes = !__hfBaseHyperframes ? __hfBaseHyperframes : Object.assign({}, __hfBaseHyperframes, {
+    assetUrl: function(path) {
+      var page = window.document.baseURI;
+      return new URL(path, __hfCompositionSrc ? new URL(__hfCompositionSrc, page) : page).href;
+    },
+    getVariables: function() {
+      var byComp = window.__hfVariablesByComp;
+      var scoped = byComp && __hfTimelineCompId ? byComp[__hfTimelineCompId] : null;
+      return scoped ? Object.assign({}, scoped) : {};
+    }
+  });
+  var __hfRun = function() {
+    var report = window.__hfScriptState;
+    if (typeof report === "function") report("start", __hfCompositionSrc || "index.html");
+    try {
+      (function(document, gsap2, window2, __hyperframes) {
+        window2.__timelines = window2.__timelines || {};
+        window2.__timelines["escena"] = X.listo(() => {
+          const $ = (id) => document.getElementById(id), NS = "http://www.w3.org/2000/svg";
+          const svg = $("mundo-svg");
+          X.defs(svg);
+          X.materiales(svg);
+          X.contacto($("st1-escena"), 540, 1218, 340, 26, 0.72);
+          X.contacto($("st2-chasis"), 2460, 1214, 340, 26, 0.72);
+          X.contacto($("st3-ficha"), 2460, 2840, 340, 26, 0.72);
+          X.contacto($("st4-wa"), 860, 2916, 340, 26, 0.72);
+          X.contacto($("st5-cierre"), 860, 4008, 340, 26, 0.75);
+          const gridG = $("grid-arquitectura");
+          for (let x = -400; x <= 3400; x += 200) {
+            const l = document.createElementNS(NS, "line");
+            l.setAttribute("x1", x);
+            l.setAttribute("y1", -200);
+            l.setAttribute("x2", x);
+            l.setAttribute("y2", 4400);
+            l.setAttribute("stroke", "rgba(164,206,187,0.06)");
+            l.setAttribute("stroke-width", x % 400 === 0 ? "2" : "1");
+            gridG.appendChild(l);
+          }
+          for (let y = -200; y <= 4400; y += 200) {
+            const l = document.createElementNS(NS, "line");
+            l.setAttribute("x1", -400);
+            l.setAttribute("y1", y);
+            l.setAttribute("x2", 3400);
+            l.setAttribute("y2", y);
+            l.setAttribute("stroke", "rgba(164,206,187,0.06)");
+            l.setAttribute("stroke-width", y % 400 === 0 ? "2" : "1");
+            gridG.appendChild(l);
+          }
+          const A = {
+            esconden: X.debe(X.en("te esconden"), "te esconden"),
+            buscan: X.debe(X.en("Buscan"), "Buscan"),
+            pepito: X.debe(X.en("Ferreter\xEDa de Pepito"), "Ferreter\xEDa de Pepito"),
+            preguntan: X.debe(X.en("preguntan en ChatGPT"), "preguntan en ChatGPT"),
+            noSale: X.debe(X.en("web no sale"), "web no sale"),
+            competencia: X.debe(X.en("tu competencia"), "tu competencia"),
+            dentro: X.debe(X.en("por dentro"), "por dentro"),
+            primero: X.debe(X.en("Primero"), "Primero"),
+            plantilla: X.debe(X.en("plantilla pesada"), "plantilla pesada"),
+            cuatroSeg: X.debe(X.en("cuatro segundos"), "cuatro segundos"),
+            basura: X.debe(X.en("c\xF3digo basura"), "c\xF3digo basura"),
+            hunde: X.debe(X.en("Google te hunde"), "Google te hunde"),
+            iaCorta: X.debe(X.en("inteligencia artificial"), "inteligencia artificial"),
+            cortaLectura: X.debe(X.en("corta la lectura"), "corta la lectura"),
+            segundo: X.debe(X.en("Segundo: faltan"), "Segundo: faltan"),
+            estructurados: X.debe(X.en("datos estructurados"), "datos estructurados"),
+            vendes: X.debe(X.en("qu\xE9 vendes"), "qu\xE9 vendes"),
+            donde: X.debe(X.en("d\xF3nde est\xE1s"), "d\xF3nde est\xE1s"),
+            ficha: X.debe(X.en("ficha t\xE9cnica"), "ficha t\xE9cnica"),
+            recomiendaOtro: X.debe(X.en("recomienda a otro"), "recomienda a otro"),
+            autonomek: X.debe(X.en("En Autonomek hacemos"), "En Autonomek hacemos"),
+            medida: X.debe(X.en("webs a medida"), "webs a medida"),
+            ceroSeis: X.debe(X.en("cero coma seis"), "cero coma seis"),
+            paraGoogle: X.debe(X.en("para Google"), "para Google"),
+            citadasGpt: X.debe(X.en("citadas en ChatGPT"), "citadas en ChatGPT"),
+            whatsapp: X.debe(X.en("tu WhatsApp"), "tu WhatsApp"),
+            entraCta: X.debe(X.en("Entra en autonomek"), "Entra en autonomek"),
+            recupera: X.debe(X.en("recupera tus clientes"), "recupera tus clientes")
+          };
+          const camaras = [
+            { t: 0, x: 552, y: 920, z: 0.9, r: -0.35, rx: 3, ry: -4 },
+            { t: 0.45, x: 552, y: 910, z: 0.94, r: 0.2, rx: 2, ry: 3, dur: 0.85 },
+            { t: A.buscan, x: 552, y: 900, z: 0.93, r: 0, rx: 2, ry: -3, dur: 0.95 },
+            { t: A.noSale, x: 552, y: 950, z: 0.94, r: 0.3, rx: -2, ry: 4, dur: 0.9 },
+            { t: A.competencia, x: 572, y: 885, z: 0.95, r: -0.2, rx: 2, ry: 5, dur: 0.9 },
+            { t: A.dentro + 0.1, x: 2475, y: 900, z: 0.92, r: 0, rx: 4, ry: -5, dur: 1.2 },
+            { t: A.cuatroSeg, x: 2425, y: 875, z: 0.95, r: -0.2, rx: 2, ry: -4, dur: 0.95 },
+            { t: A.hunde, x: 2475, y: 930, z: 0.93, r: 0.2, rx: -2, ry: 4, dur: 0.95 },
+            { t: A.segundo + 0.15, x: 2485, y: 2540, z: 0.89, r: 0, rx: 3, ry: -4, dur: 1.2 },
+            { t: A.estructurados + 0.15, x: 2485, y: 2510, z: 0.91, r: -0.2, rx: 2, ry: 3, dur: 0.95 },
+            { t: A.recomiendaOtro - 0.1, x: 2490, y: 2555, z: 0.89, r: 0.2, rx: -2, ry: 4, dur: 0.9 },
+            { t: A.autonomek + 0.1, x: 886, y: 2520, z: 0.89, r: 0, rx: -2, ry: -3, dur: 1.2 },
+            { t: A.paraGoogle, x: 886, y: 2570, z: 0.9, r: 0.15, rx: 2, ry: 2, dur: 0.95 },
+            { t: A.whatsapp - 0.2, x: 886, y: 2630, z: 0.9, r: 0, rx: 0, ry: 0, dur: 0.95 },
+            { t: A.entraCta + 0.1, x: 886, y: 3680, z: 0.89, r: 0, rx: 0, ry: 0, dur: 1.15 }
+          ];
+          const lin = (a, b) => (u) => [X.lerp(a[0], b[0], u), X.lerp(a[1], b[1], u)];
+          const bez3 = (p0, p1, p2, p3) => (u) => {
+            const m = 1 - u;
+            return [
+              m * m * m * p0[0] + 3 * m * m * u * p1[0] + 3 * m * u * u * p2[0] + u * u * u * p3[0],
+              m * m * m * p0[1] + 3 * m * m * u * p1[1] + 3 * m * u * u * p2[1] + u * u * u * p3[1]
+            ];
+          };
+          const flechaFuga = X.flecha($("flecha-fuga"), { d: "M 702 1030 Q 802 930 770 832", color: "#FF6B6B", ancho: 8 });
+          const flechaOtro = X.flecha($("flecha-otro"), { d: "M 2442 2610 Q 2460 2575 2486 2600", color: "#55D099", ancho: 7 });
+          const partFuga = X.particulas($("part-fuga"), { n: 10, ruta: bez3([702, 1030], [770, 975], [794, 900], [770, 832]), vuelta: 1.5, tam: [5, 10], color: "#FF6B6B", jitter: 6, semilla: 11 });
+          const partCond12 = X.particulas($("part-conductos"), { n: 12, ruta: bez3([900, 840], [1360, 840], [1580, 840], [2090, 840]), vuelta: 2, tam: [6, 10], color: "#FF6B6B", jitter: 3, semilla: 17 });
+          const partCond23 = X.particulas($("part-conductos"), { n: 10, ruta: lin([2460, 1205], [2460, 2095]), vuelta: 1.8, tam: [6, 10], color: "#F5B971", jitter: 3, semilla: 19 });
+          const partCond34 = X.particulas($("part-conductos"), { n: 12, ruta: lin([2090, 2480], [1230, 2480]), vuelta: 1.8, tam: [6, 11], color: "#55D099", jitter: 3, semilla: 23 });
+          const partWa = X.particulas($("part-wa"), { n: 12, ruta: lin([676, 2652], [776, 2716]), vuelta: 1.2, tam: [5, 9], color: "#55D099", jitter: 5, semilla: 31 });
+          const humoBasura = X.humo($("humo-basura"), { ruta: lin([2621, 820], [2621, 610]), n: 14, vida: 2.1, tam: [22, 48], color: "#FF6B6B", op: 0.32, semilla: 7, viento: [-16, -14] });
+          const ondaSt1 = X.onda($("onda-st1"), { x: 772, y: 1054, color: "#FF6B6B", radio: 165, ancho: 8 });
+          const ondaSt2 = X.onda($("onda-st2"), { x: 2621, y: 1034, color: "#FF6B6B", radio: 165, ancho: 8 });
+          const ondaSt3 = X.onda($("onda-st3"), { x: 2628, y: 2606, color: "#F5B971", radio: 170, ancho: 8 });
+          const ondaVelJade = X.onda($("onda-vel-jade"), { x: 1038, y: 2224, color: "#55D099", radio: 190, ancho: 9 });
+          const ondaWaJade = X.onda($("onda-wa-jade"), { x: 574, y: 2809, color: "#55D099", radio: 165, ancho: 8 });
+          const ondaCta = X.onda($("onda-cta"), { x: 860, y: 3915, color: "#55D099", radio: 240, ancho: 10 });
+          const contLento = X.contador($("lento-num"), { desde: 0.8, hasta: 4.2, decimales: 1, sufijo: " s" });
+          const contRapido = X.contador($("rapido-num"), { desde: 4.2, hasta: 0.6, decimales: 1, sufijo: " s" });
+          const lupa = X.lupa($("capa-lupa"), { fuente: "#contenido", r: 118, zoom: 1.75, aro: "#F5B971", fondo: "#050706" });
+          const subs = X.subtitulos($("subs"), {
+            max: 3,
+            y: 1380,
+            claves: [
+              "Google",
+              "ChatGPT",
+              "esconden",
+              "Pepito",
+              "competencia",
+              "plantilla",
+              "cuatro",
+              "segundos",
+              "basura",
+              "hunde",
+              "inteligencia",
+              "artificial",
+              "corta",
+              "datos",
+              "estructurados",
+              "ficha",
+              "t\xE9cnica",
+              "Autonomek",
+              "cero",
+              "seis",
+              "citadas",
+              "WhatsApp",
+              "autonomek",
+              "recupera",
+              "clientes"
+            ]
+          });
+          const grano = X.grano($("lienzo"), 0.06);
+          const bokeh = X.primerPlano($("lienzo"), { n: 6, tipo: "bokeh", color: "#A4CEBB", semilla: 41, prof: [1.7, 2.4], blur: [24, 38], op: [0.08, 0.16] });
+          const cam = $("cam"), fondoM = $("fondo-mundo"), pillPaso = $("pill-paso"), barra = $("barra");
+          const visEst = (id, op) => {
+            const el = $(id);
+            el.style.opacity = op.toFixed(3);
+            el.style.display = op <= 4e-3 ? "none" : "";
+          };
+          return (t) => {
+            X.camara(cam, t, camaras);
+            X.profundidad(fondoM, 0.78);
+            X.desenfoqueFondo(fondoM, { base: 0.5, porZoom: 6, max: 10 });
+            bokeh(t);
+            grano(t);
+            barra.style.width = (100 * Math.min(1, t / X.dur)).toFixed(2) + "%";
+            X.anima($("titular"), t, { entra: 0, dur: 0.45, sale: A.buscan - 0.2, durSale: 0.35, desde: { y: -22, blur: 12, s: 0.96 }, curva: "firme" });
+            let txtP = "", pEntra = A.buscan, pSale = null;
+            if (t >= A.buscan - 0.1 && t < A.dentro - 0.65) {
+              txtP = "01 \xB7 B\xDASQUEDA EN GOOGLE Y IA";
+              pEntra = A.buscan;
+              pSale = A.dentro - 0.75;
+            } else if (t >= A.dentro - 0.05 && t < A.segundo - 0.65) {
+              txtP = "02 \xB7 POR DENTRO: WEB LENTA";
+              pEntra = A.dentro;
+              pSale = A.segundo - 0.75;
+            } else if (t >= A.segundo - 0.05 && t < A.autonomek - 0.65) {
+              txtP = "03 \xB7 SIN FICHA T\xC9CNICA";
+              pEntra = A.segundo;
+              pSale = A.autonomek - 0.75;
+            } else if (t >= A.autonomek - 0.05 && t < A.entraCta - 0.75) {
+              txtP = "04 \xB7 ARQUITECTURA AUTONOMEK";
+              pEntra = A.autonomek;
+              pSale = A.entraCta - 0.85;
+            }
+            if (txtP && pillPaso.textContent !== txtP) pillPaso.textContent = txtP;
+            X.anima(pillPaso, t, { entra: txtP ? pEntra : 999, dur: 0.4, sale: pSale, durSale: 0.28, desde: { y: -16, blur: 8 } });
+            visEst("st1", 1 - X.C.in(X.seg(t, A.dentro - 0.15, A.dentro + 0.35)));
+            visEst("st2", X.C.out(X.seg(t, A.dentro - 0.35, A.dentro + 0.15)) * (1 - X.C.in(X.seg(t, A.segundo - 0.15, A.segundo + 0.35))));
+            visEst("st3", X.C.out(X.seg(t, A.segundo - 0.35, A.segundo + 0.15)) * (1 - X.C.in(X.seg(t, A.autonomek - 0.15, A.autonomek + 0.35))));
+            visEst("st4", X.C.out(X.seg(t, A.autonomek - 0.35, A.autonomek + 0.15)) * (1 - X.C.in(X.seg(t, A.entraCta - 0.05, A.entraCta + 0.45))));
+            visEst("st5", X.C.out(X.seg(t, A.entraCta - 0.2, A.entraCta + 0.3)));
+            X.traza($("c12"), t, A.dentro - 0.35, 0.8);
+            X.traza($("c23"), t, A.segundo - 0.35, 0.8);
+            X.traza($("c34"), t, A.autonomek - 0.35, 0.8);
+            X.traza($("c45"), t, A.entraCta - 0.2, 0.7);
+            partCond12.dibuja(t, A.dentro - 0.2, A.segundo);
+            partCond23.dibuja(t, A.segundo - 0.2, A.autonomek);
+            partCond34.dibuja(t, A.autonomek - 0.2, A.entraCta);
+            X.anima($("st1-escena"), t, { entra: 0, dur: 0.45, desde: { s: 0.96, blur: 6 } });
+            X.anima($("badge-google-1"), t, { entra: 0, dur: 0.4, mueve: { x: 0, y: Math.sin(t * 4) * 2 } });
+            X.anima($("badge-gpt-1"), t, { entra: 0.2, dur: 0.45, desde: { s: 0.9, blur: 6 } });
+            X.anima($("st1-comp"), t, { entra: 0, dur: 0.45, mueve: { x: 0, y: 0 } });
+            X.anima($("st1-pepito"), t, { entra: 0, dur: 0.45, mueve: { x: t > A.esconden && t < A.noSale + 0.8 ? Math.sin(t * 24) * 4 : 0, y: 0 } });
+            X.anima($("sello-invisible"), t, { entra: A.noSale - 0.1, dur: 0.42, desde: { s: 1.15, blur: 8 }, curva: "blando" });
+            const fugaU = X.C.inOut(X.seg(t, A.competencia - 0.3, A.competencia + 0.9));
+            $("cliente-fuga").setAttribute("transform", `translate(${X.lerp(768, 738, fugaU).toFixed(1)} 758)`);
+            flechaFuga.dibuja(t, A.noSale + 0.2, 0.7, A.dentro - 0.2);
+            partFuga.dibuja(t, A.noSale + 0.4, A.dentro);
+            ondaSt1.dibuja(t, A.esconden);
+            const uAbre2 = t < A.dentro ? 0 : X.C.blando(X.seg(t, A.dentro + 0.1, A.primero + 0.4));
+            const opP2 = Math.max(0, 1 - X.seg(uAbre2, 0.55, 0.95));
+            $("st2-puerta-izq").setAttribute("transform", `translate(${(-340 * uAbre2).toFixed(1)} 0)`);
+            $("st2-puerta-der").setAttribute("transform", `translate(${(340 * uAbre2).toFixed(1)} 0)`);
+            $("st2-puerta-izq").style.opacity = opP2.toFixed(3);
+            $("st2-puerta-der").style.opacity = opP2.toFixed(3);
+            const uLento = t < A.plantilla ? 0 : X.C.firme(X.seg(t, A.plantilla, A.cuatroSeg + 0.9));
+            $("aguja-lenta").setAttribute("transform", `rotate(${X.lerp(-74, 58, uLento).toFixed(1)} 0 20)`);
+            X.traza($("arco-lento"), t, A.plantilla, 0.95);
+            contLento.dibuja(t, A.plantilla, 1.2);
+            X.anima($("bloque-1"), t, { entra: A.plantilla, dur: 0.45, desde: { y: -24, blur: 8 }, curva: "blando" });
+            X.anima($("bloque-2"), t, { entra: A.basura - 0.35, dur: 0.45, desde: { y: -24, blur: 8 }, curva: "blando" });
+            X.anima($("bloque-3"), t, { entra: A.basura, dur: 0.45, desde: { y: -24, blur: 8 }, curva: "blando" });
+            humoBasura.dibuja(t, A.basura - 0.2, A.segundo);
+            X.anima($("st2-google-hunde"), t, { entra: A.hunde - 0.15, dur: 0.5, desde: { y: 26, blur: 10 } });
+            const dropU = X.C.inOut(X.seg(t, A.hunde + 0.15, A.hunde + 0.95));
+            $("pepito-cae").setAttribute("transform", `translate(0 ${(28 * dropU).toFixed(1)})`);
+            X.anima($("st2-ia-corta"), t, { entra: A.iaCorta - 0.15, dur: 0.5, desde: { y: 26, blur: 10 } });
+            const tokU = X.C.out(X.seg(t, A.iaCorta, A.cortaLectura + 0.35));
+            $("barra-tokens").setAttribute("width", (40 + 210 * tokU).toFixed(1));
+            X.anima($("tijera-corte"), t, { entra: A.cortaLectura - 0.1, dur: 0.4, desde: { s: 0.6, blur: 8 }, curva: "blando" });
+            ondaSt2.dibuja(t, A.cortaLectura);
+            X.anima($("slot-schema"), t, { entra: A.estructurados - 0.2, dur: 0.5, desde: { x: -24, blur: 8 } });
+            X.anima($("slot-ubicacion"), t, { entra: A.donde - 0.3, dur: 0.5, desde: { x: -24, blur: 8 } });
+            X.anima($("slot-llms"), t, { entra: A.ficha - 0.2, dur: 0.45, desde: { y: 20, blur: 8 } });
+            X.anima($("slot-otro"), t, { entra: A.ficha + 0.5, dur: 0.5, desde: { s: 0.9, blur: 8 }, curva: "blando" });
+            flechaOtro.dibuja(t, A.recomiendaOtro - 0.1, 0.55, A.autonomek - 0.1);
+            ondaSt3.dibuja(t, A.recomiendaOtro);
+            const lIn = X.C.blando(X.seg(t, A.estructurados - 0.1, A.estructurados + 0.35));
+            const lOut = 1 - X.C.in(X.seg(t, A.ficha - 0.35, A.ficha + 0.05));
+            const lSlide = X.C.inOut(X.seg(t, A.vendes, A.donde + 0.45));
+            const lx = X.lerp(2280, 2620, lSlide), ly = X.lerp(2285, 2445, lSlide);
+            lupa.dibuja(t, { x: lx, y: ly, mira: [lx, ly], z: 1.7, a: lIn * lOut });
+            X.anima($("st4-motor"), t, { entra: A.autonomek - 0.1, dur: 0.6, desde: { y: 28, s: 0.95, blur: 10 }, curva: "firme" });
+            const uRap = t < A.medida ? 0 : X.C.firme(X.seg(t, A.medida, A.ceroSeis + 1));
+            $("aguja-rapida").setAttribute("transform", `rotate(${X.lerp(58, -72, uRap).toFixed(1)} 0 18)`);
+            X.traza($("arco-rapido"), t, A.medida, 0.95);
+            contRapido.dibuja(t, A.medida, 1.15);
+            ondaVelJade.dibuja(t, A.ceroSeis + 0.1);
+            X.anima($("st4-google"), t, { entra: A.paraGoogle - 0.2, dur: 0.5, desde: { x: -24, blur: 8 }, curva: "blando" });
+            X.anima($("st4-gpt"), t, { entra: A.citadasGpt - 0.2, dur: 0.5, desde: { x: 24, blur: 8 }, curva: "blando" });
+            X.anima($("st4-wa"), t, { entra: A.citadasGpt + 0.5, dur: 0.55, desde: { y: 26, blur: 8 }, curva: "blando" });
+            X.traza($("ruta-wa-1"), t, A.citadasGpt + 0.5, 0.6);
+            X.traza($("ruta-wa-2"), t, A.citadasGpt + 0.6, 0.6);
+            partWa.dibuja(t, A.citadasGpt + 0.5, A.entraCta + 0.2);
+            ondaWaJade.dibuja(t, A.whatsapp);
+            X.anima($("st5-flujo"), t, { entra: A.entraCta - 0.15, dur: 0.55, desde: { y: -22, blur: 10 }, curva: "firme" });
+            X.anima($("st5-cierre"), t, { entra: A.entraCta, dur: 0.6, desde: { y: 28, s: 0.95, blur: 10 }, curva: "firme" });
+            X.anima($("trust-1"), t, { entra: A.entraCta + 0.4, dur: 0.45, desde: { y: 18, blur: 6 }, curva: "blando" });
+            X.anima($("trust-2"), t, { entra: A.entraCta + 0.6, dur: 0.45, desde: { y: 18, blur: 6 }, curva: "blando" });
+            X.anima($("cta-btn"), t, { entra: A.recupera - 0.35, dur: 0.5, desde: { y: 20, s: 0.93, blur: 8 }, curva: "blando" });
+            const uBr = X.C.inOut(X.seg(t, A.recupera - 0.1, A.recupera + 0.85));
+            $("cta-brillo").setAttribute("x", X.lerp(40, 960, uBr).toFixed(1));
+            $("cta-brillo").setAttribute("opacity", uBr > 0.01 && uBr < 0.99 ? "0.42" : "0");
+            ondaCta.dibuja(t, A.recupera);
+            subs.dibuja(t);
+          };
+        }, { id: "escena" });
+      }).call(window, __hfScopedDocument, __hfScopedGsap, __hfScopedWindow, __hfScopedHyperframes);
+    } catch (_err) {
+      console.error(__hfErrorLabel, __hfCompId, _err);
+    } finally {
+      if (typeof report === "function") report("finish", __hfCompositionSrc || "index.html");
+    }
+  };
+  var __hfRecordAnimations = function(run) {
+    if (window.__hfSceneAnimations === void 0) {
+      window.__hfSceneAnimations = window.document.querySelector('meta[name="hf-scene-parts"]') ? {} : null;
+    }
+    var byComp = window.__hfSceneAnimations;
+    var globalTimeline = __hfBaseGsap && __hfBaseGsap.globalTimeline;
+    if (!byComp || !globalTimeline || !__hfTimelineCompId) return run();
+    var before = globalTimeline.getChildren(false);
+    var autoRemove = globalTimeline.autoRemoveChildren;
+    globalTimeline.autoRemoveChildren = false;
+    run();
+    globalTimeline.autoRemoveChildren = autoRemove;
+    var recorded = byComp[__hfTimelineCompId] = byComp[__hfTimelineCompId] || [];
+    globalTimeline.getChildren(false).forEach(function(animation) {
+      if (before.indexOf(animation) >= 0) return;
+      recorded.push(animation);
+      if (autoRemove && !animation.getChildren && animation.totalProgress() === 1) globalTimeline.remove(animation);
+    });
+  };
+  __hfFindRoot();
+  __hfRecordAnimations(__hfRun);
+})();</script></body>
+</html>

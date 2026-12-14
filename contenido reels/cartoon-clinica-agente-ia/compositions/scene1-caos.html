@@ -1,0 +1,433 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mono';
+      src: url('../assets/fonts/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #E0F2FE;
+      font-family: 'Figtree', 'Inter', sans-serif;
+      color: #0F172A;
+      overflow: hidden;
+    }
+    .s1-cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 840px;
+    }
+    .s1-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* Top Comic Alarm Bar + Wait Tag inside safe zone (x=115..880, y=252..395) */
+    .s1-alarm-ribbon {
+      position: absolute;
+      left: 150px;
+      top: 252px;
+      width: 510px;
+      background: #DC2626;
+      border: 4px solid #0F172A;
+      border-radius: 26px;
+      padding: 13px 22px;
+      box-shadow: 0 7px 0 #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 12;
+      transform-origin: center center;
+    }
+    .s1-alarm-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FACC15;
+      border: 3.5px solid #0F172A;
+      flex-shrink: 0;
+    }
+    .s1-alarm-text {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 34px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.015em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s1-wait-badge {
+      position: absolute;
+      left: 150px;
+      top: 342px;
+      background: #FACC15;
+      border: 4px solid #0F172A;
+      border-radius: 20px;
+      padding: 9px 20px;
+      box-shadow: 0 6px 0 #0F172A;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      color: #0F172A;
+      white-space: nowrap;
+      z-index: 12;
+      transform-origin: left center;
+    }
+
+    /* Comic Speech Bubbles Avalanche strictly within x=115..880 */
+    .s1-bub {
+      position: absolute;
+      border: 4px solid #0F172A;
+      border-radius: 32px;
+      padding: 15px 22px;
+      box-shadow: 0 8px 0 #0F172A;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 14;
+      transform-origin: center center;
+    }
+    .s1-bub::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      width: 24px;
+      height: 20px;
+      background: inherit;
+      border-right: 4px solid #0F172A;
+      border-bottom: 4px solid #0F172A;
+      transform: rotate(38deg);
+    }
+    .s1-bub.tail-l::after { left: 36px; }
+    .s1-bub.tail-r::after { right: 36px; }
+
+    .s1-bub-wa { background: #F8FAFC; }
+    .s1-bub-ig { background: #FEF3C7; }
+    .s1-bub-web { background: #FFE4E6; }
+    .s1-bub-urg { background: #FF6B6B; }
+
+    .s1-ch {
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 3px solid #0F172A;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .s1-ch-wa { background: #047857; color: #FFFFFF; }
+    .s1-ch-ig { background: #0F172A; color: #FACC15; }
+    .s1-ch-web { background: #0E7490; color: #FFFFFF; }
+    .s1-ch-urg { background: #0F172A; color: #FF6B6B; }
+
+    .s1-msg {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    #s1-b1 { left: 140px; top: 448px; }
+    #s1-b2 { right: 140px; top: 552px; }
+    #s1-b3 { left: 140px; top: 656px; }
+    #s1-b4 { right: 140px; top: 760px; }
+
+    .s1-burst {
+      position: absolute;
+      left: 630px;
+      top: 1096px;
+      background: #FACC15;
+      color: #0F172A;
+      border: 4px solid #0F172A;
+      border-radius: 22px;
+      padding: 8px 18px;
+      box-shadow: 0 5px 0 #0F172A;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      z-index: 16;
+      transform-origin: center center;
+    }
+
+    .s1-zoom-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(6, 182, 212, 0.95) 0%, rgba(15, 23, 42, 0.92) 100%);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1-caos" data-width="1080" data-height="1920">
+    <div id="s1-cam" class="s1-cam" data-layout-allow-overflow="true">
+      <svg class="s1-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+        <defs>
+          <linearGradient id="s1Wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="68%" stop-color="#E0F2FE"/>
+            <stop offset="100%" stop-color="#BAE6FD"/>
+          </linearGradient>
+          <linearGradient id="s1Floor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#CBD5E1"/>
+            <stop offset="100%" stop-color="#94A3B8"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Wall & Wainscoting -->
+        <rect x="0" y="0" width="1080" height="1420" fill="url(#s1Wall)"/>
+        <rect x="0" y="980" width="1080" height="440" fill="#BAE6FD"/>
+        <line x1="0" y1="980" x2="1080" y2="980" stroke="#0F172A" stroke-width="4"/>
+
+        <!-- Clinic Frosted Glass Door (left) -->
+        <rect x="-24" y="290" width="248" height="710" rx="18" fill="#F8FAFC" stroke="#0F172A" stroke-width="4"/>
+        <rect x="16" y="340" width="176" height="390" rx="14" fill="#CCFBF1" stroke="#0F172A" stroke-width="4"/>
+        <path d="M 42 520 L 145 385 M 52 575 L 165 430" stroke="#FFFFFF" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+        <rect x="88" y="476" width="32" height="92" rx="6" fill="#FF6B6B" stroke="#0F172A" stroke-width="4"/>
+        <rect x="58" y="506" width="92" height="32" rx="6" fill="#FF6B6B" stroke="#0F172A" stroke-width="4"/>
+        <rect x="162" y="764" width="18" height="58" rx="9" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+
+        <!-- Framed Dental Poster -->
+        <rect x="260" y="468" width="176" height="214" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+        <rect x="278" y="486" width="140" height="136" rx="10" fill="#E0F2FE" stroke="#0F172A" stroke-width="3"/>
+        <path d="M 326 520 C 314 520 304 532 308 552 C 312 572 322 596 334 596 C 340 596 344 580 348 580 C 352 580 356 596 362 596 C 374 596 384 572 388 552 C 392 532 382 520 370 520 C 358 520 354 528 348 528 C 342 528 338 520 326 520 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+        <line x1="296" y1="646" x2="398" y2="646" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- GIANT SPINNING CARTOON WALL CLOCK (outer translate untouched by GSAP) -->
+        <g transform="translate(836, 326)">
+          <g id="s1-clock-bells">
+            <path d="M -78 -76 C -94 -102 -56 -122 -36 -96 Z" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 78 -76 C 94 -102 56 -122 36 -96 Z" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M -108 -96 C -118 -80 -116 -62 -106 -48" fill="none" stroke="#FF6B6B" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 108 -96 C 118 -80 116 -62 106 -48" fill="none" stroke="#FF6B6B" stroke-width="5" stroke-linecap="round"/>
+          </g>
+          <circle cx="0" cy="6" r="92" fill="#0F172A"/>
+          <circle cx="0" cy="0" r="90" fill="#FF6B6B" stroke="#0F172A" stroke-width="4"/>
+          <circle cx="0" cy="0" r="72" fill="#F8FAFC" stroke="#0F172A" stroke-width="4"/>
+          <line x1="0" y1="-60" x2="0" y2="-48" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+          <line x1="60" y1="0" x2="48" y2="0" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+          <line x1="0" y1="60" x2="0" y2="48" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+          <line x1="-60" y1="0" x2="-48" y2="0" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+          <g id="s1-hand-hour">
+            <line x1="0" y1="8" x2="0" y2="-36" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <g id="s1-hand-min">
+            <line x1="0" y1="10" x2="42" y2="-26" stroke="#DC2626" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <circle cx="0" cy="0" r="9" fill="#0F172A"/>
+        </g>
+
+        <!-- Clinic Cross Sign -->
+        <g transform="translate(836, 535)">
+          <circle cx="0" cy="0" r="52" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+          <rect x="-11" y="-31" width="22" height="62" rx="5" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+          <rect x="-31" y="-11" width="62" height="22" rx="5" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+        </g>
+
+        <!-- DRA. ELENA (outer static translate, inner animated parts) -->
+        <g transform="translate(540, 1025)">
+          <circle cx="0" cy="-168" r="34" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+          <path d="M -68 -88 C -72 -156 72 -156 68 -88 L 76 10 L -76 10 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+          <path d="M -112 200 C -114 78 -72 28 0 28 C 72 28 114 78 112 200 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="4"/>
+          <path d="M -38 30 L 0 112 L 38 30 Z" fill="#06B6D4" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M -38 30 L -56 128 L -14 116 M 38 30 L 56 128 L 14 116" fill="#E2E8F0" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+          <rect x="44" y="96" width="44" height="28" rx="6" fill="#FACC15" stroke="#0F172A" stroke-width="3.5"/>
+          <rect x="-22" y="-16" width="44" height="52" rx="14" fill="#FDBA74" stroke="#0F172A" stroke-width="4"/>
+
+          <g id="s1-elena-head">
+            <ellipse cx="0" cy="-78" rx="64" ry="70" fill="#FED7AA" stroke="#0F172A" stroke-width="4"/>
+            <ellipse cx="-38" cy="-58" rx="13" ry="7" fill="#FF6B6B" opacity="0.45"/>
+            <ellipse cx="38" cy="-58" rx="13" ry="7" fill="#FF6B6B" opacity="0.45"/>
+            <path d="M -62 -92 C -48 -144 48 -144 62 -92 C 36 -112 -8 -108 -62 -92 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+            <ellipse cx="-22" cy="-82" rx="13" ry="15" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+            <ellipse cx="22" cy="-82" rx="13" ry="15" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+            <circle id="s1-pupil-l" cx="-20" cy="-82" r="6" fill="#0F172A"/>
+            <circle id="s1-pupil-r" cx="24" cy="-82" r="6" fill="#0F172A"/>
+            <path d="M -38 -104 L -10 -112" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 38 -104 L 10 -112" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+            <path d="M -22 -40 Q -10 -50 0 -40 Q 10 -30 22 -40" fill="none" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M -68 -86 C -68 -146 68 -146 66 -78" fill="none" stroke="#0F172A" stroke-width="7" stroke-linecap="round"/>
+            <rect x="-76" y="-96" width="22" height="38" rx="10" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+            <rect x="54" y="-88" width="22" height="38" rx="10" fill="#06B6D4" stroke="#0F172A" stroke-width="4" transform="rotate(14 65 -69)"/>
+            <path d="M -62 -64 Q -36 -38 -6 -32" fill="none" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="-4" cy="-32" r="7" fill="#FF6B6B" stroke="#0F172A" stroke-width="3.5"/>
+          </g>
+
+          <g id="s1-arm-l">
+            <path d="M -98 84 C -152 46 -172 -12 -148 -58" fill="none" stroke="#0F172A" stroke-width="40" stroke-linecap="round"/>
+            <path d="M -98 84 C -152 46 -172 -12 -148 -58" fill="none" stroke="#F8FAFC" stroke-width="30" stroke-linecap="round"/>
+            <circle cx="-146" cy="-64" r="22" fill="#FED7AA" stroke="#0F172A" stroke-width="4"/>
+          </g>
+          <g id="s1-arm-r">
+            <path d="M 98 84 C 152 46 172 -12 148 -58" fill="none" stroke="#0F172A" stroke-width="40" stroke-linecap="round"/>
+            <path d="M 98 84 C 152 46 172 -12 148 -58" fill="none" stroke="#F8FAFC" stroke-width="30" stroke-linecap="round"/>
+            <circle cx="146" cy="-64" r="22" fill="#FED7AA" stroke="#0F172A" stroke-width="4"/>
+          </g>
+
+          <path id="s1-sweat1" d="M -88 -126 C -98 -108 -78 -102 -78 -114 Z" fill="#06B6D4" stroke="#0F172A" stroke-width="3.5"/>
+          <path id="s1-sweat2" d="M 92 -118 C 102 -100 82 -94 82 -106 Z" fill="#06B6D4" stroke="#0F172A" stroke-width="3.5"/>
+        </g>
+
+        <!-- FOREGROUND COUNTER & FLOOR -->
+        <rect x="0" y="1390" width="1080" height="530" fill="url(#s1Floor)"/>
+        <line x1="0" y1="1560" x2="1080" y2="1560" stroke="#64748B" stroke-width="3" opacity="0.45"/>
+        <line x1="0" y1="1740" x2="1080" y2="1740" stroke="#64748B" stroke-width="3" opacity="0.45"/>
+        <line x1="270" y1="1390" x2="220" y2="1920" stroke="#64748B" stroke-width="3" opacity="0.45"/>
+        <line x1="540" y1="1390" x2="540" y2="1920" stroke="#64748B" stroke-width="3" opacity="0.45"/>
+        <line x1="810" y1="1390" x2="860" y2="1920" stroke="#64748B" stroke-width="3" opacity="0.45"/>
+
+        <rect x="38" y="1248" width="1004" height="56" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+        <rect x="58" y="1304" width="964" height="390" rx="20" fill="#0F172A"/>
+        <rect x="58" y="1304" width="964" height="372" rx="20" fill="#F8FAFC" stroke="#0F172A" stroke-width="4"/>
+        <rect x="92" y="1338" width="896" height="44" rx="10" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+        <rect x="92" y="1408" width="276" height="234" rx="16" fill="#E0F2FE" stroke="#0F172A" stroke-width="4"/>
+        <rect x="402" y="1408" width="276" height="234" rx="16" fill="#E0F2FE" stroke="#0F172A" stroke-width="4"/>
+        <rect x="712" y="1408" width="276" height="234" rx="16" fill="#E0F2FE" stroke="#0F172A" stroke-width="4"/>
+        <rect x="130" y="1442" width="92" height="84" rx="8" fill="#FACC15" stroke="#0F172A" stroke-width="3.5" transform="rotate(-6 176 1484)"/>
+        <line x1="146" y1="1472" x2="202" y2="1466" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+        <line x1="148" y1="1494" x2="196" y2="1490" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+        <rect x="770" y="1450" width="98" height="86" rx="8" fill="#FF6B6B" stroke="#0F172A" stroke-width="3.5" transform="rotate(7 819 1493)"/>
+        <line x1="788" y1="1480" x2="848" y2="1488" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+        <line x1="784" y1="1504" x2="836" y2="1510" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+
+        <!-- Vibrating Desk Phone (outer translate untouched by GSAP) -->
+        <g transform="translate(230, 1188)">
+          <g id="s1-phone">
+            <rect x="-46" y="-58" width="92" height="118" rx="18" fill="#0F172A"/>
+            <rect x="-42" y="-62" width="84" height="114" rx="16" fill="#FF6B6B" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-30" y="-44" width="60" height="72" rx="10" fill="#FEF2F2" stroke="#0F172A" stroke-width="3.5"/>
+            <text x="0" y="0" text-anchor="middle" font-family="Bricolage, sans-serif" font-size="24" font-weight="700" fill="#DC2626">99+</text>
+            <path d="M -64 -28 Q -74 0 -64 28" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 64 -28 Q 74 0 64 28" fill="none" stroke="#DC2626" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- Overloaded Smoking Desk Monitor -->
+        <g transform="translate(850, 1168)">
+          <rect x="-24" y="42" width="48" height="40" fill="#94A3B8" stroke="#0F172A" stroke-width="4"/>
+          <rect x="-54" y="76" width="108" height="16" rx="8" fill="#64748B" stroke="#0F172A" stroke-width="4"/>
+          <rect x="-108" y="-82" width="216" height="132" rx="18" fill="#0F172A"/>
+          <rect x="-104" y="-86" width="208" height="128" rx="16" fill="#E2E8F0" stroke="#0F172A" stroke-width="4"/>
+          <rect x="-86" y="-68" width="172" height="92" rx="10" fill="#FEE2E2" stroke="#0F172A" stroke-width="3.5"/>
+          <path d="M -24 -40 L 24 0 M 24 -40 L -24 0" stroke="#DC2626" stroke-width="10" stroke-linecap="round"/>
+          <circle id="s1-smoke1" cx="-40" cy="-112" r="18" fill="#CBD5E1" stroke="#0F172A" stroke-width="3.5"/>
+          <circle id="s1-smoke2" cx="8" cy="-136" r="24" fill="#E2E8F0" stroke="#0F172A" stroke-width="3.5"/>
+        </g>
+
+        <!-- Falling Mini Notification Badges (outer static translate/rotate!) -->
+        <g transform="translate(360, 932) rotate(-11)">
+          <g id="s1-pill-1">
+            <rect x="-52" y="-24" width="104" height="48" rx="24" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+            <text x="0" y="9" text-anchor="middle" font-family="Bricolage, sans-serif" font-size="24" font-weight="700" fill="#0F172A">WA +42</text>
+          </g>
+        </g>
+        <g transform="translate(720, 936) rotate(9)">
+          <g id="s1-pill-2">
+            <rect x="-52" y="-24" width="104" height="48" rx="24" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+            <text x="0" y="9" text-anchor="middle" font-family="Bricolage, sans-serif" font-size="24" font-weight="700" fill="#0F172A">IG +68</text>
+          </g>
+        </g>
+      </svg>
+
+      <!-- TOP ALARM COUNTER & WAIT TAG -->
+      <div id="s1-alarm-ribbon" class="s1-alarm-ribbon">
+        <div id="s1-alarm-dot" class="s1-alarm-dot" data-layout-ignore="true"></div>
+        <div class="s1-alarm-text"><span id="s1-unread-num">12</span> sin leer</div>
+      </div>
+
+      <div id="s1-wait-badge" class="s1-wait-badge">
+        Espera: 4+ horas
+      </div>
+
+      <!-- AVALANCHE OF PHYSICAL CARTOON SPEECH BUBBLES -->
+      <div id="s1-b1" class="s1-bub s1-bub-wa tail-l">
+        <span class="s1-ch s1-ch-wa" data-layout-ignore="true">WhatsApp</span>
+        <span class="s1-msg">¿Tienen cita hoy?</span>
+      </div>
+      <div id="s1-b2" class="s1-bub s1-bub-ig tail-r">
+        <span class="s1-ch s1-ch-ig" data-layout-ignore="true">Instagram</span>
+        <span class="s1-msg">¿Cuánto cuesta?</span>
+      </div>
+      <div id="s1-b3" class="s1-bub s1-bub-web tail-l">
+        <span class="s1-ch s1-ch-web" data-layout-ignore="true">Web</span>
+        <span class="s1-msg">Necesito reagendar</span>
+      </div>
+      <div id="s1-b4" class="s1-bub s1-bub-urg tail-r">
+        <span class="s1-ch s1-ch-urg" data-layout-ignore="true">Urgente</span>
+        <span class="s1-msg">¿Atienden urgencias?</span>
+      </div>
+
+      <div id="s1-burst" class="s1-burst">¡Sin abasto!</div>
+      <div id="s1-zoom-flash" class="s1-zoom-flash" data-layout-ignore="true"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s1-alarm-ribbon", { y: -12, opacity: 0.94 }, { y: 0, opacity: 1, duration: 0.25, ease: "power4.out" }, 0.0)
+      .fromTo("#s1-wait-badge", { y: -10, opacity: 0.94 }, { y: 0, opacity: 1, duration: 0.30, ease: "power4.out" }, 0.05);
+
+    tl.to("#s1-alarm-dot", { scale: 1.35, duration: 0.22, repeat: 24, yoyo: true, ease: "power1.inOut" }, 0.0);
+
+    const unreadProxy = { val: 12 };
+    const unreadEl = document.getElementById("s1-unread-num");
+    tl.to(unreadProxy, {
+      val: 248,
+      duration: 5.4,
+      ease: "power2.out",
+      onUpdate: () => { unreadEl.textContent = Math.round(unreadProxy.val); },
+    }, 0.10);
+
+    tl.fromTo("#s1-hand-min", { rotation: 0 }, { rotation: 1440, duration: 6.9, ease: "none", svgOrigin: "0 0" }, 0.0)
+      .fromTo("#s1-hand-hour", { rotation: 0 }, { rotation: 280, duration: 6.9, ease: "none", svgOrigin: "0 0" }, 0.0)
+      .fromTo("#s1-clock-bells", { rotation: -6 }, { rotation: 6, duration: 0.09, repeat: 48, yoyo: true, ease: "none", svgOrigin: "0 -85" }, 0.0);
+
+    tl.fromTo("#s1-b1", { y: -120, scale: 0.55, rotation: -8, opacity: 0 }, { y: 0, scale: 1, rotation: -2.0, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 0.12)
+      .fromTo("#s1-b2", { y: -130, scale: 0.55, rotation: 9, opacity: 0 }, { y: 0, scale: 1, rotation: 2.2, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 0.95)
+      .fromTo("#s1-b3", { y: -130, scale: 0.55, rotation: -7, opacity: 0 }, { y: 0, scale: 1, rotation: -1.8, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 1.85)
+      .fromTo("#s1-b4", { y: -140, scale: 0.55, rotation: 8, opacity: 0 }, { y: 0, scale: 1, rotation: 1.8, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 2.75);
+
+    tl.fromTo("#s1-pill-1", { y: -90, opacity: 0, scale: 0.6 }, { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.8)", svgOrigin: "0 0" }, 3.45)
+      .fromTo("#s1-pill-2", { y: -90, opacity: 0, scale: 0.6 }, { y: 0, opacity: 1, scale: 1, duration: 0.42, ease: "back.out(1.8)", svgOrigin: "0 0" }, 3.80)
+      .fromTo("#s1-burst", { scale: 0.4, rotation: -12, opacity: 0 }, { scale: 1, rotation: -5, opacity: 1, duration: 0.45, ease: "elastic.out(1, 0.5)" }, 4.25);
+
+    tl.fromTo("#s1-pupil-l", { x: -3 }, { x: 4, duration: 0.35, repeat: 12, yoyo: true, ease: "power1.inOut" }, 0.2)
+      .fromTo("#s1-pupil-r", { x: -3 }, { x: 4, duration: 0.35, repeat: 12, yoyo: true, ease: "power1.inOut" }, 0.2)
+      .fromTo("#s1-elena-head", { rotation: -3 }, { rotation: 3, duration: 0.45, repeat: 10, yoyo: true, ease: "sine.inOut", svgOrigin: "0 -15" }, 0.3)
+      .fromTo("#s1-arm-l", { rotation: -4 }, { rotation: 6, duration: 0.32, repeat: 14, yoyo: true, ease: "sine.inOut", svgOrigin: "-98 84" }, 0.2)
+      .fromTo("#s1-arm-r", { rotation: 4 }, { rotation: -6, duration: 0.32, repeat: 14, yoyo: true, ease: "sine.inOut", svgOrigin: "98 84" }, 0.25)
+      .fromTo("#s1-sweat1", { y: -10, opacity: 0 }, { y: 24, opacity: 1, duration: 0.55, repeat: 6, ease: "power1.in" }, 0.6)
+      .fromTo("#s1-sweat2", { y: -12, opacity: 0 }, { y: 26, opacity: 1, duration: 0.60, repeat: 5, ease: "power1.in" }, 1.1);
+
+    tl.fromTo("#s1-phone", { rotation: -4 }, { rotation: 4, duration: 0.08, repeat: 64, yoyo: true, ease: "none", svgOrigin: "0 0" }, 0.0)
+      .fromTo("#s1-smoke1", { y: 18, scale: 0.6, opacity: 0 }, { y: -28, scale: 1.15, opacity: 0.9, duration: 0.9, repeat: 5, ease: "power1.out", svgOrigin: "-40 -112" }, 1.2)
+      .fromTo("#s1-smoke2", { y: 20, scale: 0.5, opacity: 0 }, { y: -38, scale: 1.25, opacity: 0.85, duration: 1.05, repeat: 4, ease: "power1.out", svgOrigin: "8 -136" }, 1.5);
+
+    tl.fromTo("#s1-cam", { scale: 1, x: 0, y: 0 }, { scale: 1.38, y: -40, duration: 0.35, ease: "power3.in" }, 7.114)
+      .fromTo("#s1-zoom-flash", { opacity: 0 }, { opacity: 0.96, duration: 0.32, ease: "power2.in" }, 7.144);
+
+    window.__timelines["scene1-caos"] = tl;
+  </script>
+</template>

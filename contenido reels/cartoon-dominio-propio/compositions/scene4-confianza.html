@@ -1,0 +1,426 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: #FBF7EE;
+      color: #14213D;
+      font-family: 'EB Garamond', Georgia, serif;
+    }
+
+    #v4-bg-parallax {
+      position: absolute;
+      inset: -80px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .v4-graph-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(20, 33, 61, 0.075) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 33, 61, 0.075) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    #cam {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      z-index: 5;
+      transform-origin: 540px 680px;
+    }
+
+    .v4-stack {
+      position: absolute;
+      top: 280px;
+      left: 120px;
+      width: 840px;
+      height: 940px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      z-index: 5;
+    }
+
+    /* Card 1: Flowing Paths Routing Map */
+    #v4-card-inbox {
+      position: relative;
+      background: #F1E6D0;
+      border: 3.5px solid #14213D;
+      border-radius: 10px;
+      padding: 22px 26px;
+      box-shadow: 10px 10px 0 rgba(20, 33, 61, 0.24);
+    }
+    .v4-c-title {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 42px;
+      line-height: 0.96;
+      text-transform: uppercase;
+      color: #14213D;
+      margin-bottom: 14px;
+    }
+    .v4-route-stage {
+      position: relative;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .v4-node-src {
+      background: #FBF7EE;
+      border: 3px solid #14213D;
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #14213D;
+      z-index: 4;
+    }
+    #v4-spam-block {
+      position: absolute;
+      left: 375px;
+      top: 72px;
+      background: rgba(184, 49, 42, 0.14);
+      border: 2.5px dashed #B8312A;
+      border-radius: 6px;
+      padding: 4px 16px;
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 30px;
+      color: #B8312A;
+      text-decoration: line-through;
+    }
+    #v4-route-svg {
+      position: absolute;
+      left: 235px;
+      top: 0;
+      width: 340px;
+      height: 100px;
+      pointer-events: none;
+    }
+    #v4-fly-mail {
+      position: absolute;
+      left: 230px;
+      top: 32px;
+      width: 48px;
+      height: 34px;
+      background: #F2C230;
+      border: 3px solid #14213D;
+      border-radius: 4px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #14213D;
+    }
+    #v4-node-dest {
+      background: #14213D;
+      color: #F2C230;
+      border: 3px solid #14213D;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 36px;
+      text-transform: uppercase;
+      box-shadow: 6px 6px 0 #F2C230;
+      z-index: 4;
+    }
+
+    /* Card 2: Before/After Memorable URL */
+    #v4-card-link {
+      position: relative;
+      background: #F1E6D0;
+      border: 3.5px solid #14213D;
+      border-radius: 10px;
+      padding: 22px 26px;
+      box-shadow: 10px 10px 0 rgba(20, 33, 61, 0.24);
+    }
+    .v4-link-compare {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+    .v4-cmp-bad {
+      position: relative;
+      background: #FBF7EE;
+      border: 2.5px dashed #B8312A;
+      border-radius: 6px;
+      padding: 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .v4-cmp-bad-u {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #B8312A;
+      text-decoration: line-through;
+    }
+    .v4-cmp-bad-l {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 28px;
+      color: #14213D;
+    }
+    .v4-cmp-good {
+      background: #F2C230;
+      border: 3.5px solid #14213D;
+      border-radius: 8px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 6px 6px 0 #14213D;
+    }
+    .v4-cmp-good-u {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 34px;
+      font-weight: 700;
+      color: #14213D;
+    }
+    .v4-cmp-good-l {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 34px;
+      text-transform: uppercase;
+      color: #14213D;
+    }
+
+    /* Card 3: Hero Brand Quote Sheet */
+    #v4-card-quote {
+      position: relative;
+      flex: 1;
+      background: #14213D;
+      color: #FBF7EE;
+      border: 4px solid #14213D;
+      border-radius: 10px;
+      padding: 26px 32px;
+      box-shadow: 12px 12px 0 #F2C230;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .v4-q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid rgba(251, 247, 238, 0.26);
+      padding-bottom: 14px;
+    }
+    .v4-q-num {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 36px;
+      text-transform: uppercase;
+      color: #F2C230;
+    }
+    .v4-q-from {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #FBF7EE;
+    }
+    .v4-q-main {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 68px;
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: #FBF7EE;
+    }
+    #v4-q-hl {
+      display: inline-block;
+      background: #F2C230;
+      color: #14213D;
+      border-radius: 4px;
+      padding: 4px 16px;
+      margin-top: 8px;
+      transform-origin: left center;
+    }
+    .v4-q-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 2px solid rgba(251, 247, 238, 0.26);
+    }
+    #v4-q-vs {
+      position: relative;
+      background: rgba(184, 49, 42, 0.34);
+      border: 2.5px solid #FF7A70;
+      border-radius: 6px;
+      color: #FFD1CC;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 10px 16px;
+      text-decoration: line-through;
+    }
+    #v4-q-stamp {
+      background: #FBF7EE;
+      color: #14213D;
+      border: 4px solid #F2C230;
+      border-radius: 6px;
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 44px;
+      padding: 8px 24px;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4-confianza" data-width="1080" data-height="1920">
+    <div id="v4-bg-parallax" data-layout-ignore="true">
+      <div class="v4-graph-bg"></div>
+    </div>
+
+    <div id="cam">
+      <div class="v4-stack">
+        <!-- Card 1: Flowing Paths to Bandeja Principal (visible at t=0!) -->
+        <div id="v4-card-inbox" data-ui="true">
+          <div class="v4-c-title">DIRECTO A BANDEJA PRINCIPAL</div>
+          <div class="v4-route-stage">
+            <div class="v4-node-src">hola@tumarca.com</div>
+            <svg id="v4-route-svg" viewBox="0 0 360 110" fill="none" data-layout-ignore="true">
+              <path id="v4-arrow-path" d="M 10 56 Q 180 -10 340 52" stroke="#14213D" stroke-width="6" stroke-linecap="round" stroke-dasharray="400" stroke-dashoffset="400" />
+            </svg>
+            <div id="v4-fly-mail" data-layout-ignore="true">@</div>
+            <div id="v4-spam-block">SPAM</div>
+            <div id="v4-node-dest">BANDEJA ✓</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Memorable Link -->
+        <div id="v4-card-link" data-ui="true">
+          <div class="v4-c-title">TU ENLACE SE RECUERDA FÁCIL</div>
+          <div class="v4-link-compare">
+            <div class="v4-cmp-bad" id="v4-cmp-bad">
+              <span class="v4-cmp-bad-u" data-layout-ignore="true">tumarca.wordpress.com</span>
+              <span class="v4-cmp-bad-l" data-layout-ignore="true">Largo</span>
+            </div>
+            <div class="v4-cmp-good" id="v4-cmp-good">
+              <span class="v4-cmp-good-u">tumarca.com</span>
+              <span class="v4-cmp-good-l">CORTO Y PROPIO</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Brand Building Quote Sheet -->
+        <div id="v4-card-quote" data-ui="true">
+          <div class="v4-q-top">
+            <span class="v4-q-num">COTIZACIÓN</span>
+            <span class="v4-q-from">hola@tumarca.com</span>
+          </div>
+          <div class="v4-q-main">
+            CADA ENVÍO<br />
+            <span id="v4-q-hl">CONSTRUYE TU MARCA</span>
+          </div>
+          <div class="v4-q-foot">
+            <span id="v4-q-vs">Publicidad a otro</span>
+            <span id="v4-q-stamp">100% TUYA ✓</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const { curve, arc } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fxCam = FX.ensureLayer('#cam', 'v4-fx-cam', 1080, 1920);
+      const fxScreen = FX.ensureLayer('#root', 'v4-fx-screen', 1080, 1920);
+
+      gsap.set('#v4-card-inbox', { rotation: -0.5, opacity: 1, y: 0 });
+      gsap.set('#v4-fly-mail', { opacity: 0, x: 0, y: 0 });
+      gsap.set('#v4-card-link', { opacity: 0, x: -200, y: 30, rotation: 0.6 });
+      gsap.set('#v4-cmp-good', { scale: 0.88 });
+      gsap.set('#v4-card-quote', { opacity: 0, y: 120 });
+      gsap.set('#v4-q-hl', { scaleX: 0 });
+      gsap.set('#v4-q-vs', { opacity: 0, x: -30 });
+      gsap.set('#v4-q-stamp', { opacity: 0, scale: 1.7, rotation: -5 });
+
+      // Continuous grid drift
+      tl.fromTo('#v4-bg-parallax', { x: 0, y: 0 }, { x: 30, y: -48, duration: 9.6, ease: 'none' }, 0);
+
+      // Local 0.00s: Card 1 arrives from Seam 3-4 UP
+      tl.fromTo('#v4-card-inbox', { y: 40 }, { y: 0, duration: 0.34, ease: curve('kit.land') }, 0.00);
+      FX.speedLines(tl, fxScreen, 0.00, { mode: 'vertical', dir: -1, count: 14, color: '#14213D', opacity: 0.18, duration: 0.28, seed: 3 });
+
+      // Word anchor: "Tus correos llegan a la bandeja principal" (0.40..1.79s)
+      // Envelope physically flies along curved path over SPAM with FX.sparkTrail!
+      tl.to('#v4-arrow-path', { strokeDashoffset: 0, duration: 0.90, ease: curve('kit.reveal') }, 0.50);
+      tl.set('#v4-fly-mail', { opacity: 1 }, 0.55);
+      tl.to('#v4-fly-mail', { x: 345, duration: 0.88, ease: curve('kit.land') }, 0.55);
+      tl.to('#v4-fly-mail', { y: -48, duration: 0.44, ease: curve('kit.heavy') }, 0.55);
+      tl.to('#v4-fly-mail', { y: 0, duration: 0.44, ease: curve('kit.land') }, 0.99);
+      tl.to('#v4-fly-mail', { opacity: 0, scale: 0.6, duration: 0.14, ease: curve('kit.leave') }, 1.44);
+
+      const routePts = [{ x: 355, y: 405 }, { x: 505, y: 355 }, { x: 660, y: 405 }];
+      FX.sparkTrail(tl, fxCam, routePts, 0.60, { count: 18, color: '#F2C230', size: 10, spread: 24, duration: 0.85, seed: 11 });
+
+      // Impact at BANDEJA ✓ ("bandeja principal" ~1.45..1.70s)
+      FX.squashImpact(tl, '#v4-node-dest', 1.44, { dropY: -18, scaleX: 1.18, scaleY: 0.84, duration: 0.32 });
+      FX.burst(tl, fxCam, 765, 405, 1.50, { count: 12, radius: 135, colors: ['#F2C230', '#14213D'], duration: 0.40, seed: 12 });
+      FX.shockwave(tl, fxCam, 765, 405, 1.50, { rings: 2, fromR: 16, toR: 170, color: '#14213D', duration: 0.42 });
+      FX.cameraPunch(tl, '#cam', 1.50, { scale: 1.04, returnScale: 1.0, intensity: 7, duration: 0.28, seed: 13 });
+
+      // Word anchor: "tu enlace se recuerda fácil" (2.67..4.00s) -> Card 2 enters + camera pans down
+      tl.to('#cam', { scale: 1.03, y: -25, duration: 0.55, ease: curve('kit.heavy') }, 2.55);
+      tl.to('#v4-card-inbox', { opacity: 0.58, duration: 0.30, ease: curve('kit.land') }, 2.65);
+      tl.set('#v4-card-link', { opacity: 1 }, 2.62);
+      arc(tl, '#v4-card-link', { x: -200, y: 40 }, { x: 0, y: 0 }, 2.62, { duration: 0.44, weight: 1.0 });
+      tl.to('#v4-card-link', { rotation: 0.4, duration: 0.44, ease: curve('kit.land') }, 2.62);
+
+      // Highlight good URL on "recuerda fácil" (3.45..3.95s)
+      tl.to('#v4-cmp-bad', { opacity: 0.58, scale: 0.96, duration: 0.28, ease: curve('kit.land') }, 3.38);
+      tl.to('#v4-cmp-good', { scale: 1.03, duration: 0.28, ease: curve('kit.whip') }, 3.38);
+      tl.to('#v4-cmp-good', { scale: 1.0, duration: 0.22, ease: curve('kit.land') }, 3.68);
+      FX.accentUnderline(tl, fxCam, 570, 680, 795, 680, 3.65, { color: '#14213D', strokeWidth: 7, curve: 8, duration: 0.28 });
+      FX.burst(tl, fxCam, 680, 640, 3.78, { count: 10, radius: 130, colors: ['#14213D', '#F2C230'], duration: 0.38, seed: 22 });
+
+      // Word anchor: "y cada cotización que envías construye marca" (4.65..6.85s)
+      tl.to('#v4-card-link', { opacity: 0.58, duration: 0.32, ease: curve('kit.land') }, 4.65);
+      tl.set('#v4-card-quote', { opacity: 1 }, 4.65);
+      arc(tl, '#v4-card-quote', { x: 120, y: 140 }, { x: 0, y: 0 }, 4.65, { duration: 0.50, weight: 1.1 });
+      tl.to('#cam', { scale: 1.05, y: -65, duration: 0.90, ease: curve('kit.heavy') }, 4.85);
+
+      // "construye marca" (6.14..6.71s) -> yellow bar + 100% TUYA stamp slam
+      tl.to('#v4-q-hl', { scaleX: 1, duration: 0.30, ease: curve('kit.whip') }, 6.12);
+      tl.set('#v4-q-stamp', { opacity: 1 }, 6.68);
+      FX.squashImpact(tl, '#v4-q-stamp', 6.68, { dropY: -50, scaleX: 1.24, scaleY: 0.76, duration: 0.34 });
+      FX.burst(tl, fxCam, 735, 1130, 6.78, { count: 12, radius: 150, colors: ['#F2C230', '#FBF7EE'], duration: 0.42, seed: 31 });
+      FX.shockwave(tl, fxCam, 735, 1130, 6.78, { rings: 2, fromR: 18, toR: 190, color: '#F2C230', duration: 0.44 });
+      FX.cameraPunch(tl, '#cam', 6.78, { scale: 1.07, returnScale: 1.02, intensity: 9, duration: 0.32, seed: 32 });
+
+      // Word anchor: "en lugar de hacerle publicidad a otro" (7.80..9.01s)
+      tl.to('#v4-q-vs', { opacity: 1, x: 0, duration: 0.32, ease: curve('kit.land') }, 7.75);
+      FX.accentUnderline(tl, fxCam, 155, 1135, 415, 1135, 8.20, { color: '#B8312A', strokeWidth: 9, curve: -8, duration: 0.28 });
+      FX.burst(tl, fxCam, 285, 1135, 8.45, { count: 8, radius: 100, colors: ['#B8312A', '#FF7A70'], duration: 0.34, seed: 41 });
+
+      // Continuous motion into Seam 4-5 LEFT at 9.600s
+      tl.to('#cam', { x: -35, scale: 1.03, duration: 0.65, ease: curve('kit.leave') }, 8.95);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene4-confianza'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>Pedidos Sin Celular · Viernes 8 PM · Autonomek</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: 'Bricolage';
+        src: url('assets/fonts/bricolage-700.ttf') format('truetype');
+        font-weight: 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Figtree';
+        src: url('assets/fonts/figtree-700.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Mono';
+        src: url('assets/fonts/jetbrainsmono-700.woff') format('woff');
+        font-weight: 700;
+        font-display: swap;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #1B1931;
+        font-family: 'Figtree', sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      #progress-track {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 10px;
+        background: rgba(20, 18, 29, 0.45);
+        z-index: 99;
+        pointer-events: none;
+      }
+      #progress-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 10px;
+        width: 0%;
+        background: linear-gradient(90deg, #F59E0B 0%, #10B981 100%);
+        z-index: 100;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="41.966"
+      data-fps="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="progress-track" data-layout-ignore="true"></div>
+      <div id="progress-bar" data-layout-ignore="true"></div>
+
+      <!-- GRAPHICS SCENES (Track 0) -->
+      <div id="scene1-resultado" class="clip" data-composition-id="scene1-resultado" data-composition-src="compositions/scene1-resultado.html" data-start="0.0" data-duration="8.142" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 1"></div>
+      <div id="scene2-caos" class="clip" data-composition-id="scene2-caos" data-composition-src="compositions/scene2-caos.html" data-start="7.792" data-duration="8.637" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 2"></div>
+      <div id="scene3-agente" class="clip" data-composition-id="scene3-agente" data-composition-src="compositions/scene3-agente.html" data-start="16.079" data-duration="10.123" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 3"></div>
+      <div id="scene4-calma" class="clip" data-composition-id="scene4-calma" data-composition-src="compositions/scene4-calma.html" data-start="25.852" data-duration="7.987" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 4"></div>
+      <div id="scene5-cta" class="clip" data-composition-id="scene5-cta" data-composition-src="compositions/scene5-cta.html" data-start="33.489" data-duration="8.477" data-track-index="0" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index: 5"></div>
+
+      <!-- CAPTIONS (Track 1) -->
+      <div id="captions" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" data-start="0" data-duration="41.966" data-track-index="1" data-track-kind="captions" data-width="1080" data-height="1920" style="z-index: 20"></div>
+
+      <!-- VOICEOVER LIAM (Track 2) -->
+      <audio id="vo-1" class="clip" src="assets/audio/vo-1.mp3" data-start="0.08" data-duration="7.802" data-volume="1.15" data-audio-group="voiceover" data-track-index="2" preload="auto"></audio>
+      <audio id="vo-2" class="clip" src="assets/audio/vo-2.mp3" data-start="8.042" data-duration="8.127" data-volume="1.15" data-audio-group="voiceover" data-track-index="2" preload="auto"></audio>
+      <audio id="vo-3" class="clip" src="assets/audio/vo-3.mp3" data-start="16.329" data-duration="9.613" data-volume="1.15" data-audio-group="voiceover" data-track-index="2" preload="auto"></audio>
+      <audio id="vo-4" class="clip" src="assets/audio/vo-4.mp3" data-start="26.102" data-duration="7.477" data-volume="1.15" data-audio-group="voiceover" data-track-index="2" preload="auto"></audio>
+      <audio id="vo-5" class="clip" src="assets/audio/vo-5.mp3" data-start="33.739" data-duration="6.827" data-volume="1.15" data-audio-group="voiceover" data-track-index="2" preload="auto"></audio>
+
+      <!-- BGM DYNAMIC WITH VOICEOVER CARVE (Track 3) -->
+      <audio
+        id="bgm-dynamic"
+        class="clip"
+        src="assets/bgm/bgm-cartoon-dynamic.mp3"
+        data-start="0"
+        data-duration="41.966"
+        data-volume="0.45"
+        data-fade-in="0.15"
+        data-fade-out="0.80"
+        data-audio-group="music"
+        data-track-index="3"
+        data-fx-carve='{"enabled":true,"sources":["voiceover"],"strength":0.75}'
+        loop
+        preload="auto"
+      ></audio>
+
+      <!-- SYNCED COMIC SFX (Tracks 5-7, all durations <= sfx_durations.json) -->
+      <audio id="sfx-r1-imp" class="clip" src="assets/sfx/impact-frame0.mp3" data-start="0.02" data-duration="1.20" data-volume="0.50" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-r1-pop" class="clip" src="assets/sfx/pop-1.mp3" data-start="0.36" data-duration="0.42" data-volume="0.48" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-r1-chime" class="clip" src="assets/sfx/chime.mp3" data-start="0.44" data-duration="1.20" data-volume="0.45" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+      <audio id="sfx-r1-spark" class="clip" src="assets/sfx/sparkle.mp3" data-start="1.50" data-duration="1.40" data-volume="0.44" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-r1-whip" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="7.75" data-duration="0.52" data-volume="0.48" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+
+      <audio id="sfx-r2-p1" class="clip" src="assets/sfx/phone-vibrate.mp3" data-start="8.00" data-duration="1.30" data-volume="0.44" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-r2-notif" class="clip" src="assets/sfx/notif-3.mp3" data-start="8.48" data-duration="1.20" data-volume="0.46" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+      <audio id="sfx-r2-p2" class="clip" src="assets/sfx/pop-2.mp3" data-start="10.14" data-duration="0.30" data-volume="0.48" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-r2-p3" class="clip" src="assets/sfx/error-stamp.mp3" data-start="12.84" data-duration="0.90" data-volume="0.48" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-r2-whip" class="clip" src="assets/sfx/whoosh.mp3" data-start="16.05" data-duration="0.54" data-volume="0.48" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+
+      <audio id="sfx-r3-zip" class="clip" src="assets/sfx/suction-zip.mp3" data-start="17.32" data-duration="0.70" data-volume="0.48" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-r3-type" class="clip" src="assets/sfx/typing-soft.mp3" data-start="17.92" data-duration="0.70" data-volume="0.44" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+      <audio id="sfx-r3-t42" class="clip" src="assets/sfx/snap-badge.mp3" data-start="18.24" data-duration="0.29" data-volume="0.50" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-r3-falso" class="clip" src="assets/sfx/error.mp3" data-start="21.40" data-duration="1.10" data-volume="0.46" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-r3-stamp" class="clip" src="assets/sfx/stamp.mp3" data-start="21.45" data-duration="0.55" data-volume="0.56" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-r3-real" class="clip" src="assets/sfx/chime-success.mp3" data-start="23.32" data-duration="1.45" data-volume="0.50" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+
+      <audio id="sfx-r4-t43" class="clip" src="assets/sfx/pop-1.mp3" data-start="26.25" data-duration="0.42" data-volume="0.46" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-r4-t44" class="clip" src="assets/sfx/chime.mp3" data-start="27.05" data-duration="1.20" data-volume="0.44" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-r4-block" class="clip" src="assets/sfx/stamp.mp3" data-start="29.62" data-duration="0.55" data-volume="0.54" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+      <audio id="sfx-r4-boing" class="clip" src="assets/sfx/boing.mp3" data-start="29.70" data-duration="0.72" data-volume="0.46" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-r4-whoosh" class="clip" src="assets/sfx/whoosh-panoramic.mp3" data-start="33.44" data-duration="1.10" data-volume="0.48" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+
+      <audio id="sfx-r5-cta" class="clip" src="assets/sfx/cta-click.mp3" data-start="38.34" data-duration="0.30" data-volume="0.56" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-r5-spark" class="clip" src="assets/sfx/sparkle.mp3" data-start="38.42" data-duration="1.50" data-volume="0.46" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+    </div>
+
+    <script>
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to('#progress-bar', { width: '100%', duration: 41.966, ease: 'none' }, 0.0);
+      window.__timelines['main'] = mainTl;
+    </script>
+  </body>
+</html>

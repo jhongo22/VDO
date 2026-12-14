@@ -1,0 +1,23 @@
+# SPEC · `cartoon-integracion-sistemas`
+
+- **Resolución:** `1080×1920`, `30 fps`, duración total `47.584 s`
+- **Voz:** ElevenLabs Liam (`TX3LPaxmHKxFdv7VOQHJ`, `eleven_multilingual_v2`, speed `1.07`)
+- **Música:** `assets/bgm/factory_groove.mp3` (`data-volume="0.44"`, `data-fx-carve` strength `0.75`)
+- **Subtítulos:** Estilo unificado `cartoon-clinica-agente-ia` en `bottom: 430px`, texto `Figtree 700 52px`, `#F8FAFC` con resaltados `#FACC15` (problema), `#22D3EE` (integración/CTA) y `#10B981` (flujo automático).
+- **Zona segura de personajes/etiquetas:** `y = 175..1310` (banda `y = 1340..1500` reservada libre para subtítulos).
+- **Paleta:**
+  - Ground / cielo: `#E6F4F1`
+  - Fondo CTA oscuro: `#112A34`
+  - Tinta principal: `#183642`
+  - Superficie isla crema: `#FFFDF8`
+  - Isla menta: `#A7E8D8` (borde `#56C2A8`)
+  - Isla lavanda: `#D4CCFF` (borde `#9B8CF2`)
+  - Coral alerta: `#B91C1C` / `#FFE4E6`
+  - Turquesa pulso: `#0891B2` / `#22D3EE`
+  - Esmeralda éxito: `#047857` / `#10B981`
+- **Tiempos (`schedule.json`):**
+  - `scene1-islas`: `0.0` .. `11.3` (`vo-1`: `0.08` .. `11.04`)
+  - `scene2-abismo`: `10.95` .. `20.794` (`vo-2`: `11.2` .. `20.534`)
+  - `scene3-tuberia`: `20.444` .. `30.103` (`vo-3`: `20.694` .. `29.843`)
+  - `scene4-flujo`: `29.753` .. `38.854` (`vo-4`: `30.003` .. `38.594`)
+  - `scene5-cta`: `38.504` .. `47.584` (`vo-5`: `38.754` .. `46.184`)

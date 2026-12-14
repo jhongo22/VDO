@@ -1,0 +1,11 @@
+{
+  "name": "2026-12-11-v1-copiando-datos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.35 preview",
+    "check": "npx --yes hyperframes@0.10.35 check",
+    "render": "npx --yes hyperframes@0.10.35 render --output \"../../videos/2026-12-11-v1-copiando-datos.mp4\"",
+    "share": "npx --yes hyperframes@0.10.35 share"
+  }
+}

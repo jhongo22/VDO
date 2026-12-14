@@ -1,0 +1,11 @@
+{
+  "name": "2026-12-06-miedo-empresas-ia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.10.15 preview",
+    "check": "npx --yes hyperframes@0.10.15 check",
+    "render": "npx --yes hyperframes@0.10.15 render --output \"../../videos/cartoon-miedo-ia-empresas.mp4\"",
+    "share": "npx --yes hyperframes@0.10.15 share"
+  }
+}

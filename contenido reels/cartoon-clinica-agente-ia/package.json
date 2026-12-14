@@ -1,0 +1,11 @@
+{
+  "name": "clinica-agente-ia",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.9.104 preview",
+    "check": "npx --yes hyperframes@0.9.104 check",
+    "render": "npx --yes hyperframes@0.9.104 render --output \"../../videos/cartoon-clinica-agente-ia.mp4\"",
+    "publish": "npx --yes hyperframes@0.9.104 publish"
+  }
+}

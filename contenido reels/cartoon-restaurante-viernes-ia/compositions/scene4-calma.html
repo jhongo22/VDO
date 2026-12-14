@@ -1,0 +1,152 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #1B1931;
+      overflow: hidden;
+      font-family: 'Figtree', sans-serif;
+    }
+    .r4-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4-calma" data-width="1080" data-height="1920">
+    <svg class="r4-svg" viewBox="0 0 1080 1920" data-layout-allow-overlap="true" data-layout-allow-overflow="true">
+      <defs>
+        <pattern id="r4-halftone" width="22" height="22" patternUnits="userSpaceOnUse">
+          <circle cx="11" cy="11" r="4" fill="#10B981" opacity="0.18"/>
+        </pattern>
+      </defs>
+
+      <g id="r4-cam" data-layout-allow-overflow="true">
+        <rect x="-120" y="-120" width="1320" height="2160" fill="#1B1931"/>
+        <!-- Main bright comic splash panel -->
+        <rect x="48" y="210" width="984" height="1450" rx="26" fill="#FFFBEB" stroke="#14121D" stroke-width="12"/>
+        <rect x="64" y="226" width="952" height="1418" rx="18" fill="url(#r4-halftone)"/>
+
+        <!-- CHROME ORDER RAIL WITH CONFIRMED TICKETS #41-#44 -->
+        <rect x="92" y="340" width="896" height="36" rx="14" fill="#94A3B8" stroke="#14121D" stroke-width="8"/>
+        <g id="r4-rail" transform="translate(540 445)">
+          <g transform="translate(-310 0)">
+            <rect x="-78" y="-85" width="156" height="170" rx="12" fill="#D1FAE5" stroke="#14121D" stroke-width="7"/>
+            <text x="0" y="-18" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#065F46">#41</text>
+            <text x="0" y="45" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#14121D">OK</text>
+          </g>
+          <g transform="translate(-105 0)">
+            <rect x="-78" y="-85" width="156" height="170" rx="12" fill="#D1FAE5" stroke="#14121D" stroke-width="7"/>
+            <text x="0" y="-18" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#065F46">#42</text>
+            <text x="0" y="45" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#14121D">OK</text>
+          </g>
+          <g id="r4-t43" transform="translate(105 0)">
+            <rect x="-78" y="-85" width="156" height="170" rx="12" fill="#A7F3D0" stroke="#14121D" stroke-width="7"/>
+            <text x="0" y="-18" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#065F46">#43</text>
+            <text x="0" y="45" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#14121D">OK</text>
+          </g>
+          <g id="r4-t44" transform="translate(310 0)">
+            <rect x="-78" y="-85" width="156" height="170" rx="12" fill="#D1FAE5" stroke="#14121D" stroke-width="7"/>
+            <text x="0" y="-18" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#065F46">#44</text>
+            <text x="0" y="45" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#14121D">OK</text>
+          </g>
+        </g>
+
+        <!-- CHEF MATEO VICTORIOUS IN ORDERLY KITCHEN -->
+        <g transform="translate(340 940)">
+          <ellipse cx="0" cy="285" rx="135" ry="22" fill="#14121D" opacity="0.22"/>
+          <g id="r4-chef">
+            <path d="M-92,30 L92,30 L110,285 L-110,285 Z" fill="#FFFBEB" stroke="#14121D" stroke-width="8" stroke-linejoin="round"/>
+            <path d="M-72,45 H72 V160 H-72 Z" fill="#10B981" stroke="#14121D" stroke-width="6"/>
+            <!-- Raised arm with spatula -->
+            <path d="M92,55 L175,-55" fill="none" stroke="#14121D" stroke-width="24" stroke-linecap="round"/>
+            <g transform="translate(185 -68) rotate(-25)">
+              <line x1="0" y1="0" x2="0" y2="-65" stroke="#14121D" stroke-width="10" stroke-linecap="round"/>
+              <rect x="-26" y="-110" width="52" height="48" rx="6" fill="#CBD5E1" stroke="#14121D" stroke-width="6"/>
+            </g>
+            <!-- Head beaming -->
+            <g transform="translate(0 -56)">
+              <rect x="-64" y="-68" width="128" height="132" rx="34" fill="#FDE6C4" stroke="#14121D" stroke-width="8"/>
+              <path d="M-38,-14 Q-24,-28 -10,-14 M10,-14 Q24,-28 38,-14" fill="none" stroke="#14121D" stroke-width="7" stroke-linecap="round"/>
+              <path d="M0,12 Q-26,-2 -44,18 Q-18,32 0,20 Q18,32 44,18 Q26,-2 0,12 Z" fill="#14121D"/>
+              <path d="M-22,34 Q0,54 22,34" fill="none" stroke="#14121D" stroke-width="7" stroke-linecap="round"/>
+              <g transform="translate(0 -66)">
+                <path d="M-56,0 C-95,-35 -70,-95 -28,-85 C-15,-120 15,-120 28,-85 C70,-95 95,-35 56,0 Z" fill="#FFFBEB" stroke="#14121D" stroke-width="8"/>
+                <rect x="-56" y="-22" width="112" height="28" rx="6" fill="#FEF3C7" stroke="#14121D" stroke-width="7"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- IMPOSTOR RECEIPT BOUNCING OFF EMERALD SHIELD -->
+        <g transform="translate(790 895)">
+          <g id="r4-shield">
+            <path d="M-85,-95 L85,-95 V20 C85,95 0,135 0,135 C0,135 -85,95 -85,20 Z" fill="#10B981" stroke="#14121D" stroke-width="9" stroke-linejoin="round"/>
+            <path d="M-32,5 L-8,32 L40,-28" fill="none" stroke="#14121D" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <g id="r4-imp-bounce" transform="translate(155 -20)">
+            <path d="M-56,-80 L56,-80 L56,75 L35,58 L16,75 L0,58 L-16,75 L-35,58 L-56,75 Z" fill="#FEE2E2" stroke="#14121D" stroke-width="7"/>
+            <rect x="-38" y="-42" width="30" height="20" rx="5" fill="#14121D"/>
+            <rect x="8" y="-42" width="30" height="20" rx="5" fill="#14121D"/>
+            <path d="M0,-8 C-16,-20 -38,-8 -34,6 C-20,12 -8,4 0,-2 C8,4 20,12 34,6 C38,-8 16,-20 0,-8 Z" fill="#14121D"/>
+          </g>
+          <g id="r4-blocked" transform="translate(10 -145)">
+            <rect x="-155" y="-34" width="310" height="68" rx="14" fill="#EF4444" stroke="#14121D" stroke-width="6"/>
+            <text x="0" y="16" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#FFFBEB">FRENADO</text>
+          </g>
+        </g>
+
+        <!-- Clean counter bottom -->
+        <rect x="62" y="1280" width="956" height="360" fill="#334155" stroke="#14121D" stroke-width="9"/>
+        <rect x="62" y="1250" width="956" height="44" fill="#94A3B8" stroke="#14121D" stroke-width="8"/>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="scene4-calma"]');
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(q('#r4-cam'), { scale: 0.92, opacity: 0.4, svgOrigin: '540 960' }, { scale: 1, opacity: 1, duration: 0.36, ease: 'power2.out' }, 0.0);
+
+      // Ticket #43 & #44 slide neatly onto chrome order rail
+      tl.fromTo(q('#r4-t43'), { y: -180, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'back.out(1.7)' }, 0.4);
+      tl.fromTo(q('#r4-t44'), { y: -180, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'back.out(1.7)' }, 1.2);
+
+      // Impostor tries to sneak in at 3.3s ("Si algo no cuadra, lo frena al instante") -> bounces off shield!
+      tl.fromTo(q('#r4-shield'), { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: 'back.out(1.8)' }, 3.1);
+      tl.fromTo(q('#r4-imp-bounce'), { x: 240, opacity: 0 }, { x: 55, opacity: 1, duration: 0.42, ease: 'power2.in' }, 3.35)
+        .to(q('#r4-imp-bounce'), { x: 380, y: -140, rotation: 55, opacity: 0, duration: 0.55, ease: 'power3.out' }, 3.8);
+      tl.to(q('#r4-shield'), { scale: 1.15, duration: 0.14 }, 3.78)
+        .to(q('#r4-shield'), { scale: 1.0, duration: 0.28, ease: 'elastic.out(1, 0.5)' }, 3.92);
+      tl.fromTo(q('#r4-blocked'), { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: 'back.out(1.8)' }, 3.85);
+
+      // Chef celebrates calmly
+      tl.to(q('#r4-chef'), { y: -16, duration: 0.35, ease: 'back.out(1.5)' }, 5.0)
+        .to(q('#r4-chef'), { y: 0, duration: 0.45, ease: 'sine.inOut' }, 5.35);
+
+      // Comic wipe down to CTA
+      tl.to(q('#r4-cam'), { y: -1950, duration: 0.36, ease: 'power3.in' }, 7.60);
+
+      window.__timelines["scene4-calma"] = tl;
+    })();
+  </script>
+</template>

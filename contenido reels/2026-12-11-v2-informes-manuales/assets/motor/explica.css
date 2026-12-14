@@ -1,0 +1,44 @@
+/* explica.css · estilo base de los vídeos explicativos (branding Autonomek 03-mineral-jade) */
+@font-face { font-family: 'Bricolage'; src: url('fuentes/bricolage-700.ttf'); font-weight: 700; }
+@font-face { font-family: 'Figtree'; src: url('fuentes/figtree-500.woff2'); font-weight: 500; }
+@font-face { font-family: 'Figtree'; src: url('fuentes/figtree-700.woff2'); font-weight: 700; }
+@font-face { font-family: 'Mono'; src: url('fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+:root {
+  /* Paleta oficial Autonomek: branding/03-mineral-jade (Mineral Forest & Jade) */
+  --fondo: #050706; --fondo2: #0B100E; --tarjeta: #121B17;
+  --linea: #FFFFFF; --tenue: #B8C2BD; --sutil: #7D8A84;
+  --tenue2: rgba(255,255,255,.12); --borde-marca: rgba(164,206,187,.35);
+  --primario: #A4CEBB; --secundario: #2C7052; --acento: #55D099;
+  --agua: #58B8FF; --gas: #55D099; --peligro: #FF6B6B; --alerta: #F5B971; --ok: #55D099; --metal: #9BB0A6;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--fondo); }
+#lienzo { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Figtree', sans-serif; color: var(--linea); }
+.fondo-lienzo { position: absolute; inset: 0; background:
+  radial-gradient(960px 760px at 50% 34%, rgba(44,112,82,.28) 0%, rgba(11,16,14,.86) 56%, var(--fondo) 100%);
+  pointer-events: none; z-index: 0; }
+#mundo-svg { position: absolute; inset: 0; width: 1080px; height: 1920px; z-index: 1; }
+/* rejilla muy suave de fondo */
+.rejilla { position: absolute; inset: 0; z-index: 0; background-image: linear-gradient(var(--tenue2) 1px, transparent 1px), linear-gradient(90deg, var(--tenue2) 1px, transparent 1px);
+  background-size: 60px 60px; opacity: .25; -webkit-mask-image: radial-gradient(700px 900px at 50% 40%, #000 30%, transparent 80%); }
+/* trazos tipo «dibujado a mano limpio» */
+.l { fill: none; stroke: var(--linea); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.lf { fill: none; stroke: var(--linea); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.ac { stroke: var(--acento); }
+.t { font-family: 'Figtree'; font-weight: 700; fill: var(--linea); }
+.tm { font-family: 'Mono'; font-weight: 700; fill: var(--tenue); letter-spacing: 2px; }
+/* titular del gancho (centrado y dentro de la zona segura de Reels/TikTok/Shorts) */
+.titular { position: absolute; left: 180px; right: 180px; z-index: 20; text-align: center; font-family: 'Bricolage'; font-weight: 700; font-size: 86px; line-height: 1.02; letter-spacing: -2px; }
+.titular em { font-style: normal; color: var(--acento); }
+/* etiqueta con flecha (HTML encima del SVG) */
+.eti { position: absolute; z-index: 20; padding: 14px 22px; border-radius: 16px; background: rgba(11,16,14,.92); border: 2px solid var(--borde-marca); font-weight: 700; font-size: 40px; white-space: nowrap; }
+.eti.ac { border-color: var(--acento); color: var(--acento); }
+/* subtítulos: centrados, grandes, palabra a palabra, fuera de las zonas de la interfaz de Reels/TikTok/Shorts */
+#subs { position: absolute; left: 120px; right: 120px; z-index: 30; text-align: center; }
+/* dos tipografías: Figtree para lo que se dice, Bricolage (más grande y en acento) para la palabra clave */
+.subs { font-family: 'Figtree'; font-weight: 700; font-size: 74px; line-height: 1.1; letter-spacing: -0.5px; color: #fff;
+  text-shadow: 0 6px 24px rgba(0,0,0,.75), 0 0 2px rgba(0,0,0,.9); }
+.subs span { display: inline-block; }
+.subs .clave { font-family: 'Bricolage'; font-size: 1.22em; letter-spacing: -1.5px; color: var(--acento); }
+/* barra de progreso fina arriba (retención) */
+.progreso { position: absolute; left: 0; top: 0; height: 8px; z-index: 35; background: var(--acento); }

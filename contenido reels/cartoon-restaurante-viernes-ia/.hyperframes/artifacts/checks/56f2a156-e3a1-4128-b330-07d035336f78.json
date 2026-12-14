@@ -1,0 +1,780 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 513 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\AUTONOMEK\\contenido reels\\cartoon-restaurante-viernes-ia\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "infoCount": 9,
+    "findings": [
+      {
+        "selector": "#r1-cam > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-resultado.html",
+        "bbox": {
+          "x": 801.67,
+          "y": 599.25,
+          "width": 131.56,
+          "height": 64.38
+        },
+        "time": 2.331,
+        "rect": {
+          "left": 801.67,
+          "top": 599.25,
+          "right": 933.23,
+          "bottom": 663.63,
+          "width": 131.56,
+          "height": 64.38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "8 PM",
+        "message": "<text> \"8 PM\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.331,
+        "lastSeen": 6.994,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.331,
+          6.994
+        ]
+      },
+      {
+        "selector": "#r1-cam > g:nth-of-type(6) > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-resultado.html",
+        "bbox": {
+          "x": 787.04,
+          "y": 1321.86,
+          "width": 260.72,
+          "height": 64.38
+        },
+        "time": 2.331,
+        "rect": {
+          "left": 787.04,
+          "top": 1321.86,
+          "right": 1047.76,
+          "bottom": 1386.24,
+          "width": 260.72,
+          "height": 64.38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0 TOQUES",
+        "message": "<text> \"0 TOQUES\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.331,
+        "lastSeen": 6.994,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.331,
+          6.994
+        ]
+      },
+      {
+        "selector": "#r2-banner > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-caos.html",
+        "bbox": {
+          "x": 365.12,
+          "y": 215,
+          "width": 349.76,
+          "height": 62
+        },
+        "time": 11.657,
+        "rect": {
+          "left": 365.12,
+          "top": 215,
+          "right": 714.88,
+          "bottom": 277,
+          "width": 349.76,
+          "height": 62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ANTES · CAOS",
+        "message": "<text> \"ANTES · CAOS\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.657,
+        "lastSeen": 16.32,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.657,
+          16.32
+        ]
+      },
+      {
+        "selector": "#r2-p2 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-caos.html",
+        "bbox": {
+          "x": 586.06,
+          "y": 898.27,
+          "width": 212.75,
+          "height": 63.51
+        },
+        "time": 11.657,
+        "rect": {
+          "left": 586.06,
+          "top": 898.27,
+          "right": 798.81,
+          "bottom": 961.78,
+          "width": 212.75,
+          "height": 63.51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡BLABLA!",
+        "message": "<text> \"¡BLABLA!\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.657,
+        "lastSeen": 11.657,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.657
+        ]
+      },
+      {
+        "selector": "#r2-impostor > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-caos.html",
+        "bbox": {
+          "x": 279.71,
+          "y": 1458.92,
+          "width": 104.68,
+          "height": 45.98
+        },
+        "time": 16.32,
+        "rect": {
+          "left": 279.71,
+          "top": 1458.92,
+          "right": 384.39,
+          "bottom": 1504.9,
+          "width": 104.68,
+          "height": 45.98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$999?",
+        "message": "<text> \"$999?\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.32,
+        "lastSeen": 16.32,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.32
+        ]
+      },
+      {
+        "selector": "#r2-p3 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-caos.html",
+        "bbox": {
+          "x": 491.59,
+          "y": 1342.4,
+          "width": 178.83,
+          "height": 61.71
+        },
+        "time": 16.32,
+        "rect": {
+          "left": 491.59,
+          "top": 1342.4,
+          "right": 670.42,
+          "bottom": 1404.11,
+          "width": 178.83,
+          "height": 61.71
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡FALSO!",
+        "message": "<text> \"¡FALSO!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.32,
+        "lastSeen": 16.32,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.32
+        ]
+      },
+      {
+        "selector": "#r3-cam > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-agente.html",
+        "bbox": {
+          "x": 374.96,
+          "y": 242,
+          "width": 362.5,
+          "height": 58
+        },
+        "time": 16.32,
+        "rect": {
+          "left": 374.96,
+          "top": 242,
+          "right": 737.46,
+          "bottom": 300,
+          "width": 362.5,
+          "height": 58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AGENTE IA 24/7",
+        "message": "<text> \"AGENTE IA 24/7\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.32,
+        "lastSeen": 25.646,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          16.32,
+          20.983,
+          25.646
+        ]
+      },
+      {
+        "selector": "#r3-real-stamp > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-agente.html",
+        "bbox": {
+          "x": 653.69,
+          "y": 952.41,
+          "width": 172.62,
+          "height": 75.18
+        },
+        "time": 25.646,
+        "rect": {
+          "left": 653.69,
+          "top": 952.41,
+          "right": 826.31,
+          "bottom": 1027.59,
+          "width": 172.62,
+          "height": 75.18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓ REAL",
+        "message": "<text> \"✓ REAL\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 25.646,
+        "lastSeen": 25.646,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          25.646
+        ]
+      },
+      {
+        "selector": "#r4-t44 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-calma.html",
+        "bbox": {
+          "x": 804.47,
+          "y": 382,
+          "width": 91.06,
+          "height": 58
+        },
+        "time": 30.309,
+        "rect": {
+          "left": 804.47,
+          "top": 382,
+          "right": 895.53,
+          "bottom": 440,
+          "width": 91.06,
+          "height": 58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "#44",
+        "message": "<text> \"#44\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 30.309,
+        "lastSeen": 30.309,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.309
+        ]
+      },
+      {
+        "selector": "#r4-blocked > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-calma.html",
+        "bbox": {
+          "x": 685.06,
+          "y": 721,
+          "width": 229.88,
+          "height": 58
+        },
+        "time": 30.309,
+        "rect": {
+          "left": 685.06,
+          "top": 721,
+          "right": 914.94,
+          "bottom": 779,
+          "width": 229.88,
+          "height": 58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FRENADO",
+        "message": "<text> \"FRENADO\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 30.309,
+        "lastSeen": 30.309,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.309
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 6.565,
+        "selector": "#cap-w15",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 330.53,
+          "top": 1150.59,
+          "right": 358.84,
+          "bottom": 1211.59,
+          "width": 28.31,
+          "height": 61
+        },
+        "containerSelector": "#cap-w18",
+        "text": "y",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 330.53,
+          "y": 1150.59,
+          "width": 28.31,
+          "height": 61
+        },
+        "firstSeen": 6.565,
+        "lastSeen": 6.565,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.565
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 6.565,
+        "selector": "#cap-w16",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 378.84,
+          "top": 1150.59,
+          "right": 532.59,
+          "bottom": 1211.59,
+          "width": 153.75,
+          "height": 61
+        },
+        "containerSelector": "#cap-w19",
+        "text": "ningún",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 378.84,
+          "y": 1150.59,
+          "width": 153.75,
+          "height": 61
+        },
+        "firstSeen": 6.565,
+        "lastSeen": 6.565,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.565
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 6.565,
+        "selector": "#cap-w17",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 545.7,
+          "top": 1148.42,
+          "right": 756.34,
+          "bottom": 1213.69,
+          "width": 210.64,
+          "height": 65.27
+        },
+        "containerSelector": "#cap-w20",
+        "text": "cocinero",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 545.7,
+          "y": 1148.42,
+          "width": 210.64,
+          "height": 65.27
+        },
+        "firstSeen": 6.565,
+        "lastSeen": 6.565,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.565
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 16.32,
+        "selector": "#r2-banner > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 132.56,
+          "top": 215,
+          "right": 482.33,
+          "bottom": 277,
+          "width": 349.77,
+          "height": 62
+        },
+        "containerSelector": "#scene3-agente > div:nth-of-type(1)",
+        "text": "ANTES · CAOS",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-caos.html",
+        "bbox": {
+          "x": 132.56,
+          "y": 215,
+          "width": 349.77,
+          "height": 62
+        },
+        "firstSeen": 16.32,
+        "lastSeen": 16.32,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.32
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 16.32,
+        "selector": "#r2-p1 > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 394.63,
+          "top": 364.28,
+          "right": 584.86,
+          "bottom": 428.18,
+          "width": 190.23,
+          "height": 63.89
+        },
+        "containerSelector": "#scene3-agente > div:nth-of-type(1)",
+        "text": "¡PSSSH!",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-caos.html",
+        "bbox": {
+          "x": 394.63,
+          "y": 364.28,
+          "width": 190.23,
+          "height": 63.89
+        },
+        "firstSeen": 16.32,
+        "lastSeen": 16.32,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.32
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 16.32,
+        "selector": "#r2-p2 > g:nth-of-type(3) > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 404.39,
+          "top": 715.54,
+          "right": 525.01,
+          "bottom": 776.64,
+          "width": 120.62,
+          "height": 61.1
+        },
+        "containerSelector": "#scene3-agente > div:nth-of-type(1)",
+        "text": "03:14",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-caos.html",
+        "bbox": {
+          "x": 404.39,
+          "y": 715.54,
+          "width": 120.62,
+          "height": 61.1
+        },
+        "firstSeen": 16.32,
+        "lastSeen": 16.32,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.32
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 16.32,
+        "selector": "#r2-p2 > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 353.51,
+          "top": 898.27,
+          "right": 566.25,
+          "bottom": 961.78,
+          "width": 212.74,
+          "height": 63.51
+        },
+        "containerSelector": "#scene3-agente > div:nth-of-type(1)",
+        "text": "¡BLABLA!",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-caos.html",
+        "bbox": {
+          "x": 353.51,
+          "y": 898.27,
+          "width": 212.74,
+          "height": 63.51
+        },
+        "firstSeen": 16.32,
+        "lastSeen": 16.32,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.32
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 16.32,
+        "selector": "#r2-impostor > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 279.71,
+          "top": 1458.92,
+          "right": 384.39,
+          "bottom": 1504.9,
+          "width": 104.68,
+          "height": 45.97
+        },
+        "containerSelector": "#scene3-agente > div:nth-of-type(1)",
+        "text": "$999?",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-caos.html",
+        "bbox": {
+          "x": 279.71,
+          "y": 1458.92,
+          "width": 104.68,
+          "height": 45.97
+        },
+        "firstSeen": 16.32,
+        "lastSeen": 16.32,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.32
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 16.32,
+        "selector": "#r2-p3 > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 491.59,
+          "top": 1342.4,
+          "right": 670.42,
+          "bottom": 1404.11,
+          "width": 178.83,
+          "height": 61.71
+        },
+        "containerSelector": "#scene3-agente > div:nth-of-type(1)",
+        "text": "¡FALSO!",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-caos.html",
+        "bbox": {
+          "x": 491.59,
+          "y": 1342.4,
+          "width": 178.83,
+          "height": 61.71
+        },
+        "firstSeen": 16.32,
+        "lastSeen": 16.32,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.32
+        ]
+      }
+    ],
+    "duration": 41.966,
+    "samples": [
+      2.331,
+      6.994,
+      11.657,
+      16.32,
+      20.983,
+      25.646,
+      30.309,
+      34.972,
+      39.635
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 19,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.12:1; WCAG AA requires 3:1.",
+        "text": "PEDIDOS SIN CELULAR",
+        "fg": "rgb(254,243,199)",
+        "bg": "rgb(252,228,175)",
+        "ratio": 1.12,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(138,132,108)",
+        "large": true,
+        "selector": "div > div:nth-of-type(3) > div > div > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-resultado.html",
+        "bbox": {
+          "x": 120,
+          "y": 381.7590026855469,
+          "width": 768,
+          "height": 191.43753051757812
+        },
+        "time": 2.331,
+        "times": [
+          2.331
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.331,
+      11.657,
+      20.983,
+      30.309,
+      39.635
+    ],
+    "checked": 42,
+    "passed": 41
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 336
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

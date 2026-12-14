@@ -1,0 +1,63 @@
+{
+  "slug": "cartoon-bot-vs-agente-ia",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transition_dur": 0.35,
+  "gap": 0.16,
+  "end_hold": 1.4,
+  "total_duration": 50.603,
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_multilingual_v2"
+  },
+  "bgm": "assets/bgm/music-bed.mp3",
+  "scenes": {
+    "scene1-laberinto": {
+      "start": 0.0,
+      "duration": 8.746,
+      "end": 8.746,
+      "vo_id": "vo-1",
+      "vo_start": 0.08,
+      "vo_duration": 8.406,
+      "vo_end": 8.486
+    },
+    "scene2-bucle": {
+      "start": 8.396,
+      "duration": 10.68,
+      "end": 19.076,
+      "vo_id": "vo-2",
+      "vo_start": 8.646,
+      "vo_duration": 10.17,
+      "vo_end": 18.816
+    },
+    "scene3-agente": {
+      "start": 18.726,
+      "duration": 11.563,
+      "end": 30.289,
+      "vo_id": "vo-3",
+      "vo_start": 18.976,
+      "vo_duration": 11.053,
+      "vo_end": 30.029
+    },
+    "scene4-humano": {
+      "start": 29.939,
+      "duration": 11.841,
+      "end": 41.78,
+      "vo_id": "vo-4",
+      "vo_start": 30.189,
+      "vo_duration": 11.331,
+      "vo_end": 41.52
+    },
+    "scene5-cta": {
+      "start": 41.43,
+      "duration": 9.173,
+      "end": 50.603,
+      "vo_id": "vo-5",
+      "vo_start": 41.68,
+      "vo_duration": 7.523,
+      "vo_end": 49.203
+    }
+  }
+}

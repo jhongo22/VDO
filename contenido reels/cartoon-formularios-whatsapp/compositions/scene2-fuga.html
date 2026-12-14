@@ -1,0 +1,223 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mono';
+      src: url('../assets/fonts/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #FBF5E6;
+      overflow: hidden;
+      font-family: 'Figtree', sans-serif;
+    }
+    .s2-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2-fuga" data-width="1080" data-height="1920">
+    <svg class="s2-svg" viewBox="0 0 1080 1920" data-layout-allow-overlap="true" data-layout-allow-overflow="true">
+      <defs>
+        <filter id="s2-grain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="11"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.10  0 0 0 0 0.09  0 0 0 0.04 0"/>
+        </filter>
+      </defs>
+
+      <!-- WORLD CAMERA GROUP (wide street panoramic stage) -->
+      <g id="s2-cam" data-layout-allow-overflow="true">
+        <!-- FAR LAYER: STREET + COMPETITOR SHOP ACROSS THE STREET -->
+        <g id="s2-far" data-layout-allow-overflow="true">
+          <rect x="-200" y="-100" width="2400" height="2120" fill="#FBF5E6"/>
+          <!-- Window looking out to street & competitor shop -->
+          <rect x="640" y="210" width="980" height="650" rx="24" fill="#DBEAFE" stroke="#1F1A17" stroke-width="8"/>
+          <!-- Street & sidewalk -->
+          <rect x="640" y="690" width="980" height="170" fill="#D6C8B0"/>
+          <line x1="640" y1="690" x2="1620" y2="690" stroke="#1F1A17" stroke-width="5"/>
+          <!-- Competitor shop across street -->
+          <g transform="translate(1150 470)">
+            <rect x="-190" y="-120" width="380" height="330" rx="14" fill="#FFFDF5" stroke="#1F1A17" stroke-width="7"/>
+            <!-- Striped green awning -->
+            <path d="M-210,-120 L210,-120 L235,-55 L-235,-55 Z" fill="#16A34A" stroke="#1F1A17" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="-150" y="-120" width="60" height="65" fill="#FBF5E6" stroke="#1F1A17" stroke-width="4"/>
+            <rect x="-30" y="-120" width="60" height="65" fill="#FBF5E6" stroke="#1F1A17" stroke-width="4"/>
+            <rect x="90" y="-120" width="60" height="65" fill="#FBF5E6" stroke="#1F1A17" stroke-width="4"/>
+            <!-- Door & glowing green WhatsApp bell -->
+            <rect x="-65" y="30" width="130" height="180" rx="10" fill="#86EFAC" stroke="#1F1A17" stroke-width="6"/>
+            <g id="s2-comp-bell" transform="translate(110 85)">
+              <circle cx="0" cy="0" r="42" fill="#22C55E" stroke="#1F1A17" stroke-width="6"/>
+              <path d="M-12,-8 C-14,-20 -2,-24 4,-16 L8,-10 C2,-4 2,4 10,10 L16,6 C24,10 20,24 6,22 C-10,20 -16,6 -12,-8 Z" fill="#FBF5E6" stroke="#1F1A17" stroke-width="4"/>
+            </g>
+          </g>
+          <!-- Interior wainscot -->
+          <rect x="-200" y="920" width="2400" height="1100" fill="#F2E6CC"/>
+          <line x1="-200" y1="920" x2="2200" y2="920" stroke="#1F1A17" stroke-width="7"/>
+        </g>
+
+        <!-- MIDGROUND: ABSURD FORM STAMPS + HIDDEN WHATSAPP UNDER COUNTER -->
+        <g id="s2-world" data-layout-allow-overflow="true">
+          <!-- Counter -->
+          <rect x="-80" y="1375" width="1080" height="310" rx="18" fill="#B47B44" stroke="#1F1A17" stroke-width="8"/>
+          <rect x="-100" y="1345" width="1120" height="46" rx="14" fill="#D99B58" stroke="#1F1A17" stroke-width="8"/>
+
+          <!-- Hidden WhatsApp cobwebbed corner under counter -->
+          <g id="s2-hidden-corner" transform="translate(560 1585)">
+            <rect x="-185" y="-72" width="370" height="145" rx="18" fill="#1F1A17" stroke="#1F1A17" stroke-width="7"/>
+            <!-- Cobwebs -->
+            <path d="M-185,-72 L-90,-20 M-185,-35 L-110,15 M-140,-72 L-135,5 M185,-72 L95,-20 M185,-35 L105,10" stroke="#CBD5E1" stroke-width="4" opacity="0.75"/>
+            <g transform="translate(0 -6) scale(0.8)">
+              <rect x="-165" y="-42" width="330" height="84" rx="42" fill="#16A34A" opacity="0.88" stroke="#FBF5E6" stroke-width="5"/>
+              <text x="0" y="15" text-anchor="middle" font-family="Bricolage" font-size="38" fill="#FBF5E6" data-layout-allow-safe-zone="true">WHATSAPP</text>
+            </g>
+            <rect x="-165" y="74" width="330" height="58" rx="14" fill="#FFFDF5" stroke="#1F1A17" stroke-width="5"/>
+            <text x="0" y="119" text-anchor="middle" font-family="Bricolage" font-size="44" font-weight="700" fill="#B91C1C" data-layout-allow-safe-zone="true">ESCONDIDO</text>
+          </g>
+
+          <!-- Giant Form Sheet on left-center -->
+          <g transform="translate(460 660)">
+            <rect x="-320" y="-330" width="640" height="610" rx="22" fill="#FFFDF5" stroke="#1F1A17" stroke-width="8"/>
+            <rect x="-320" y="-330" width="640" height="84" rx="22" fill="#1F1A17"/>
+            <text x="0" y="-272" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#FBF5E6" data-layout-allow-safe-zone="true">FORMULARIO</text>
+
+            <!-- Stamp 1: NOMBRE COMPLETO -->
+            <g id="s2-f1" transform="translate(0 -155)">
+              <rect x="-265" y="-44" width="530" height="88" rx="16" fill="#F2E6CC" stroke="#1F1A17" stroke-width="6"/>
+              <text x="0" y="16" text-anchor="middle" font-family="Figtree" font-size="48" font-weight="700" fill="#1F1A17" data-layout-allow-safe-zone="true">Nombre completo</text>
+            </g>
+            <!-- Stamp 2: CORREO -->
+            <g id="s2-f2" transform="translate(0 -30)">
+              <rect x="-265" y="-44" width="530" height="88" rx="16" fill="#F2E6CC" stroke="#1F1A17" stroke-width="6"/>
+              <text x="0" y="16" text-anchor="middle" font-family="Figtree" font-size="48" font-weight="700" fill="#1F1A17" data-layout-allow-safe-zone="true">Correo personal</text>
+            </g>
+            <!-- Stamp 3: CAPTCHA SEMAFOROS -->
+            <g id="s2-f3" transform="translate(0 115)">
+              <rect x="-265" y="-56" width="530" height="112" rx="16" fill="#FEE2E2" stroke="#DC2626" stroke-width="7"/>
+              <text x="-40" y="14" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#DC2626" data-layout-allow-safe-zone="true">Semáforos</text>
+              <!-- Little traffic light icon -->
+              <rect x="175" y="-42" width="44" height="84" rx="10" fill="#1F1A17"/>
+              <circle cx="197" cy="-22" r="9" fill="#DC2626"/>
+              <circle cx="197" cy="0" r="9" fill="#FACC15"/>
+              <circle cx="197" cy="22" r="9" fill="#22C55E"/>
+            </g>
+          </g>
+
+          <!-- Hourglass "10 SEG" -->
+          <g transform="translate(865 820)">
+            <g id="s2-hourglass">
+              <rect x="-78" y="-92" width="156" height="22" rx="8" fill="#D97706" stroke="#1F1A17" stroke-width="6"/>
+              <rect x="-78" y="70" width="156" height="22" rx="8" fill="#D97706" stroke="#1F1A17" stroke-width="6"/>
+              <path d="M-60,-70 L60,-70 L10,0 L60,70 L-60,70 L-10,0 Z" fill="#FFFDF5" stroke="#1F1A17" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M-38,68 L38,68 L10,22 L-10,22 Z" fill="#DC2626"/>
+              <rect x="-78" y="108" width="156" height="58" rx="14" fill="#DC2626" stroke="#1F1A17" stroke-width="5"/>
+              <text x="0" y="152" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#FBF5E6" data-layout-allow-safe-zone="true">10s</text>
+            </g>
+          </g>
+
+          <!-- DON LUIS MARCHING OUT -->
+          <g transform="translate(220 1245)">
+            <g id="s2-luis">
+              <ellipse cx="0" cy="112" rx="90" ry="18" fill="#1F1A17" opacity="0.22"/>
+              <!-- Spinning noodle legs -->
+              <g id="s2-legs">
+                <path d="M-24,52 Q-52,88 -36,108" fill="none" stroke="#1F1A17" stroke-width="16" stroke-linecap="round"/>
+                <path d="M24,52 Q52,88 36,108" fill="none" stroke="#1F1A17" stroke-width="16" stroke-linecap="round"/>
+                <ellipse cx="-42" cy="108" rx="28" ry="14" fill="#1F1A17"/>
+                <ellipse cx="42" cy="108" rx="28" ry="14" fill="#1F1A17"/>
+              </g>
+              <ellipse cx="0" cy="18" rx="64" ry="54" fill="#2563EB" stroke="#1F1A17" stroke-width="7"/>
+              <!-- Head angry -->
+              <g transform="translate(0 -66)">
+                <circle cx="0" cy="0" r="54" fill="#FDE6C4" stroke="#1F1A17" stroke-width="7"/>
+                <ellipse cx="-18" cy="-4" rx="12" ry="17" fill="#FBF5E6" stroke="#1F1A17" stroke-width="4"/>
+                <ellipse cx="18" cy="-4" rx="12" ry="17" fill="#FBF5E6" stroke="#1F1A17" stroke-width="4"/>
+                <circle cx="-15" cy="-4" r="5" fill="#1F1A17"/>
+                <circle cx="21" cy="-4" r="5" fill="#1F1A17"/>
+                <path d="M-34,-24 L-8,-14 M34,-24 L8,-14" stroke="#1F1A17" stroke-width="6" stroke-linecap="round"/>
+                <path d="M-20,24 Q0,10 20,24" fill="none" stroke="#1F1A17" stroke-width="6" stroke-linecap="round"/>
+                <g transform="translate(0 -46)">
+                  <path d="M-40,0 C-40,-38 40,-38 40,0 Z" fill="#1F1A17"/>
+                  <ellipse cx="0" cy="2" rx="62" ry="11" fill="#1F1A17"/>
+                </g>
+              </g>
+              <!-- Pencil tossed -->
+              <g id="s2-pencil" transform="translate(65 -10)">
+                <rect x="-8" y="-42" width="16" height="84" rx="4" fill="#FACC15" stroke="#1F1A17" stroke-width="4"/>
+                <polygon points="-8,42 8,42 0,60" fill="#FDE6C4" stroke="#1F1A17" stroke-width="4"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- COMPETITOR BAG POP -->
+          <g transform="translate(1220 715)">
+            <g id="s2-sold-badge">
+              <rect x="-140" y="-46" width="280" height="92" rx="22" fill="#16A34A" stroke="#1F1A17" stroke-width="7"/>
+              <text x="0" y="16" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#FBF5E6" data-layout-allow-safe-zone="true">¡VENDIDO!</text>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <rect width="1080" height="1920" filter="url(#s2-grain)" pointer-events="none"/>
+    </svg>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="scene2-fuga"]');
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      // Whip-pan entrance
+      tl.fromTo(q('#s2-cam'), { x: 980 }, { x: 0, duration: 0.32, ease: 'power3.out' }, 0.0);
+
+      // 3 form fields slam in matching "Nombre completo, correo, captcha de semáforos"
+      tl.fromTo(q('#s2-f1'), { scale: 0.4, opacity: 0, y: -30 }, { scale: 1, opacity: 1, y: 0, duration: 0.28, ease: 'back.out(1.8)' }, 0.25);
+      tl.fromTo(q('#s2-f2'), { scale: 0.4, opacity: 0, y: -30 }, { scale: 1, opacity: 1, y: 0, duration: 0.28, ease: 'back.out(1.8)' }, 1.15);
+      tl.fromTo(q('#s2-f3'), { scale: 0.4, opacity: 0, y: -30 }, { scale: 1, opacity: 1, y: 0, duration: 0.30, ease: 'back.out(2.0)' }, 2.05);
+
+      // Zoom down toward hidden WhatsApp corner ("y tu WhatsApp escondido en el fondo")
+      tl.fromTo(q('#s2-hidden-corner'), { opacity: 0.2, scale: 0.85 }, { opacity: 1, scale: 1.05, duration: 0.45, ease: 'back.out(1.4)' }, 3.1);
+      tl.to(q('#s2-cam'), { y: -480, scale: 1.08, svgOrigin: '540 1200', duration: 0.7, ease: 'power2.inOut' }, 3.15);
+
+      // Return up, hourglass shakes at 10 seg ("A los diez segundos se cansa")
+      tl.to(q('#s2-cam'), { y: 0, scale: 1.0, duration: 0.6, ease: 'power2.inOut' }, 5.05);
+      tl.fromTo(q('#s2-hourglass'), { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(1.8)' }, 5.25);
+      tl.to(q('#s2-hourglass'), { rotation: -12, duration: 0.1, svgOrigin: '0 0' }, 5.7)
+        .to(q('#s2-hourglass'), { rotation: 12, duration: 0.1 }, 5.8)
+        .to(q('#s2-hourglass'), { rotation: 0, duration: 0.15 }, 5.9);
+
+      // Don Luis tosses pencil & dashes across street to competitor ("y le compra a tu competencia")
+      tl.to(q('#s2-pencil'), { x: -160, y: -240, rotation: -320, opacity: 0, duration: 0.65, ease: 'power2.out' }, 6.1);
+      tl.to(q('#s2-luis'), { x: 960, y: -560, scale: 0.42, duration: 1.5, ease: 'power2.inOut' }, 6.35);
+      tl.to(q('#s2-cam'), { x: -580, y: 120, scale: 1.15, svgOrigin: '1080 600', duration: 1.1, ease: 'power2.inOut' }, 6.6);
+      tl.to(q('#s2-comp-bell'), { scale: 1.35, duration: 0.18, ease: 'back.out(2)' }, 7.95)
+        .to(q('#s2-comp-bell'), { scale: 1.0, duration: 0.2 }, 8.15);
+      tl.fromTo(q('#s2-sold-badge'), { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(1.8)' }, 8.2);
+
+      // Transition down to cellar in scene3
+      tl.to(q('#s2-cam'), { y: -1950, duration: 0.38, ease: 'power3.in' }, 9.72);
+
+      window.__timelines["scene2-fuga"] = tl;
+    })();
+  </script>
+</template>

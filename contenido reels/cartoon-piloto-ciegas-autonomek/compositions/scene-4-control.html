@@ -1,0 +1,467 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #38BDF8;
+      font-family: 'Nunito', sans-serif;
+    }
+    .s4-stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s4-svg {
+      display: block;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* TOP BRAND BANNER (Dead-center on 1080px, bold cropped AUTONOMEK_ logo!) */
+    .s4-brand-card {
+      position: absolute;
+      left: 130px;
+      top: 196px;
+      width: 820px;
+      background: #0F172A;
+      border: 5px solid #0F172A;
+      border-radius: 28px;
+      padding: 22px 32px 20px;
+      box-sizing: border-box;
+      box-shadow: 0 10px 0 rgba(15, 23, 42, 0.35), inset 0 0 0 3px #4FD1C5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 20;
+    }
+    .s4-brand-logo-box {
+      height: 76px;
+      width: 560px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s4-brand-logo {
+      height: 168px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: screen;
+    }
+    .s4-brand-sub {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      color: #A7F3D0;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    /* PHYSICAL LEVER STATUS CALLOUT */
+    .s4-lever-badge {
+      position: absolute;
+      left: 160px;
+      top: 944px;
+      width: 760px;
+      height: 78px;
+      background: #064E3B;
+      border: 5px solid #0F172A;
+      border-radius: 22px;
+      box-shadow: 0 7px 0 #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      z-index: 20;
+    }
+    .s4-lever-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #22C55E;
+      border: 4px solid #0F172A;
+      box-shadow: 0 0 16px #22C55E;
+    }
+    .s4-lever-txt {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 32px;
+      color: #ECFDF5;
+      letter-spacing: -0.01em;
+    }
+
+    /* BOTTOM WHATSAPP CTA BUTTON (High WCAG AA+ contrast #047857 & dead-center inside safe band!) */
+    .s4-cta-wrap {
+      position: absolute;
+      left: 130px;
+      top: 1052px;
+      width: 820px;
+      z-index: 25;
+    }
+    .s4-cta-btn {
+      background: #047857;
+      border: 6px solid #0F172A;
+      border-radius: 30px;
+      padding: 22px 30px;
+      box-shadow: 0 12px 0 #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    .s4-wa-icon {
+      width: 80px;
+      height: 80px;
+      flex-shrink: 0;
+    }
+    .s4-cta-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+    .s4-cta-kicker {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 31px;
+      color: #D1FAE5;
+      line-height: 1.1;
+    }
+    .s4-cta-domain {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 50px;
+      color: #FFFFFF;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      text-shadow: 0 4px 0 #0F172A;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-4-control" data-width="1080" data-height="1920">
+    <div id="s4-camera" class="s4-stage">
+      <svg class="s4-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow>
+        <defs>
+          <linearGradient id="s4-skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284C7"/>
+            <stop offset="42%" stop-color="#38BDF8"/>
+            <stop offset="82%" stop-color="#BAE6FD"/>
+            <stop offset="100%" stop-color="#E0F2FE"/>
+          </linearGradient>
+          <linearGradient id="s4-bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#E2E8F0"/>
+          </linearGradient>
+          <linearGradient id="s4-glassGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E0F2FE" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.22"/>
+          </linearGradient>
+        </defs>
+
+        <!-- ===== BRIGHT SUNNY SKY ===== -->
+        <rect x="0" y="0" width="1080" height="1920" fill="url(#s4-skyGrad)"/>
+
+        <!-- Warm Golden Cartoon Sun (positioned clearly on right sky away from brand banner) -->
+        <g transform="translate(915, 470)">
+          <g id="s4-sun-rays" stroke="#FDE047" stroke-width="12" stroke-linecap="round">
+            <line x1="0" y1="-112" x2="0" y2="-82"/><line x1="0" y1="82" x2="0" y2="112"/>
+            <line x1="-112" y1="0" x2="-82" y2="0"/><line x1="82" y1="0" x2="112" y2="0"/>
+            <line x1="-78" y1="-78" x2="-58" y2="-58"/><line x1="58" y1="58" x2="78" y2="78"/>
+            <line x1="78" y1="-78" x2="58" y2="-58"/><line x1="-58" y1="58" x2="-78" y2="78"/>
+          </g>
+          <circle cx="0" cy="0" r="64" fill="#FACC15" stroke="#0F172A" stroke-width="5"/>
+          <circle cx="-18" cy="-16" r="18" fill="#FEF9C3"/>
+        </g>
+
+        <!-- Far Parallax Fluffy White Clouds -->
+        <g id="s4-clouds-far">
+          <path d="M -80 540 Q -20 460 80 480 Q 150 420 250 460 Q 335 445 385 510 L -100 560 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M 560 495 Q 630 415 735 438 Q 808 380 912 422 Q 995 410 1045 478 L 540 520 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M 1140 535 Q 1210 455 1315 478 Q 1388 420 1492 462 Q 1575 450 1625 518 L 1120 560 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+
+        <!-- Mid Parallax Clouds (lower sky) -->
+        <g id="s4-clouds-mid">
+          <g transform="translate(40, 1440)">
+            <path d="M 0 130 Q 48 28 168 54 Q 248 -24 380 28 Q 478 8 542 90 Q 620 98 632 162 L -18 162 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M 18 134 Q 185 112 365 130 Q 502 112 608 140 L 620 158 L -6 158 Z" fill="#CBD5E1"/>
+          </g>
+          <g transform="translate(760, 1490)">
+            <path d="M 0 120 Q 44 24 156 48 Q 234 -22 356 26 Q 446 6 508 82 Q 580 90 590 152 L -16 152 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M 16 126 Q 170 104 338 122 Q 468 104 568 132 L 578 148 L -6 148 Z" fill="#CBD5E1"/>
+          </g>
+        </g>
+
+        <!-- ===== TWO OLD CALCULATORS FLOATING AWAY ON CUTE PARACHUTES! ===== -->
+        <g id="s4-chute-1">
+          <!-- Parachute canopy -->
+          <path d="M -68 -68 A 68 62 0 0 1 68 -68 Q 34 -54 0 -68 Q -34 -54 -68 -68 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M -24 -65 Q 0 -128 24 -65 Q 0 -56 -24 -65 Z" fill="#4FD1C5" stroke="#0F172A" stroke-width="3.5"/>
+          <!-- Strings -->
+          <line x1="-58" y1="-64" x2="-16" y2="12" stroke="#0F172A" stroke-width="3"/>
+          <line x1="0" y1="-66" x2="0" y2="10" stroke="#0F172A" stroke-width="3"/>
+          <line x1="58" y1="-64" x2="16" y2="12" stroke="#0F172A" stroke-width="3"/>
+          <!-- Hanging old calculator -->
+          <g transform="rotate(10)">
+            <rect x="-26" y="10" width="52" height="70" rx="10" fill="#94A3B8" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-18" y="20" width="36" height="16" rx="3" fill="#FCA5A5" stroke="#0F172A" stroke-width="2.5"/>
+            <text x="0" y="32" text-anchor="middle" font-family="Archivo Black" font-size="11" fill="#0F172A" data-layout-ignore>BYE!</text>
+            <g fill="#1E293B">
+              <rect x="-16" y="42" width="9" height="8" rx="1.5"/><rect x="-4" y="42" width="9" height="8" rx="1.5"/><rect x="8" y="42" width="9" height="8" rx="1.5"/>
+              <rect x="-16" y="55" width="9" height="8" rx="1.5"/><rect x="-4" y="55" width="9" height="8" rx="1.5"/><rect x="8" y="55" width="9" height="8" rx="1.5" fill="#EF4444"/>
+            </g>
+          </g>
+        </g>
+
+        <g id="s4-chute-2">
+          <path d="M -56 -56 A 56 50 0 0 1 56 -56 Q 28 -44 0 -56 Q -28 -44 -56 -56 Z" fill="#FEF9C3" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M -20 -53 Q 0 -104 20 -53 Q 0 -46 -20 -53 Z" fill="#10B981" stroke="#0F172A" stroke-width="3"/>
+          <line x1="-48" y1="-52" x2="-14" y2="10" stroke="#0F172A" stroke-width="2.5"/>
+          <line x1="0" y1="-54" x2="0" y2="8" stroke="#0F172A" stroke-width="2.5"/>
+          <line x1="48" y1="-52" x2="14" y2="10" stroke="#0F172A" stroke-width="2.5"/>
+          <g transform="rotate(-12)">
+            <rect x="-22" y="8" width="44" height="58" rx="8" fill="#64748B" stroke="#0F172A" stroke-width="3.5"/>
+            <rect x="-15" y="16" width="30" height="14" rx="2.5" fill="#FDE047" stroke="#0F172A" stroke-width="2"/>
+            <g fill="#0F172A">
+              <rect x="-13" y="35" width="7" height="7" rx="1"/><rect x="-3" y="35" width="7" height="7" rx="1"/><rect x="7" y="35" width="7" height="7" rx="1"/>
+              <rect x="-13" y="46" width="7" height="7" rx="1"/><rect x="-3" y="46" width="7" height="7" rx="1"/><rect x="7" y="46" width="7" height="7" rx="1"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- ===== HERO: EXTERIOR + OPEN COCKPIT OF CARTOON AIRPLANE (CENTERED Y ~ 720) ===== -->
+        <g id="s4-airplane">
+          <!-- Soft White Speed Contrail Puffs behind tail -->
+          <g id="s4-contrail" opacity="0.85">
+            <circle cx="-22" cy="740" r="24" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+            <circle cx="24" cy="748" r="18" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5"/>
+            <circle cx="64" cy="742" r="14" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+          </g>
+
+          <!-- Rear Horizontal Stabilizer & Tail Fin -->
+          <path d="M 112 728 L 86 588 Q 108 570 156 575 L 222 690 Z" fill="#10B981" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+          <!-- Autonomek Λ_ mark painted on the tail fin -->
+          <path d="M 124 652 L 138 616 L 148 616 L 162 652 L 151 652 L 143 630 L 135 652 Z" fill="#FFFFFF"/>
+          <rect x="162" y="644" width="16" height="8" rx="2" fill="#0F172A"/>
+
+          <!-- Far Wing (behind fuselage) -->
+          <path d="M 520 695 L 620 622 L 735 630 L 660 705 Z" fill="#CBD5E1" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+
+          <!-- ===== CHARACTERS INSIDE PANORAMIC OPEN COCKPIT ===== -->
+          <!-- COPILOTO (REAR SEAT, HAPPY & CHEERING!) -->
+          <g id="s4-copiloto" transform="translate(425, 650)">
+            <!-- White shirt & neat tie -->
+            <path d="M -56 120 L -46 15 Q 0 -4 46 15 L 56 120 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="4.5"/>
+            <polygon points="-8,22 8,22 12,86 0,98 -12,86" fill="#10B981" stroke="#0F172A" stroke-width="3.5"/>
+            <!-- Cheering raised arm tossing parachute -->
+            <path d="M -42 35 Q -95 -8 -82 -58" fill="none" stroke="#F8FAFC" stroke-width="24" stroke-linecap="round"/>
+            <path d="M -52 38 Q -108 -6 -94 -60" fill="none" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M -32 32 Q -80 -6 -70 -56" fill="none" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+            <circle cx="-82" cy="-64" r="16" fill="#FED7AA" stroke="#0F172A" stroke-width="4"/>
+            <!-- Happy Copilot Head -->
+            <rect x="-44" y="-82" width="88" height="98" rx="40" fill="#FED7AA" stroke="#0F172A" stroke-width="4.5"/>
+            <path d="M -48 -46 Q -44 -94 0 -96 Q 48 -94 46 -46 Q 22 -66 -18 -64 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+            <!-- Happy curved smiling eyes -->
+            <path d="M -26 -38 Q -16 -50 -6 -38" fill="none" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M 8 -38 Q 18 -50 28 -38" fill="none" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+            <!-- Big Joyful Smile -->
+            <path d="M -24 -12 Q 0 12 24 -12 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+
+          <!-- ROBERTO (FRONT PILOT SEAT, SUNGLASSES, COFFEE MUG & GREEN LEVER!) -->
+          <g id="s4-roberto" transform="translate(618, 638)">
+            <!-- Leather Aviator Jacket & Cream Collar -->
+            <path d="M -68 138 L -58 22 Q 0 -2 58 22 L 68 138 Z" fill="#92400E" stroke="#0F172A" stroke-width="4.5"/>
+            <path d="M -44 18 Q -28 -2 -12 16 Q 0 28 12 16 Q 28 -2 44 18 Q 48 40 24 46 Q 0 54 -24 46 Q -48 40 -44 18 Z" fill="#FEF3C7" stroke="#0F172A" stroke-width="4"/>
+
+            <!-- Head leaning back relaxed -->
+            <g transform="rotate(-6)">
+              <rect x="-52" y="-92" width="104" height="114" rx="46" fill="#FED7AA" stroke="#0F172A" stroke-width="4.5"/>
+              <!-- Confident Wide Grin -->
+              <path d="M -28 -8 Q 2 18 32 -8 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+              <!-- Gleaming Aviator Sunglasses -->
+              <line x1="-10" y1="-44" x2="12" y2="-44" stroke="#FACC15" stroke-width="5"/>
+              <path d="M -48 -46 Q -24 -52 -6 -44 Q -5 -22 -24 -18 Q -46 -18 -48 -46 Z" fill="#0F172A" stroke="#FACC15" stroke-width="4"/>
+              <path d="M 52 -46 Q 28 -52 10 -44 Q 9 -22 28 -18 Q 50 -18 52 -46 Z" fill="#0F172A" stroke="#FACC15" stroke-width="4"/>
+              <path d="M -38 -40 L -26 -40 L -34 -24 L -42 -28 Z" fill="#38BDF8"/>
+              <path d="M 20 -40 L 32 -40 L 24 -24 L 16 -28 Z" fill="#38BDF8"/>
+              <!-- Pilot Cap -->
+              <path d="M -60 -74 Q -52 -116 0 -120 Q 52 -116 60 -74 Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="4.5"/>
+              <path d="M -54 -78 Q 0 -86 54 -78 L 56 -66 Q 0 -74 -56 -66 Z" fill="#FACC15" stroke="#0F172A" stroke-width="3.5"/>
+              <path d="M -56 -68 Q 8 -78 72 -62 Q 56 -48 6 -52 Q -46 -50 -56 -68 Z" fill="#0F172A" stroke="#0F172A" stroke-width="3.5"/>
+            </g>
+
+            <!-- Left Hand Relaxed Holding Steaming Coffee Mug -->
+            <g id="s4-coffee" transform="translate(-82, 26)">
+              <!-- Steam curls -->
+              <path d="M -6 -28 Q -14 -44 -2 -56" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 10 -30 Q 18 -46 6 -58" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round"/>
+              <!-- Ceramic Mug -->
+              <path d="M 18 -10 Q 34 -10 34 4 Q 34 18 18 18" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+              <rect x="-20" y="-20" width="40" height="46" rx="8" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+              <rect x="-14" y="-6" width="28" height="14" rx="4" fill="#4FD1C5"/>
+              <!-- Hand holding mug -->
+              <circle cx="24" cy="10" r="14" fill="#FED7AA" stroke="#0F172A" stroke-width="4"/>
+            </g>
+
+            <!-- Glowing Green "CONTROL TOTAL" Lever & Roberto's Right Hand -->
+            <g id="s4-lever-pivot" transform="translate(88, 78)">
+              <!-- Lever Slot Base -->
+              <rect x="-32" y="-12" width="64" height="30" rx="10" fill="#0F172A" stroke="#475569" stroke-width="3"/>
+              <!-- Animated Lever Stick + Bright Green Ball Knob -->
+              <g id="s4-lever-stick">
+                <line x1="0" y1="0" x2="0" y2="-76" stroke="#0F172A" stroke-width="14" stroke-linecap="round"/>
+                <line x1="0" y1="0" x2="0" y2="-76" stroke="#CBD5E1" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="0" cy="-84" r="22" fill="#22C55E" stroke="#0F172A" stroke-width="4.5"/>
+                <circle cx="-6" cy="-90" r="6" fill="#BBF7D0"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Glass Cockpit Windshield Arc -->
+          <path d="M 330 708 Q 520 505 748 698 Z" fill="url(#s4-glassGrad)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M 480 572 Q 595 572 678 652" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity="0.65"/>
+
+          <!-- MAIN CARTOON AIRPLANE FUSELAGE (Crisp White + Emerald/Teal Autonomek Stripe) -->
+          <path d="M 110 732 Q 180 688 340 692 L 750 688 Q 885 692 922 764 Q 888 844 740 854 L 330 832 Q 165 814 110 732 Z" fill="url(#s4-bodyGrad)" stroke="#0F172A" stroke-width="6" stroke-linejoin="round"/>
+          <!-- Autonomek Emerald & Teal Speed Stripe -->
+          <path d="M 135 748 L 892 752 Q 875 786 845 796 L 175 776 Z" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+          <path d="M 185 778 L 850 796 L 826 814 L 220 794 Z" fill="#4FD1C5" stroke="#0F172A" stroke-width="3"/>
+          <!-- Nose Engine Cowling -->
+          <path d="M 852 706 Q 912 722 924 766 Q 910 818 852 832 Z" fill="#0F172A" stroke="#0F172A" stroke-width="5"/>
+          <!-- Spinning Front Propeller -->
+          <g id="s4-prop" transform="translate(932, 768)">
+            <ellipse cx="0" cy="0" rx="18" ry="128" fill="#E2E8F0" opacity="0.45" stroke="#0F172A" stroke-width="3" stroke-dasharray="22 14"/>
+            <path d="M -8 -122 Q 14 -55 0 0 Q -14 55 8 122 Q -6 55 0 0 Q 6 -55 -8 -122 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="4"/>
+            <ellipse cx="6" cy="0" rx="22" ry="20" fill="#FACC15" stroke="#0F172A" stroke-width="4.5"/>
+          </g>
+
+          <!-- Foreground Main Wing with Autonomek Emblem & Rivets -->
+          <path d="M 555 778 L 350 868 Q 332 882 355 894 L 560 892 L 705 802 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="6" stroke-linejoin="round"/>
+          <path d="M 548 806 L 385 876 L 450 878 L 620 806 Z" fill="#10B981" stroke="#0F172A" stroke-width="3.5"/>
+          <!-- Landing Gear Wheels tucked cleanly under fuselage -->
+          <line x1="650" y1="846" x2="672" y2="896" stroke="#0F172A" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="678" cy="908" r="24" fill="#1E293B" stroke="#0F172A" stroke-width="5"/>
+          <circle cx="678" cy="908" r="9" fill="#CBD5E1"/>
+        </g>
+
+        <!-- Fast Near Parallax White Cloud cruising smoothly across lower foreground -->
+        <g id="s4-cloud-near" opacity="0.92">
+          <path d="M -280 1710 Q -200 1580 -50 1615 Q 40 1520 190 1575 Q 310 1545 400 1640 Q 490 1648 515 1745 L -300 1745 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+        </g>
+      </svg>
+
+      <!-- TOP AUTONOMEK REAL BRAND BANNER -->
+      <div id="s4-brand" class="s4-brand-card">
+        <div class="s4-brand-logo-box">
+          <img class="s4-brand-logo" src="assets/brand/autonomek-logo.png" alt="AUTONOMEK_" />
+        </div>
+        <div class="s4-brand-sub">RADAR DIARIO AUTOMÁTICO EN WHATSAPP</div>
+      </div>
+
+      <!-- GREEN LEVER ENGAGED STATUS BADGE -->
+      <div id="s4-lever-badge" class="s4-lever-badge">
+        <div class="s4-lever-dot"></div>
+        <div class="s4-lever-txt">CONTROL TOTAL · ACTIVADO</div>
+      </div>
+
+      <!-- BOTTOM VIBRANT WHATSAPP CTA BUTTON (Strictly inside Y = 1120..1308 safe band!) -->
+      <div id="s4-cta" class="s4-cta-wrap">
+        <div class="s4-cta-btn">
+          <!-- Crisp Cartoon WhatsApp Icon -->
+          <svg class="s4-wa-icon" viewBox="0 0 96 96">
+            <circle cx="48" cy="48" r="42" fill="#FFFFFF" stroke="#0F172A" stroke-width="5"/>
+            <path d="M 48 16 C 30.3 16 16 30.3 16 48 C 16 54.4 17.9 60.4 21.1 65.4 L 16.5 80 L 31.6 75.5 C 36.4 78.4 42 80 48 80 C 65.7 80 80 65.7 80 48 C 80 30.3 65.7 16 48 16 Z" fill="#22C55E" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M 38 34 C 36.8 34 35.2 34.6 34 36 C 32.5 37.6 30 40.4 30 45.2 C 30 50 33.4 54.8 34 55.6 C 34.6 56.4 40.8 66.2 50.6 70 C 57.6 72.7 59.2 72.2 61 71.9 C 62.8 71.6 66.2 69.6 67 67.2 C 67.8 64.8 67.8 62.8 67.5 62.3 C 67.2 61.8 66.4 61.5 65 60.8 C 63.6 60.1 57.2 57 56 56.5 C 54.8 56 53.9 55.8 53 57.1 C 52.1 58.4 49.6 61.3 48.8 62.2 C 48 63.1 47.2 63.2 45.8 62.5 C 44.4 61.8 40 60.3 34.8 55.7 C 30.7 52.1 28 47.7 27.2 46.3 C 26.4 44.9 27.1 44.2 27.8 43.5 C 28.4 42.9 29.2 41.9 29.9 41.1 C 30.6 40.3 30.8 39.7 31.3 38.8 C 31.8 37.9 31.5 37.1 31.2 36.4 C 30.9 35.7 28.4 29.5 27.4 27.1 Z" transform="translate(8, 2) scale(0.92)" fill="#FFFFFF"/>
+          </svg>
+          <div class="s4-cta-copy">
+            <div class="s4-cta-kicker">Toma el control hoy en</div>
+            <div class="s4-cta-domain" data-var-text="ctaUrl">autonomek.com</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DUR = 10.3;
+    const tl = gsap.timeline({ paused: true });
+
+    // Initial states (outside timeline so Frame 0 renders hidden cleanly!)
+    gsap.set("#s4-lever-stick", { rotation: -38, transformOrigin: "0px 0px" });
+    gsap.set("#s4-lever-badge", { opacity: 0, y: 18 });
+    gsap.set("#s4-brand", { opacity: 0, y: -24 });
+    gsap.set("#s4-cta", { opacity: 0, y: 36, scale: 0.94, transformOrigin: "50% 50%" });
+
+    // 0.00s - 0.36s: Clean sunny sky arrival (opaque from frame 0, zero blank flash!)
+    tl.fromTo("#s4-camera",
+      { scale: 1.14, y: 75, filter: "blur(6px)" },
+      { scale: 1, y: 0, filter: "blur(0px)", duration: 0.36, ease: "power3.out" },
+      0
+    );
+
+    // 0.60s: Roberto pushes the glowing green "CONTROL TOTAL" lever forward with crisp mechanical snap!
+    tl.to("#s4-lever-stick", { rotation: 34, duration: 0.36, ease: "back.out(1.7)" }, 0.60);
+    tl.to("#s4-lever-badge", { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.85);
+
+    // 2.45s ("Entra a autonomek punto com"): Authentic AUTONOMEK_ top brand card + vibrant WhatsApp CTA button arrive cleanly (NO bounce on CTA text!)
+    tl.to("#s4-brand", { opacity: 1, y: 0, duration: 0.34, ease: "power3.out" }, 2.35);
+    tl.to("#s4-cta", { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "power3.out" }, 2.65);
+
+    // Deterministic calm gliding flight, spinning prop, parallax clouds, and parachuting calculators!
+    const airplane = document.getElementById("s4-airplane");
+    const prop = document.getElementById("s4-prop");
+    const cloudsFar = document.getElementById("s4-clouds-far");
+    const cloudsMid = document.getElementById("s4-clouds-mid");
+    const cloudNear = document.getElementById("s4-cloud-near");
+    const sunRays = document.getElementById("s4-sun-rays");
+    const chute1 = document.getElementById("s4-chute-1");
+    const chute2 = document.getElementById("s4-chute-2");
+    const contrail = document.getElementById("s4-contrail");
+
+    const clock = { t: 0 };
+    function renderPhysics(t) {
+      // Smooth serene airplane glide
+      const glideY = Math.sin(t * 1.9) * 14;
+      const glideRot = Math.cos(t * 1.9) * 1.6;
+      airplane.setAttribute("transform", `translate(0, ${glideY.toFixed(1)}) rotate(${glideRot.toFixed(2)}, 540, 760)`);
+
+      // Spinning propeller & contrail puff wobble
+      prop.setAttribute("transform", `translate(932, 768) scale(${(0.85 + 0.15 * Math.sin(t * 45)).toFixed(2)}, 1)`);
+      contrail.setAttribute("transform", `translate(${(-((t * 95) % 90)).toFixed(1)}, ${(Math.sin(t * 5) * 4).toFixed(1)})`);
+
+      // 3-layer sunny cloud parallax
+      cloudsFar.setAttribute("transform", `translate(${(-((t * 32) % 620)).toFixed(1)}, 0)`);
+      cloudsMid.setAttribute("transform", `translate(${(-((t * 92) % 720)).toFixed(1)}, 0)`);
+      cloudNear.setAttribute("transform", `translate(${(1220 - ((t * 280 + 180) % 1920)).toFixed(1)}, 0)`);
+      sunRays.setAttribute("transform", `rotate(${((t * 16) % 360).toFixed(1)})`);
+
+      // 2 calculators floating gracefully away on parachutes from the copiloto's toss!
+      const p1t = (t * 0.55) % 4.8;
+      const c1x = 340 - p1t * 68 + Math.sin(t * 2.8) * 18;
+      const c1y = 540 + p1t * 135;
+      const c1rot = Math.sin(t * 2.8) * 12;
+      chute1.setAttribute("transform", `translate(${c1x.toFixed(1)}, ${c1y.toFixed(1)}) rotate(${c1rot.toFixed(1)})`);
+
+      const p2t = ((t + 2.3) * 0.52) % 4.8;
+      const c2x = 260 - p2t * 52 + Math.cos(t * 2.5) * 16;
+      const c2y = 510 + p2t * 128;
+      const c2rot = Math.cos(t * 2.5) * 11;
+      chute2.setAttribute("transform", `translate(${c2x.toFixed(1)}, ${c2y.toFixed(1)}) rotate(${c2rot.toFixed(1)})`);
+    }
+
+    tl.to(clock, {
+      t: DUR,
+      duration: DUR,
+      ease: "none",
+      onUpdate: () => renderPhysics(clock.t)
+    }, 0);
+    renderPhysics(0);
+
+    window.__timelines["scene-4-control"] = tl;
+  </script>
+</template>

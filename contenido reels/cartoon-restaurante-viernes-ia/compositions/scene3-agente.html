@@ -1,0 +1,137 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #1B1931;
+      overflow: hidden;
+      font-family: 'Figtree', sans-serif;
+    }
+    .r3-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3-agente" data-width="1080" data-height="1920">
+    <svg class="r3-svg" viewBox="0 0 1080 1920" data-layout-allow-overlap="true" data-layout-allow-overflow="true">
+      <defs>
+        <pattern id="r3-halftone" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="3.5" fill="#10B981" opacity="0.22"/>
+        </pattern>
+      </defs>
+
+      <g id="r3-cam" data-layout-allow-overflow="true">
+        <rect x="-120" y="-120" width="1320" height="2160" fill="#1B1931"/>
+        <rect x="-120" y="-120" width="1320" height="2160" fill="url(#r3-halftone)"/>
+
+        <!-- TOP COMIC PANEL: AUDIO RIBBON -> CLEAN TICKET #42 -->
+        <g transform="translate(540 485)">
+          <rect x="-440" y="-215" width="880" height="430" rx="26" fill="#FEF3C7" stroke="#14121D" stroke-width="11"/>
+          <rect x="-240" y="-248" width="480" height="68" rx="16" fill="#06B6D4" stroke="#14121D" stroke-width="7"/>
+          <text x="0" y="-198" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#14121D">AGENTE IA 24/7</text>
+
+          <!-- Yellow audio ribbon entering funnel -->
+          <g id="r3-audio-in" transform="translate(-260 20)">
+            <path d="M-130,0 C-95,-55 -55,55 -20,0 C15,-55 55,55 95,0" fill="none" stroke="#14121D" stroke-width="24" stroke-linecap="round"/>
+            <path d="M-130,0 C-95,-55 -55,55 -20,0 C15,-55 55,55 95,0" fill="none" stroke="#F59E0B" stroke-width="14" stroke-linecap="round"/>
+            <text x="-20" y="-65" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#14121D">03:14</text>
+          </g>
+
+          <!-- Comic scanner funnel center -->
+          <g transform="translate(0 25)">
+            <polygon points="-110,-95 90,-50 90,50 -110,95" fill="#0F172A" stroke="#14121D" stroke-width="8" stroke-linejoin="round"/>
+            <circle cx="-15" cy="0" r="28" fill="#10B981" stroke="#06B6D4" stroke-width="6"/>
+            <path d="M-25,0 L-10,14 L15,-12" fill="none" stroke="#FFFBEB" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Clean order ticket #42 emerging right -->
+          <g id="r3-ticket42" transform="translate(245 20)">
+            <rect x="-135" y="-110" width="270" height="220" rx="16" fill="#D1FAE5" stroke="#14121D" stroke-width="8"/>
+            <text x="0" y="-42" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#14121D">#42 OK</text>
+            <text x="0" y="25" text-anchor="middle" font-family="Figtree" font-size="48" font-weight="700" fill="#065F46">2 DOBLES</text>
+          </g>
+        </g>
+
+        <!-- BOTTOM COMIC PANEL: MAGNIFYING GLASS CATCHES IMPOSTOR vs REAL RECEIPT -->
+        <g transform="translate(540 945)">
+          <rect x="-440" y="-175" width="880" height="340" rx="26" fill="#FFFBEB" stroke="#14121D" stroke-width="11"/>
+
+          <!-- Impostor receipt left -->
+          <g id="r3-imp" transform="translate(-200 10)">
+            <path d="M-68,-95 L68,-95 L68,85 L44,68 L22,85 L0,68 L-22,85 L-44,68 L-68,85 Z" fill="#FEE2E2" stroke="#14121D" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="-48" y="-52" width="38" height="24" rx="6" fill="#14121D"/>
+            <rect x="10" y="-52" width="38" height="24" rx="6" fill="#14121D"/>
+            <path d="M0,-12 C-20,-24 -48,-10 -42,6 C-28,12 -10,4 0,-2 C10,4 28,12 42,6 C48,-10 20,-24 0,-12 Z" fill="#14121D"/>
+            <!-- Red FALSO stamp -->
+            <g id="r3-falso-stamp" transform="translate(0 35) rotate(-10)">
+              <rect x="-112" y="-34" width="224" height="68" rx="12" fill="#EF4444" stroke="#14121D" stroke-width="6"/>
+              <text x="0" y="16" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#FFFBEB">¡FALSO!</text>
+            </g>
+          </g>
+
+          <!-- Real receipt right -->
+          <g id="r3-real" transform="translate(200 10)">
+            <path d="M-68,-95 L68,-95 L68,85 L44,68 L22,85 L0,68 L-22,85 L-44,68 L-68,85 Z" fill="#D1FAE5" stroke="#14121D" stroke-width="7" stroke-linejoin="round"/>
+            <line x1="-42" y1="-48" x2="42" y2="-48" stroke="#065F46" stroke-width="8" stroke-linecap="round"/>
+            <line x1="-42" y1="-15" x2="28" y2="-15" stroke="#065F46" stroke-width="8" stroke-linecap="round"/>
+            <g id="r3-real-stamp" transform="translate(0 35) rotate(-6)">
+              <rect x="-105" y="-34" width="210" height="68" rx="12" fill="#10B981" stroke="#14121D" stroke-width="6"/>
+              <text x="0" y="16" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#14121D">✓ REAL</text>
+            </g>
+          </g>
+
+          <!-- Giant Magnifying Glass Sweeping -->
+          <g id="r3-loupe" transform="translate(-200 0)">
+            <circle cx="0" cy="0" r="115" fill="#06B6D4" fill-opacity="0.22" stroke="#14121D" stroke-width="14"/>
+            <line x1="82" y1="82" x2="175" y2="175" stroke="#14121D" stroke-width="26" stroke-linecap="round"/>
+            <line x1="82" y1="82" x2="175" y2="175" stroke="#F59E0B" stroke-width="12" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="scene3-agente"]');
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(q('#r3-cam'), { x: 1080 }, { x: 0, duration: 0.34, ease: 'power3.out' }, 0.0);
+
+      // Audio ribbon sucked into funnel -> clean ticket #42 pops out
+      tl.to(q('#r3-audio-in'), { x: 145, scale: 0.2, opacity: 0, duration: 0.72, ease: 'power2.in' }, 1.25);
+      tl.fromTo(q('#r3-ticket42'), { scale: 0.2, x: -160, opacity: 0 }, { scale: 1, x: 0, opacity: 1, duration: 0.48, ease: 'back.out(1.7)' }, 2.15);
+
+      // Magnifying glass scans impostor -> ¡FALSO! kicks it out -> scans real receipt -> ✓ REAL
+      tl.fromTo(q('#r3-loupe'), { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(1.5)' }, 4.65);
+      tl.fromTo(q('#r3-falso-stamp'), { scale: 2.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: 'expo.out' }, 5.35);
+      tl.to(q('#r3-imp'), { x: -650, y: 260, rotation: -35, opacity: 0, duration: 0.55, ease: 'power3.in' }, 6.15);
+
+      tl.to(q('#r3-loupe'), { x: 400, duration: 0.65, ease: 'power2.inOut' }, 6.45);
+      tl.fromTo(q('#r3-real-stamp'), { scale: 2.0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.26, ease: 'back.out(1.7)' }, 7.25);
+
+      // Punch zoom transition out
+      tl.to(q('#r3-cam'), { scale: 1.15, opacity: 0.1, duration: 0.36, ease: 'power2.in', svgOrigin: '540 960' }, 9.75);
+
+      window.__timelines["scene3-agente"] = tl;
+    })();
+  </script>
+</template>

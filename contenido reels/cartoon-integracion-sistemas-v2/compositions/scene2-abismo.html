@@ -1,0 +1,262 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mono';
+      src: url('../assets/fonts/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0B1D26;
+      font-family: 'Figtree', sans-serif;
+    }
+    .bg-storm {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 62%, rgba(225, 29, 72, 0.16) 0%, rgba(16, 35, 49, 0.92) 55%, #08151D 100%);
+    }
+    .bg-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 77, 90, 0.12) 2px, transparent 2px);
+      background-size: 38px 38px;
+      opacity: 0.5;
+    }
+    .cam-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 800px;
+    }
+    .hero-card {
+      position: absolute;
+      left: 76px;
+      top: 185px;
+      width: 928px;
+      background: #FFF8EE;
+      border: 4.5px solid #0A1820;
+      border-radius: 30px;
+      padding: 24px 32px 26px;
+      box-shadow: 0 11px 0 #061117, 0 24px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-block;
+      background: #E11D48;
+      color: #FFF8EE;
+      font-family: 'Mono', monospace;
+      font-size: 21px;
+      letter-spacing: 0.12em;
+      padding: 7px 22px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-title {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 50px;
+      line-height: 1.08;
+      color: #0A1820;
+    }
+    .alert-card {
+      position: absolute;
+      width: 280px;
+      background: #FFF8EE;
+      border: 4.5px solid #0A1820;
+      border-radius: 22px;
+      padding: 18px 16px 20px;
+      box-shadow: 0 10px 0 #061117;
+      text-align: center;
+    }
+    .alert-badge {
+      display: inline-block;
+      background: #FFE4E6;
+      color: #BE123C;
+      border: 2.5px solid #E11D48;
+      font-family: 'Mono', monospace;
+      font-size: 18px;
+      padding: 4px 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    .alert-val {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 32px;
+      line-height: 1.1;
+      color: #0A1820;
+    }
+    .abyss-glow {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 380px;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2-abismo" data-width="1080" data-height="1920">
+    <div class="bg-storm"></div>
+    <div class="bg-dots"></div>
+
+    <div id="cam" class="cam-stage">
+      <!-- Top Title -->
+      <div id="s2-hero" class="hero-card">
+        <div class="hero-pill">CUELLO DE BOTELLA</div>
+        <h1 class="hero-title">TRANSCRIBIR A MANO<br>CUESTA CARO</h1>
+      </div>
+
+      <!-- Cliff & Rickety Bridge World -->
+      <svg id="s2-world" style="position:absolute;left:0;top:340px;width:1080px;height:820px;overflow:visible" viewBox="0 0 1080 820" fill="none">
+        <!-- Left Cliff (WhatsApp) -->
+        <path d="M0 240 L270 240 L295 275 L250 560 L0 560 Z" fill="#133A32" stroke="#0A1820" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M0 240 L275 240 L285 268 L0 268 Z" fill="#6EE7B7" stroke="#0A1820" stroke-width="5"/>
+        <text x="125" y="315" text-anchor="middle" fill="#A7F3D0" font-family="Mono" font-size="22" font-weight="700">WHATSAPP</text>
+
+        <!-- Right Cliff (Sistema / Facturas) -->
+        <path d="M1080 240 L810 240 L785 275 L830 560 L1080 560 Z" fill="#3B0764" stroke="#0A1820" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M1080 240 L805 240 L795 268 L1080 268 Z" fill="#C4B5FD" stroke="#0A1820" stroke-width="5"/>
+        <text x="955" y="315" text-anchor="middle" fill="#EDE9FE" font-family="Mono" font-size="22" font-weight="700">SISTEMAS</text>
+
+        <!-- Rickety Rope Bridge -->
+        <g id="s2-bridge">
+          <path d="M270 248 Q540 315 810 248" stroke="#92400E" stroke-width="8" fill="none"/>
+          <path d="M270 218 Q540 282 810 218" stroke="#B45309" stroke-width="4" stroke-dasharray="8 6" fill="none"/>
+          <!-- Wooden planks -->
+          <rect x="310" y="254" width="38" height="14" rx="4" fill="#D97706" stroke="#0A1820" stroke-width="3" transform="rotate(8 329 261)"/>
+          <rect x="372" y="266" width="38" height="14" rx="4" fill="#B45309" stroke="#0A1820" stroke-width="3" transform="rotate(5 391 273)"/>
+          <rect x="436" y="274" width="38" height="14" rx="4" fill="#D97706" stroke="#0A1820" stroke-width="3" transform="rotate(2 455 281)"/>
+          <rect x="502" y="278" width="44" height="14" rx="4" fill="#F59E0B" stroke="#0A1820" stroke-width="3"/>
+          <rect x="572" y="274" width="38" height="14" rx="4" fill="#D97706" stroke="#0A1820" stroke-width="3" transform="rotate(-2 591 281)"/>
+          <rect x="636" y="266" width="38" height="14" rx="4" fill="#B45309" stroke="#0A1820" stroke-width="3" transform="rotate(-5 655 273)"/>
+          <rect x="700" y="254" width="38" height="14" rx="4" fill="#D97706" stroke="#0A1820" stroke-width="3" transform="rotate(-8 719 261)"/>
+        </g>
+
+        <!-- TITO balancing on bridge with laptop/clipboard -->
+        <g id="tito-s2" transform="translate(524, 178)">
+          <ellipse cx="0" cy="96" rx="34" ry="9" fill="#0A1820" opacity="0.3"/>
+          <rect x="-18" y="62" width="14" height="32" rx="7" fill="#1E293B" stroke="#0A1820" stroke-width="4"/>
+          <rect x="6" y="62" width="14" height="32" rx="7" fill="#1E293B" stroke="#0A1820" stroke-width="4"/>
+          <rect x="-26" y="16" width="52" height="52" rx="18" fill="#0D9488" stroke="#0A1820" stroke-width="4.5"/>
+          <!-- Typing arms -->
+          <g id="tito2-arms">
+            <path d="M-24 28 C-42 36, -42 50, -24 54" stroke="#FEF3C7" stroke-width="13" stroke-linecap="round"/>
+            <path d="M-24 28 C-42 36, -42 50, -24 54" stroke="#0A1820" stroke-width="4" fill="none"/>
+            <path d="M24 28 C42 36, 42 50, 24 54" stroke="#FEF3C7" stroke-width="13" stroke-linecap="round"/>
+            <path d="M24 28 C42 36, 42 50, 24 54" stroke="#0A1820" stroke-width="4" fill="none"/>
+          </g>
+          <!-- Clipboard in front -->
+          <rect x="-28" y="42" width="56" height="24" rx="6" fill="#FFF8EE" stroke="#0A1820" stroke-width="4"/>
+          <text x="0" y="59" text-anchor="middle" fill="#0A1820" font-family="Mono" font-size="13" font-weight="700">MANUAL</text>
+          <!-- Head -->
+          <circle cx="0" cy="-10" r="28" fill="#F4B692" stroke="#0A1820" stroke-width="4.5"/>
+          <circle cx="-10" cy="-12" r="5.5" fill="#FFF"/><circle cx="-9" cy="-12" r="3" fill="#0A1820"/>
+          <circle cx="10" cy="-12" r="5.5" fill="#FFF"/><circle cx="11" cy="-12" r="3" fill="#0A1820"/>
+          <path d="M-16 -21 L-5 -17 M16 -21 L5 -17" stroke="#0A1820" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M-8 3 Q0 -2 8 3" stroke="#0A1820" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <path d="M-28 -22 C-28 -44, 28 -44, 28 -22 Z" fill="#FBBF24" stroke="#0A1820" stroke-width="4.5"/>
+          <rect x="-33" y="-25" width="66" height="9" rx="4.5" fill="#F59E0B" stroke="#0A1820" stroke-width="4"/>
+        </g>
+
+        <!-- Falling Order Parcel (#402) -->
+        <g id="falling-parcel" transform="translate(370, 240)">
+          <rect x="-32" y="-24" width="64" height="48" rx="10" fill="#FDE68A" stroke="#0A1820" stroke-width="4"/>
+          <line x1="-32" y1="0" x2="32" y2="0" stroke="#D97706" stroke-width="4"/>
+          <text x="0" y="18" text-anchor="middle" fill="#0A1820" font-family="Mono" font-size="13" font-weight="700">#402</text>
+        </g>
+      </svg>
+
+      <!-- Three High-Impact Alert Cards (Row y=820..1120) -->
+      <div id="err-card-1" class="alert-card" style="left:82px;top:850px;">
+        <div class="alert-badge">ERROR 01</div>
+        <svg viewBox="0 0 120 90" width="120" height="90" style="margin:4px auto 8px;display:block">
+          <rect x="24" y="18" width="72" height="54" rx="10" fill="#FDE68A" stroke="#0A1820" stroke-width="4.5" transform="rotate(-12 60 45)"/>
+          <path d="M22 18 L98 72 M98 18 L22 72" stroke="#E11D48" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+        <div class="alert-val">PEDIDOS<br>PERDIDOS</div>
+      </div>
+
+      <div id="err-card-2" class="alert-card" style="left:400px;top:850px;">
+        <div class="alert-badge">ERROR 02</div>
+        <svg viewBox="0 0 120 90" width="120" height="90" style="margin:4px auto 8px;display:block">
+          <rect x="14" y="14" width="60" height="48" rx="8" fill="#E0E7FF" stroke="#0A1820" stroke-width="4"/>
+          <rect x="44" y="28" width="60" height="48" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="4"/>
+          <text x="74" y="60" text-anchor="middle" fill="#BE123C" font-family="Mono" font-size="22" font-weight="700">x2 $</text>
+        </svg>
+        <div class="alert-val">COBROS<br>DUPLICADOS</div>
+      </div>
+
+      <div id="err-card-3" class="alert-card" style="left:718px;top:850px;">
+        <div class="alert-badge">ERROR 03</div>
+        <svg viewBox="0 0 120 90" width="120" height="90" style="margin:4px auto 8px;display:block">
+          <circle cx="60" cy="48" r="32" fill="#FEF3C7" stroke="#0A1820" stroke-width="4.5"/>
+          <path d="M60 48 L60 28 M60 48 L76 56" stroke="#E11D48" stroke-width="5" stroke-linecap="round"/>
+          <path d="M84 16 C92 22, 94 34, 86 40 C80 32, 78 24, 84 16 Z" fill="#F97316" stroke="#0A1820" stroke-width="3"/>
+        </svg>
+        <div class="alert-val">-3 HORAS<br>AL DÍA</div>
+      </div>
+
+      <!-- Signature Transition: Autonomek Keystone Portal Ring (zoom-through at end) -->
+      <svg id="s2-portal" style="position:absolute;left:340px;top:640px;width:400px;height:400px;pointer-events:none;z-index:30;" viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="160" fill="#0B1D26" stroke="#22D3EE" stroke-width="24"/>
+        <circle cx="200" cy="200" r="120" fill="none" stroke="#A4CEBB" stroke-width="10" stroke-dasharray="28 16"/>
+        <circle cx="200" cy="200" r="70" fill="#22D3EE" opacity="0.25"/>
+      </svg>
+    </div>
+
+    <!-- Bottom Abyss Silhouettes -->
+    <svg class="abyss-glow" viewBox="0 0 1080 380" preserveAspectRatio="none">
+      <path d="M0 110 Q270 50 540 110 T1080 95 L1080 380 L0 380 Z" fill="#180A12" opacity="0.7"/>
+      <path d="M0 165 Q300 120 620 170 T1080 155 L1080 380 L0 380 Z" fill="#061117"/>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      const { curve, spring } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+
+      // Cut-the-curve LEFT entry from Scene 1
+      tl.fromTo('#cam', { x: 260 }, { x: 0, duration: 0.36, ease: curve('kit.land') }, 0);
+      gsap.set('#s2-portal', { scale: 0.15, autoAlpha: 0 });
+      gsap.set(['#err-card-1', '#err-card-2', '#err-card-3'], { y: 40, scale: 0.85, autoAlpha: 0 });
+
+      // Tito typing flurry @ 2.0s..3.8s ("transcribir datos a mano")
+      tl.fromTo('#tito2-arms', { y: 0 }, { y: -6, duration: 0.12, repeat: 10, yoyo: true, ease: 'none' }, 2.10);
+      tl.fromTo('#s2-bridge', { y: 0 }, { y: 6, duration: 0.25, repeat: 5, yoyo: true, ease: 'sine.inOut' }, 2.20);
+
+      // "Se pierden pedidos" @ 4.25s -> Parcel drops into abyss + Card 1 slams
+      tl.to('#falling-parcel', { y: 390, rotation: 165, scale: 0.5, autoAlpha: 0, duration: 0.85, ease: curve('kit.leave') }, 4.20);
+      tl.to('#err-card-1', { y: 0, scale: 1, autoAlpha: 1, duration: 0.38, ease: 'back.out(1.6)' }, 4.32);
+
+      // "se duplican cobros" @ 5.61s -> Card 2 slams
+      tl.to('#err-card-2', { y: 0, scale: 1, autoAlpha: 1, duration: 0.38, ease: 'back.out(1.6)' }, 5.70);
+
+      // "se queman horas valiosas" @ 7.04s -> Card 3 slams
+      tl.to('#err-card-3', { y: 0, scale: 1, autoAlpha: 1, duration: 0.38, ease: 'back.out(1.6)' }, 7.12);
+
+      // Signature Transition: Zoom-through Portal (Z-push forward, positive d(scale)/dt)
+      tl.to('#s2-portal', { autoAlpha: 1, scale: 0.9, duration: 0.25, ease: curve('kit.whip') }, 8.88);
+      tl.to('#s2-portal', { scale: 8.5, duration: 0.36, ease: curve('kit.leave') }, 9.13);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene2-abismo'] = tl;
+    })();
+  </script>
+</template>

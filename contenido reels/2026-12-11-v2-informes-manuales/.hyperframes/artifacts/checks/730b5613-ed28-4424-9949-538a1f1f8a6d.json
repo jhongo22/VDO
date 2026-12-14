@@ -1,0 +1,1134 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 320 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\AUTONOMEK\\contenido reels\\2026-12-11-v2-informes-manuales\\compositions\\escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 17,
+    "infoCount": 6,
+    "findings": [
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 13.613,
+        "selector": "#monitor-excel > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 739.38,
+          "top": 600.72,
+          "right": 995.23,
+          "bottom": 650.93,
+          "width": 255.85,
+          "height": 50.21
+        },
+        "containerSelector": "#flechas-caos > g:nth-of-type(1) > path:nth-of-type(2)",
+        "text": "HACE 4 DÍAS",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 892.01,
+          "top": 575.24,
+          "right": 922.72,
+          "bottom": 612.87,
+          "width": 30.71,
+          "height": 37.62
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 739.38,
+          "y": 600.72,
+          "width": 255.85,
+          "height": 50.21
+        },
+        "firstSeen": 13.613,
+        "lastSeen": 19.058,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.613,
+          19.058
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 22.449,
+        "selector": "#txt-pdf-ok",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 655.4,
+          "top": 1413.19,
+          "right": 1024.55,
+          "bottom": 1461.77,
+          "width": 369.15,
+          "height": 48.58
+        },
+        "containerSelector": "div.subs > span:nth-of-type(3)",
+        "text": "REPORTE LISTO ✓",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 655.4,
+          "y": 1413.19,
+          "width": 369.15,
+          "height": 48.58
+        },
+        "firstSeen": 22.449,
+        "lastSeen": 27.103,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          22.449,
+          27.103
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 35.393,
+        "selector": "#boveda-db > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 0,
+          "top": 1064.19,
+          "right": 101.09,
+          "bottom": 1113.05,
+          "width": 101.09,
+          "height": 48.86
+        },
+        "containerSelector": "#boveda-db > path:nth-of-type(1)",
+        "text": "BASE PROPIA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": -124.83,
+          "top": 986.4,
+          "right": 65.44,
+          "bottom": 1108.45,
+          "width": 190.27,
+          "height": 122.05
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 1064.19,
+          "width": 101.09,
+          "height": 48.86
+        },
+        "firstSeen": 35.393,
+        "lastSeen": 40.838,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "selector": "#monitor-excel > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 718.03,
+          "y": 693.82,
+          "width": 235.4,
+          "height": 42.47
+        },
+        "time": 2.723,
+        "rect": {
+          "left": 718.03,
+          "top": 693.82,
+          "right": 953.43,
+          "bottom": 736.29,
+          "width": 235.4,
+          "height": 42.47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "HACE 4 DÍAS",
+        "message": "<text> \"HACE 4 DÍAS\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.723,
+        "lastSeen": 19.058,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.723,
+          8.168,
+          13.613,
+          19.058
+        ]
+      },
+      {
+        "selector": "#monitor-excel > g:nth-of-type(1) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 740.29,
+          "y": 894.28,
+          "width": 106.96,
+          "height": 42.23
+        },
+        "time": 2.723,
+        "rect": {
+          "left": 740.29,
+          "top": 894.28,
+          "right": 847.25,
+          "bottom": 936.51,
+          "width": 106.96,
+          "height": 42.23
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ERROR",
+        "message": "<text> \"ERROR\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.723,
+        "lastSeen": 19.058,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.723,
+          8.168,
+          13.613,
+          19.058
+        ]
+      },
+      {
+        "selector": "#titular",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 259.13,
+          "y": 237,
+          "width": 561.75,
+          "height": 190.72
+        },
+        "time": 2.723,
+        "rect": {
+          "left": 259.13,
+          "top": 237,
+          "right": 820.88,
+          "bottom": 427.72,
+          "width": 561.75,
+          "height": 190.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "DECIDES CON DATOS VIEJOS",
+        "message": "<div> \"DECIDES CON DATOS VIEJOS\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.723,
+        "lastSeen": 2.723,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.723
+        ]
+      },
+      {
+        "selector": "#monitor-excel > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 119.81,
+          "y": 704.19,
+          "width": 629.75,
+          "height": 55.68
+        },
+        "time": 8.168,
+        "rect": {
+          "left": 119.81,
+          "top": 704.19,
+          "right": 749.56,
+          "bottom": 759.87,
+          "width": 629.75,
+          "height": 55.68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Reporte_v7_FINAL_REAL.xlsx",
+        "message": "<text> \"Reporte_v7_FINAL_REAL.xlsx\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.168,
+        "lastSeen": 19.058,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.168,
+          13.613,
+          19.058
+        ]
+      },
+      {
+        "selector": "#pill-manual",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 264.4,
+          "y": 236,
+          "width": 551.2,
+          "height": 43
+        },
+        "time": 8.168,
+        "rect": {
+          "left": 264.4,
+          "top": 236,
+          "right": 815.6,
+          "bottom": 279,
+          "width": 551.2,
+          "height": 43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "EXCEL MANUAL = 20 h/SEMANA",
+        "message": "<div> \"EXCEL MANUAL = 20 h/SEMANA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.168,
+        "lastSeen": 19.058,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.168,
+          13.613,
+          19.058
+        ]
+      },
+      {
+        "selector": "#sello-tarde > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 287.33,
+          "y": 1162.4,
+          "width": 501.19,
+          "height": 118.44
+        },
+        "time": 19.058,
+        "rect": {
+          "left": 287.33,
+          "top": 1162.4,
+          "right": 788.52,
+          "bottom": 1280.84,
+          "width": 501.19,
+          "height": 118.44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "DESACTUALIZADO",
+        "message": "<text> \"DESACTUALIZADO\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 19.058,
+        "lastSeen": 19.058,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          19.058
+        ]
+      },
+      {
+        "selector": "#fase-sistema > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 101.7,
+          "y": 771.48,
+          "width": 148.75,
+          "height": 47.96
+        },
+        "time": 24.503,
+        "rect": {
+          "left": 101.7,
+          "top": 771.48,
+          "right": 250.45,
+          "bottom": 819.44,
+          "width": 148.75,
+          "height": 47.96
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "VENTAS",
+        "message": "<text> \"VENTAS\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.503,
+        "lastSeen": 40.838,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          24.503,
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "selector": "#fase-sistema > g:nth-of-type(3) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 810.64,
+          "y": 772.03,
+          "width": 197.73,
+          "height": 47.97
+        },
+        "time": 24.503,
+        "rect": {
+          "left": 810.64,
+          "top": 772.03,
+          "right": 1008.37,
+          "bottom": 820,
+          "width": 197.73,
+          "height": 47.97
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CONTABLE",
+        "message": "<text> \"CONTABLE\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.503,
+        "lastSeen": 29.948,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          24.503,
+          29.948
+        ]
+      },
+      {
+        "selector": "#boveda-db > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 40.96,
+          "y": 1489.29,
+          "width": 282.26,
+          "height": 51.63
+        },
+        "time": 24.503,
+        "rect": {
+          "left": 40.96,
+          "top": 1489.29,
+          "right": 323.22,
+          "bottom": 1540.92,
+          "width": 282.26,
+          "height": 51.63
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "BASE PROPIA",
+        "message": "<text> \"BASE PROPIA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.503,
+        "lastSeen": 40.838,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          24.503,
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "selector": "#tablero-vivo > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 669.23,
+          "y": 1326.81,
+          "width": 380.76,
+          "height": 50.81
+        },
+        "time": 24.503,
+        "rect": {
+          "left": 669.23,
+          "top": 1326.81,
+          "right": 1049.99,
+          "bottom": 1377.62,
+          "width": 380.76,
+          "height": 50.81
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "TABLERO EN VIVO",
+        "message": "<text> \"TABLERO EN VIVO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.503,
+        "lastSeen": 40.838,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          24.503,
+          29.948,
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "selector": "#btn-pdf > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 943.26,
+          "y": 1369.35,
+          "width": 117.96,
+          "height": 75.8
+        },
+        "time": 24.503,
+        "rect": {
+          "left": 943.26,
+          "top": 1369.35,
+          "right": 1061.22,
+          "bottom": 1445.15,
+          "width": 117.96,
+          "height": 75.8
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PDF",
+        "message": "<text> \"PDF\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.503,
+        "lastSeen": 40.838,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          24.503,
+          29.948,
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "selector": "#btn-pdf > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 926.26,
+          "y": 1424.4,
+          "width": 153.92,
+          "height": 51.23
+        },
+        "time": 24.503,
+        "rect": {
+          "left": 926.26,
+          "top": 1424.4,
+          "right": 1080.18,
+          "bottom": 1475.63,
+          "width": 153.92,
+          "height": 51.23
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "1 CLIC",
+        "message": "<text> \"1 CLIC\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.503,
+        "lastSeen": 40.838,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          24.503,
+          29.948,
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "selector": "#txt-pdf-ok",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 667.44,
+          "y": 1497.77,
+          "width": 389.83,
+          "height": 51.66
+        },
+        "time": 24.503,
+        "rect": {
+          "left": 667.44,
+          "top": 1497.77,
+          "right": 1057.27,
+          "bottom": 1549.43,
+          "width": 389.83,
+          "height": 51.66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "REPORTE LISTO ✓",
+        "message": "<text> \"REPORTE LISTO ✓\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.503,
+        "lastSeen": 40.838,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          24.503,
+          29.948,
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "selector": "#pill-auto",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 264.4,
+          "y": 236,
+          "width": 551.2,
+          "height": 43
+        },
+        "time": 24.503,
+        "rect": {
+          "left": 264.4,
+          "top": 236,
+          "right": 815.6,
+          "bottom": 279,
+          "width": 551.2,
+          "height": 43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SISTEMA AUTOMÁTICO EN VIVO",
+        "message": "<div> \"SISTEMA AUTOMÁTICO EN VIVO\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.503,
+        "lastSeen": 40.838,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          24.503,
+          29.948,
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 22.449,
+        "selector": "#boveda-db > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 62.9,
+          "top": 1405.67,
+          "right": 329.48,
+          "bottom": 1454.16,
+          "width": 266.58,
+          "height": 48.49
+        },
+        "containerSelector": "span.clave",
+        "text": "BASE PROPIA",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 62.9,
+          "y": 1405.67,
+          "width": 266.58,
+          "height": 48.49
+        },
+        "firstSeen": 22.449,
+        "lastSeen": 27.103,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          22.449,
+          27.103
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 24.503,
+        "selector": "div.subs > span:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 423.96,
+          "top": 1384.99,
+          "right": 656.03,
+          "bottom": 1477.01,
+          "width": 232.07,
+          "height": 92.02
+        },
+        "containerSelector": "#tablero-vivo > rect:nth-of-type(1)",
+        "text": "ventas",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 605.82,
+          "top": 1284.28,
+          "right": 1073.84,
+          "bottom": 1522.14,
+          "width": 468.02,
+          "height": 237.86
+        },
+        "dataAttributes": {
+          "data-s": "24.509",
+          "data-e": "25.089"
+        },
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 423.96,
+          "y": 1384.99,
+          "width": 232.07,
+          "height": 92.02
+        },
+        "firstSeen": 24.503,
+        "lastSeen": 24.503,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.503
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 35.393,
+        "selector": "#tablero-vivo > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 428.74,
+          "top": 909.3,
+          "right": 803.88,
+          "bottom": 959.63,
+          "width": 375.14,
+          "height": 50.33
+        },
+        "containerSelector": "#capa-lupa > g:nth-of-type(1) > circle:nth-of-type(3)",
+        "text": "TABLERO EN VIVO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 381.75,
+          "top": 776.03,
+          "right": 707.78,
+          "bottom": 1113.18,
+          "width": 326.03,
+          "height": 337.14
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 428.74,
+          "y": 909.3,
+          "width": 375.14,
+          "height": 50.33
+        },
+        "firstSeen": 35.393,
+        "lastSeen": 40.838,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 35.393,
+        "selector": "#btn-pdf > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 697.37,
+          "top": 950.89,
+          "right": 813.49,
+          "bottom": 1024.75,
+          "width": 116.12,
+          "height": 73.86
+        },
+        "containerSelector": "#capa-lupa > g:nth-of-type(1) > circle:nth-of-type(3)",
+        "text": "PDF",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 381.75,
+          "top": 776.03,
+          "right": 707.78,
+          "bottom": 1113.18,
+          "width": 326.03,
+          "height": 337.14
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 697.37,
+          "y": 950.89,
+          "width": 116.12,
+          "height": 73.86
+        },
+        "firstSeen": 35.393,
+        "lastSeen": 40.838,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 35.393,
+        "selector": "#btn-pdf > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 679.51,
+          "top": 1004.54,
+          "right": 831.72,
+          "bottom": 1054.34,
+          "width": 152.21,
+          "height": 49.8
+        },
+        "containerSelector": "#capa-lupa > g:nth-of-type(1) > circle:nth-of-type(3)",
+        "text": "1 CLIC",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 381.75,
+          "top": 776.03,
+          "right": 707.78,
+          "bottom": 1113.18,
+          "width": 326.03,
+          "height": 337.14
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 679.51,
+          "y": 1004.54,
+          "width": 152.21,
+          "height": 49.8
+        },
+        "firstSeen": 35.393,
+        "lastSeen": 40.838,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          35.393,
+          40.838
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 35.393,
+        "selector": "#txt-pdf-ok",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 426.33,
+          "top": 1074.21,
+          "right": 806.99,
+          "bottom": 1125.4,
+          "width": 380.66,
+          "height": 51.19
+        },
+        "containerSelector": "#capa-lupa > g:nth-of-type(1) > circle:nth-of-type(3)",
+        "text": "REPORTE LISTO ✓",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 381.75,
+          "top": 776.03,
+          "right": 707.78,
+          "bottom": 1113.18,
+          "width": 326.03,
+          "height": 337.14
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 426.33,
+          "y": 1074.21,
+          "width": 380.66,
+          "height": 51.19
+        },
+        "firstSeen": 35.393,
+        "lastSeen": 40.838,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          35.393,
+          40.838
+        ]
+      }
+    ],
+    "duration": 49.005,
+    "samples": [
+      2.723,
+      8.168,
+      13.613,
+      19.058,
+      24.503,
+      29.948,
+      35.393,
+      40.838,
+      46.283,
+      48.972
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 23,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.56:1; WCAG AA requires 3:1.",
+        "text": "HACE 4 DÍAS",
+        "fg": "rgb(184,194,189)",
+        "bg": "rgb(255,102,102)",
+        "ratio": 1.56,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(73,77,75)",
+        "large": true,
+        "selector": "div > div > div > div > svg:nth-of-type(1) > g > g:nth-of-type(1) > g:nth-of-type(1) > g:nth-of-type(1) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 718.0280151367188,
+          "y": 693.8203125,
+          "width": 235.40087890625,
+          "height": 42.471923828125
+        },
+        "time": 2.723,
+        "times": [
+          2.723,
+          13.613
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.96:1; WCAG AA requires 3:1.",
+        "text": "PDF",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(82,207,150)",
+        "ratio": 1.96,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(100,100,100)",
+        "large": true,
+        "selector": "div > div > div > div > svg:nth-of-type(1) > g > g:nth-of-type(1) > g:nth-of-type(2) > g:nth-of-type(7) > g > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 943.2586669921875,
+          "y": 1369.35009765625,
+          "width": 118.930419921875,
+          "height": 75.80517578125
+        },
+        "time": 24.503,
+        "times": [
+          24.503,
+          35.393
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.06:1; WCAG AA requires 3:1.",
+        "text": "1 CLIC",
+        "fg": "rgb(184,194,189)",
+        "bg": "rgb(84,208,152)",
+        "ratio": 1.06,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(97,102,99)",
+        "large": true,
+        "selector": "div > div > div > div > svg:nth-of-type(1) > g > g:nth-of-type(1) > g:nth-of-type(2) > g:nth-of-type(7) > g > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 926.2584838867188,
+          "y": 1424.396484375,
+          "width": 153.92315673828125,
+          "height": 51.236328125
+        },
+        "time": 24.503,
+        "times": [
+          24.503,
+          35.393
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.723,
+      13.613,
+      24.503,
+      35.393,
+      46.283
+    ],
+    "checked": 42,
+    "passed": 36
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Decides hoy con\" (3 words) is on screen 1.16 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Decides hoy con",
+        "selector": "div.subs",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 401.42,
+          "y": 1374.99,
+          "width": 277.16,
+          "height": 92.01999999999998
+        },
+        "time": 47.407,
+        "words": 3,
+        "seconds": 1.161,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 47.135,
+            "opacity": 1,
+            "heightPx": 92
+          },
+          {
+            "time": 47.259,
+            "opacity": 1,
+            "heightPx": 92
+          },
+          {
+            "time": 47.384,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 47.509,
+            "opacity": 1,
+            "heightPx": 92
+          },
+          {
+            "time": 47.633,
+            "opacity": 1,
+            "heightPx": 92
+          },
+          {
+            "time": 47.758,
+            "opacity": 1,
+            "heightPx": 92
+          },
+          {
+            "time": 47.883,
+            "opacity": 1,
+            "heightPx": 92
+          },
+          {
+            "time": 48.132,
+            "opacity": 1,
+            "heightPx": 92
+          },
+          {
+            "time": 48.257,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 48.382,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 48.506,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 48.631,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 48.756,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 48.88,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 393
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

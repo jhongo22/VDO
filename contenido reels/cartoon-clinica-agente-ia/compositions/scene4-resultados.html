@@ -1,0 +1,262 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mono';
+      src: url('../assets/fonts/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #ECFDF5;
+      font-family: 'Figtree', 'Inter', sans-serif;
+      color: #0F172A;
+      overflow: hidden;
+    }
+    .s4-cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 880px;
+    }
+    .s4-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* 3 Tactile Mint-Accented Indicator Pills centered on x = 540 */
+    .s4-kpis {
+      position: absolute;
+      left: 160px;
+      top: 252px;
+      width: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      z-index: 14;
+    }
+    .s4-kpi {
+      background: #FFFFFF;
+      border: 4px solid #0F172A;
+      border-left: 16px solid #10B981;
+      border-radius: 26px;
+      padding: 14px 24px;
+      box-shadow: 0 8px 0 #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s4-num {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 46px;
+      font-weight: 700;
+      color: #047857;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      min-width: 145px;
+    }
+    .s4-lbl {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+
+    .s4-calm-tag {
+      position: absolute;
+      left: 210px;
+      top: 1200px;
+      width: 660px;
+      background: #10B981;
+      color: #0F172A;
+      border: 4px solid #0F172A;
+      border-radius: 999px;
+      padding: 12px 24px;
+      box-shadow: 0 6px 0 #0F172A;
+      text-align: center;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      z-index: 15;
+    }
+
+    .s4-zoom-veil {
+      position: absolute;
+      inset: 0;
+      background: #0F172A;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 30;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4-resultados" data-width="1080" data-height="1920">
+    <div id="s4-cam" class="s4-cam" data-layout-allow-overflow="true">
+      <svg class="s4-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+        <defs>
+          <linearGradient id="s4Wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="70%" stop-color="#ECFDF5"/>
+            <stop offset="100%" stop-color="#D1FAE5"/>
+          </linearGradient>
+        </defs>
+
+        <rect x="0" y="0" width="1080" height="1400" fill="url(#s4Wall)"/>
+        <rect x="0" y="1020" width="1080" height="380" fill="#CCFBF1"/>
+        <line x1="0" y1="1020" x2="1080" y2="1020" stroke="#0F172A" stroke-width="4"/>
+
+        <!-- Sunlit Windows flanking characters -->
+        <rect x="44" y="690" width="144" height="260" rx="22" fill="#BAE6FD" stroke="#0F172A" stroke-width="4"/>
+        <circle cx="94" cy="744" r="22" fill="#FACC15" stroke="#0F172A" stroke-width="3.5"/>
+        <rect x="892" y="690" width="144" height="260" rx="22" fill="#BAE6FD" stroke="#0F172A" stroke-width="4"/>
+
+        <!-- DRA. ELENA RELAXED WITH STEAMING COFFEE MUG (outer static translate, inner #s4-elena!) -->
+        <g transform="translate(360, 1020)">
+          <g id="s4-elena">
+            <circle cx="0" cy="-166" r="34" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+            <path d="M -66 -88 C -70 -156 70 -156 66 -88 L 74 10 L -74 10 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+            <path d="M -112 200 C -114 78 -72 28 0 28 C 72 28 114 78 112 200 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="4"/>
+            <path d="M -38 30 L 0 112 L 38 30 Z" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+            <rect x="42" y="96" width="44" height="28" rx="6" fill="#10B981" stroke="#0F172A" stroke-width="3.5"/>
+            <rect x="-22" y="-16" width="44" height="52" rx="14" fill="#FDBA74" stroke="#0F172A" stroke-width="4"/>
+            <ellipse cx="0" cy="-78" rx="64" ry="70" fill="#FED7AA" stroke="#0F172A" stroke-width="4"/>
+            <path d="M -62 -92 C -48 -144 48 -144 62 -92 C 36 -112 -8 -108 -62 -92 Z" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+            <path d="M -36 -78 Q -22 -96 -8 -78" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+            <path d="M 8 -78 Q 22 -96 36 -78" fill="none" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="-38" cy="-58" rx="12" ry="6" fill="#FF6B6B" opacity="0.35"/>
+            <ellipse cx="38" cy="-58" rx="12" ry="6" fill="#FF6B6B" opacity="0.35"/>
+            <path d="M -24 -46 Q 0 -22 24 -46" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+
+            <path d="M 86 92 C 122 104 142 122 132 146" fill="none" stroke="#0F172A" stroke-width="36" stroke-linecap="round"/>
+            <path d="M 86 92 C 122 104 142 122 132 146" fill="none" stroke="#F8FAFC" stroke-width="26" stroke-linecap="round"/>
+            <g transform="translate(154, 134)">
+              <path d="M 24 -14 C 46 -14 46 22 24 22" fill="none" stroke="#0F172A" stroke-width="8" stroke-linecap="round"/>
+              <rect x="-26" y="-26" width="52" height="58" rx="12" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+              <rect x="-12" y="-8" width="24" height="20" rx="6" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+              <path id="s4-steam1" d="M -10 -40 Q -18 -58 -6 -74" fill="none" stroke="#0F172A" stroke-width="4" opacity="0.45" stroke-linecap="round"/>
+              <path id="s4-steam2" d="M 10 -40 Q 18 -60 6 -78" fill="none" stroke="#0F172A" stroke-width="4" opacity="0.45" stroke-linecap="round"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- CLINIBOT CHEERFUL BESIDE ELENA (outer static translate, inner #s4-bot!) -->
+        <g transform="translate(740, 978)">
+          <g id="s4-bot">
+            <ellipse cx="0" cy="176" rx="84" ry="16" fill="#0F172A" opacity="0.14"/>
+            <rect x="-66" y="24" width="132" height="96" rx="38" fill="#F8FAFC" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-32" y="48" width="64" height="44" rx="14" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+            <line x1="0" y1="-108" x2="0" y2="-142" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="0" cy="-152" r="15" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-92" y="-108" width="184" height="138" rx="56" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-70" y="-84" width="140" height="88" rx="34" fill="#0F172A"/>
+            <path d="M -44 -42 Q -30 -60 -16 -42" fill="none" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+            <path d="M 16 -42 Q 30 -60 44 -42" fill="none" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+            <path d="M -18 -16 Q 0 0 18 -16" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+            <g id="s4-bot-wave">
+              <path d="M -86 36 C -132 16 -148 -28 -124 -56" fill="none" stroke="#0F172A" stroke-width="24" stroke-linecap="round"/>
+              <path d="M -86 36 C -132 16 -148 -28 -124 -56" fill="none" stroke="#06B6D4" stroke-width="15" stroke-linecap="round"/>
+              <circle cx="-124" cy="-62" r="18" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+            </g>
+          </g>
+        </g>
+
+        <!-- SPOTLESS RECEPTION COUNTER & FLOOR -->
+        <rect x="0" y="1380" width="1080" height="540" fill="#A7F3D0"/>
+        <rect x="40" y="1244" width="1000" height="52" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+        <rect x="62" y="1296" width="956" height="390" rx="22" fill="#F8FAFC" stroke="#0F172A" stroke-width="4"/>
+        <rect x="96" y="1328" width="888" height="38" rx="12" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+        <g transform="translate(132, 1222)">
+          <path d="M -26 0 L 26 0 L 20 42 L -20 42 Z" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+          <path d="M 0 0 C -24 -36 -8 -74 0 -82 C 8 -74 24 -36 0 0 Z" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+        </g>
+        <g transform="translate(948, 1222)">
+          <path d="M -26 0 L 26 0 L 20 42 L -20 42 Z" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+          <path d="M 0 0 C -24 -36 -8 -74 0 -82 C 8 -74 24 -36 0 0 Z" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+        </g>
+      </svg>
+
+      <!-- 3 CLEAN MINT-ACCENTED INDICATORS -->
+      <div class="s4-kpis">
+        <div id="s4-k1" class="s4-kpi">
+          <span id="s4-n1" class="s4-num">248</span>
+          <span class="s4-lbl">mensajes sin responder</span>
+        </div>
+        <div id="s4-k2" class="s4-kpi">
+          <span class="s4-num">&lt; 5 seg.</span>
+          <span class="s4-lbl">Menos de 5 seg. de respuesta</span>
+        </div>
+        <div id="s4-k3" class="s4-kpi">
+          <span id="s4-n3" class="s4-num">+1.0x</span>
+          <span class="s4-lbl">más citas confirmadas</span>
+        </div>
+      </div>
+
+      <div id="s4-calm-tag" class="s4-calm-tag">
+        Recepción en calma · Piloto automático
+      </div>
+
+      <div id="s4-zoom-veil" class="s4-zoom-veil" data-layout-ignore="true"></div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#s4-cam", { x: 1080 }, { x: 0, duration: 0.35, ease: "power3.out" }, 0.0);
+
+    tl.fromTo("#s4-k1", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: "power4.out" }, 0.22)
+      .fromTo("#s4-k2", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: "power4.out" }, 0.65)
+      .fromTo("#s4-k3", { x: -80, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: "power4.out" }, 1.08);
+
+    const p1 = { v: 248 };
+    const n1 = document.getElementById("s4-n1");
+    tl.to(p1, {
+      v: 0,
+      duration: 0.95,
+      ease: "power3.out",
+      onUpdate: () => { n1.textContent = Math.round(p1.v); },
+    }, 0.35);
+
+    const p3 = { v: 1.0 };
+    const n3 = document.getElementById("s4-n3");
+    tl.to(p3, {
+      v: 3.0,
+      duration: 1.05,
+      ease: "power3.out",
+      onUpdate: () => {
+        const val = p3.v >= 2.95 ? "3" : p3.v.toFixed(1);
+        n3.textContent = `+${val}x`;
+      },
+    }, 1.25);
+
+    tl.fromTo("#s4-elena", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.6)", svgOrigin: "0 0" }, 0.24)
+      .fromTo("#s4-bot", { y: -40, scale: 0.82, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.62, ease: "elastic.out(1, 0.5)", svgOrigin: "0 0" }, 0.38)
+      .fromTo("#s4-bot", { y: 0 }, { y: -12, duration: 0.85, repeat: 4, yoyo: true, ease: "sine.inOut", immediateRender: false }, 1.15)
+      .fromTo("#s4-bot-wave", { rotation: -12 }, { rotation: 18, duration: 0.42, repeat: 8, yoyo: true, ease: "sine.inOut", svgOrigin: "-86 36" }, 1.10)
+      .fromTo("#s4-steam1", { y: 12, opacity: 0 }, { y: -22, opacity: 0.65, duration: 0.9, repeat: 4, ease: "power1.out" }, 0.8)
+      .fromTo("#s4-steam2", { y: 14, opacity: 0 }, { y: -24, opacity: 0.65, duration: 1.0, repeat: 4, ease: "power1.out" }, 1.05)
+      .fromTo("#s4-calm-tag", { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 1.55);
+
+    tl.fromTo("#s4-cam", { scale: 1 }, { scale: 1.32, duration: 0.35, ease: "power3.in", immediateRender: false }, 5.957)
+      .fromTo("#s4-zoom-veil", { opacity: 0 }, { opacity: 1, duration: 0.32, ease: "power2.in" }, 5.987);
+
+    window.__timelines["scene4-resultados"] = tl;
+  </script>
+</template>

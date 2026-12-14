@@ -1,0 +1,505 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 608 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\AUTONOMEK\\contenido reels\\cartoon-dominio-propio\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 11,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 15.349,
+        "selector": "#cap-w44",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 339.44,
+          "top": 1410.52,
+          "right": 480.58,
+          "bottom": 1472.52,
+          "width": 141.14,
+          "height": 62
+        },
+        "containerSelector": "#cap-w47",
+        "text": "desde",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 339.44,
+          "y": 1410.52,
+          "width": 141.14,
+          "height": 62
+        },
+        "firstSeen": 15.349,
+        "lastSeen": 15.349,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.349
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 15.349,
+        "selector": "#cap-w45",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 504.58,
+          "top": 1410.52,
+          "right": 562.63,
+          "bottom": 1472.52,
+          "width": 58.05,
+          "height": 62
+        },
+        "containerSelector": "#cap-w47",
+        "text": "un",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 504.58,
+          "y": 1410.52,
+          "width": 58.05,
+          "height": 62
+        },
+        "firstSeen": 15.349,
+        "lastSeen": 15.349,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.349
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 15.349,
+        "selector": "#cap-w46",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 584.71,
+          "top": 1409.75,
+          "right": 742.46,
+          "bottom": 1473.29,
+          "width": 157.75,
+          "height": 63.54
+        },
+        "containerSelector": "#cap-w48",
+        "text": "correo",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 584.71,
+          "y": 1409.75,
+          "width": 157.75,
+          "height": 63.54
+        },
+        "firstSeen": 15.349,
+        "lastSeen": 15.349,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.349
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 27.628,
+        "selector": "#cap-w78",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 390.36,
+          "top": 1410.9,
+          "right": 526.97,
+          "bottom": 1472.9,
+          "width": 136.61,
+          "height": 62
+        },
+        "containerSelector": "#cap-w81",
+        "text": "orden",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 390.36,
+          "y": 1410.9,
+          "width": 136.61,
+          "height": 62
+        },
+        "firstSeen": 27.628,
+        "lastSeen": 27.628,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.628
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 27.628,
+        "selector": "#cap-w79",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 550.97,
+          "top": 1410.9,
+          "right": 580.41,
+          "bottom": 1472.9,
+          "width": 29.44,
+          "height": 62
+        },
+        "containerSelector": "#cap-w82",
+        "text": "y",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 550.97,
+          "y": 1410.9,
+          "width": 29.44,
+          "height": 62
+        },
+        "firstSeen": 27.628,
+        "lastSeen": 27.628,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.628
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 27.628,
+        "selector": "#cap-w80",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 601.42,
+          "top": 1408.72,
+          "right": 692.62,
+          "bottom": 1475.06,
+          "width": 91.2,
+          "height": 66.34
+        },
+        "containerSelector": "#cap-w82",
+        "text": "una",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 601.42,
+          "y": 1408.72,
+          "width": 91.2,
+          "height": 66.34
+        },
+        "firstSeen": 27.628,
+        "lastSeen": 27.628,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.628
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 28.465,
+        "selector": "#cap-w81",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 343.7,
+          "top": 1408.74,
+          "right": 545.94,
+          "bottom": 1470.74,
+          "width": 202.24,
+          "height": 62
+        },
+        "containerSelector": "#cap-w84",
+        "text": "empresa",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 343.7,
+          "y": 1408.74,
+          "width": 202.24,
+          "height": 62
+        },
+        "firstSeen": 28.465,
+        "lastSeen": 28.465,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.465
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 28.465,
+        "selector": "#cap-w82",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 569.94,
+          "top": 1408.74,
+          "right": 657.52,
+          "bottom": 1470.74,
+          "width": 87.58,
+          "height": 62
+        },
+        "containerSelector": "#cap-w85",
+        "text": "que",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 569.94,
+          "y": 1408.74,
+          "width": 87.58,
+          "height": 62
+        },
+        "firstSeen": 28.465,
+        "lastSeen": 28.465,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.465
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 30.418,
+        "selector": "#cap-w86",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 316.98,
+          "top": 1409.96,
+          "right": 397.59,
+          "bottom": 1471.96,
+          "width": 80.61,
+          "height": 62
+        },
+        "containerSelector": "#cap-w89",
+        "text": "Tus",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 316.98,
+          "y": 1409.96,
+          "width": 80.61,
+          "height": 62
+        },
+        "firstSeen": 30.418,
+        "lastSeen": 30.418,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.418
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 30.418,
+        "selector": "#cap-w87",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 421.59,
+          "top": 1409.96,
+          "right": 599.23,
+          "bottom": 1471.96,
+          "width": 177.64,
+          "height": 62
+        },
+        "containerSelector": "#cap-w90",
+        "text": "correos",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 421.59,
+          "y": 1409.96,
+          "width": 177.64,
+          "height": 62
+        },
+        "firstSeen": 30.418,
+        "lastSeen": 30.418,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.418
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 30.418,
+        "selector": "#cap-w88",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 620.49,
+          "top": 1408.74,
+          "right": 765.76,
+          "bottom": 1473.18,
+          "width": 145.27,
+          "height": 64.44
+        },
+        "containerSelector": "#cap-w91",
+        "text": "llegan",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {
+          "data-layout-allow-safe-zone": "true"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 620.49,
+          "y": 1408.74,
+          "width": 145.27,
+          "height": 64.44
+        },
+        "firstSeen": 30.418,
+        "lastSeen": 30.418,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.418
+        ]
+      }
+    ],
+    "duration": 49.953,
+    "samples": [
+      2.775,
+      8.326,
+      13.876,
+      19.426,
+      24.977,
+      30.527,
+      36.077,
+      41.628,
+      47.178
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 11,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.775,
+      13.876,
+      24.977,
+      36.077,
+      47.178
+    ],
+    "checked": 20,
+    "passed": 20
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 400
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

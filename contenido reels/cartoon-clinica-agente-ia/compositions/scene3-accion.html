@@ -1,0 +1,580 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mono';
+      src: url('../assets/fonts/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #E0F2FE;
+      font-family: 'Figtree', 'Inter', sans-serif;
+      color: #0F172A;
+      overflow: hidden;
+    }
+    .s3-cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s3-stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s3-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* MOMENT 3A: Direct Comic Chat inside safe zone (x=116..880) */
+    .s3a-q-bub {
+      position: absolute;
+      left: 148px;
+      top: 520px;
+      max-width: 720px;
+      background: #FFFFFF;
+      border: 4px solid #0F172A;
+      border-radius: 34px;
+      padding: 18px 26px;
+      box-shadow: 0 8px 0 #0F172A;
+      z-index: 14;
+    }
+    .s3a-q-bub::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      left: 48px;
+      width: 24px;
+      height: 20px;
+      background: #FFFFFF;
+      border-right: 4px solid #0F172A;
+      border-bottom: 4px solid #0F172A;
+      transform: rotate(38deg);
+    }
+    .s3a-tag {
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0E7490;
+      margin-bottom: 4px;
+    }
+    .s3a-text {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+
+    .s3a-typing {
+      position: absolute;
+      right: 148px;
+      top: 702px;
+      background: #06B6D4;
+      border: 4px solid #0F172A;
+      border-radius: 28px;
+      padding: 14px 24px;
+      box-shadow: 0 6px 0 #0F172A;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      z-index: 13;
+    }
+    .s3a-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #0F172A;
+    }
+
+    .s3a-a-bub {
+      position: absolute;
+      right: 148px;
+      top: 704px;
+      width: 710px;
+      background: #ECFDF5;
+      border: 4px solid #0F172A;
+      border-radius: 34px;
+      padding: 20px 26px;
+      box-shadow: 0 8px 0 #0F172A;
+      z-index: 15;
+    }
+    .s3a-a-bub::after {
+      content: '';
+      position: absolute;
+      bottom: -18px;
+      right: 52px;
+      width: 24px;
+      height: 20px;
+      background: #ECFDF5;
+      border-right: 4px solid #0F172A;
+      border-bottom: 4px solid #0F172A;
+      transform: rotate(38deg);
+    }
+    .s3a-slots {
+      display: flex;
+      gap: 14px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .s3a-slot {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 8px 20px;
+      border-radius: 999px;
+      border: 3.5px solid #0F172A;
+      background: #047857;
+      color: #FFFFFF;
+    }
+    .s3a-slot-alt { background: #0E7490; color: #FFFFFF; }
+
+    .s3a-badge-3s {
+      position: absolute;
+      left: 148px;
+      top: 944px;
+      background: #10B981;
+      color: #0F172A;
+      border: 4px solid #0F172A;
+      border-radius: 999px;
+      padding: 13px 26px;
+      box-shadow: 0 7px 0 #0F172A;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      z-index: 16;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* MOMENT 3B: Illustrated Spiral Calendar + Animated Checkmark */
+    .s3b-cal {
+      position: absolute;
+      left: 164px;
+      top: 470px;
+      width: 752px;
+      background: #FFFFFF;
+      border: 5px solid #0F172A;
+      border-radius: 36px;
+      box-shadow: 0 12px 0 #0F172A;
+      padding-bottom: 28px;
+      z-index: 14;
+    }
+    .s3b-rings {
+      position: absolute;
+      top: -26px;
+      left: 56px;
+      right: 56px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .s3b-ring {
+      width: 22px;
+      height: 48px;
+      border-radius: 12px;
+      background: #FACC15;
+      border: 4px solid #0F172A;
+    }
+    .s3b-cal-head {
+      background: #06B6D4;
+      border-bottom: 5px solid #0F172A;
+      border-radius: 30px 30px 0 0;
+      padding: 34px 28px 18px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .s3b-cal-month {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .s3b-cal-pill {
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      background: #0F172A;
+      color: #FACC15;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+    .s3b-grid {
+      padding: 22px 26px 6px 26px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .s3b-day {
+      height: 76px;
+      border-radius: 18px;
+      border: 3.5px solid #0F172A;
+      background: #F8FAFC;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #0F172A;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+    }
+    .s3b-day-target {
+      background: #10B981;
+      color: #0F172A;
+      box-shadow: 0 5px 0 #0F172A;
+    }
+    .s3b-confirm-ribbon {
+      position: absolute;
+      left: 250px;
+      top: 970px;
+      width: 580px;
+      background: #10B981;
+      color: #0F172A;
+      border: 4px solid #0F172A;
+      border-radius: 999px;
+      padding: 15px 28px;
+      box-shadow: 0 8px 0 #0F172A;
+      text-align: center;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      z-index: 16;
+    }
+
+    /* MOMENT 3C: Parallel Mini-Chats + Day/Night 24/7 Window */
+    .s3c-badge-247 {
+      position: absolute;
+      left: 544px;
+      top: 256px;
+      background: #FACC15;
+      color: #0F172A;
+      border: 4px solid #0F172A;
+      border-radius: 999px;
+      padding: 9px 22px;
+      box-shadow: 0 6px 0 #0F172A;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      z-index: 16;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .s3c-mini {
+      position: absolute;
+      border: 4px solid #0F172A;
+      border-radius: 28px;
+      padding: 15px 20px;
+      box-shadow: 0 7px 0 #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 756px;
+      left: 162px;
+      z-index: 15;
+    }
+    #s3c-m1 { top: 696px; background: #FFFFFF; }
+    #s3c-m2 { top: 836px; background: #FEF3C7; }
+    #s3c-m3 { top: 976px; background: #CCFBF1; }
+
+    .s3c-mini-txt {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 29px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .s3c-mini-ok {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      background: #047857;
+      color: #FFFFFF;
+      border: 3px solid #0F172A;
+      border-radius: 999px;
+      padding: 6px 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3-accion" data-width="1080" data-height="1920">
+    <div id="s3-cam" class="s3-cam" data-layout-allow-overflow="true">
+      <svg class="s3-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+        <rect id="s3-wall-day" x="0" y="0" width="1080" height="1920" fill="#E0F2FE"/>
+        <rect id="s3-wall-night" x="0" y="0" width="1080" height="1920" fill="#1E293B" opacity="0"/>
+        <rect x="0" y="1320" width="1080" height="600" fill="#BAE6FD"/>
+        <line x1="0" y1="1320" x2="1080" y2="1320" stroke="#0F172A" stroke-width="4"/>
+        <rect x="44" y="1340" width="992" height="44" rx="16" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+        <rect x="64" y="1384" width="952" height="360" rx="22" fill="#F8FAFC" stroke="#0F172A" stroke-width="4"/>
+        <rect x="98" y="1414" width="884" height="34" rx="10" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+      </svg>
+
+      <!-- ================= MOMENT 3A: CHAT IN 3 SECONDS ================= -->
+      <div id="s3-m1" class="s3-stage" data-layout-allow-overflow="true">
+        <svg class="s3-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+          <!-- Outer static translate, inner #s3a-bot animated -->
+          <g transform="translate(540, 355)">
+            <g id="s3a-bot">
+              <line x1="0" y1="-96" x2="0" y2="-130" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="0" cy="-140" r="16" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+              <rect x="-92" y="-96" width="184" height="136" rx="54" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+              <rect x="-106" y="-54" width="22" height="52" rx="11" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+              <rect x="84" y="-54" width="22" height="52" rx="11" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+              <rect x="-70" y="-74" width="140" height="86" rx="32" fill="#0F172A" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="-30" cy="-32" r="12" fill="#22D3EE"/>
+              <circle cx="30" cy="-32" r="12" fill="#22D3EE"/>
+              <path d="M -20 -10 Q 0 6 20 -10" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+              <path d="M 90 12 C 136 22 146 66 122 92" fill="none" stroke="#0F172A" stroke-width="24" stroke-linecap="round"/>
+              <path d="M 90 12 C 136 22 146 66 122 92" fill="none" stroke="#06B6D4" stroke-width="15" stroke-linecap="round"/>
+              <circle cx="120" cy="96" r="18" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+            </g>
+          </g>
+        </svg>
+
+        <div id="s3a-q" class="s3a-q-bub">
+          <div class="s3a-tag" data-layout-ignore="true">PACIENTE · WHATSAPP</div>
+          <div class="s3a-text">¿Tienen cita de odontología hoy?</div>
+        </div>
+
+        <div id="s3a-typing" class="s3a-typing" data-layout-ignore="true">
+          <div id="s3a-d1" class="s3a-dot"></div>
+          <div id="s3a-d2" class="s3a-dot"></div>
+          <div id="s3a-d3" class="s3a-dot"></div>
+        </div>
+
+        <div id="s3a-a" class="s3a-a-bub">
+          <div class="s3a-tag" style="color:#047857;" data-layout-ignore="true">CLINIBOT · IA</div>
+          <div class="s3a-text">¡Sí! Horarios hoy:</div>
+          <div class="s3a-slots">
+            <span class="s3a-slot">10:30 AM</span>
+            <span class="s3a-slot s3a-slot-alt">4:00 PM</span>
+          </div>
+        </div>
+
+        <div id="s3a-badge" class="s3a-badge-3s">
+          ⚡ 3 seg respuesta
+        </div>
+      </div>
+
+      <!-- ================= MOMENT 3B: CALENDAR & GREEN CHECKMARK ================= -->
+      <div id="s3-m2" class="s3-stage" data-layout-allow-overflow="true">
+        <svg class="s3-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+          <g transform="translate(540, 330)">
+            <rect x="-86" y="-84" width="172" height="126" rx="50" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+            <line x1="0" y1="-84" x2="0" y2="-116" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="0" cy="-126" r="15" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-66" y="-64" width="132" height="80" rx="30" fill="#0F172A"/>
+            <path d="M -42 -28 Q -30 -44 -18 -28" fill="none" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+            <path d="M 18 -28 Q 30 -44 42 -28" fill="none" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+            <path d="M -18 -4 Q 0 12 18 -4" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+          </g>
+        </svg>
+
+        <div id="s3b-cal" class="s3b-cal">
+          <div class="s3b-rings" data-layout-ignore="true">
+            <div class="s3b-ring"></div>
+            <div class="s3b-ring"></div>
+            <div class="s3b-ring"></div>
+            <div class="s3b-ring"></div>
+            <div class="s3b-ring"></div>
+          </div>
+          <div class="s3b-cal-head">
+            <span class="s3b-cal-month">Agenda Clínica</span>
+            <span class="s3b-cal-pill" data-layout-ignore="true">AUTO-SYNC</span>
+          </div>
+          <div class="s3b-grid">
+            <div class="s3b-day">11</div>
+            <div class="s3b-day">12</div>
+            <div class="s3b-day">13</div>
+            <div class="s3b-day">14</div>
+            <div id="s3b-day15" class="s3b-day s3b-day-target">15</div>
+            <div class="s3b-day">16</div>
+            <div class="s3b-day">17</div>
+            <div class="s3b-day">18</div>
+            <div class="s3b-day">19</div>
+            <div class="s3b-day">20</div>
+          </div>
+        </div>
+
+        <!-- Animated Drawn Checkmark Burst over Day 15 (outer static translate!) -->
+        <svg class="s3-svg" viewBox="0 0 1080 1920" data-layout-ignore="true" style="z-index: 18; pointer-events: none;">
+          <g transform="translate(856, 654)">
+            <g id="s3b-check-pop">
+              <circle cx="0" cy="0" r="56" fill="#10B981" stroke="#0F172A" stroke-width="5"/>
+              <path id="s3b-check-path" d="M -24 2 L -6 20 L 26 -18" fill="none" stroke="#0F172A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="110" stroke-dashoffset="110"/>
+            </g>
+            <g id="s3b-burst" stroke="#FACC15" stroke-width="7" stroke-linecap="round">
+              <line x1="0" y1="-78" x2="0" y2="-102"/>
+              <line x1="58" y1="-54" x2="78" y2="-72"/>
+              <line x1="82" y1="0" x2="106" y2="0"/>
+              <line x1="-58" y1="-54" x2="-78" y2="-72"/>
+            </g>
+          </g>
+        </svg>
+
+        <div id="s3b-ribbon" class="s3b-confirm-ribbon">
+          ✓ Cita confirmada
+        </div>
+      </div>
+
+      <!-- ================= MOMENT 3C: PARALLEL CHATS + DAY -> NIGHT 24/7 ================= -->
+      <div id="s3-m3" class="s3-stage" data-layout-allow-overflow="true">
+        <svg class="s3-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+          <g transform="translate(540, 440)">
+            <rect x="-378" y="-200" width="756" height="380" rx="52" fill="#FFFFFF" stroke="#0F172A" stroke-width="5"/>
+            <rect id="s3c-sky-day" x="-354" y="-176" width="708" height="332" rx="40" fill="#BAE6FD" stroke="#0F172A" stroke-width="4"/>
+            <rect id="s3c-sky-night" x="-354" y="-176" width="708" height="332" rx="40" fill="#0F172A" stroke="#0F172A" stroke-width="4" opacity="0"/>
+
+            <g transform="translate(232, -82)">
+              <g id="s3c-sun">
+                <circle cx="0" cy="0" r="46" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+                <line x1="0" y1="-68" x2="0" y2="-54" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+                <line x1="52" y1="-44" x2="42" y2="-34" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+                <line x1="-52" y1="-44" x2="-42" y2="-34" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+              </g>
+            </g>
+            <g transform="translate(-190, -72)">
+              <g id="s3c-cloud">
+                <path d="M -56 20 C -76 20 -80 -6 -58 -12 C -50 -38 -8 -42 6 -18 C 24 -28 52 -12 48 14 C 64 18 60 36 40 36 L -48 36 C -64 36 -68 20 -56 20 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+              </g>
+            </g>
+
+            <g transform="translate(232, -78)">
+              <g id="s3c-moon" opacity="0">
+                <path d="M -18 -44 A 46 46 0 1 0 36 26 A 34 34 0 1 1 -18 -44 Z" fill="#FACC15" stroke="#F8FAFC" stroke-width="3"/>
+              </g>
+            </g>
+            <g id="s3c-stars" opacity="0" fill="#FACC15">
+              <circle cx="-260" cy="-102" r="7"/>
+              <circle cx="-160" cy="-50" r="5"/>
+              <circle cx="-230" cy="38" r="6"/>
+              <circle cx="98" cy="-112" r="6"/>
+              <circle cx="156" cy="52" r="7"/>
+              <circle cx="290" cy="24" r="5"/>
+            </g>
+
+            <line x1="0" y1="-176" x2="0" y2="156" stroke="#0F172A" stroke-width="4" opacity="0.35"/>
+
+            <g transform="translate(0, 32)">
+              <g id="s3c-bot">
+                <line x1="0" y1="-82" x2="0" y2="-114" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="0" cy="-124" r="15" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+                <rect x="-86" y="-82" width="172" height="124" rx="50" fill="#06B6D4" stroke="#0F172A" stroke-width="4"/>
+                <rect x="-100" y="-42" width="22" height="48" rx="11" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+                <rect x="78" y="-42" width="22" height="48" rx="11" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+                <rect x="-64" y="-60" width="128" height="80" rx="30" fill="#0F172A"/>
+                <path d="M -40 -22 Q -28 -38 -16 -22" fill="none" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+                <path d="M 16 -22 Q 28 -38 40 -22" fill="none" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+                <path d="M -18 -2 Q 0 12 18 -2" fill="none" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+
+        <div id="s3c-badge" class="s3c-badge-247">☀️ Día · 24/7</div>
+
+        <div id="s3c-m1" class="s3c-mini">
+          <span class="s3c-mini-txt">Precios y planes de consulta</span>
+          <span class="s3c-mini-ok" data-layout-ignore="true">✓ Enviado</span>
+        </div>
+        <div id="s3c-m2" class="s3c-mini">
+          <span class="s3c-mini-txt">Ubicación exacta y parqueo</span>
+          <span class="s3c-mini-ok" data-layout-ignore="true">✓ Enviado</span>
+        </div>
+        <div id="s3c-m3" class="s3c-mini">
+          <span class="s3c-mini-txt">Preparación previa a la cita</span>
+          <span class="s3c-mini-ok" data-layout-ignore="true">✓ Enviado</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const M2 = 2.000;
+    const M3 = 4.399;
+    const NIGHT = 7.212;
+
+    tl.fromTo("#s3-cam", { x: 1080 }, { x: 0, duration: 0.35, ease: "power3.out" }, 0.0);
+
+    tl.set("#s3-m2", { x: 1080 }, 0.0)
+      .set("#s3-m3", { x: 1080 }, 0.0);
+
+    // MOMENT 3A (0.0 -> 2.000s): visible immediately on arrival so whip-pan carries content!
+    tl.fromTo("#s3a-bot", { scale: 0.88, y: -16 }, { scale: 1, y: 0, duration: 0.32, ease: "back.out(1.7)", svgOrigin: "0 0" }, 0.0)
+      .fromTo("#s3a-q", { x: -80, scale: 0.85, opacity: 0.4 }, { x: 0, scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.7)" }, 0.04)
+      .fromTo("#s3a-typing", { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "back.out(1.8)" }, 0.36)
+      .fromTo("#s3a-d1", { y: 0 }, { y: -7, duration: 0.12, repeat: 1, yoyo: true, ease: "power1.inOut" }, 0.40)
+      .fromTo("#s3a-d2", { y: 0 }, { y: -7, duration: 0.12, repeat: 1, yoyo: true, ease: "power1.inOut" }, 0.45)
+      .fromTo("#s3a-d3", { y: 0 }, { y: -7, duration: 0.12, repeat: 1, yoyo: true, ease: "power1.inOut" }, 0.50)
+      .to("#s3a-typing", { scale: 0.4, opacity: 0, duration: 0.12, ease: "power2.in" }, 0.56)
+      .fromTo("#s3a-a", { x: 100, scale: 0.78, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.34, ease: "back.out(1.7)" }, 0.58)
+      .fromTo("#s3a-badge", { y: 32, scale: 0.75, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.32, ease: "back.out(1.7)" }, 0.74);
+
+    // WHIP-PAN 3A -> 3B (at M2 = 2.000s)
+    tl.to("#s3-m1", { x: -1080, duration: 0.30, ease: "power3.in" }, M2)
+      .fromTo("#s3-m2", { x: 1080 }, { x: 0, duration: 0.30, ease: "power3.out" }, M2);
+
+    // MOMENT 3B (2.000 -> 4.399s)
+    tl.fromTo("#s3b-cal", { scale: 0.9, y: 30, opacity: 0.4 }, { scale: 1, y: 0, opacity: 1, duration: 0.36, ease: "back.out(1.5)" }, M2 + 0.06)
+      .fromTo("#s3b-day15", { scale: 1 }, { scale: 1.15, duration: 0.22, yoyo: true, repeat: 1, ease: "back.out(1.7)" }, M2 + 0.60)
+      .fromTo("#s3b-check-pop", { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.38, ease: "elastic.out(1, 0.45)", transformOrigin: "50% 50%" }, M2 + 0.78)
+      .fromTo("#s3b-check-path", { strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 0.32, ease: "power3.out" }, M2 + 0.84)
+      .fromTo("#s3b-burst", { scale: 0.4, opacity: 0 }, { scale: 1.15, opacity: 1, duration: 0.28, ease: "back.out(1.7)", transformOrigin: "50% 50%" }, M2 + 0.90)
+      .to("#s3b-burst", { opacity: 0, duration: 0.28 }, M2 + 1.35)
+      .fromTo("#s3b-ribbon", { y: 36, scale: 0.75, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.7)" }, M2 + 1.05);
+
+    // WHIP-PAN 3B -> 3C (at M3 = 4.399s)
+    tl.to("#s3-m2", { x: -1080, duration: 0.30, ease: "power3.in" }, M3)
+      .fromTo("#s3-m3", { x: 1080 }, { x: 0, duration: 0.30, ease: "power3.out" }, M3);
+
+    // MOMENT 3C (4.399 -> 8.803s)
+    tl.fromTo("#s3c-m1", { x: -120, scale: 0.9, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.7)" }, M3 + 0.18)
+      .fromTo("#s3c-m2", { x: 120, scale: 0.9, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.7)" }, M3 + 0.56)
+      .fromTo("#s3c-m3", { x: -120, scale: 0.9, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.38, ease: "back.out(1.7)" }, M3 + 0.94)
+      .fromTo("#s3c-bot", { y: 0 }, { y: -12, duration: 0.75, repeat: 4, yoyo: true, ease: "sine.inOut", svgOrigin: "0 0" }, M3 + 0.20);
+
+    const badge247 = document.getElementById("s3c-badge");
+    const nightProxy = { p: 0 };
+    tl.to("#s3-wall-night", { opacity: 1, duration: 0.65, ease: "power2.inOut" }, NIGHT)
+      .to("#s3c-sky-night", { opacity: 1, duration: 0.65, ease: "power2.inOut" }, NIGHT)
+      .to("#s3c-sun", { y: 120, opacity: 0, duration: 0.45, ease: "power2.in" }, NIGHT)
+      .to("#s3c-cloud", { opacity: 0, duration: 0.40 }, NIGHT)
+      .fromTo("#s3c-moon", { y: 90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, ease: "back.out(1.5)" }, NIGHT + 0.22)
+      .fromTo("#s3c-stars", { opacity: 0 }, { opacity: 1, duration: 0.55, ease: "power2.out" }, NIGHT + 0.25)
+      .to(nightProxy, {
+        p: 1,
+        duration: 0.35,
+        onUpdate: () => {
+          badge247.textContent = nightProxy.p >= 0.45 ? "🌙 02:14 AM · 24/7" : "☀️ Día · 24/7";
+        },
+      }, NIGHT + 0.12)
+      .fromTo("#s3c-badge", { scale: 1 }, { scale: 1.10, duration: 0.22, yoyo: true, repeat: 1, ease: "back.out(1.7)" }, NIGHT + 0.22);
+
+    tl.to("#s3-cam", { x: -1080, duration: 0.35, ease: "power3.in" }, 8.453);
+
+    window.__timelines["scene3-accion"] = tl;
+  </script>
+</template>

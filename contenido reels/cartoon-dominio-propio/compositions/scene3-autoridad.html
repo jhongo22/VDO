@@ -1,0 +1,368 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background-color: #14213D;
+      color: #FBF7EE;
+      font-family: 'EB Garamond', Georgia, serif;
+    }
+
+    #v3-bg-parallax {
+      position: absolute;
+      inset: -80px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .v3-halftone-tr {
+      position: absolute;
+      top: 40px;
+      right: 40px;
+      width: 540px;
+      height: 540px;
+      background-image: radial-gradient(rgba(242, 194, 48, 0.24) 4px, transparent 4.5px);
+      background-size: 18px 18px;
+      mask-image: linear-gradient(225deg, #000 12%, transparent 74%);
+      -webkit-mask-image: linear-gradient(225deg, #000 12%, transparent 74%);
+    }
+    .v3-halftone-bl {
+      position: absolute;
+      bottom: 340px;
+      left: 40px;
+      width: 480px;
+      height: 480px;
+      background-image: radial-gradient(rgba(251, 247, 238, 0.14) 3.5px, transparent 4px);
+      background-size: 16px 16px;
+      mask-image: linear-gradient(45deg, #000 12%, transparent 74%);
+      -webkit-mask-image: linear-gradient(45deg, #000 12%, transparent 74%);
+    }
+
+    #cam {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      z-index: 5;
+      transform-origin: 540px 660px;
+    }
+
+    .v3-stage {
+      position: absolute;
+      top: 280px;
+      left: 120px;
+      width: 840px;
+      height: 940px;
+      z-index: 5;
+    }
+
+    /* Portal Morph Card 1: old WP strips off -> https://tumarca.com locks in */
+    #v3-card-domain {
+      position: relative;
+      background: #FBF7EE;
+      color: #14213D;
+      border: 4px solid #F2C230;
+      border-radius: 10px;
+      padding: 20px 28px 24px 28px;
+      box-shadow: 10px 10px 0 #F2C230;
+      overflow: hidden;
+    }
+    .v3-id-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .v3-id-lbl {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 36px;
+      text-transform: uppercase;
+      color: #B8312A;
+    }
+    .v3-id-pill {
+      background: #14213D;
+      color: #F2C230;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      padding: 6px 14px;
+    }
+    .v3-morph-slot {
+      position: relative;
+      height: 60px;
+      display: flex;
+      align-items: center;
+    }
+    #v3-old-url {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      background: #F1E6D0;
+      border: 2px dashed #B8312A;
+      border-radius: 6px;
+      padding: 0 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 30px;
+      font-weight: 700;
+      color: #B8312A;
+      text-decoration: line-through;
+      z-index: 3;
+    }
+    #v3-new-url {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 40px;
+      font-weight: 700;
+      color: #14213D;
+    }
+
+    /* Card 2: Corporate Email Morph */
+    #v3-card-mail {
+      position: relative;
+      margin-top: 20px;
+      background: #FBF7EE;
+      color: #14213D;
+      border: 4px solid #F2C230;
+      border-radius: 10px;
+      padding: 20px 28px 24px 28px;
+      box-shadow: 10px 10px 0 #F2C230;
+    }
+    .v3-new-mail {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 40px;
+      font-weight: 700;
+      color: #14213D;
+    }
+
+    /* Counter Strip: 0.0s -> 2.0s */
+    #v3-counter-strip {
+      position: relative;
+      margin-top: 22px;
+      background: #F2C230;
+      color: #14213D;
+      border: 4px solid #FBF7EE;
+      border-radius: 10px;
+      padding: 20px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.40);
+    }
+    .v3-cnt-text {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 48px;
+      line-height: 0.94;
+      text-transform: uppercase;
+      color: #14213D;
+    }
+    #v3-cnt-num {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 82px;
+      line-height: 0.88;
+      background: #14213D;
+      color: #F2C230;
+      border-radius: 8px;
+      padding: 12px 24px;
+      flex-shrink: 0;
+    }
+
+    /* Spring Stack of Authority Cutouts (replacing 01/02/03 list!) */
+    .v3-stack-zone {
+      position: relative;
+      margin-top: 18px;
+      height: 360px;
+    }
+    .v3-fan-card {
+      position: absolute;
+      left: 0;
+      width: 840px;
+      background: #F1E6D0;
+      color: #14213D;
+      border: 4px solid #FBF7EE;
+      border-radius: 10px;
+      padding: 15px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 10px 10px 0 #B8312A;
+    }
+    #v3-pil-1 { top: 0px; z-index: 6; }
+    #v3-pil-2 { top: 118px; z-index: 7; background: #FBF7EE; }
+    #v3-pil-3 { top: 236px; z-index: 8; background: #F2C230; border-color: #14213D; box-shadow: 10px 10px 0 #FBF7EE; }
+
+    .v3-p-title {
+      font-family: 'VoxCondensed', sans-serif;
+      font-variation-settings: "wght" 700, "wdth" 75;
+      font-weight: 700;
+      font-size: 50px;
+      line-height: 0.95;
+      text-transform: uppercase;
+      color: #14213D;
+    }
+    .v3-p-desc {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 30px;
+      color: #14213D;
+    }
+    .v3-p-badge {
+      width: 60px;
+      height: 60px;
+      flex-shrink: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene3-autoridad" data-width="1080" data-height="1920">
+    <div id="v3-bg-parallax" data-layout-ignore="true">
+      <div class="v3-halftone-tr"></div>
+      <div class="v3-halftone-bl"></div>
+    </div>
+
+    <div id="cam">
+      <div class="v3-stage">
+        <!-- Card 1: Portal Morph from WP -> tumarca.com (already growing at t=0 for Z+ continuity) -->
+        <div id="v3-card-domain" data-ui="true">
+          <div class="v3-id-top">
+            <span class="v3-id-lbl">DOMINIO PROPIO</span>
+            <span class="v3-id-pill">SSL ACTIVO</span>
+          </div>
+          <div class="v3-morph-slot">
+            <div id="v3-old-url" data-layout-allow-overlap="true" data-layout-ignore="true">tumarca.wordpress.com</div>
+            <div id="v3-new-url">https://tumarca.com</div>
+          </div>
+        </div>
+
+        <!-- Card 2: Branded Email -->
+        <div id="v3-card-mail" data-ui="true">
+          <div class="v3-id-top">
+            <span class="v3-id-lbl">CORREO CON TU MARCA</span>
+            <span class="v3-id-pill">VERIFICADO</span>
+          </div>
+          <div class="v3-new-mail">hola@tumarca.com</div>
+        </div>
+
+        <!-- Counter Strip -->
+        <div id="v3-counter-strip" data-ui="true">
+          <div class="v3-cnt-text">CAMBIAN LA<br />CONVERSACIÓN EN</div>
+          <div id="v3-cnt-num">0.0s</div>
+        </div>
+
+        <!-- Fanned Spring Cards (no numbered 01/02/03!) -->
+        <div class="v3-stack-zone">
+          <div class="v3-fan-card" id="v3-pil-1" data-ui="true" data-layout-allow-overlap="true">
+            <div>
+              <div class="v3-p-title">RESPALDO</div>
+              <div class="v3-p-desc">Negocio sólido al instante</div>
+            </div>
+            <svg class="v3-p-badge" viewBox="0 0 56 56" fill="none">
+              <rect x="4" y="4" width="48" height="48" rx="6" fill="#14213D" />
+              <path d="M16 28 L25 37 L41 19" stroke="#F2C230" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="v3-fan-card" id="v3-pil-2" data-ui="true" data-layout-allow-overlap="true">
+            <div>
+              <div class="v3-p-title">ORDEN</div>
+              <div class="v3-p-desc">Un solo nombre en cada canal</div>
+            </div>
+            <svg class="v3-p-badge" viewBox="0 0 56 56" fill="none">
+              <rect x="4" y="4" width="48" height="48" rx="6" fill="#14213D" />
+              <path d="M16 28 L25 37 L41 19" stroke="#F2C230" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="v3-fan-card" id="v3-pil-3" data-ui="true" data-layout-allow-overlap="true">
+            <div>
+              <div class="v3-p-title">EMPRESA QUE VA EN SERIO</div>
+              <div class="v3-p-desc">Cero improvisación al vender</div>
+            </div>
+            <svg class="v3-p-badge" viewBox="0 0 56 56" fill="none">
+              <rect x="4" y="4" width="48" height="48" rx="6" fill="#14213D" />
+              <path d="M16 28 L25 37 L41 19" stroke="#F2C230" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const { curve, arc, spring, exitTo } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fxCam = FX.ensureLayer('#cam', 'v3-fx-cam', 1080, 1920);
+      const fxScreen = FX.ensureLayer('#root', 'v3-fx-screen', 1080, 1920);
+
+      // Z+ seam continuity: NO shrinking scales during 0.00..0.55s!
+      gsap.set('#v3-card-domain', { scale: 0.88, opacity: 1, rotation: -0.5 });
+      gsap.set('#v3-card-mail', { opacity: 0, x: -240, y: 40, rotation: 0.8 });
+      gsap.set('#v3-counter-strip', { opacity: 0, scale: 0.90, y: 40 });
+      gsap.set('#v3-pil-1', { opacity: 0, y: 120, rotation: -5.5 });
+      gsap.set('#v3-pil-2', { opacity: 0, y: 120, rotation: 4.0 });
+      gsap.set('#v3-pil-3', { opacity: 0, y: 140, rotation: -1.5 });
+
+      // Slow parallax glow
+      tl.fromTo('#v3-bg-parallax', { x: 0, y: 0 }, { x: -35, y: 42, duration: 9.4, ease: 'none' }, 0);
+
+      // Local 0.00s: Portal growth (+Z) + old WP strips off uncovering https://tumarca.com!
+      tl.to('#v3-card-domain', { scale: 1.0, rotation: -0.4, duration: 0.44, ease: curve('kit.land') }, 0.00);
+      tl.to('#v3-old-url', { xPercent: -105, opacity: 0, duration: 0.36, ease: curve('kit.whip') }, 0.28);
+      FX.burst(tl, fxCam, 540, 290, 0.40, { count: 12, radius: 165, colors: ['#F2C230', '#FBF7EE'], duration: 0.42, seed: 8 });
+      FX.shockwave(tl, fxCam, 540, 290, 0.40, { rings: 2, fromR: 18, toR: 200, color: '#F2C230', duration: 0.45 });
+
+      // Word anchor: "correo con el nombre de tu marca" (1.25..2.60s)
+      tl.set('#v3-card-mail', { opacity: 1 }, 1.18);
+      arc(tl, '#v3-card-mail', { x: -240, y: 45 }, { x: 0, y: 0 }, 1.18, { duration: 0.46, weight: 1.0 });
+      tl.to('#v3-card-mail', { rotation: 0.5, duration: 0.46, ease: curve('kit.land') }, 1.18);
+      FX.accentUnderline(tl, fxCam, 155, 578, 560, 578, 2.40, { color: '#F2C230', strokeWidth: 8, curve: 10, duration: 0.32 });
+      FX.burst(tl, fxCam, 620, 515, 2.50, { count: 10, radius: 130, colors: ['#F2C230', '#FBF7EE'], duration: 0.38, seed: 14 });
+      tl.to('#cam', { scale: 1.05, y: 35, duration: 0.85, ease: curve('kit.heavy') }, 1.30);
+
+      // Word anchor: "cambian la conversación en dos segundos" (2.90..4.55s)
+      tl.to('#cam', { scale: 1.06, y: -25, duration: 0.50, ease: curve('kit.heavy') }, 2.95);
+      tl.fromTo('#v3-counter-strip', { opacity: 0, scale: 0.90, y: 36 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.38, ease: curve('kit.land') }, 3.15);
+      FX.counterRoll(tl, '#v3-cnt-num', 0.0, 2.0, 3.45, { decimals: 1, suffix: 's', duration: 0.88, ease: 'power2.out' });
+
+      // Exact arrival on "dos segundos" (~4.30s): shockwave + burst + camera punch + speedLines
+      FX.shockwave(tl, fxCam, 750, 720, 4.30, { rings: 3, fromR: 16, toR: 230, color: '#F2C230', strokeWidth: 6, duration: 0.52 });
+      FX.burst(tl, fxCam, 750, 720, 4.30, { count: 14, radius: 185, colors: ['#F2C230', '#FBF7EE', '#B8312A'], duration: 0.44, seed: 19 });
+      FX.speedLines(tl, fxScreen, 4.30, { mode: 'radial', count: 20, color: '#F2C230', opacity: 0.25, duration: 0.32, seed: 20 });
+      FX.cameraPunch(tl, '#cam', 4.30, { scale: 1.08, returnScale: 1.0, intensity: 10, duration: 0.34, seed: 21 });
+
+      // Spring Stack Fan (5.55..8.90s) aligned to "respaldo", "orden", "empresa que va en serio"
+      const sp1 = spring({ response: 0.44, damping: 0.72 });
+      const sp2 = spring({ response: 0.40, damping: 0.75 });
+      const sp3 = spring({ response: 0.42, damping: 0.78 });
+
+      tl.to('#cam', { scale: 1.0, y: -45, duration: 0.45, ease: curve('kit.heavy') }, 5.50);
+
+      // 1. Respaldo (5.75s)
+      tl.fromTo('#v3-pil-1', { opacity: 0, y: 120, rotation: -6 }, { opacity: 1, y: 0, rotation: -2.0, duration: sp1.duration, ease: sp1.ease }, 5.75);
+      FX.burst(tl, fxCam, 790, 860, 5.95, { count: 8, radius: 110, colors: ['#F2C230', '#FBF7EE'], duration: 0.35, seed: 31 });
+
+      // 2. Orden (6.72s)
+      tl.fromTo('#v3-pil-2', { opacity: 0, y: 120, rotation: 5 }, { opacity: 1, y: 0, rotation: 1.5, duration: sp2.duration, ease: sp2.ease }, 6.72);
+      FX.burst(tl, fxCam, 790, 960, 6.90, { count: 8, radius: 110, colors: ['#F2C230', '#14213D'], duration: 0.35, seed: 32 });
+
+      // 3. Empresa que va en serio (7.60s)
+      tl.fromTo('#v3-pil-3', { opacity: 0, y: 140, rotation: -3 }, { opacity: 1, y: 0, rotation: -0.5, duration: sp3.duration, ease: sp3.ease }, 7.58);
+      FX.cameraPunch(tl, '#cam', 7.80, { scale: 1.04, returnScale: 1.0, intensity: 8, duration: 0.30, seed: 33 });
+      FX.shockwave(tl, fxCam, 540, 1080, 7.80, { rings: 2, fromR: 24, toR: 220, color: '#F2C230', duration: 0.46 });
+      FX.accentUnderline(tl, fxCam, 155, 1110, 630, 1110, 8.55, { color: '#B8312A', strokeWidth: 8, curve: 8, duration: 0.28 });
+
+      // Continuous upward drift into Seam 3-4 (UP, -Y at 9.400s)
+      tl.to('#cam', { y: -85, duration: 0.55, ease: curve('kit.leave') }, 8.85);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene3-autoridad'] = tl;
+    })();
+  </script>
+</template>

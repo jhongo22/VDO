@@ -1,0 +1,320 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F5F3FF;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+    .stage-bg, .stage-fg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s2-header {
+      position: absolute;
+      left: 94px;
+      top: 126px;
+      width: 892px;
+      background: #B91C1C;
+      color: #FFFFFF;
+      border: 5px solid #0F172A;
+      border-radius: 24px;
+      padding: 18px 26px;
+      text-align: center;
+      box-shadow: 0 9px 0 #0F172A;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+    .red-bubble {
+      position: absolute;
+      background: #B91C1C;
+      color: #FFFFFF;
+      border: 5px solid #0F172A;
+      border-radius: 26px;
+      padding: 18px 24px;
+      box-shadow: 0 8px 0 #0F172A;
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.18;
+      text-align: center;
+    }
+    #s2-bubble-1 {
+      left: 72px;
+      top: 266px;
+      width: 500px;
+    }
+    #s2-bubble-2 {
+      left: 520px;
+      top: 410px;
+      width: 486px;
+    }
+    .mateo-shout {
+      position: absolute;
+      left: 416px;
+      top: 1018px;
+      width: 586px;
+      background: #FEF08A;
+      color: #0F172A;
+      border: 5px solid #0F172A;
+      border-radius: 28px;
+      padding: 20px 26px;
+      box-shadow: 0 9px 0 #0F172A;
+      font-size: 35px;
+      font-weight: 900;
+      line-height: 1.16;
+      text-align: center;
+    }
+    .shout-tail {
+      position: absolute;
+      left: -30px;
+      top: 58px;
+      width: 0;
+      height: 0;
+      border-top: 18px solid transparent;
+      border-bottom: 18px solid transparent;
+      border-right: 30px solid #0F172A;
+    }
+    .shout-tail-in {
+      position: absolute;
+      left: -21px;
+      top: 63px;
+      width: 0;
+      height: 0;
+      border-top: 13px solid transparent;
+      border-bottom: 13px solid transparent;
+      border-right: 23px solid #FEF08A;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-2-bots-baratos" data-duration="8.6">
+    <!-- Persistent Solid Showroom Alert Background -->
+    <svg class="stage-bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="s2-wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FCE7F3" />
+          <stop offset="48%" stop-color="#F5F3FF" />
+          <stop offset="100%" stop-color="#E9D5FF" />
+        </linearGradient>
+        <radialGradient id="s2-burst" cx="50%" cy="44%" r="52%">
+          <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.7" />
+          <stop offset="60%" stop-color="#F5F3FF" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="#EF4444" stop-opacity="0.14" />
+        </radialGradient>
+      </defs>
+      <rect x="0" y="0" width="1080" height="1920" fill="url(#s2-wall)" />
+      <rect x="0" y="0" width="1080" height="1920" fill="url(#s2-burst)" />
+      <!-- Comic Radial Speed Rays behind Bot Head -->
+      <g stroke="#C4B5FD" stroke-width="6" opacity="0.55" data-layout-allow-overflow>
+        <line x1="540" y1="780" x2="40" y2="260" />
+        <line x1="540" y1="780" x2="1040" y2="260" />
+        <line x1="540" y1="780" x2="-40" y2="780" />
+        <line x1="540" y1="780" x2="1120" y2="780" />
+        <line x1="540" y1="780" x2="80" y2="1280" />
+        <line x1="540" y1="780" x2="1000" y2="1280" />
+      </g>
+      <!-- Subtle Showroom Floor Strip -->
+      <rect x="0" y="1320" width="1080" height="600" fill="#E2E8F0" opacity="0.65" />
+      <line x1="0" y1="1320" x2="1080" y2="1320" stroke="#7C3AED" stroke-width="8" />
+    </svg>
+
+    <!-- Whip-pan Animated Stage -->
+    <div id="s2-stage" class="stage-fg">
+      <svg class="stage-fg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <!-- CLOSE-UP BOT PINOCHO OPEN HEAD -->
+        <g id="s2-bot-head" stroke="#0F172A" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Neck & Shoulders -->
+          <rect x="470" y="1090" width="140" height="80" rx="14" fill="#64748B" />
+          <path d="M 320 1160 L 760 1160 L 795 1350 L 285 1350 Z" fill="#94A3B8" />
+          <rect x="415" y="1215" width="250" height="72" rx="14" fill="#1E293B" />
+          <text x="540" y="1264" text-anchor="middle" fill="#EF4444" font-size="34" font-weight="900" stroke="none" data-layout-ignore>AZAR 100%</text>
+
+          <!-- Hollow Dark Interior Inside Open Skull -->
+          <rect x="275" y="615" width="530" height="490" rx="46" fill="#94A3B8" />
+          <ellipse cx="540" cy="645" rx="228" ry="62" fill="#0F172A" />
+          <!-- Rust patches -->
+          <ellipse cx="322" cy="790" rx="34" ry="18" fill="#B45309" opacity="0.68" stroke="none" />
+          <ellipse cx="748" cy="995" rx="40" ry="22" fill="#B45309" opacity="0.65" stroke="none" />
+          <!-- Ears / Bolts -->
+          <rect x="228" y="790" width="48" height="106" rx="14" fill="#64748B" />
+          <rect x="804" y="790" width="48" height="106" rx="14" fill="#64748B" />
+
+          <!-- Hinged Top Lid Flipped Open -->
+          <g id="s2-lid">
+            <path d="M 284 630 L 800 630 Q 790 546 542 546 Q 294 546 284 630 Z" fill="#64748B" />
+            <!-- Crooked Antenna on Lid -->
+            <polyline points="540,546 516,492 552,462 528,424" fill="none" stroke="#475569" stroke-width="8" />
+            <circle cx="526" cy="418" r="16" fill="#EF4444" />
+          </g>
+
+          <!-- Crossed Googly Eyes on Lower Face -->
+          <circle cx="436" cy="832" r="56" fill="#FFFFFF" />
+          <circle cx="460" cy="842" r="20" fill="#0F172A" />
+          <circle cx="644" cy="836" r="44" fill="#FFFFFF" />
+          <circle cx="624" cy="826" r="16" fill="#0F172A" />
+
+          <!-- Short Wooden Nose Base (poking slightly right) -->
+          <path d="M 520 886 L 690 894 Q 708 906 690 918 L 520 924 Z" fill="#D97706" />
+          <ellipse cx="528" cy="905" rx="10" ry="18" fill="#92400E" />
+
+          <!-- Goofy Open Grille Mouth -->
+          <rect x="414" y="968" width="252" height="66" rx="18" fill="#FFFFFF" />
+          <line x1="464" y1="968" x2="464" y2="1034" />
+          <line x1="514" y1="968" x2="514" y2="1034" />
+          <line x1="564" y1="968" x2="564" y2="1034" />
+          <line x1="614" y1="968" x2="614" y2="1034" />
+        </g>
+
+        <!-- TUMBLING RED CASINO DIE INSIDE HEAD -->
+        <g id="s2-die" stroke="#0F172A" stroke-width="5" stroke-linejoin="round">
+          <rect x="366" y="538" width="132" height="132" rx="24" fill="#EF4444" />
+          <circle cx="402" cy="574" r="12" fill="#FFFFFF" stroke="none" />
+          <circle cx="462" cy="574" r="12" fill="#FFFFFF" stroke="none" />
+          <circle cx="432" cy="604" r="12" fill="#FFFFFF" stroke="none" />
+          <circle cx="402" cy="634" r="12" fill="#FFFFFF" stroke="none" />
+          <circle cx="462" cy="634" r="12" fill="#FFFFFF" stroke="none" />
+        </g>
+
+        <!-- SHAKY MAGIC 8-BALL INSIDE HEAD -->
+        <g id="s2-ball" stroke="#0F172A" stroke-width="5">
+          <circle cx="652" cy="606" r="76" fill="#0F172A" />
+          <ellipse cx="624" cy="568" rx="24" ry="12" fill="#475569" stroke="none" transform="rotate(-24 624 568)" />
+          <circle cx="652" cy="610" r="36" fill="#FFFFFF" stroke="none" />
+          <text x="652" y="627" text-anchor="middle" fill="#0F172A" font-size="48" font-weight="900" stroke="none" data-layout-ignore>8</text>
+        </g>
+
+        <!-- FLYING COMIC SPARKS & QUESTION MARKS -->
+        <g id="s2-chaos" stroke="#0F172A" stroke-width="4">
+          <polygon points="540,518 552,482 560,514 584,504 562,534 576,554 548,540 534,562" fill="#FACC15" />
+          <circle cx="348" cy="500" r="14" fill="#7C3AED" />
+          <circle cx="742" cy="508" r="16" fill="#EF4444" />
+        </g>
+
+        <!-- MATEO POPPING UP IN FOREGROUND WAVING "TARIFAS REALES" BINDER -->
+        <g id="s2-mateo" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Torso -->
+          <path d="M 102 1218 Q 204 1190 306 1218 L 332 1455 L 78 1455 Z" fill="#6D28D9" />
+          <polygon points="154,1212 204,1346 254,1212" fill="#FFFFFF" />
+          <!-- Bow tie -->
+          <polygon points="164,1228 198,1244 164,1260" fill="#EF4444" />
+          <polygon points="244,1228 210,1244 244,1260" fill="#EF4444" />
+          <circle cx="204" cy="1244" r="11" fill="#B91C1C" />
+          <!-- Head -->
+          <ellipse cx="204" cy="1096" rx="88" ry="96" fill="#FED7AA" />
+          <!-- Hair -->
+          <path d="M 118 1072 Q 116 978 210 978 Q 290 978 292 1068 Q 260 1022 204 1026 Q 150 1028 118 1072 Z" fill="#1E293B" />
+          <!-- Angry Eyebrows & Wide Eyes -->
+          <circle cx="172" cy="1086" r="20" fill="#FFFFFF" />
+          <circle cx="176" cy="1086" r="8" fill="#0F172A" />
+          <circle cx="238" cy="1086" r="20" fill="#FFFFFF" />
+          <circle cx="234" cy="1086" r="8" fill="#0F172A" />
+          <line x1="146" y1="1054" x2="194" y2="1070" stroke="#0F172A" stroke-width="8" />
+          <line x1="262" y1="1054" x2="214" y2="1070" stroke="#0F172A" stroke-width="8" />
+          <!-- Shouting Mouth -->
+          <path d="M 164 1142 Q 204 1126 244 1142 Q 238 1182 204 1182 Q 170 1182 164 1142 Z" fill="#7F1D1D" />
+          <path d="M 176 1144 L 232 1144" stroke="#FFFFFF" stroke-width="7" />
+
+          <!-- Waving Arm Holding "TARIFAS REALES" Binder -->
+          <g id="s2-binder">
+            <path d="M 278 1310 Q 326 1316 336 1286" fill="none" stroke="#FFFFFF" stroke-width="26" />
+            <path d="M 278 1310 Q 326 1316 336 1286" fill="none" stroke="#0F172A" stroke-width="4.5" />
+            <!-- Thick Official Binder -->
+            <rect x="292" y="1146" width="164" height="196" rx="14" fill="#1D4ED8" transform="rotate(-10 374 1244)" />
+            <rect x="308" y="1170" width="132" height="84" rx="10" fill="#FFFFFF" transform="rotate(-10 374 1244)" />
+            <text x="366" y="1206" text-anchor="middle" fill="#0F172A" font-size="22" font-weight="900" stroke="none" transform="rotate(-10 374 1244)" data-layout-ignore>TARIFAS</text>
+            <text x="366" y="1234" text-anchor="middle" fill="#1D4ED8" font-size="22" font-weight="900" stroke="none" transform="rotate(-10 374 1244)" data-layout-ignore>REALES</text>
+            <circle cx="322" cy="1296" r="20" fill="#FED7AA" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Top Scene Header -->
+      <div id="s2-header" class="s2-header">ASÍ PIENSA UN BOT BARATO</div>
+
+      <!-- Chaotic Red Bubbles Spat From Open Head -->
+      <div id="s2-bubble-1" class="red-bubble">“¿Stock? ¡Sí, tengo un millón!”</div>
+      <div id="s2-bubble-2" class="red-bubble">“Descuento del 90% hoy”</div>
+
+      <!-- Mateo's Angry Shout Bubble -->
+      <div id="s2-mateo-shout" class="mateo-shout">
+        <div class="shout-tail"></div>
+        <div class="shout-tail-in"></div>
+        “¡PERO SI ESO NI EXISTE EN MI CATÁLOGO!”
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const root = document.querySelector('[data-composition-id="scene-2-bots-baratos"]');
+    const tl = gsap.timeline({ paused: true });
+
+    const stage = root.querySelector('#s2-stage');
+    const lid = root.querySelector('#s2-lid');
+    const die = root.querySelector('#s2-die');
+    const ball = root.querySelector('#s2-ball');
+    const chaos = root.querySelector('#s2-chaos');
+    const b1 = root.querySelector('#s2-bubble-1');
+    const b2 = root.querySelector('#s2-bubble-2');
+    const mateo = root.querySelector('#s2-mateo');
+    const binder = root.querySelector('#s2-binder');
+    const shout = root.querySelector('#s2-mateo-shout');
+
+    // Initial states outside timeline (using svgOrigin for SVG <g> pivots!)
+    gsap.set(stage, { x: 320, scale: 1 });
+    gsap.set(lid, { rotation: -4, svgOrigin: '288 630' });
+    gsap.set(die, { y: 42, scale: 0.65, rotation: -35, opacity: 0, svgOrigin: '432 604' });
+    gsap.set(ball, { y: 42, scale: 0.65, rotation: 25, opacity: 0, svgOrigin: '652 606' });
+    gsap.set(chaos, { scale: 0.4, opacity: 0, svgOrigin: '545 525' });
+    gsap.set(b1, { scale: 0.25, opacity: 0, transformOrigin: '65% 100%' });
+    gsap.set(b2, { scale: 0.25, opacity: 0, transformOrigin: '25% 100%' });
+    gsap.set(mateo, { y: 420, opacity: 0 });
+    gsap.set(shout, { scale: 0.25, opacity: 0, transformOrigin: '0% 50%' });
+
+    // 0.0s–0.35s: Snappy bounded whip-pan entry
+    tl.to(stage, { x: 0, duration: 0.35, ease: 'power3.out' }, 0);
+
+    // 0.35s: Tin skull lid pops wide open on its left hinge!
+    tl.to(lid, { rotation: -62, svgOrigin: '288 630', duration: 0.6, ease: 'back.out(1.7)' }, 0.32);
+
+    // 0.85s–4.8s: Casino Die & Magic 8-Ball spring out and tumble cleanly INSIDE his open head!
+    tl.to(die, { y: -42, scale: 1.05, rotation: 165, opacity: 1, svgOrigin: '432 604', duration: 0.85, ease: 'back.out(1.7)' }, 0.90)
+      .to(die, { y: -14, rotation: 345, svgOrigin: '432 604', duration: 0.9, ease: 'sine.inOut' }, 1.75)
+      .to(die, { y: -38, rotation: 505, svgOrigin: '432 604', duration: 1.1, ease: 'sine.inOut' }, 2.65)
+      .to(die, { y: -18, rotation: 615, svgOrigin: '432 604', duration: 1.6, ease: 'sine.inOut' }, 3.75);
+
+    tl.to(ball, { y: -36, scale: 1.04, rotation: -18, opacity: 1, svgOrigin: '652 606', duration: 0.8, ease: 'elastic.out(1, 0.5)' }, 1.08)
+      .to(ball, { y: -10, rotation: 16, svgOrigin: '652 606', duration: 0.55, ease: 'sine.inOut' }, 1.88)
+      .to(ball, { y: -30, rotation: -14, svgOrigin: '652 606', duration: 0.55, ease: 'sine.inOut' }, 2.43)
+      .to(ball, { y: -8, rotation: 12, svgOrigin: '652 606', duration: 0.65, ease: 'sine.inOut' }, 2.98)
+      .to(ball, { y: -22, rotation: -8, svgOrigin: '652 606', duration: 1.4, ease: 'sine.inOut' }, 3.63);
+
+    tl.to(chaos, { scale: 1.12, opacity: 1, svgOrigin: '545 525', duration: 0.45, ease: 'back.out(1.7)' }, 1.15)
+      .to(chaos, { scale: 0.95, rotation: 12, svgOrigin: '545 525', duration: 1.4, ease: 'sine.inOut' }, 1.65);
+
+    // 2.05s & 3.10s: Chaotic Red Comic Bubbles pop out
+    tl.to(b1, { scale: 1, opacity: 1, duration: 0.48, ease: 'back.out(1.7)' }, 2.02);
+    tl.to(b2, { scale: 1, opacity: 1, duration: 0.48, ease: 'back.out(1.7)' }, 3.08);
+
+    // 4.55s: Mateo bursts up waving "TARIFAS REALES" binder!
+    tl.to(mateo, { y: 0, opacity: 1, duration: 0.55, ease: 'back.out(1.5)' }, 4.52);
+    tl.to(binder, { rotation: 16, svgOrigin: '300 1300', duration: 0.22, ease: 'power2.out' }, 4.95)
+      .to(binder, { rotation: -12, svgOrigin: '300 1300', duration: 0.22, ease: 'power2.out' }, 5.17)
+      .to(binder, { rotation: 12, svgOrigin: '300 1300', duration: 0.22, ease: 'power2.out' }, 5.39)
+      .to(binder, { rotation: -8, svgOrigin: '300 1300', duration: 0.24, ease: 'power2.out' }, 5.61)
+      .to(binder, { rotation: 2, svgOrigin: '300 1300', duration: 0.35, ease: 'sine.out' }, 5.85);
+
+    // 5.20s: Mateo shout bubble pops cleanly
+    tl.to(shout, { scale: 1, opacity: 1, duration: 0.48, ease: 'back.out(1.7)' }, 5.18);
+
+    // 8.25s–8.6s: Energetic punch-in handoff to Scene 3
+    tl.to(stage, { scale: 1.12, duration: 0.35, ease: 'power3.in', transformOrigin: '540px 850px' }, 8.25);
+
+    tl.to({}, { duration: 0.01 }, 8.59);
+    window.__timelines["scene-2-bots-baratos"] = tl;
+  </script>
+</template>

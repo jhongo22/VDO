@@ -1,0 +1,65 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "current": "LEFT",
+  "seams": [
+    {
+      "id": "seam-1-2",
+      "cut_time": 8.533,
+      "frame": 256,
+      "from": "scene1-laberinto",
+      "to": "scene2-bucle",
+      "technique": "cut-the-curve",
+      "axis": "X",
+      "exit_vector": "-X",
+      "entry_vector": "-X",
+      "exit_ease": "power4.in",
+      "entry_ease": "power4.out",
+      "travel_px": 180
+    },
+    {
+      "id": "seam-2-3",
+      "cut_time": 18.900,
+      "frame": 567,
+      "from": "scene2-bucle",
+      "to": "scene3-agente",
+      "technique": "zoom-through",
+      "axis": "Z",
+      "exit_vector": "+Z",
+      "entry_vector": "+Z",
+      "exit_scale": [1.0, 1.18],
+      "entry_scale": [0.82, 1.0],
+      "blur_px": 12
+    },
+    {
+      "id": "seam-3-4",
+      "cut_time": 30.100,
+      "frame": 903,
+      "from": "scene3-agente",
+      "to": "scene4-humano",
+      "technique": "cut-the-curve",
+      "axis": "X",
+      "exit_vector": "-X",
+      "entry_vector": "-X",
+      "exit_ease": "power4.in",
+      "entry_ease": "power4.out",
+      "travel_px": 180
+    },
+    {
+      "id": "seam-4-5",
+      "cut_time": 41.600,
+      "frame": 1248,
+      "from": "scene4-humano",
+      "to": "scene5-cta",
+      "technique": "cut-the-curve",
+      "axis": "Y",
+      "exit_vector": "-Y",
+      "entry_vector": "-Y",
+      "exit_ease": "power4.in",
+      "entry_ease": "power4.out",
+      "travel_px": 180,
+      "note": "Reserved UP vector for conclusion / brand elevation"
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+<template>
+  <style>
+    #p5-root {
+      position: absolute;
+      inset: 0;
+      background: #070d0a;
+      overflow: hidden;
+      font-family: 'Inter', 'Figtree', sans-serif;
+      color: #F4F7F5;
+    }
+    .p5-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 38%, rgba(165, 208, 185, 0.15) 0%, rgba(7, 13, 10, 0) 60%);
+      pointer-events: none;
+    }
+    .p5-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(165, 208, 185, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(165, 208, 185, 0.04) 1px, transparent 1px);
+      background-size: 54px 54px;
+      pointer-events: none;
+    }
+    #p5-stage, #p5-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 860px;
+    }
+
+    /* Beat 1: Kinetic Swap Stage (y=520 .. 1080) */
+    #p5-swap-zone {
+      position: absolute;
+      top: 520px;
+      left: 74px;
+      width: 932px;
+      height: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #p5-old-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 18px 34px;
+      border-radius: 18px;
+      background: #131B17;
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+    }
+    .p5-old-txt {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 44px;
+      font-weight: 700;
+      color: #9CA3AF;
+      letter-spacing: 0.04em;
+    }
+    #p5-strike {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 50%;
+      height: 7px;
+      background: #E0483A;
+      border-radius: 4px;
+      transform-origin: 0% 50%;
+    }
+
+    .p5-big-mask {
+      width: 100%;
+      overflow: hidden;
+      padding: 6px 12px;
+    }
+    .p5-big-line {
+      font-family: 'Inter Tight', 'Bricolage', sans-serif;
+      font-size: 82px;
+      font-weight: 800;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #F4F7F5;
+    }
+    .p5-big-jade {
+      color: #A5D0B9;
+    }
+
+    /* Beat 2: Brand Arrival + Contact Card (y=410 .. 1380) */
+    #p5-brand-zone {
+      position: absolute;
+      top: 410px;
+      left: 74px;
+      width: 932px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 40px;
+      opacity: 0;
+    }
+    .p5-lockup-box img {
+      width: 720px;
+      height: auto;
+      display: block;
+    }
+    .p5-sub-mask {
+      overflow: hidden;
+      padding: 6px 12px;
+    }
+    #p5-brand-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #B4C8BE;
+      max-width: 780px;
+    }
+    #p5-cta-block {
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+    }
+    .p5-cta-word {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 62px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #F4F7F5;
+    }
+    #p5-cta-rule {
+      width: 480px;
+      height: 6px;
+      border-radius: 3px;
+      background: #A5D0B9;
+      transform-origin: 0% 50%;
+    }
+    #p5-contact-card {
+      width: 840px;
+      background: #0f1b15;
+      border: 1.5px solid rgba(165, 208, 185, 0.36);
+      border-radius: 28px;
+      padding: 32px 38px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      opacity: 0;
+      text-align: left;
+    }
+    .p5-contact-row {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .p5-contact-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: #14241d;
+      border: 1px solid rgba(110, 231, 183, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .p5-contact-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #A5D0B9;
+      letter-spacing: 0.1em;
+      margin-bottom: 4px;
+    }
+    .p5-contact-web {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 44px;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+    .p5-contact-phone {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 40px;
+      font-weight: 700;
+      color: #6EE7B7;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+    .p5-contact-divider {
+      height: 1px;
+      width: 100%;
+      background: rgba(165, 208, 185, 0.16);
+    }
+  </style>
+
+  <div id="p5-root" data-composition-id="scene5-cta" data-width="1080" data-height="1920">
+    <div id="p5-stage">
+      <div class="p5-glow"></div>
+      <div class="p5-grid"></div>
+      <div id="p5-cam">
+        <div id="p5-swap-zone">
+          <div id="p5-old-wrap">
+            <div class="p5-old-txt">[1] [2] MENÚS ROBÓTICOS</div>
+            <div id="p5-strike"></div>
+          </div>
+
+          <div class="p5-big-mask" style="margin-top: 24px;">
+            <div class="p5-big-line" id="p5-new-a">CONVERSACIONES</div>
+          </div>
+          <div class="p5-big-mask">
+            <div class="p5-big-line p5-big-jade" id="p5-new-b">QUE SÍ VENDEN.</div>
+          </div>
+        </div>
+
+        <div id="p5-brand-zone">
+          <div class="p5-lockup-box" id="p5-lockup">
+            <img src="assets/brand/lockup-horizontal-white.svg" alt="Autonomek" />
+          </div>
+
+          <div class="p5-sub-mask">
+            <div id="p5-brand-sub">Diseñamos tu agente de IA a la medida de tu negocio.</div>
+          </div>
+
+          <div id="p5-cta-block">
+            <div class="p5-cta-word">ESCRÍBENOS HOY</div>
+            <div id="p5-cta-rule"></div>
+          </div>
+
+          <div id="p5-contact-card">
+            <div class="p5-contact-row">
+              <div class="p5-contact-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="p5-contact-label">SITIO WEB</div>
+                <div class="p5-contact-web">autonomek.com</div>
+              </div>
+            </div>
+            <div class="p5-contact-divider"></div>
+            <div class="p5-contact-row">
+              <div class="p5-contact-icon">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6EE7B7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="p5-contact-label">WHATSAPP · TELÉFONO</div>
+                <div class="p5-contact-phone">+57 301 014 7443</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const MK = window.MotionKit;
+      const tl = gsap.timeline({ paused: true });
+
+      // Seam 4->5 entry: reserved UPWARD arrival (+180 -> 0)
+      tl.fromTo("#p5-stage", { y: 180, opacity: 0.35 }, { y: 0, opacity: 1, duration: 0.38, ease: "power4.out" }, 0.0);
+
+      // Hide Beat 1 incoming lines and strike bar at start
+      tl.set("#p5-strike", { scaleX: 0 }, 0);
+      tl.set(["#p5-new-a", "#p5-new-b"], { yPercent: 112 }, 0);
+      tl.set("#p5-brand-sub", { yPercent: 112 }, 0);
+      tl.set("#p5-cta-rule", { scaleX: 0 }, 0);
+
+      // Beat 1: "Cambia los menús robóticos" (0.15s) -> strike across at 0.88s
+      MK.wipe(tl, "#p5-strike", 0.88, { duration: 0.34 });
+
+      // "por conversaciones que sí venden." (global 43.10s -> local 1.50s)
+      tl.to("#p5-old-wrap", { y: -22, opacity: 0.22, duration: 0.34, ease: MK.curve('kit.leave') }, 1.48);
+      tl.fromTo("#p5-new-a", { yPercent: 112 }, { yPercent: 0, duration: 0.40, ease: MK.curve('kit.reveal') }, 1.55);
+      tl.fromTo("#p5-new-b", { yPercent: 112 }, { yPercent: 0, duration: 0.44, ease: MK.curve('kit.reveal') }, 1.55 + MK.react(2));
+
+      // Beat 2: "En Autonomek diseñamos tu agente a la medida." (global 45.48s -> local 3.88s)
+      tl.to("#p5-swap-zone", { y: -48, opacity: 0, duration: 0.28, ease: MK.curve('kit.leave') }, 3.65);
+      tl.fromTo("#p5-brand-zone", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: MK.curve('kit.heavy') }, 3.85);
+      tl.fromTo("#p5-brand-sub", { yPercent: 112 }, { yPercent: 0, duration: 0.42, ease: MK.curve('kit.reveal') }, 4.35);
+
+      // "Escríbenos hoy." + Web & Phone contact card
+      tl.fromTo("#p5-cta-block", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.34, ease: MK.curve('kit.land') }, 5.65);
+      MK.wipe(tl, "#p5-cta-rule", 5.82, { duration: 0.50, ease: MK.curve('kit.reveal') });
+      tl.fromTo("#p5-contact-card", { y: 26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.46, ease: MK.curve('kit.land') }, 6.05);
+
+      // Subtle living camera settle into final hold (no dead freeze)
+      tl.fromTo("#p5-cam", { scale: 1.0 }, { scale: 1.02, duration: 4.9, ease: MK.curve('kit.drift') }, 3.85);
+
+      window.__timelines["scene5-cta"] = tl;
+    })();
+  </script>
+</template>

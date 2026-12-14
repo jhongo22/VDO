@@ -1,0 +1,571 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #38BDF8;
+      font-family: 'Nunito', sans-serif;
+    }
+    .s3-stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 760px;
+    }
+    .s3-svg {
+      display: block;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* Clean cockpit radar status strip while connecting (1.9s -> 5.1s), dead-center! */
+    .s3-radar-chips {
+      position: absolute;
+      left: 120px;
+      top: 710px;
+      width: 840px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      pointer-events: none;
+    }
+    .s3-chip {
+      flex: 1;
+      background: #064E3B;
+      border: 4px solid #0F172A;
+      border-radius: 18px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 6px 0 #0F172A;
+    }
+    .s3-chip-dot {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: #10B981;
+      border: 3px solid #0F172A;
+      margin-bottom: 6px;
+    }
+    .s3-chip-txt {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 28px;
+      color: #ECFDF5;
+      letter-spacing: -0.02em;
+    }
+
+    /* Center Dashboard WhatsApp Smartphone (dead-center on 1080px!) */
+    .s3-phone-wrap {
+      position: absolute;
+      left: 120px;
+      top: 616px;
+      width: 840px;
+      height: 636px;
+      z-index: 25;
+    }
+    .s3-phone-frame {
+      width: 100%;
+      height: 100%;
+      background: #0F172A;
+      border: 6px solid #0F172A;
+      border-radius: 38px;
+      padding: 14px;
+      box-sizing: border-box;
+      box-shadow: 0 14px 0 #0F172A, 0 24px 40px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+    .s3-phone-screen {
+      flex: 1;
+      background: #ECFDF5;
+      border: 4px solid #0F172A;
+      border-radius: 26px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .s3-wa-header {
+      background: #047857;
+      border-bottom: 4px solid #0F172A;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .s3-wa-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #0F172A;
+      border: 4px solid #A7F3D0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .s3-wa-avatar img {
+      width: 42px;
+      height: 42px;
+      object-fit: contain;
+    }
+    .s3-wa-head-copy {
+      flex: 1;
+      min-width: 0;
+    }
+    .s3-wa-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 29px;
+      color: #FFFFFF;
+      line-height: 1.1;
+      letter-spacing: -0.01em;
+    }
+    .s3-wa-sub {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 28px;
+      color: #D1FAE5;
+      line-height: 1.1;
+      margin-top: 2px;
+    }
+    .s3-wa-radar-mini {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+    .s3-wa-body {
+      flex: 1;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+      background: #E2F8EE;
+    }
+    .s3-wa-clock-badge {
+      align-self: center;
+      background: #0F172A;
+      color: #6EE7B7;
+      font-family: 'Archivo Black', sans-serif;
+      font-size: 28px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      letter-spacing: -0.02em;
+      text-align: center;
+    }
+    .s3-msg-line {
+      background: #FFFFFF;
+      border: 4px solid #0F172A;
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: 0 5px 0 #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .s3-msg-txt {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 29px;
+      color: #0F172A;
+      line-height: 1.15;
+    }
+    .s3-msg-val {
+      font-family: 'Archivo Black', sans-serif;
+      color: #059669;
+    }
+    .s3-msg-star {
+      font-family: 'Archivo Black', sans-serif;
+      color: #D97706;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-3-radar" data-width="1080" data-height="1920">
+    <div id="s3-camera" class="s3-stage">
+      <svg class="s3-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow>
+        <defs>
+          <linearGradient id="s3-skyBlue" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0284C7"/>
+            <stop offset="48%" stop-color="#38BDF8"/>
+            <stop offset="100%" stop-color="#BAE6FD"/>
+          </linearGradient>
+          <linearGradient id="s3-dashClean" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1E293B"/>
+            <stop offset="100%" stop-color="#0F172A"/>
+          </linearGradient>
+          <linearGradient id="s3-jacketGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#B45309"/>
+            <stop offset="100%" stop-color="#78350F"/>
+          </linearGradient>
+          <clipPath id="s3-windClip">
+            <path d="M 38 110 Q 540 48 1042 110 L 1042 740 Q 540 695 38 740 Z"/>
+          </clipPath>
+        </defs>
+
+        <!-- ===== BRIGHT SUNNY SKY ===== -->
+        <rect x="0" y="0" width="1080" height="1920" fill="#0F172A"/>
+        <g clip-path="url(#s3-windClip)">
+          <rect x="0" y="0" width="1080" height="780" fill="url(#s3-skyBlue)"/>
+
+          <!-- Radiant Cartoon Sun -->
+          <g id="s3-sun" transform="translate(880, 245)">
+            <g id="s3-sun-rays" stroke="#FDE047" stroke-width="12" stroke-linecap="round">
+              <line x1="0" y1="-115" x2="0" y2="-86"/><line x1="0" y1="86" x2="0" y2="115"/>
+              <line x1="-115" y1="0" x2="-86" y2="0"/><line x1="86" y1="0" x2="115" y2="0"/>
+              <line x1="-82" y1="-82" x2="-60" y2="-60"/><line x1="60" y1="60" x2="82" y2="82"/>
+              <line x1="82" y1="-82" x2="60" y2="-60"/><line x1="-60" y1="60" x2="-82" y2="82"/>
+            </g>
+            <circle cx="0" cy="0" r="66" fill="#FACC15" stroke="#0F172A" stroke-width="5"/>
+            <circle cx="-18" cy="-18" r="18" fill="#FEF9C3"/>
+          </g>
+
+          <!-- Fluffy White Parallax Clouds (Far) -->
+          <g id="s3-clouds-far">
+            <path d="M -80 390 Q -20 300 85 322 Q 155 258 260 298 Q 345 280 395 352 Q 455 355 468 415 L -100 415 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 540 365 Q 605 275 710 300 Q 785 240 890 282 Q 975 268 1030 338 Q 1095 342 1105 400 L 520 400 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M 1160 390 Q 1230 300 1335 322 Q 1410 260 1515 298 Q 1600 282 1650 355 L 1140 415 Z" fill="#F8FAFC" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+
+          <!-- Fluffy White Parallax Clouds (Mid) -->
+          <g id="s3-clouds-mid">
+            <g transform="translate(80, 495)">
+              <path d="M 0 110 Q 38 22 140 45 Q 210 -20 325 22 Q 410 4 468 75 Q 535 80 545 135 L -15 135 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M 15 112 Q 150 92 310 108 Q 430 92 525 116 L 535 132 L -5 132 Z" fill="#CBD5E1"/>
+            </g>
+            <g transform="translate(760, 470)">
+              <path d="M 0 110 Q 42 25 145 46 Q 218 -18 330 24 Q 415 8 470 76 Q 530 82 542 135 L -15 135 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M 18 112 Q 155 92 315 108 Q 435 92 522 116 L 532 132 L -5 132 Z" fill="#CBD5E1"/>
+            </g>
+          </g>
+
+          <!-- Breaking-out Storm Clouds parting LEFT and RIGHT at t = 0..0.65s! -->
+          <g id="s3-storm-left">
+            <path d="M -80 80 L 580 80 Q 620 260 540 410 Q 610 560 520 760 L -80 760 Z" fill="#475569" stroke="#0F172A" stroke-width="6"/>
+            <path d="M -80 120 L 510 120 Q 545 270 475 410 Q 535 550 455 740 L -80 740 Z" fill="#334155"/>
+          </g>
+          <g id="s3-storm-right">
+            <path d="M 500 80 L 1160 80 L 1160 760 L 540 760 Q 470 570 535 415 Q 465 260 500 80 Z" fill="#475569" stroke="#0F172A" stroke-width="6"/>
+            <path d="M 565 120 L 1160 120 L 1160 740 L 605 740 Q 545 565 600 415 Q 535 270 565 120 Z" fill="#334155"/>
+          </g>
+        </g>
+
+        <!-- ===== COCKPIT FRAME ===== -->
+        <path d="M 0 0 L 1080 0 L 1080 760 L 1038 760 L 1038 112 Q 540 52 42 112 L 42 760 L 0 760 Z" fill="#334155" stroke="#0F172A" stroke-width="5"/>
+
+        <!-- ===== ROBERTO (UPPER COCKPIT HERO, TRANSFORMS FROM BLINDFOLD -> AVIATOR SUNGLASSES!) ===== -->
+        <g id="s3-roberto" transform="translate(540, 445)">
+          <!-- Pilot Seat Headrest -->
+          <rect x="-180" y="-40" width="360" height="320" rx="52" fill="#334155" stroke="#0F172A" stroke-width="5"/>
+          <rect x="-150" y="-12" width="300" height="270" rx="36" fill="#475569" stroke="#0F172A" stroke-width="3.5"/>
+
+          <!-- Aviator Jacket & Cream Collar -->
+          <path d="M -215 280 L -185 88 Q 0 42 185 88 L 215 280 Z" fill="url(#s3-jacketGrad)" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M -115 78 Q -82 40 -36 74 Q 0 105 36 74 Q 82 40 115 78 Q 130 124 72 142 Q 0 158 -72 142 Q -130 124 -115 78 Z" fill="#FEF3C7" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+
+          <!-- Head -->
+          <g id="s3-roberto-head">
+            <rect x="-32" y="25" width="64" height="58" rx="18" fill="#FDBA74" stroke="#0F172A" stroke-width="4.5"/>
+            <circle cx="-102" cy="-54" r="24" fill="#FDBA74" stroke="#0F172A" stroke-width="4.5"/>
+            <circle cx="102" cy="-54" r="24" fill="#FDBA74" stroke="#0F172A" stroke-width="4.5"/>
+            <rect x="-94" y="-172" width="188" height="214" rx="80" fill="#FED7AA" stroke="#0F172A" stroke-width="5"/>
+
+            <!-- Nose -->
+            <path d="M 0 -52 Q 20 -35 -2 -24" fill="#FDBA74" stroke="#0F172A" stroke-width="4.5" stroke-linecap="round"/>
+
+            <!-- Eyes underneath (briefly revealed in surprise between blindfold off & glasses on!) -->
+            <g id="s3-eyes">
+              <circle cx="-40" cy="-74" r="15" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="40" cy="-74" r="15" fill="#FFFFFF" stroke="#0F172A" stroke-width="4"/>
+              <circle cx="-38" cy="-74" r="6" fill="#0F172A"/>
+              <circle cx="38" cy="-74" r="6" fill="#0F172A"/>
+              <path d="M -62 -100 Q -40 -112 -18 -100" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+              <path d="M 18 -100 Q 40 -112 62 -100" fill="none" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
+            </g>
+
+            <!-- Mouth State A: Tense (before blindfold removed) -->
+            <path id="s3-mouth-tense" d="M -38 -2 Q 0 -14 38 -2 Q 42 18 0 20 Q -42 18 -38 -2 Z" fill="#7F1D1D" stroke="#0F172A" stroke-width="4"/>
+
+            <!-- Mouth State B: Confident Big Pilot Grin (after sunglasses land!) -->
+            <g id="s3-mouth-smile" opacity="0">
+              <path d="M -52 -6 Q 0 38 52 -6 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+              <path d="M -38 8 Q 0 26 38 8" fill="none" stroke="#0F172A" stroke-width="2.5" opacity="0.3"/>
+            </g>
+
+            <!-- BLACK BLINDFOLD (yanked off at t=0.85s!) -->
+            <g id="s3-blindfold">
+              <path d="M 102 -84 Q 152 -104 176 -72 Q 148 -54 104 -64 Z" fill="#0F172A"/>
+              <path d="M -102 -98 Q 0 -114 102 -98 L 104 -46 Q 0 -34 -104 -46 Z" fill="#0F172A" stroke="#0F172A" stroke-width="4.5"/>
+              <path d="M -78 -80 Q 0 -88 78 -80" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="102" cy="-72" r="16" fill="#1E293B" stroke="#0F172A" stroke-width="4"/>
+            </g>
+
+            <!-- GLEAMING AVIATOR SUNGLASSES (placed by Autonomek arm at t=1.65s!) -->
+            <g id="s3-sunglasses" opacity="0">
+              <!-- Gold Bridge & Frame -->
+              <line x1="-18" y1="-84" x2="18" y2="-84" stroke="#FACC15" stroke-width="7" stroke-linecap="round"/>
+              <line x1="-14" y1="-72" x2="14" y2="-72" stroke="#0F172A" stroke-width="4"/>
+              <!-- Left Teardrop Lens -->
+              <path d="M -86 -86 Q -46 -94 -12 -82 Q -10 -42 -42 -36 Q -84 -36 -86 -86 Z" fill="#0F172A" stroke="#FACC15" stroke-width="5.5" stroke-linejoin="round"/>
+              <!-- Right Teardrop Lens -->
+              <path d="M 86 -86 Q 46 -94 12 -82 Q 10 -42 42 -36 Q 84 -36 86 -86 Z" fill="#0F172A" stroke="#FACC15" stroke-width="5.5" stroke-linejoin="round"/>
+              <!-- Sky-blue Specular Reflections -->
+              <path d="M -72 -76 L -50 -76 L -66 -48 L -78 -54 Z" fill="#38BDF8" opacity="0.85"/>
+              <path d="M -42 -76 L -32 -76 L -48 -46 L -56 -46 Z" fill="#BAE6FD" opacity="0.7"/>
+              <path d="M 26 -76 L 48 -76 L 32 -48 L 20 -54 Z" fill="#38BDF8" opacity="0.85"/>
+              <path d="M 56 -76 L 66 -76 L 50 -46 L 42 -46 Z" fill="#BAE6FD" opacity="0.7"/>
+              <!-- Gleam Star -->
+              <path id="s3-gleam" d="M 78 -92 L 84 -78 L 98 -72 L 84 -66 L 78 -52 L 72 -66 L 58 -72 L 72 -78 Z" fill="#FEF08A" stroke="#0F172A" stroke-width="2.5"/>
+            </g>
+
+            <!-- Pilot Cap -->
+            <path d="M -114 -146 Q -100 -224 0 -230 Q 100 -224 114 -146 Z" fill="#1E3A8A" stroke="#0F172A" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M -104 -156 Q 0 -170 104 -156 L 108 -134 Q 0 -148 -108 -134 Z" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+            <path d="M -112 -136 Q 0 -156 112 -136 Q 92 -106 0 -110 Q -92 -106 -112 -136 Z" fill="#0F172A" stroke="#0F172A" stroke-width="4"/>
+            <path d="M -34 -186 L -10 -194 L 0 -204 L 10 -194 L 34 -186 L 14 -176 L 0 -182 L -14 -176 Z" fill="#FACC15" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="0" cy="-188" r="8" fill="#FEF08A" stroke="#0F172A" stroke-width="2.5"/>
+          </g>
+        </g>
+
+        <!-- ===== AUTONOMEK MECHANICAL ROBOTIC ARM (with Λ_ brand badge!) ===== -->
+        <g id="s3-robo-arm">
+          <!-- Articulated Arm Forearm -->
+          <rect x="65" y="-32" width="380" height="64" rx="22" fill="#E2E8F0" stroke="#0F172A" stroke-width="5"/>
+          <rect x="85" y="-14" width="340" height="16" rx="8" fill="#FFFFFF" opacity="0.65"/>
+          <!-- Autonomek Cuff Collar with Λ_ Emblem -->
+          <rect x="115" y="-44" width="112" height="88" rx="18" fill="#0F172A" stroke="#4FD1C5" stroke-width="5"/>
+          <!-- Authentic Λ_ Brand Mark -->
+          <path d="M 140 20 L 160 -22 L 172 -22 L 192 20 L 178 20 L 166 -6 L 154 20 Z" fill="#FFFFFF"/>
+          <rect x="195" y="10" width="20" height="10" rx="2" fill="#4FD1C5"/>
+          <!-- Articulated Wrist Joint -->
+          <circle cx="62" cy="0" r="34" fill="#4FD1C5" stroke="#0F172A" stroke-width="5"/>
+          <circle cx="62" cy="0" r="14" fill="#0F172A"/>
+          <!-- Robotic Pincer Fingers -->
+          <path d="M 38 -20 Q -18 -46 -48 -18 Q -22 -4 26 -6 Z" fill="#CBD5E1" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+          <path d="M 38 20 Q -18 46 -48 18 Q -22 4 26 6 Z" fill="#CBD5E1" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round"/>
+        </g>
+
+        <!-- ===== CLEAN UPGRADED RADAR DASHBOARD CONSOLE ===== -->
+        <g id="s3-console">
+          <path d="M -20 695 Q 540 645 1100 695 L 1100 1940 L -20 1940 Z" fill="url(#s3-dashClean)" stroke="#0F172A" stroke-width="6"/>
+          <path d="M 0 716 Q 540 668 1080 716" fill="none" stroke="#10B981" stroke-width="6" opacity="0.7"/>
+
+          <!-- LARGE GREEN SCANNING RADAR SCREEN (visible prominently 1.8s -> 5.2s, glows behind phone!) -->
+          <g id="s3-big-radar" transform="translate(540, 1080)">
+            <circle cx="0" cy="0" r="245" fill="#022C22" stroke="#0F172A" stroke-width="7"/>
+            <circle cx="0" cy="0" r="228" fill="#064E3B" stroke="#10B981" stroke-width="5"/>
+            <!-- Concentric Radar Rings -->
+            <circle cx="0" cy="0" r="170" fill="none" stroke="#10B981" stroke-width="3" opacity="0.5"/>
+            <circle cx="0" cy="0" r="112" fill="none" stroke="#10B981" stroke-width="3" opacity="0.5"/>
+            <circle cx="0" cy="0" r="54" fill="none" stroke="#10B981" stroke-width="3" opacity="0.5"/>
+            <line x1="-224" y1="0" x2="224" y2="0" stroke="#10B981" stroke-width="2.5" opacity="0.4"/>
+            <line x1="0" y1="-224" x2="0" y2="224" stroke="#10B981" stroke-width="2.5" opacity="0.4"/>
+            <!-- Rotating Radar Sweep Wedge -->
+            <g id="s3-radar-sweep">
+              <path d="M 0 0 L 0 -224 A 224 224 0 0 1 168 -148 Z" fill="#10B981" opacity="0.42"/>
+              <line x1="0" y1="0" x2="0" y2="-224" stroke="#6EE7B7" stroke-width="6" stroke-linecap="round"/>
+            </g>
+            <!-- 3 Radar Blips (Ventas, Facturación, Equipo) -->
+            <circle id="s3-blip-1" cx="-108" cy="-78" r="16" fill="#34D399" stroke="#FFFFFF" stroke-width="4" opacity="0"/>
+            <circle id="s3-blip-2" cx="118" cy="-42" r="16" fill="#34D399" stroke="#FFFFFF" stroke-width="4" opacity="0"/>
+            <circle id="s3-blip-3" cx="24" cy="112" r="16" fill="#34D399" stroke="#FFFFFF" stroke-width="4" opacity="0"/>
+            <circle cx="0" cy="0" r="12" fill="#A7F3D0" stroke="#0F172A" stroke-width="3"/>
+          </g>
+
+          <!-- Decorative Clean Green Cockpit Status Console (below 1330 safe zone) -->
+          <g transform="translate(0, 1385)">
+            <rect x="85" y="25" width="910" height="430" rx="34" fill="#1E293B" stroke="#0F172A" stroke-width="5"/>
+            <!-- Green Connected Indicators -->
+            <g transform="translate(150, 82)">
+              <rect x="0" y="0" width="230" height="110" rx="20" fill="#064E3B" stroke="#10B981" stroke-width="4"/>
+              <circle cx="48" cy="55" r="20" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+              <rect x="86" y="34" width="110" height="14" rx="7" fill="#6EE7B7"/>
+              <rect x="86" y="62" width="76" height="14" rx="7" fill="#34D399" opacity="0.65"/>
+            </g>
+            <g transform="translate(425, 82)">
+              <rect x="0" y="0" width="230" height="110" rx="20" fill="#064E3B" stroke="#10B981" stroke-width="4"/>
+              <circle cx="48" cy="55" r="20" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+              <rect x="86" y="34" width="110" height="14" rx="7" fill="#6EE7B7"/>
+              <rect x="86" y="62" width="92" height="14" rx="7" fill="#34D399" opacity="0.65"/>
+            </g>
+            <g transform="translate(700, 82)">
+              <rect x="0" y="0" width="230" height="110" rx="20" fill="#064E3B" stroke="#10B981" stroke-width="4"/>
+              <circle cx="48" cy="55" r="20" fill="#4FD1C5" stroke="#0F172A" stroke-width="4"/>
+              <rect x="86" y="34" width="110" height="14" rx="7" fill="#A7F3D0"/>
+              <rect x="86" y="62" width="82" height="14" rx="7" fill="#4FD1C5" opacity="0.7"/>
+            </g>
+            <!-- Smooth Yoke silhouette in center bottom -->
+            <path d="M 380 390 L 380 280 Q 380 245 420 245 L 660 245 Q 700 245 700 280 L 700 390" fill="none" stroke="#0F172A" stroke-width="34" stroke-linecap="round"/>
+            <path d="M 380 390 L 380 280 Q 380 245 420 245 L 660 245 Q 700 245 700 280 L 700 390" fill="none" stroke="#475569" stroke-width="20" stroke-linecap="round"/>
+            <circle cx="540" cy="245" r="24" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- RADAR CONNECTION CHIPS (1.9s -> 5.0s, synced to "tus ventas, tu facturación y tu equipo") -->
+      <div id="s3-chips-wrap" class="s3-radar-chips">
+        <div id="s3-chip-1" class="s3-chip">
+          <div class="s3-chip-dot"></div>
+          <div class="s3-chip-txt">VENTAS</div>
+        </div>
+        <div id="s3-chip-2" class="s3-chip">
+          <div class="s3-chip-dot"></div>
+          <div class="s3-chip-txt">FACTURACIÓN</div>
+        </div>
+        <div id="s3-chip-3" class="s3-chip">
+          <div class="s3-chip-dot"></div>
+          <div class="s3-chip-txt">EQUIPO</div>
+        </div>
+      </div>
+
+      <!-- CENTER DASHBOARD WHATSAPP SMARTPHONE (5.15s -> end, strictly inside Y = 632..1314) -->
+      <div id="s3-phone" class="s3-phone-wrap">
+        <div class="s3-phone-frame">
+          <div class="s3-phone-screen">
+            <div class="s3-wa-header">
+              <div class="s3-wa-avatar">
+                <img src="assets/brand/autonomek-mark.png" alt="Autonomek" />
+              </div>
+              <div class="s3-wa-head-copy">
+                <div class="s3-wa-title">Radar Autonomek</div>
+                <div class="s3-wa-sub">WhatsApp · En línea</div>
+              </div>
+              <!-- Live Mini Green Radar -->
+              <svg class="s3-wa-radar-mini" viewBox="0 0 80 80">
+                <circle cx="40" cy="40" r="34" fill="#022C22" stroke="#A7F3D0" stroke-width="4"/>
+                <circle cx="40" cy="40" r="20" fill="none" stroke="#10B981" stroke-width="2.5" opacity="0.65"/>
+                <g id="s3-mini-sweep" transform="translate(40,40)">
+                  <path d="M 0 0 L 0 -30 A 30 30 0 0 1 24 -18 Z" fill="#34D399" opacity="0.6"/>
+                  <line x1="0" y1="0" x2="0" y2="-30" stroke="#A7F3D0" stroke-width="3.5" stroke-linecap="round"/>
+                </g>
+                <circle cx="40" cy="40" r="4" fill="#A7F3D0"/>
+              </svg>
+            </div>
+
+            <div class="s3-wa-body">
+              <div id="s3-wa-clock" class="s3-wa-clock-badge">07:00 AM · REPORTE DIARIO AUTOMÁTICO</div>
+
+              <!-- 3 CRISP MESSAGE LINES (ZERO BOUNCE ON NUMBERS OR TEXT!) -->
+              <div id="s3-msg-1" class="s3-msg-line">
+                <div class="s3-msg-txt">Ventas de ayer: <span class="s3-msg-val">+$4,850 USD ✓</span></div>
+              </div>
+              <div id="s3-msg-2" class="s3-msg-line">
+                <div class="s3-msg-txt">Cartera cobrada hoy: <span class="s3-msg-val">94% ✓</span></div>
+              </div>
+              <div id="s3-msg-3" class="s3-msg-line">
+                <div class="s3-msg-txt">Mejor asesor del día: <span class="s3-msg-star">Laura M. ★</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DUR = 12.6;
+    const tl = gsap.timeline({ paused: true });
+
+    // Initial states (outside timeline so Frame 0 renders hidden cleanly!)
+    gsap.set("#s3-robo-arm", { x: 1180, y: 365, rotation: -8 });
+    gsap.set("#s3-chip-1", { opacity: 0, y: 18 });
+    gsap.set("#s3-chip-2", { opacity: 0, y: 18 });
+    gsap.set("#s3-chip-3", { opacity: 0, y: 18 });
+    gsap.set("#s3-phone", { opacity: 0, y: 260, scale: 0.88, transformOrigin: "50% 80%" });
+    gsap.set("#s3-msg-1", { opacity: 0, x: -24 });
+    gsap.set("#s3-msg-2", { opacity: 0, x: -24 });
+    gsap.set("#s3-msg-3", { opacity: 0, x: -24 });
+
+    // 0.00s - 0.55s: Cinematic zoom breakthrough from 1.28 -> 1.0 (fills viewport 100%, zero border gap!)
+    tl.fromTo("#s3-camera",
+      { scale: 1.28, filter: "blur(8px)" },
+      { scale: 1, filter: "blur(0px)", duration: 0.40, ease: "power3.out" },
+      0
+    );
+    tl.to("#s3-storm-left", { x: -690, duration: 0.72, ease: "power3.out" }, 0.05);
+    tl.to("#s3-storm-right", { x: 690, duration: 0.72, ease: "power3.out" }, 0.05);
+
+    // 0.45s: Autonomek robotic arm sweeps in, grabs Roberto's blindfold and yanks it off!
+    tl.to("#s3-robo-arm", { x: 655, y: 372, rotation: 0, duration: 0.44, ease: "back.out(1.7)" }, 0.42);
+    // Blindfold yanked off & flung right (0.88s)
+    tl.to("#s3-blindfold", { x: 520, y: -120, rotation: 55, opacity: 0, duration: 0.42, ease: "power3.in" }, 0.88);
+    tl.to("#s3-robo-arm", { x: 1120, y: 310, rotation: -12, duration: 0.36, ease: "power2.in" }, 0.88);
+
+    // 1.38s: Arm returns carrying gleaming aviator sunglasses and places them on Roberto with elastic settle!
+    tl.to("#s3-robo-arm", { x: 650, y: 368, rotation: 2, duration: 0.38, ease: "back.out(1.7)" }, 1.32);
+    tl.fromTo("#s3-sunglasses",
+      { opacity: 0, y: -65, scale: 1.18, transformOrigin: "50% 50%" },
+      { opacity: 1, y: 0, scale: 1, duration: 0.52, ease: "elastic.out(1, 0.5)" },
+      1.62
+    );
+    // Mood change on Roberto: squash-anticipation -> big happy grin!
+    tl.to("#s3-mouth-tense", { opacity: 0, duration: 0.12 }, 1.62);
+    tl.to("#s3-mouth-smile", { opacity: 1, duration: 0.18 }, 1.68);
+    tl.to("#s3-roberto-head", { scaleY: 0.92, scaleX: 1.06, transformOrigin: "50% 80%", duration: 0.12, ease: "power2.in" }, 1.56)
+      .to("#s3-roberto-head", { scaleY: 1, scaleX: 1, duration: 0.38, ease: "elastic.out(1, 0.5)" }, 1.68);
+    // Robotic arm exits cleanly
+    tl.to("#s3-robo-arm", { x: 1220, y: 300, rotation: -10, duration: 0.40, ease: "power3.in" }, 1.98);
+
+    // 1.93s / 2.60s / 3.80s: "tus ventas, tu facturación y tu equipo" -> radar blips + clean chips appear!
+    tl.to("#s3-blip-1", { opacity: 1, duration: 0.18 }, 1.92);
+    tl.to("#s3-chip-1", { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 1.92);
+    tl.to("#s3-blip-2", { opacity: 1, duration: 0.18 }, 2.62);
+    tl.to("#s3-chip-2", { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 2.62);
+    tl.to("#s3-blip-3", { opacity: 1, duration: 0.18 }, 3.78);
+    tl.to("#s3-chip-3", { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, 3.78);
+
+    // 5.10s: Chips fade cleanly as the center WhatsApp Smartphone rises into place ("cada mañana a las siete en punto...")
+    tl.to("#s3-chips-wrap", { opacity: 0, y: -20, duration: 0.24, ease: "power2.in" }, 5.05);
+    tl.to("#s3-phone", { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "back.out(1.4)" }, 5.20);
+
+    // 6.15s / 7.50s / 8.85s: 3 crisp WhatsApp metric lines land CLEANLY with ZERO bounce!
+    tl.to("#s3-msg-1", { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 6.15);
+    tl.to("#s3-msg-2", { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 7.50);
+    tl.to("#s3-msg-3", { opacity: 1, x: 0, duration: 0.28, ease: "power3.out" }, 8.85);
+
+    // Smooth exit glide at 12.28s -> 12.60s into Scene 4 (stays opaque, zero blank frame!)
+    tl.to("#s3-camera", { y: -85, scale: 1.06, filter: "blur(6px)", duration: 0.32, ease: "power2.in" }, 12.28);
+
+    // Deterministic gentle sunny-sky flight motion + continuous green radar rotation
+    const cloudsFar = document.getElementById("s3-clouds-far");
+    const cloudsMid = document.getElementById("s3-clouds-mid");
+    const sunRays = document.getElementById("s3-sun-rays");
+    const bigSweep = document.getElementById("s3-radar-sweep");
+    const miniSweep = document.getElementById("s3-mini-sweep");
+    const roberto = document.getElementById("s3-roberto");
+    const gleam = document.getElementById("s3-gleam");
+
+    const clock = { t: 0 };
+    function renderPhysics(t) {
+      // Smooth calm flight clouds (gentle sky parallax)
+      cloudsFar.setAttribute("transform", `translate(${(-((t * 28) % 620)).toFixed(1)}, 0)`);
+      cloudsMid.setAttribute("transform", `translate(${(-((t * 82) % 680)).toFixed(1)}, ${(Math.sin(t * 1.4) * 6).toFixed(1)})`);
+      sunRays.setAttribute("transform", `rotate(${((t * 18) % 360).toFixed(1)})`);
+
+      // Continuous clean green radar rotation
+      const sweepDeg = (t * 135) % 360;
+      bigSweep.setAttribute("transform", `rotate(${sweepDeg.toFixed(1)})`);
+      miniSweep.setAttribute("transform", `translate(40, 40) rotate(${sweepDeg.toFixed(1)})`);
+
+      // Roberto gentle breathing / relaxed flight float
+      const floatY = Math.sin(t * 2.2) * 5;
+      roberto.setAttribute("transform", `translate(540, ${(445 + floatY).toFixed(1)})`);
+
+      // Sunglasses sparkle pulse
+      const gScale = 0.8 + 0.35 * Math.sin(t * 5.2);
+      gleam.setAttribute("transform", `translate(78, -72) scale(${gScale.toFixed(2)}) translate(-78, 72)`);
+    }
+
+    tl.to(clock, {
+      t: DUR,
+      duration: DUR,
+      ease: "none",
+      onUpdate: () => renderPhysics(clock.t)
+    }, 0);
+    renderPhysics(0);
+
+    window.__timelines["scene-3-radar"] = tl;
+  </script>
+</template>

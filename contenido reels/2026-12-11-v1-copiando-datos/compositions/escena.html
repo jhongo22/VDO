@@ -1,0 +1,588 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F6F1E4; }
+    #lienzo { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F6F1E4; font-family: 'Figtree', sans-serif; color: #221C22; }
+    .fondo-cartoon {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(900px 700px at 50% 28%, rgba(255, 255, 255, 0.75) 0%, rgba(246, 241, 228, 0.92) 65%, #EAE1CC 100%);
+    }
+    .ink { stroke: #221C22; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-thin { stroke: #221C22; stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round; }
+    .lbl { font-family: 'Bricolage', sans-serif; font-weight: 700; fill: #221C22; }
+    .lbl-w { font-family: 'Bricolage', sans-serif; font-weight: 700; fill: #FFFFFF; }
+    .mono { font-family: 'Mono', monospace; font-weight: 700; }
+
+    /* Titular gancho en frame 0 (zona superior segura y=240..440) */
+    .hook-title {
+      position: absolute; left: 90px; right: 90px; top: 215px; z-index: 22;
+      text-align: center; font-family: 'Bricolage', sans-serif; font-weight: 700;
+      font-size: 74px; line-height: 1.05; letter-spacing: -2px; color: #221C22;
+    }
+    .hook-title .badge-red {
+      display: inline-block; padding: 4px 20px; border-radius: 18px;
+      background: #EF4444; color: #FFFFFF; border: 5px solid #221C22;
+      box-shadow: 0 7px 0 #221C22;
+    }
+
+    /* Píldora superior de fase */
+    .pill-top {
+      position: absolute; left: 50%; top: 220px; transform: translateX(-50%);
+      z-index: 22; padding: 14px 32px; border-radius: 999px;
+      font-family: 'Mono', monospace; font-weight: 700; font-size: 32px; letter-spacing: 2px;
+      white-space: nowrap; background: #FFFFFF; color: #221C22;
+      border: 5px solid #221C22; box-shadow: 0 7px 0 #221C22;
+    }
+    .pill-top.red { background: #EF4444; color: #FFFFFF; }
+    .pill-top.jade { background: #121B17; color: #55D099; border-color: #55D099; box-shadow: 0 7px 0 #0B100E; }
+
+    /* Whip-blur streak overlay */
+    #whip {
+      position: absolute; inset: 0; z-index: 36; pointer-events: none; opacity: 0;
+      background: linear-gradient(90deg, rgba(246,241,228,0) 0%, rgba(255,255,255,0.88) 35%, rgba(220,214,198,0.92) 50%, rgba(255,255,255,0.88) 65%, rgba(246,241,228,0) 100%);
+    }
+
+    /* Subtítulos estilo Stick-Figure + Caption Animation (y=1380, zona segura) */
+    #subs { position: absolute; left: 100px; right: 100px; top: 1380px; z-index: 32; text-align: center; }
+    .subs-sf {
+      font-family: 'Bricolage', 'Figtree', sans-serif; font-weight: 700;
+      font-size: 76px; line-height: 1.12; letter-spacing: 0px; color: #FFFFFF;
+      -webkit-text-stroke: 10px #221C22; paint-order: stroke fill;
+      filter: drop-shadow(0 8px 0 rgba(34, 28, 34, 0.92));
+    }
+    .subs-sf span { display: inline-block; margin: 0 14px; }
+    .subs-sf span.active { color: #FFE45E; }
+    .subs-sf.jade span.active { color: #55D099; }
+
+    /* Tarjeta de cierre oficial 03-mineral-jade */
+    #cta-overlay {
+      position: absolute; inset: 0; z-index: 28; background: #050706;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding-top: 320px; opacity: 0;
+    }
+    .cta-halo {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(860px 680px at 50% 35%, rgba(44,112,82,0.34) 0%, rgba(11,16,14,0.9) 60%, #050706 100%);
+    }
+    .cta-card {
+      position: relative; z-index: 2; width: 820px; padding: 56px 52px; border-radius: 34px;
+      background: #121B17; border: 2px solid rgba(164, 206, 187, 0.38);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72); text-align: center;
+    }
+    .cta-logo { width: 520px; height: auto; display: block; margin: 0 auto 34px; }
+    .cta-kicker {
+      font-family: 'Mono', monospace; font-weight: 700; font-size: 28px;
+      letter-spacing: 3px; color: #A4CEBB; margin-bottom: 18px;
+    }
+    .cta-headline {
+      font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 56px;
+      line-height: 1.08; color: #FFFFFF; margin-bottom: 34px;
+    }
+    .cta-btn {
+      display: inline-block; padding: 22px 44px; border-radius: 999px;
+      background: #55D099; color: #050706; font-family: 'Bricolage', sans-serif;
+      font-weight: 700; font-size: 40px; letter-spacing: -0.5px; margin-bottom: 28px;
+    }
+    .cta-meta {
+      font-family: 'Mono', monospace; font-weight: 700; font-size: 30px;
+      color: #B8C2BD; line-height: 1.5;
+    }
+    .cta-meta strong { color: #FFFFFF; }
+    .progreso { position: absolute; left: 0; top: 0; height: 10px; z-index: 40; background: #55D099; }
+  </style>
+
+  <div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+    <div id="lienzo">
+      <div class="fondo-cartoon" data-layout-ignore data-layout-allow-occlusion></div>
+
+      <svg id="mundo-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <g id="cam">
+          <g id="contenido">
+            <!-- Ventana cielo cartoon atrás (parallax suave) -->
+            <g id="fondo-oficina">
+              <rect x="130" y="340" width="820" height="460" rx="28" fill="#87CEEB" class="ink"/>
+              <g id="nubes">
+                <path d="M230 470 Q260 420 310 440 Q355 405 405 445 Q445 450 445 485 L225 485 Z" fill="#FFFFFF" class="ink-thin"/>
+                <path d="M620 430 Q655 390 700 408 Q740 385 785 418 Q820 422 820 452 L615 452 Z" fill="#FFFFFF" class="ink-thin"/>
+              </g>
+              <line x1="540" y1="340" x2="540" y2="800" class="ink-thin"/>
+              <line x1="130" y1="570" x2="950" y2="570" class="ink-thin"/>
+            </g>
+
+            <!-- ESCENA A: OFICINA CON 4 MONITORES Y CABLES ENREDADOS (0s -> veinticinco) -->
+            <g id="escena-oficina">
+              <!-- Escritorio largo de madera cartoon -->
+              <rect x="70" y="980" width="940" height="46" rx="14" fill="#D4A373" class="ink"/>
+              <rect x="115" y="1026" width="32" height="195" fill="#B07D4F" class="ink"/>
+              <rect x="933" y="1026" width="32" height="195" fill="#B07D4F" class="ink"/>
+              <ellipse cx="540" cy="1225" rx="440" ry="26" fill="rgba(34,28,34,0.14)"/>
+
+              <!-- 4 Estaciones / Monitores -->
+              <!-- 1. WhatsApp -->
+              <g id="mon-wa" transform="translate(150, 790)">
+                <rect x="-78" y="0" width="156" height="126" rx="18" fill="#1E293B" class="ink"/>
+                <rect x="-62" y="16" width="124" height="94" rx="10" fill="#25D366" class="ink-thin"/>
+                <rect x="-14" y="126" width="28" height="64" fill="#64748B" class="ink-thin"/>
+                <path d="M-28 58 C-28 40 28 40 28 58 C28 74 4 82 -10 78 L-26 86 L-20 72 C-25 68 -28 63 -28 58 Z" fill="#FFFFFF" class="ink-thin"/>
+                <text x="0" y="-18" text-anchor="middle" class="lbl" font-size="30">WhatsApp</text>
+              </g>
+              <!-- 2. Excel -->
+              <g id="mon-ex" transform="translate(410, 790)">
+                <rect x="-78" y="0" width="156" height="126" rx="18" fill="#1E293B" class="ink"/>
+                <rect x="-62" y="16" width="124" height="94" rx="10" fill="#1D6F42" class="ink-thin"/>
+                <rect x="-14" y="126" width="28" height="64" fill="#64748B" class="ink-thin"/>
+                <line x1="-42" y1="45" x2="42" y2="45" stroke="#FFFFFF" stroke-width="5"/>
+                <line x1="-42" y1="68" x2="42" y2="68" stroke="#FFFFFF" stroke-width="5"/>
+                <line x1="-10" y1="26" x2="-10" y2="96" stroke="#FFFFFF" stroke-width="5"/>
+                <text x="0" y="-18" text-anchor="middle" class="lbl" font-size="30">Excel</text>
+              </g>
+              <!-- 3. CRM -->
+              <g id="mon-crm" transform="translate(670, 790)">
+                <rect x="-78" y="0" width="156" height="126" rx="18" fill="#1E293B" class="ink"/>
+                <rect x="-62" y="16" width="124" height="94" rx="10" fill="#3B82F6" class="ink-thin"/>
+                <rect x="-14" y="126" width="28" height="64" fill="#64748B" class="ink-thin"/>
+                <rect x="-44" y="34" width="38" height="58" rx="6" fill="#FFFFFF" class="ink-thin"/>
+                <rect x="6" y="34" width="38" height="38" rx="6" fill="#DBEAFE" class="ink-thin"/>
+                <text x="0" y="-18" text-anchor="middle" class="lbl" font-size="30">CRM</text>
+              </g>
+              <!-- 4. Facturación -->
+              <g id="mon-fac" transform="translate(920, 790)">
+                <rect x="-78" y="0" width="156" height="126" rx="18" fill="#1E293B" class="ink"/>
+                <rect x="-62" y="16" width="124" height="94" rx="10" fill="#F59E0B" class="ink-thin"/>
+                <rect x="-14" y="126" width="28" height="64" fill="#64748B" class="ink-thin"/>
+                <rect x="-32" y="28" width="64" height="70" rx="6" fill="#FFFFFF" class="ink-thin"/>
+                <line x1="-18" y1="48" x2="18" y2="48" stroke="#221C22" stroke-width="5"/>
+                <line x1="-18" y1="68" x2="14" y2="68" stroke="#221C22" stroke-width="5"/>
+                <text x="0" y="-18" text-anchor="middle" class="lbl" font-size="30">Factura</text>
+              </g>
+
+              <!-- Cables enredados rojos/oscuros -->
+              <g id="cables-enredo">
+                <path d="M180 905 C230 970, 310 860, 375 910 C440 960, 520 845, 610 915 C700 975, 790 855, 880 915" fill="none" stroke="#EF4444" stroke-width="9" stroke-linecap="round"/>
+                <path d="M165 925 C250 850, 360 990, 460 900 C560 820, 680 980, 860 895" fill="none" stroke="#221C22" stroke-width="6" stroke-dasharray="16 12" stroke-linecap="round"/>
+              </g>
+
+              <!-- Burbujas Ctrl+C / Ctrl+V / ERROR -->
+              <g id="pop-ctrlc" transform="translate(215, 685)">
+                <rect x="-85" y="-34" width="170" height="62" rx="16" fill="#FFE45E" class="ink-thin"/>
+                <text x="0" y="9" text-anchor="middle" class="lbl" font-size="32">CTRL + C</text>
+              </g>
+              <g id="pop-ctrlv" transform="translate(540, 665)">
+                <rect x="-85" y="-34" width="170" height="62" rx="16" fill="#FFE45E" class="ink-thin"/>
+                <text x="0" y="9" text-anchor="middle" class="lbl" font-size="32">CTRL + V</text>
+              </g>
+              <g id="pop-err" transform="translate(835, 670)">
+                <rect x="-92" y="-34" width="184" height="62" rx="16" fill="#EF4444" class="ink-thin"/>
+                <text x="0" y="9" text-anchor="middle" class="lbl-w" font-size="32">ERROR !</text>
+              </g>
+            </g>
+
+            <!-- ESCENA B: RELOJ GIGANTE Y CONTADOR +25 H/SEM -->
+            <g id="escena-reloj" opacity="0">
+              <ellipse cx="540" cy="1170" rx="340" ry="26" fill="rgba(34,28,34,0.14)"/>
+              <!-- Reloj cartoon -->
+              <g transform="translate(340, 740)">
+                <circle cx="0" cy="0" r="195" fill="#FFFFFF" class="ink"/>
+                <circle cx="0" cy="0" r="165" fill="#FEF3C7" class="ink-thin"/>
+                <circle cx="0" cy="-135" r="9" fill="#221C22"/>
+                <circle cx="135" cy="0" r="9" fill="#221C22"/>
+                <circle cx="0" cy="135" r="9" fill="#221C22"/>
+                <circle cx="-135" cy="0" r="9" fill="#221C22"/>
+                <line id="manecilla-h" x1="0" y1="0" x2="0" y2="-85" stroke="#221C22" stroke-width="12" stroke-linecap="round"/>
+                <line id="manecilla-m" x1="0" y1="0" x2="95" y2="-45" stroke="#EF4444" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="0" cy="0" r="16" fill="#221C22"/>
+              </g>
+              <!-- Tarjeta contador gigante -->
+              <g transform="translate(740, 680)">
+                <rect x="-185" y="-120" width="370" height="240" rx="28" fill="#FFFFFF" class="ink"/>
+                <rect x="-165" y="-100" width="330" height="62" rx="14" fill="#EF4444" class="ink-thin"/>
+                <text x="0" y="-58" text-anchor="middle" class="lbl-w" font-size="30">TIEMPO PERDIDO</text>
+                <text id="txt-horas" x="0" y="45" text-anchor="middle" class="lbl" font-size="88">+25 h</text>
+                <text x="0" y="95" text-anchor="middle" class="lbl" font-size="30" fill="#64748B">POR SEMANA</text>
+              </g>
+              <!-- Pila de papeles -->
+              <g id="pila-papeles" transform="translate(740, 1020)">
+                <rect x="-120" y="70" width="240" height="44" rx="8" fill="#FFFFFF" class="ink-thin"/>
+                <rect x="-112" y="25" width="232" height="44" rx="8" fill="#FEE2E2" class="ink-thin" transform="rotate(-3)"/>
+                <rect x="-118" y="-20" width="236" height="44" rx="8" fill="#FFFFFF" class="ink-thin" transform="rotate(2)"/>
+                <rect x="-110" y="-65" width="228" height="44" rx="8" fill="#FECACA" class="ink-thin" transform="rotate(-4)"/>
+              </g>
+            </g>
+
+            <!-- ESCENA C: SISTEMAS AISLADOS -> CONECTADOS POR AUTONOMEK -->
+            <g id="escena-arquitectura" opacity="0">
+              <!-- Fondo técnico compacto arriba de la zona de subtítulos -->
+              <rect x="80" y="385" width="920" height="655" rx="34" fill="#0B100E" stroke="#A4CEBB" stroke-width="6"/>
+              <!-- 4 Nodos en esquinas -->
+              <g transform="translate(245, 510)">
+                <rect x="-125" y="-56" width="250" height="112" rx="22" fill="#121B17" stroke="#25D366" stroke-width="5"/>
+                <text x="0" y="12" text-anchor="middle" class="lbl-w" font-size="36">WhatsApp</text>
+              </g>
+              <g transform="translate(835, 510)">
+                <rect x="-125" y="-56" width="250" height="112" rx="22" fill="#121B17" stroke="#58B8FF" stroke-width="5"/>
+                <text x="0" y="12" text-anchor="middle" class="lbl-w" font-size="36">CRM</text>
+              </g>
+              <g transform="translate(245, 895)">
+                <rect x="-125" y="-56" width="250" height="112" rx="22" fill="#121B17" stroke="#A4CEBB" stroke-width="5"/>
+                <text x="0" y="12" text-anchor="middle" class="lbl-w" font-size="36">Excel / DB</text>
+              </g>
+              <g transform="translate(835, 895)">
+                <rect x="-125" y="-56" width="250" height="112" rx="22" fill="#121B17" stroke="#F5B971" stroke-width="5"/>
+                <text x="0" y="12" text-anchor="middle" class="lbl-w" font-size="36">Facturación</text>
+              </g>
+
+              <!-- Muros rojos que bloquean antes de conectarlos -->
+              <g id="muros-aislados">
+                <rect x="522" y="425" width="36" height="570" rx="10" fill="#EF4444" stroke="#FFFFFF" stroke-width="4"/>
+                <rect x="135" y="685" width="810" height="36" rx="10" fill="#EF4444" stroke="#FFFFFF" stroke-width="4"/>
+                <circle cx="540" cy="703" r="54" fill="#EF4444" stroke="#FFFFFF" stroke-width="5"/>
+                <path d="M518 681 L562 725 M562 681 L518 725" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+              </g>
+
+              <!-- Tuberías Jade + Núcleo Autonomek Keystone A -->
+              <g id="red-conectada" opacity="0">
+                <path id="pipe-1" d="M370 510 L465 510 L540 615" fill="none" stroke="#55D099" stroke-width="11" stroke-linecap="round"/>
+                <path id="pipe-2" d="M540 615 L615 510 L710 510" fill="none" stroke="#55D099" stroke-width="11" stroke-linecap="round"/>
+                <path id="pipe-3" d="M370 895 L465 895 L540 790" fill="none" stroke="#55D099" stroke-width="11" stroke-linecap="round"/>
+                <path id="pipe-4" d="M540 790 L615 895 L710 895" fill="none" stroke="#55D099" stroke-width="11" stroke-linecap="round"/>
+                <g id="flujo-jade"></g>
+
+                <!-- Núcleo central Keystone A oficial -->
+                <g transform="translate(540, 703)">
+                  <circle cx="0" cy="0" r="106" fill="#121B17" stroke="#55D099" stroke-width="7"/>
+                  <g transform="translate(-48, -54) scale(0.38)" fill="#A4CEBB">
+                    <path d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z"/>
+                    <path d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z"/>
+                  </g>
+                  <text x="0" y="68" text-anchor="middle" class="mono" font-size="22" fill="#55D099">n8n + APIs</text>
+                </g>
+
+                <!-- Paquete viajando automático sobre las tuberías -->
+                <g id="paquete-auto" data-layout-ignore transform="translate(465, 510)">
+                  <rect x="-42" y="-22" width="84" height="44" rx="12" fill="#55D099" stroke="#050706" stroke-width="4"/>
+                  <text x="0" y="7" text-anchor="middle" class="lbl" font-size="21">PEDIDO</text>
+                </g>
+                <g id="badge-cero-err" transform="translate(540, 990)">
+                  <rect x="-165" y="-32" width="330" height="64" rx="32" fill="#55D099"/>
+                  <text x="0" y="9" text-anchor="middle" class="lbl" font-size="32">0 ERRORES · &lt; 1s</text>
+                </g>
+              </g>
+              <g id="onda-hub"></g>
+            </g>
+
+            <!-- ESCENA D: EQUIPO LIBERADO VENDIENDO (semanas -> vender) -->
+            <g id="escena-vender" opacity="0">
+              <ellipse cx="540" cy="1165" rx="370" ry="26" fill="rgba(34,28,34,0.14)"/>
+              <!-- Badge 1-3 semanas arriba sin tocar la gráfica -->
+              <g transform="translate(540, 445)">
+                <rect x="-250" y="-52" width="500" height="104" rx="24" fill="#55D099" class="ink"/>
+                <text x="0" y="12" text-anchor="middle" class="lbl" font-size="40">1–3 SEMANAS · EN VIVO</text>
+              </g>
+              <!-- Gráfica de ventas subiendo a la derecha -->
+              <g transform="translate(690, 825)">
+                <rect x="-220" y="-190" width="440" height="360" rx="28" fill="#FFFFFF" class="ink"/>
+                <rect x="-180" y="40" width="62" height="90" rx="10" fill="#A4CEBB" class="ink-thin"/>
+                <rect x="-85" y="-10" width="62" height="140" rx="10" fill="#55D099" class="ink-thin"/>
+                <rect x="10" y="-70" width="62" height="200" rx="10" fill="#2C7052" class="ink-thin"/>
+                <rect x="105" y="-130" width="62" height="260" rx="10" fill="#55D099" class="ink-thin"/>
+                <text x="0" y="-145" text-anchor="middle" class="lbl" font-size="30" fill="#2C7052">VENTAS + TIEMPO</text>
+              </g>
+            </g>
+
+            <!-- PERSONAJE STICK-FIGURE ARTICULADO (reutilizado en oficina, reloj y vender) -->
+            <g id="stick-hero" transform="translate(300, 1085)">
+              <ellipse cx="0" cy="118" rx="68" ry="16" fill="rgba(34,28,34,0.18)"/>
+              <!-- Piernas -->
+              <path id="sf-leg-l" d="M-8 35 L-38 76 L-44 114" fill="none" class="ink" stroke-width="11"/>
+              <path id="sf-leg-r" d="M8 35 L38 76 L44 114" fill="none" class="ink" stroke-width="11"/>
+              <!-- Torso -->
+              <path id="sf-torso" d="M0 -65 L0 36" fill="none" class="ink" stroke-width="12"/>
+              <!-- Brazos -->
+              <path id="sf-arm-l" d="M0 -44 L-56 -24 L-72 -60" fill="none" class="ink" stroke-width="10"/>
+              <path id="sf-arm-r" d="M0 -44 L56 -24 L74 -58" fill="none" class="ink" stroke-width="10"/>
+              <!-- Bloque de datos en las manos (visible cuando copia) -->
+              <g id="sf-bloque" transform="translate(76, -68)">
+                <rect x="-32" y="-22" width="64" height="44" rx="10" fill="#FFE45E" class="ink-thin"/>
+                <line x1="-18" y1="-6" x2="18" y2="-6" stroke="#221C22" stroke-width="4"/>
+                <line x1="-18" y1="8" x2="10" y2="8" stroke="#221C22" stroke-width="4"/>
+              </g>
+              <!-- Cabeza blanca grande -->
+              <circle cx="0" cy="-118" r="52" fill="#FFFFFF" class="ink"/>
+              <!-- Cara estresada -->
+              <g id="face-stress">
+                <circle cx="-18" cy="-126" r="6" fill="#221C22"/>
+                <circle cx="18" cy="-126" r="6" fill="#221C22"/>
+                <path d="M-24 -96 L-12 -106 L0 -96 L12 -106 L24 -96" fill="none" stroke="#221C22" stroke-width="5" stroke-linecap="round"/>
+                <!-- Gotas de sudor -->
+                <path d="M58 -148 Q72 -136 62 -124 Q52 -130 58 -148 Z" fill="#58B8FF" stroke="#221C22" stroke-width="3"/>
+              </g>
+              <!-- Cara feliz -->
+              <g id="face-happy" opacity="0">
+                <circle cx="-18" cy="-126" r="6" fill="#221C22"/>
+                <circle cx="18" cy="-126" r="6" fill="#221C22"/>
+                <path d="M-20 -102 Q0 -80 20 -102" fill="none" stroke="#221C22" stroke-width="6" stroke-linecap="round"/>
+              </g>
+            </g>
+
+          </g>
+        </g>
+      </svg>
+
+      <!-- Titular gancho (0s) y píldora de estado -->
+      <div id="titular" class="hook-title">HUMANOS HACIENDO DE <span class="badge-red">CABLES</span></div>
+      <div id="pill-caos" class="pill-top red" style="opacity:0">COPIAR Y PEGAR = +25 h/SEM</div>
+      <div id="pill-ok" class="pill-top jade" style="opacity:0">SISTEMAS CONECTADOS · 0 ERRORES</div>
+
+      <!-- Tarjeta de cierre oficial 03-mineral-jade -->
+      <div id="cta-overlay" data-layout-ignore data-layout-allow-occlusion>
+        <div class="cta-halo" data-layout-ignore data-layout-allow-occlusion></div>
+        <div class="cta-card">
+          <img class="cta-logo" src="assets/marca/horizontal-oscuro.png" alt="Autonomek" />
+          <div class="cta-kicker">AUTOMATIZACIÓN E INTEGRACIONES</div>
+          <div class="cta-headline">Conecta tus sistemas<br/>y libera a tu equipo</div>
+          <div class="cta-btn">DIAGNÓSTICO GRATIS</div>
+          <div class="cta-meta">
+            <strong>autonomek.com</strong><br/>
+            WhatsApp: <strong>+57 301 014 7443</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- Whip transition blur -->
+      <div id="whip" data-layout-ignore data-layout-allow-occlusion></div>
+
+      <!-- Subtítulos palabra a palabra -->
+      <div id="subs" data-layout-allow-caption-zone data-layout-allow-safe-zone></div>
+      <div id="barra" class="progreso" data-layout-ignore></div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["escena"] = X.listo(() => {
+      const $ = (id) => document.getElementById(id);
+
+      // Anclas verificadas contra assets/voz/timeline.json
+      const A = {
+        cables: X.debe(X.en('cables'), 'cables'),
+        wa: X.debe(X.en('WhatsApp', 1), 'WhatsApp'),
+        excel: X.debe(X.en('Excel'), 'Excel'),
+        crm1: X.debe(X.en('CRM', 1), 'CRM 1'),
+        facturacion: X.debe(X.en('facturación'), 'facturación'),
+        tres: X.debe(X.en('Tres', 1), 'Tres'),
+        veinticinco: X.debe(X.en('veinticinco'), 'veinticinco'),
+        problema: X.debe(X.en('problema'), 'problema'),
+        conectarlos: X.debe(X.en('conectarlos'), 'conectarlos'),
+        actualiza: X.debe(X.en('Actualiza'), 'Actualiza'),
+        segundos: X.debe(X.en('segundos'), 'segundos'),
+        semanas: X.debe(X.en('semanas'), 'semanas'),
+        vender: X.debe(X.en('vender'), 'vender'),
+        diagnostico: X.debe(X.en('diagnóstico'), 'diagnóstico'),
+      };
+
+      // Cámaras: movimiento constante, zoom al detalle en oficina, whip cuts a reloj, arquitectura y cierre
+      const camaras = [
+        { t: 0, x: 540, y: 860, z: 0.96 },
+        { t: A.wa, x: 400, y: 860, z: 1.12, dur: 0.9 },
+        { t: A.excel, x: 540, y: 860, z: 1.12, dur: 0.8 },
+        { t: A.crm1, x: 690, y: 860, z: 1.12, dur: 0.8 },
+        { t: A.tres, x: 540, y: 830, z: 0.98, dur: 0.7 },
+        { t: A.problema, x: 540, y: 780, z: 0.96, dur: 0.7 },
+        { t: A.conectarlos + 0.3, x: 540, y: 790, z: 0.98, dur: 0.8 },
+        { t: A.semanas, x: 540, y: 820, z: 0.98, dur: 0.7 },
+      ];
+
+      // Partículas jade en red conectada
+      const p1 = X.particulas($('flujo-jade'), { n: 8, ruta: (u) => [370 + 170 * u, 510 + 105 * Math.max(0, (u - 0.5) * 2)], vuelta: 1.4, tam: [7, 11], color: '#55D099', semilla: 1 });
+      const p2 = X.particulas($('flujo-jade'), { n: 8, ruta: (u) => [540 + 170 * u, 615 - 105 * Math.min(1, u * 2)], vuelta: 1.4, tam: [7, 11], color: '#58B8FF', semilla: 2 });
+      const p3 = X.particulas($('flujo-jade'), { n: 8, ruta: (u) => [540 + 170 * u, 790 + 105 * Math.min(1, u * 2)], vuelta: 1.4, tam: [7, 11], color: '#55D099', semilla: 3 });
+      const ondaHub = X.onda($('onda-hub'), { x: 540, y: 703, color: '#55D099', radio: 320, ancho: 12 });
+
+      // Subtítulos Stick-Figure + Caption Animation (1-3 palabras, nunca letras sueltas, pop con resorte)
+      const pal = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      const pages = [];
+      let curPage = [];
+      pal.forEach((w, idx) => {
+        curPage.push(w);
+        const nxt = pal[idx + 1];
+        const endPunct = /[.,;:!?…]$/.test(w.w);
+        const cleanLen = w.w.replace(/[.,;:!?…]+$/, '').length;
+        const holdForNext = curPage.length === 1 && cleanLen <= 2 && !endPunct && nxt;
+        if (!holdForNext && (endPunct || !nxt || (nxt.s - w.e > 0.32) || curPage.length >= 2)) {
+          pages.push(curPage);
+          curPage = [];
+        }
+      });
+      if (curPage.length) pages.push(curPage);
+      const subBox = document.createElement('div');
+      subBox.className = 'subs-sf';
+      $('subs').appendChild(subBox);
+      let lastPage = -1;
+
+      function renderCaptions(t) {
+        subBox.className = t >= A.conectarlos ? 'subs-sf jade' : 'subs-sf';
+        const pIdx = pages.findIndex((pg, j) => {
+          const start = pg[0].s - 0.05;
+          const end = pages[j + 1] ? pages[j + 1][0].s - 0.05 : pg[pg.length - 1].e + 0.5;
+          return t >= start && t < end;
+        });
+        if (pIdx !== lastPage) {
+          lastPage = pIdx;
+          subBox.innerHTML = '';
+          if (pIdx >= 0) {
+            pages[pIdx].forEach((w, idx) => {
+              if (idx > 0) subBox.appendChild(document.createTextNode(' '));
+              const sp = document.createElement('span');
+              sp.textContent = w.w.replace(/[.,;:!?…]+$/, '').toLowerCase();
+              sp.dataset.s = w.s;
+              sp.dataset.e = w.e;
+              subBox.appendChild(sp);
+            });
+          }
+        }
+        subBox.querySelectorAll('span').forEach((sp) => {
+          const ws = +sp.dataset.s, we = +sp.dataset.e;
+          const u = t < ws - 0.04 ? 0 : X.C.blando((t - (ws - 0.04)) / 0.24);
+          const isAct = t >= ws - 0.03 && t <= we + 0.14;
+          sp.className = isAct ? 'active' : '';
+          sp.style.opacity = X.limita(u * 2.2).toFixed(3);
+          const sc = isAct ? (0.85 + 0.24 * Math.min(1, u)) : (0.85 + 0.15 * Math.min(1, u));
+          sp.style.transform = `translateY(${(16 * (1 - Math.min(1, u))).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+        });
+      }
+
+      const whipTimes = [A.tres, A.problema, A.semanas, A.diagnostico];
+
+      return (t) => {
+        X.camara($('cam'), t, camaras, { mano: 0.7 });
+        $('barra').style.width = (100 * t / X.dur).toFixed(2) + '%';
+
+        // Nubes suaves por la ventana
+        $('nubes').setAttribute('transform', `translate(${(Math.sin(t * 0.22) * 28).toFixed(1)}, 0)`);
+
+        // Titular inicial (visible desde 0s) y píldoras superiores
+        X.anima($('titular'), t, { entra: 0, dur: 0.4, sale: A.wa - 0.15, durSale: 0.3, desde: { y: -24, blur: 10, s: 0.96 } });
+        X.anima($('pill-caos'), t, { entra: A.wa, dur: 0.35, sale: A.conectarlos - 0.15, durSale: 0.25, desde: { y: -20, blur: 8 } });
+        X.anima($('pill-ok'), t, { entra: A.conectarlos, dur: 0.35, sale: A.diagnostico - 0.15, durSale: 0.25, desde: { y: -20, blur: 8 } });
+
+        // Visibilidad de escenas
+        const inOficina = t < A.tres;
+        const inReloj = t >= A.tres && t < A.problema;
+        const inArq = t >= A.problema && t < A.semanas;
+        const inVender = t >= A.semanas && t < A.diagnostico;
+
+        $('escena-oficina').setAttribute('opacity', inOficina ? '1' : '0');
+        $('fondo-oficina').setAttribute('opacity', (inOficina || inReloj || inVender) ? '1' : '0');
+        $('escena-reloj').setAttribute('opacity', inReloj ? '1' : '0');
+        $('escena-arquitectura').setAttribute('opacity', inArq ? '1' : '0');
+        $('escena-vender').setAttribute('opacity', inVender ? '1' : '0');
+
+        // Popups en oficina
+        X.anima($('pop-ctrlc'), t, { entra: A.wa + 0.1, dur: 0.28, sale: A.tres - 0.2, desde: { s: 0.4, y: 20, blur: 4 } });
+        X.anima($('pop-ctrlv'), t, { entra: A.excel, dur: 0.28, sale: A.tres - 0.2, desde: { s: 0.4, y: 20, blur: 4 } });
+        X.anima($('pop-err'), t, { entra: A.crm1, dur: 0.28, sale: A.tres - 0.2, desde: { s: 0.4, y: 20, blur: 4 } });
+
+        // Reloj girando + contador de horas
+        if (inReloj) {
+          const lt = t - A.tres;
+          $('manecilla-m').setAttribute('transform', `rotate(${(lt * 320).toFixed(1)})`);
+          $('manecilla-h').setAttribute('transform', `rotate(${(lt * 55).toFixed(1)})`);
+          const uH = X.limita((t - A.tres) / Math.max(0.8, A.veinticinco - A.tres + 0.6));
+          const valH = Math.round(3 + 22 * X.C.out(uH));
+          $('txt-horas').textContent = t < A.veinticinco - 0.2 ? `${Math.min(24, valH)} h` : '+25 h';
+        }
+
+        // Arquitectura: muros -> conexión jade
+        if (inArq) {
+          const murosOut = X.seg(t, A.conectarlos - 0.05, A.conectarlos + 0.22);
+          $('muros-aislados').setAttribute('opacity', (1 - murosOut).toFixed(3));
+          $('muros-aislados').setAttribute('transform', `translate(0, ${(murosOut * 90).toFixed(1)}) scale(${(1 + murosOut * 0.12).toFixed(3)})`);
+          const redIn = X.C.out(X.seg(t, A.conectarlos, A.conectarlos + 0.45));
+          $('red-conectada').setAttribute('opacity', redIn.toFixed(3));
+          X.traza($('pipe-1'), t, A.conectarlos, 0.45);
+          X.traza($('pipe-2'), t, A.conectarlos + 0.1, 0.45);
+          X.traza($('pipe-3'), t, A.conectarlos + 0.15, 0.45);
+          X.traza($('pipe-4'), t, A.conectarlos + 0.2, 0.45);
+          ondaHub.dibuja(t, A.conectarlos);
+          p1.dibuja(t, A.conectarlos + 0.2, A.semanas);
+          p2.dibuja(t, A.conectarlos + 0.2, A.semanas);
+          p3.dibuja(t, A.conectarlos + 0.2, A.semanas);
+
+          // Paquete viajando automático entre tuberías WhatsApp -> Hub -> CRM -> Factura
+          const uPkg = ((t - A.actualiza) * 0.55) % 1;
+          let px = 440, py = 510;
+          if (t >= A.actualiza) {
+            if (uPkg < 0.35) { const q = uPkg / 0.35; px = X.lerp(420, 540, q); py = X.lerp(510, 703, q); }
+            else if (uPkg < 0.7) { const q = (uPkg - 0.35) / 0.35; px = X.lerp(540, 670, q); py = X.lerp(703, 510, q); }
+            else { const q = (uPkg - 0.7) / 0.3; px = 670; py = X.lerp(510, 895, q); }
+          }
+          $('paquete-auto').setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)})`);
+          $('paquete-auto').setAttribute('opacity', t >= A.actualiza ? '1' : '0');
+          $('badge-cero-err').setAttribute('opacity', t >= A.segundos ? '1' : '0');
+        }
+
+        // Stick figure rig articulado determinista
+        const showHero = inOficina || inReloj || inVender;
+        $('stick-hero').setAttribute('opacity', showHero ? '1' : '0');
+        if (showHero) {
+          let hx = 300, hy = 1085, stride = 0, armAng = 0;
+          if (inOficina) {
+            if (t < A.wa) {
+              hx = 540 + Math.sin(t * 7.5) * 190;
+              stride = Math.sin(t * 16) * 28;
+            } else if (t < A.excel) {
+              const u = X.C.inOut(X.seg(t, A.wa, A.excel));
+              hx = X.lerp(185, 410, u);
+              stride = Math.sin(t * 18) * 30;
+            } else if (t < A.crm1) {
+              const u = X.C.inOut(X.seg(t, A.excel, A.crm1));
+              hx = X.lerp(410, 670, u);
+              stride = Math.sin(t * 18) * 30;
+            } else {
+              const u = X.C.inOut(X.seg(t, A.crm1, A.tres));
+              hx = X.lerp(670, 885, u);
+              stride = Math.sin(t * 18) * 30;
+            }
+            armAng = Math.sin(t * 14) * 14;
+            $('face-stress').setAttribute('opacity', '1');
+            $('face-happy').setAttribute('opacity', '0');
+            $('sf-bloque').setAttribute('opacity', '1');
+          } else if (inReloj) {
+            hx = 230; hy = 1090;
+            stride = Math.sin(t * 5) * 5;
+            $('face-stress').setAttribute('opacity', '1');
+            $('face-happy').setAttribute('opacity', '0');
+            $('sf-bloque').setAttribute('opacity', '0');
+          } else {
+            hx = 275; hy = 1075;
+            stride = 0;
+            armAng = -40 + Math.sin(t * 6) * 12;
+            $('face-stress').setAttribute('opacity', '0');
+            $('face-happy').setAttribute('opacity', '1');
+            $('sf-bloque').setAttribute('opacity', '0');
+          }
+          const bob = Math.abs(stride) * 0.25;
+          $('stick-hero').setAttribute('transform', `translate(${hx.toFixed(1)}, ${(hy - bob).toFixed(1)})`);
+          $('sf-leg-l').setAttribute('d', `M-8 35 L${(-32 + stride).toFixed(1)} 76 L${(-36 + stride * 1.2).toFixed(1)} 114`);
+          $('sf-leg-r').setAttribute('d', `M8 35 L${(32 - stride).toFixed(1)} 76 L${(36 - stride * 1.2).toFixed(1)} 114`);
+          $('sf-arm-l').setAttribute('d', `M0 -44 L${(-52).toFixed(1)} ${(-24 + armAng).toFixed(1)} L${(-66).toFixed(1)} ${(-58 + armAng).toFixed(1)}`);
+          $('sf-arm-r').setAttribute('d', `M0 -44 L${(52).toFixed(1)} ${(-24 - armAng).toFixed(1)} L${(68).toFixed(1)} ${(-58 - armAng).toFixed(1)}`);
+        }
+
+        // Whip blur overlay en los cortes rápidos
+        let whipOp = 0;
+        whipTimes.forEach((wt) => {
+          const d = Math.abs(t - wt);
+          if (d < 0.14) whipOp = Math.max(whipOp, 1 - d / 0.14);
+        });
+        $('whip').style.opacity = (whipOp * 0.85).toFixed(3);
+
+        // Cierre oficial 03-mineral-jade
+        const ctaOp = X.C.out(X.seg(t, A.diagnostico - 0.15, A.diagnostico + 0.35));
+        $('cta-overlay').style.opacity = ctaOp.toFixed(3);
+
+        renderCaptions(t);
+      };
+    }, { id: 'escena' });
+  </script>
+</template>

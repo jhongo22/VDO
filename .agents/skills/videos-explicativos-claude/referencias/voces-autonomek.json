@@ -1,0 +1,49 @@
+{
+  "por_defecto_api": "adam",
+  "modelo": "eleven_multilingual_v2",
+  "ajustes": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "use_speaker_boost": true,
+    "speed": 1.0
+  },
+  "voces": {
+    "fernando": {
+      "id": "dlGxemPxFMTY7iXagmOj",
+      "nombre": "Fernando Martínez",
+      "acento": "Latinoamérica",
+      "perfil": "Rápido, persuasivo, ritmo ágil para Reels",
+      "api_plan_gratis": false,
+      "web_plan_gratis": true,
+      "ideal_para": ["reels", "vox-explainer", "storytelling"]
+    },
+    "antonio": {
+      "id": "htFfPSZGJwjBv1CL0aMD",
+      "nombre": "Antonio",
+      "acento": "Latinoamérica",
+      "perfil": "Seguro, amable, claro y conversacional",
+      "api_plan_gratis": false,
+      "web_plan_gratis": true,
+      "ideal_para": ["explicativo", "b2b", "institucional"]
+    },
+    "liam": {
+      "id": "TX3LPaxmHKxFdv7VOQHJ",
+      "nombre": "Liam",
+      "acento": "Multilingüe (ES vía eleven_multilingual_v2)",
+      "perfil": "Joven, enérgico, estilo redes sociales",
+      "api_plan_gratis": true,
+      "web_plan_gratis": true,
+      "ideal_para": ["stick-figure", "reels", "social-media"]
+    },
+    "adam": {
+      "id": "pNInz6obpgDQGcFmaJgB",
+      "nombre": "Adam",
+      "acento": "Multilingüe (ES vía eleven_multilingual_v2)",
+      "perfil": "Firme, directo, autoridad ejecutiva y documental",
+      "api_plan_gratis": true,
+      "web_plan_gratis": true,
+      "ideal_para": ["explicativo-viegas", "vox-explainer", "cta"]
+    }
+  }
+}

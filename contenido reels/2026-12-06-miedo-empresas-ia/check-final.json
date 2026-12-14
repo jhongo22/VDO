@@ -1,0 +1,277 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "div.s1-h1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-mito.html",
+        "bbox": {
+          "x": 310.28,
+          "y": 209,
+          "width": 363.42,
+          "height": 218.88
+        },
+        "time": 2.347,
+        "rect": {
+          "left": 310.28,
+          "top": 209,
+          "right": 673.7,
+          "bottom": 427.88,
+          "width": 363.42,
+          "height": 218.88
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "NO ES MIEDO A LA IA",
+        "message": "<div> \"NO ES MIEDO A LA IA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.347,
+        "lastSeen": 7.04,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.347,
+          7.04
+        ]
+      },
+      {
+        "selector": "div.s2-placard-num",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-rasgado.html",
+        "bbox": {
+          "x": 321.92,
+          "y": 286,
+          "width": 340.14,
+          "height": 66
+        },
+        "time": 16.427,
+        "rect": {
+          "left": 321.92,
+          "top": 286,
+          "right": 662.06,
+          "bottom": 352,
+          "width": 340.14,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FRENO 1 DE 3",
+        "message": "<div> \"FRENO 1 DE 3\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 16.427,
+        "lastSeen": 16.427,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.427
+        ]
+      },
+      {
+        "selector": "div.s3-placard-num",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-caos.html",
+        "bbox": {
+          "x": 321.92,
+          "y": 286,
+          "width": 340.14,
+          "height": 66
+        },
+        "time": 21.12,
+        "rect": {
+          "left": 321.92,
+          "top": 286,
+          "right": 662.06,
+          "bottom": 352,
+          "width": 340.14,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FRENO 2 DE 3",
+        "message": "<div> \"FRENO 2 DE 3\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.12,
+        "lastSeen": 25.813,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          21.12,
+          25.813
+        ]
+      },
+      {
+        "selector": "div.s4-placard-num",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-control.html",
+        "bbox": {
+          "x": 321.92,
+          "y": 286,
+          "width": 340.14,
+          "height": 66
+        },
+        "time": 30.507,
+        "rect": {
+          "left": 321.92,
+          "top": 286,
+          "right": 662.06,
+          "bottom": 352,
+          "width": 340.14,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FRENO 3 DE 3",
+        "message": "<div> \"FRENO 3 DE 3\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 30.507,
+        "lastSeen": 30.507,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          30.507
+        ]
+      },
+      {
+        "selector": "div.s5-url",
+        "dataAttributes": {
+          "data-var-text": "brandUrl"
+        },
+        "sourceFile": "compositions/s5-moral.html",
+        "bbox": {
+          "x": 298.77,
+          "y": 1245.74,
+          "width": 382.46,
+          "height": 69
+        },
+        "time": 39.893,
+        "rect": {
+          "left": 298.77,
+          "top": 1245.74,
+          "right": 681.23,
+          "bottom": 1314.74,
+          "width": 382.46,
+          "height": 69
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "autonomek.com",
+        "message": "<div> \"autonomek.com\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.893,
+        "lastSeen": 39.893,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.893
+        ]
+      }
+    ],
+    "duration": 42.24,
+    "samples": [
+      2.347,
+      7.04,
+      11.733,
+      16.427,
+      21.12,
+      25.813,
+      30.507,
+      35.2,
+      39.893
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 5,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.347,
+      11.733,
+      21.12,
+      30.507,
+      39.893
+    ],
+    "checked": 23,
+    "passed": 23
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 338
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "e3368b0d-fa65-4bad-b2c6-2f2de60a862c",
+    "revision": "9540b377-7de6-4a5c-a071-ae3e2afbe38d",
+    "report": "c:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\2026-12-06-miedo-empresas-ia\\.hyperframes\\artifacts\\checks\\e3368b0d-fa65-4bad-b2c6-2f2de60a862c.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.15",
+    "updateAvailable": false
+  }
+}

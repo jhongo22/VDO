@@ -1,0 +1,11 @@
+{
+  "name": "cartoon-piloto-ciegas-autonomek",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.9.107 preview",
+    "check": "npx --yes hyperframes@0.9.107 check",
+    "render": "npx --yes hyperframes@0.9.107 render --output \"../../videos/cartoon-piloto-ciegas-autonomek.mp4\"",
+    "publish": "npx --yes hyperframes@0.9.107 publish"
+  }
+}

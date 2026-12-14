@@ -1,0 +1,170 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #1B1931;
+      overflow: hidden;
+      font-family: 'Figtree', sans-serif;
+    }
+    .r2-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene2-caos" data-width="1080" data-height="1920">
+    <svg class="r2-svg" viewBox="0 0 1080 1920" data-layout-allow-overlap="true" data-layout-allow-overflow="true">
+      <defs>
+        <pattern id="r2-halftone" width="20" height="20" patternUnits="userSpaceOnUse">
+          <circle cx="10" cy="10" r="4" fill="#EF4444" opacity="0.22"/>
+        </pattern>
+      </defs>
+
+      <g id="r2-cam" data-layout-allow-overflow="true">
+        <rect x="-120" y="-120" width="1320" height="2160" fill="#1B1931"/>
+        <rect x="-120" y="-120" width="1320" height="2160" fill="url(#r2-halftone)"/>
+
+        <!-- Top Comic Ribbon "ANTES · CAOS" -->
+        <g id="r2-banner" transform="translate(540 215)">
+          <rect x="-245" y="-44" width="490" height="88" rx="18" fill="#EF4444" stroke="#14121D" stroke-width="8"/>
+          <text x="0" y="18" text-anchor="middle" font-family="Bricolage" font-size="52" font-weight="700" fill="#FFFBEB">ANTES · CAOS</text>
+        </g>
+
+        <!-- PANEL 1 (TOP): CHEF SWEATING WITH PHONE WEDGED ON SHOULDER & BURNING BURGER -->
+        <g transform="translate(540 435) rotate(-1.8)">
+          <g id="r2-p1">
+            <rect x="-430" y="-135" width="860" height="270" rx="22" fill="#FEF3C7" stroke="#14121D" stroke-width="10"/>
+            <!-- Stressed Chef -->
+            <g transform="translate(-210 10)">
+              <rect x="-56" y="-58" width="112" height="114" rx="28" fill="#FDE6C4" stroke="#14121D" stroke-width="7"/>
+              <!-- Tilted panicked toque -->
+              <path d="M-48,-58 C-75,-85 -50,-125 0,-112 C50,-125 75,-85 48,-58 Z" fill="#FFFBEB" stroke="#14121D" stroke-width="7"/>
+              <!-- Wide panicked eyes -->
+              <circle cx="-22" cy="-14" r="14" fill="#FFFBEB" stroke="#14121D" stroke-width="5"/>
+              <circle cx="22" cy="-14" r="14" fill="#FFFBEB" stroke="#14121D" stroke-width="5"/>
+              <circle cx="-20" cy="-14" r="5" fill="#14121D"/>
+              <circle cx="24" cy="-14" r="5" fill="#14121D"/>
+              <ellipse cx="0" cy="26" rx="18" ry="14" fill="#14121D"/>
+              <!-- Vibrating phone wedged at ear -->
+              <g id="r2-phone1" transform="translate(75 -10) rotate(16)">
+                <rect x="-22" y="-40" width="44" height="80" rx="10" fill="#1E293B" stroke="#14121D" stroke-width="5"/>
+                <rect x="-15" y="-30" width="30" height="58" rx="5" fill="#EF4444"/>
+              </g>
+            </g>
+            <!-- Smoking burger on right of panel 1 -->
+            <g transform="translate(185 40)">
+              <ellipse cx="0" cy="40" rx="95" ry="22" fill="#14121D"/>
+              <path d="M-35,0 Q-55,-50 -20,-85 M15,-10 Q35,-55 5,-95" fill="none" stroke="#64748B" stroke-width="12" stroke-linecap="round"/>
+              <text x="0" y="-102" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#EF4444">¡PSSSH!</text>
+            </g>
+          </g>
+        </g>
+
+        <!-- PANEL 2 (MIDDLE): GIANT 03:14 VOICE NOTE RIBBON TANGLING -->
+        <g transform="translate(540 760) rotate(1.5)">
+          <g id="r2-p2">
+            <rect x="-430" y="-138" width="860" height="275" rx="22" fill="#FFFBEB" stroke="#14121D" stroke-width="10"/>
+            <!-- Vibrating phone left -->
+            <g transform="translate(-310 0)">
+              <rect x="-46" y="-82" width="92" height="164" rx="18" fill="#1E293B" stroke="#14121D" stroke-width="7"/>
+              <rect x="-34" y="-66" width="68" height="130" rx="10" fill="#10B981"/>
+              <polygon points="-10,-15 24,0 -10,15" fill="#FFFBEB"/>
+            </g>
+            <!-- Giant yellow wavy voice-note ribbon "03:14" -->
+            <g id="r2-ribbon">
+              <path d="M-240,0 C-150,-95 -60,95 30,0 C120,-95 210,95 310,0 C360,-45 390,30 400,0" fill="none" stroke="#14121D" stroke-width="34" stroke-linecap="round"/>
+              <path d="M-240,0 C-150,-95 -60,95 30,0 C120,-95 210,95 310,0 C360,-45 390,30 400,0" fill="none" stroke="#F59E0B" stroke-width="20" stroke-linecap="round"/>
+            </g>
+            <!-- Label "03:14" -->
+            <g transform="translate(155 -82)">
+              <rect x="-95" y="-32" width="190" height="64" rx="14" fill="#14121D"/>
+              <text x="0" y="16" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#F59E0B">03:14</text>
+            </g>
+            <text x="155" y="102" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#EF4444">¡BLABLA!</text>
+          </g>
+        </g>
+
+        <!-- PANEL 3 (BOTTOM): IMPOSTOR FAKE RECEIPT WITH MUSTACHE & SUNGLASSES -->
+        <g transform="translate(540 1105) rotate(-1.2)">
+          <g id="r2-p3">
+            <rect x="-430" y="-148" width="860" height="295" rx="22" fill="#FEE2E2" stroke="#14121D" stroke-width="10"/>
+            <!-- Counter line -->
+            <line x1="-420" y1="100" x2="420" y2="100" stroke="#14121D" stroke-width="8"/>
+            <!-- Legit receipt stack left -->
+            <rect x="-320" y="-65" width="120" height="165" rx="10" fill="#FFFBEB" stroke="#14121D" stroke-width="6"/>
+            <line x1="-295" y1="-25" x2="-225" y2="-25" stroke="#94A3B8" stroke-width="8"/>
+            <line x1="-295" y1="15" x2="-240" y2="15" stroke="#94A3B8" stroke-width="8"/>
+
+            <!-- THE IMPOSTOR RECEIPT sneaking in! -->
+            <g id="r2-impostor" transform="translate(65 -8) scale(0.92)">
+              <!-- Little sneaky feet -->
+              <ellipse cx="-32" cy="110" rx="22" ry="12" fill="#14121D"/>
+              <ellipse cx="32" cy="110" rx="22" ry="12" fill="#14121D"/>
+              <!-- Receipt paper body -->
+              <path d="M-76,-115 L76,-115 L76,95 L50,75 L25,95 L0,75 L-25,95 L-50,75 L-76,95 Z" fill="#FFFBEB" stroke="#14121D" stroke-width="7" stroke-linejoin="round"/>
+              <!-- Dark sunglasses -->
+              <rect x="-56" y="-62" width="46" height="30" rx="7" fill="#14121D"/>
+              <rect x="10" y="-62" width="46" height="30" rx="7" fill="#14121D"/>
+              <line x1="-10" y1="-50" x2="10" y2="-50" stroke="#14121D" stroke-width="7"/>
+              <!-- Curly fake mustache -->
+              <path d="M0,-12 C-24,-28 -58,-12 -52,6 C-34,14 -12,4 0,-4 C12,4 34,14 52,6 C58,-12 24,-28 0,-12 Z" fill="#14121D"/>
+              <text x="0" y="54" text-anchor="middle" font-family="Bricolage" font-size="34" font-weight="700" fill="#EF4444" data-layout-ignore="true">$999?</text>
+            </g>
+
+            <text x="275" y="-50" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#EF4444" data-layout-allow-safe-zone="true">¡FALSO!</text>
+          </g>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="scene2-caos"]');
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(q('#r2-cam'), { x: -1020 }, { x: 0, duration: 0.32, ease: 'power3.out' }, 0.0);
+      tl.fromTo(q('#r2-banner'), { scale: 0.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: 'back.out(1.8)' }, 0.12);
+
+      // Panel 1 slams in
+      tl.fromTo(q('#r2-p1'), { x: -800, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: 'back.out(1.4)' }, 0.22);
+      tl.to(q('#r2-phone1'), { rotation: 24, duration: 0.08, svgOrigin: '0 0' }, 0.7)
+        .to(q('#r2-phone1'), { rotation: 8, duration: 0.08 }, 0.78)
+        .to(q('#r2-phone1'), { rotation: 22, duration: 0.08 }, 0.86)
+        .to(q('#r2-phone1'), { rotation: 16, duration: 0.1 }, 0.94);
+
+      // Panel 2 slams in at "Audios de tres minutos"
+      tl.fromTo(q('#r2-p2'), { x: 850, opacity: 0 }, { x: 0, opacity: 1, duration: 0.38, ease: 'back.out(1.4)' }, 2.35);
+      tl.fromTo(q('#r2-ribbon'), { scaleX: 0.2, opacity: 0, svgOrigin: '-240 0' }, { scaleX: 1, opacity: 1, duration: 0.65, ease: 'elastic.out(1, 0.5)' }, 2.65);
+
+      // Panel 3 slams in at "y comprobantes falsos"
+      tl.fromTo(q('#r2-p3'), { y: 380, opacity: 0 }, { y: 0, opacity: 1, duration: 0.42, ease: 'back.out(1.5)' }, 5.05);
+      tl.fromTo(q('#r2-impostor'), { x: 260 }, { x: 35, duration: 1.4, ease: 'power2.out' }, 5.4);
+      tl.to(q('#r2-impostor'), { rotation: -6, duration: 0.25 }, 6.9)
+        .to(q('#r2-impostor'), { rotation: 4, duration: 0.25 }, 7.15);
+
+      // Whip out to scanner station
+      tl.to(q('#r2-cam'), { x: -1150, duration: 0.34, ease: 'power3.in' }, 8.28);
+
+      window.__timelines["scene2-caos"] = tl;
+    })();
+  </script>
+</template>

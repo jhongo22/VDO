@@ -1,0 +1,251 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 584 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\AUTONOMEK\\contenido reels\\cartoon-integracion-sistemas\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#s1-hook",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-islas.html",
+        "bbox": {
+          "x": 349.61,
+          "y": 210,
+          "width": 380.77,
+          "height": 28
+        },
+        "time": 2.644,
+        "rect": {
+          "left": 349.61,
+          "top": 210,
+          "right": 730.38,
+          "bottom": 238,
+          "width": 380.77,
+          "height": 28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SISTEMAS DESCONECTADOS",
+        "message": "<div> \"SISTEMAS DESCONECTADOS\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.644,
+        "lastSeen": 7.931,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.931
+        ]
+      },
+      {
+        "selector": "div.s1-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-islas.html",
+        "bbox": {
+          "x": 263.05,
+          "y": 252,
+          "width": 553.9,
+          "height": 126.36
+        },
+        "time": 2.644,
+        "rect": {
+          "left": 263.05,
+          "top": 252,
+          "right": 816.95,
+          "bottom": 378.36,
+          "width": 553.9,
+          "height": 126.36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿POR QUÉ TU EQUIPO TODO? COPIA Y PEGA",
+        "message": "<div> \"¿POR QUÉ TU EQUIPO TODO? COPIA Y PEGA\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.644,
+        "lastSeen": 7.931,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.931
+        ]
+      },
+      {
+        "selector": "div.s5-headline",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5-cta.html",
+        "bbox": {
+          "x": 176.11,
+          "y": 570,
+          "width": 727.77,
+          "height": 141.95
+        },
+        "time": 39.653,
+        "rect": {
+          "left": 176.11,
+          "top": 570,
+          "right": 903.88,
+          "bottom": 711.95,
+          "width": 727.77,
+          "height": 141.95
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CONECTA TUS SISTEMAS SIN COPIAR NI PEGAR",
+        "message": "<div> \"CONECTA TUS SISTEMAS SIN COPIAR NI PEGAR\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.653,
+        "lastSeen": 44.94,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          39.653,
+          44.94
+        ]
+      }
+    ],
+    "duration": 47.584,
+    "samples": [
+      2.644,
+      7.931,
+      13.218,
+      18.505,
+      23.792,
+      29.079,
+      34.366,
+      39.653,
+      44.94
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 3,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.644,
+      13.218,
+      23.792,
+      34.366,
+      44.94
+    ],
+    "checked": 18,
+    "passed": 18
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"SISTEMAS DESCONECTADOS\" renders at 23 px for 11.24 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "SISTEMAS DESCONECTADOS",
+        "selector": "div.s1-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-islas.html",
+        "bbox": {
+          "x": 349.61,
+          "y": 210,
+          "width": 380.77,
+          "height": 28
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 23,
+        "floorPx": 28,
+        "seconds": 11.24,
+        "elements": [
+          {
+            "selector": "div.s1-kicker",
+            "text": "SISTEMAS DESCONECTADOS",
+            "fontPx": 23,
+            "time": 0,
+            "seconds": 11.24
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 381
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

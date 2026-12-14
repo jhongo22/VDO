@@ -1,0 +1,247 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "div.s3-placard-num",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-caos.html",
+        "bbox": {
+          "x": 321.92,
+          "y": 243,
+          "width": 340.14,
+          "height": 66
+        },
+        "time": 21.12,
+        "rect": {
+          "left": 321.92,
+          "top": 243,
+          "right": 662.06,
+          "bottom": 309,
+          "width": 340.14,
+          "height": 66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FRENO 2 DE 3",
+        "message": "<div> \"FRENO 2 DE 3\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.12,
+        "lastSeen": 25.813,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          21.12,
+          25.813
+        ]
+      }
+    ],
+    "duration": 42.24,
+    "samples": [
+      2.347,
+      7.04,
+      11.733,
+      16.427,
+      21.12,
+      25.813,
+      30.507,
+      35.2,
+      39.893
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 1,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.347,
+      11.733,
+      21.12,
+      30.507,
+      39.893
+    ],
+    "checked": 24,
+    "passed": 24
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"CAJA\" at 14 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CAJA",
+        "selector": "#s4-door-l > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-control.html",
+        "bbox": {
+          "x": 203.64,
+          "y": 761,
+          "width": 6.99,
+          "height": 72
+        },
+        "time": 30.743,
+        "times": [
+          30.743,
+          30.743
+        ],
+        "fontPx": 14.19,
+        "floorPx": 28,
+        "seconds": 3.624,
+        "elements": [
+          {
+            "selector": "#s4-door-l > text:nth-of-type(1)",
+            "text": "CAJA",
+            "fontPx": 14.19,
+            "time": 30.743,
+            "seconds": 3.624
+          },
+          {
+            "selector": "#s4-door-r > text:nth-of-type(1)",
+            "text": "NEGRA",
+            "fontPx": 14.19,
+            "time": 30.743,
+            "seconds": 3.624
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 338
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "audio_clip_silent",
+        "severity": "warning",
+        "message": "assets/sfx/click.mp3 is silent for the whole part this clip plays (0-0.26 s of the file).",
+        "selector": "#sfx-padlock-click",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 1.37,
+        "timeRange": [
+          1.37,
+          1.6300000000000001
+        ],
+        "fixHint": "Check the file has sound there, or move data-media-start to where it does."
+      },
+      {
+        "code": "audio_clip_silent",
+        "severity": "warning",
+        "message": "assets/sfx/click.mp3 is silent for the whole part this clip plays (0-0.26 s of the file).",
+        "selector": "#sfx-brake-click",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 5.89,
+        "timeRange": [
+          5.89,
+          6.1499999999999995
+        ],
+        "fixHint": "Check the file has sound there, or move data-media-start to where it does."
+      },
+      {
+        "code": "audio_clip_silent",
+        "severity": "warning",
+        "message": "assets/sfx/click.mp3 is silent for the whole part this clip plays (0-0.26 s of the file).",
+        "selector": "#sfx-shutters-click",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 30.58,
+        "timeRange": [
+          30.58,
+          30.84
+        ],
+        "fixHint": "Check the file has sound there, or move data-media-start to where it does."
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "e42ed065-eaf6-45a2-8daf-08d0e87ddcd7",
+    "revision": null,
+    "report": "c:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\2026-12-06-miedo-empresas-ia\\.hyperframes\\artifacts\\checks\\e42ed065-eaf6-45a2-8daf-08d0e87ddcd7.json",
+    "attribution": "inputs-changed"
+  },
+  "_meta": {
+    "version": "0.10.15",
+    "updateAvailable": false
+  }
+}

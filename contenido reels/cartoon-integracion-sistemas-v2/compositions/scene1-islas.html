@@ -1,0 +1,348 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mono';
+      src: url('../assets/fonts/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0B1D26;
+      font-family: 'Figtree', sans-serif;
+    }
+    .bg-sky {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(34, 211, 238, 0.14) 0%, rgba(15, 38, 52, 0.85) 58%, #091821 100%);
+    }
+    .bg-dots {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(164, 206, 187, 0.12) 2px, transparent 2px);
+      background-size: 38px 38px;
+      opacity: 0.55;
+    }
+    .cam-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 760px;
+    }
+    .hero-card {
+      position: absolute;
+      left: 76px;
+      top: 185px;
+      width: 928px;
+      background: #FFF8EE;
+      border: 4.5px solid #0A1820;
+      border-radius: 30px;
+      padding: 26px 34px 28px;
+      box-shadow: 0 11px 0 #061117, 0 24px 40px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-block;
+      background: #0A1820;
+      color: #22D3EE;
+      font-family: 'Mono', monospace;
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      padding: 7px 22px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 54px;
+      line-height: 1.07;
+      color: #0A1820;
+      letter-spacing: -0.02em;
+    }
+    .hero-title .accent {
+      color: #E11D48;
+      text-decoration: underline;
+      text-decoration-thickness: 5px;
+      text-underline-offset: 6px;
+    }
+    .island-wrap {
+      position: absolute;
+      transform-origin: center center;
+    }
+    .island-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0A1820;
+      color: #FFF8EE;
+      font-family: 'Mono', monospace;
+      font-size: 26px;
+      padding: 8px 18px;
+      border-radius: 14px;
+      border: 3px solid #22D3EE;
+      box-shadow: 0 5px 0 #040D12;
+      white-space: nowrap;
+    }
+    .abyss-sea {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      width: 1080px;
+      height: 360px;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene1-islas" data-width="1080" data-height="1920">
+    <div class="bg-sky"></div>
+    <div class="bg-dots"></div>
+
+    <!-- Distant misty horizon silhouettes -->
+    <svg id="bg-horizon" style="position:absolute;left:0;top:1120px;width:1080px;height:480px;opacity:0.35" viewBox="0 0 1080 480" fill="none">
+      <path d="M0 320 Q180 220 380 290 T760 250 T1080 300 L1080 480 L0 480 Z" fill="#133344"/>
+      <path d="M0 370 Q240 310 520 360 T1080 340 L1080 480 L0 480 Z" fill="#0F2938"/>
+    </svg>
+
+    <div id="cam" class="cam-stage">
+      <!-- Top Hero Hook Card -->
+      <div id="s1-hero" class="hero-card">
+        <div class="hero-pill">SISTEMAS DESCONECTADOS</div>
+        <h1 class="hero-title">¿POR QUÉ TU EQUIPO<br><span class="accent">COPIA Y PEGA</span> TODO?</h1>
+      </div>
+
+      <!-- Broken Connection Lines + Red X Medallions -->
+      <svg id="s1-breaks" style="position:absolute;left:0;top:0;width:1080px;height:1400px;pointer-events:none" viewBox="0 0 1080 1400" fill="none">
+        <!-- Broken link 1: WhatsApp -> Excel -->
+        <path d="M315 620 C360 660, 390 700, 425 745" stroke="#FF4D5A" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round" opacity="0.85"/>
+        <!-- Broken link 2: Excel -> Facturas -->
+        <path d="M635 900 C680 940, 710 980, 745 1020" stroke="#FF4D5A" stroke-width="6" stroke-dasharray="14 14" stroke-linecap="round" opacity="0.85"/>
+
+        <g id="s1-x1" transform="translate(370, 682)">
+          <circle cx="0" cy="4" r="28" fill="#061117"/>
+          <circle cx="0" cy="0" r="28" fill="#FFE4E6" stroke="#E11D48" stroke-width="5"/>
+          <path d="M-10 -10 L10 10 M10 -10 L-10 10" stroke="#E11D48" stroke-width="5.5" stroke-linecap="round"/>
+        </g>
+        <g id="s1-x2" transform="translate(690, 960)">
+          <circle cx="0" cy="4" r="28" fill="#061117"/>
+          <circle cx="0" cy="0" r="28" fill="#FFE4E6" stroke="#E11D48" stroke-width="5"/>
+          <path d="M-10 -10 L10 10 M10 -10 L-10 10" stroke="#E11D48" stroke-width="5.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+
+      <!-- ISLAND 1: WHATSAPP (Top-Left) -->
+      <div id="isl-wa" class="island-wrap" style="left:82px;top:435px;width:360px;height:310px;">
+        <div class="island-tag" style="position:absolute;left:24px;top:-24px;border-color:#25D366;z-index:4;">1. WHATSAPP</div>
+        <svg viewBox="0 0 360 280" width="360" height="280" style="position:absolute;top:26px;left:0;overflow:visible">
+          <!-- Shadow -->
+          <ellipse cx="180" cy="248" rx="135" ry="22" fill="#051016" opacity="0.55"/>
+          <!-- Rocky cliff underside -->
+          <path d="M55 150 L95 225 L175 242 L268 220 L305 150 Z" fill="#1A4D43" stroke="#0A1820" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M120 155 L145 232 L175 242 L195 160 Z" fill="#133A32"/>
+          <!-- Island top turf -->
+          <ellipse cx="180" cy="146" rx="136" ry="52" fill="#6EE7B7" stroke="#0A1820" stroke-width="5"/>
+          <ellipse cx="180" cy="142" rx="116" ry="38" fill="#A7F3D0"/>
+          <!-- Giant Cartoon Smartphone Tower -->
+          <g transform="translate(122, 24)">
+            <rect x="6" y="10" width="108" height="124" rx="20" fill="#061117"/>
+            <rect x="0" y="0" width="108" height="124" rx="20" fill="#1E293B" stroke="#0A1820" stroke-width="5"/>
+            <rect x="10" y="14" width="88" height="92" rx="12" fill="#ECFDF5" stroke="#0A1820" stroke-width="3.5"/>
+            <!-- Chat bubbles inside phone -->
+            <rect x="18" y="24" width="58" height="18" rx="9" fill="#25D366"/>
+            <rect x="28" y="48" width="62" height="18" rx="9" fill="#D1FAE5" stroke="#10B981" stroke-width="2"/>
+            <rect x="18" y="72" width="52" height="18" rx="9" fill="#25D366"/>
+            <!-- Notification Badge -->
+            <g id="wa-badge" transform="translate(98, 6)">
+              <circle cx="0" cy="0" r="22" fill="#E11D48" stroke="#0A1820" stroke-width="4"/>
+              <text x="0" y="7" text-anchor="middle" fill="#FFF8EE" font-family="Mono" font-size="18" font-weight="700">+14</text>
+            </g>
+          </g>
+          <!-- Floating Speech Bubble -->
+          <g id="wa-bubble" transform="translate(232, 34)">
+            <rect x="0" y="0" width="112" height="48" rx="14" fill="#FFF8EE" stroke="#0A1820" stroke-width="4"/>
+            <path d="M12 46 L4 60 L26 46 Z" fill="#FFF8EE" stroke="#0A1820" stroke-width="4" stroke-linejoin="round"/>
+            <text x="56" y="30" text-anchor="middle" fill="#0A1820" font-family="Figtree" font-size="18" font-weight="700">¡Pedido!</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- ISLAND 2: EXCEL + TITO EL OPERADOR (Center) -->
+      <div id="isl-excel" class="island-wrap" style="left:310px;top:675px;width:440px;height:360px;">
+        <div class="island-tag" style="position:absolute;left:156px;top:-22px;border-color:#FBBF24;z-index:5;">2. EXCEL</div>
+        <svg viewBox="0 0 440 340" width="440" height="340" style="position:absolute;top:24px;left:0;overflow:visible">
+          <!-- Shadow -->
+          <ellipse cx="220" cy="306" rx="170" ry="26" fill="#051016" opacity="0.55"/>
+          <!-- Cliff underside -->
+          <path d="M62 204 L108 286 L220 306 L332 284 L378 204 Z" fill="#78350F" stroke="#0A1820" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M150 212 L180 296 L220 306 L245 212 Z" fill="#5C280B"/>
+          <!-- Island top -->
+          <ellipse cx="220" cy="200" rx="166" ry="58" fill="#FDE68A" stroke="#0A1820" stroke-width="5"/>
+          <ellipse cx="220" cy="195" rx="142" ry="42" fill="#FFF8EE"/>
+
+          <!-- Wobbling Spreadsheet Ledger Stack (left side of island) -->
+          <g id="excel-stack" transform="translate(88, 114)">
+            <rect x="0" y="54" width="94" height="26" rx="6" fill="#10B981" stroke="#0A1820" stroke-width="4"/>
+            <rect x="6" y="30" width="94" height="26" rx="6" fill="#34D399" stroke="#0A1820" stroke-width="4" transform="rotate(-3 50 43)"/>
+            <rect x="-2" y="6" width="94" height="26" rx="6" fill="#FFF8EE" stroke="#0A1820" stroke-width="4" transform="rotate(2 45 19)"/>
+            <text x="45" y="25" text-anchor="middle" fill="#047857" font-family="Mono" font-size="15" font-weight="700">.XLSX</text>
+          </g>
+
+          <!-- TITO EL OPERADOR (Expressive Cartoon Rig) -->
+          <g id="tito-s1" transform="translate(235, 102)">
+            <!-- Contact shadow -->
+            <ellipse cx="0" cy="112" rx="34" ry="10" fill="#0A1820" opacity="0.22"/>
+            <!-- Legs -->
+            <rect x="-18" y="76" width="14" height="34" rx="7" fill="#1E293B" stroke="#0A1820" stroke-width="4"/>
+            <rect x="6" y="76" width="14" height="34" rx="7" fill="#1E293B" stroke="#0A1820" stroke-width="4"/>
+            <!-- Torso (Teal vest over cream shirt) -->
+            <rect x="-26" y="28" width="52" height="54" rx="18" fill="#0D9488" stroke="#0A1820" stroke-width="4.5"/>
+            <path d="M-10 28 L0 48 L10 28 Z" fill="#FEF3C7" stroke="#0A1820" stroke-width="3" stroke-linejoin="round"/>
+            <!-- Left Arm + CTRL+C Card -->
+            <g id="tito-arm-l" transform="translate(-24, 38)">
+              <path d="M0 0 C-24 -6, -38 -20, -46 -32" stroke="#FEF3C7" stroke-width="14" stroke-linecap="round"/>
+              <path d="M0 0 C-24 -6, -38 -20, -46 -32" stroke="#0A1820" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <circle cx="-48" cy="-34" r="9" fill="#F4B692" stroke="#0A1820" stroke-width="3.5"/>
+              <g transform="translate(-88, -68) rotate(-10)" data-layout-ignore="true">
+                <rect x="0" y="0" width="76" height="34" rx="8" fill="#FEF08A" stroke="#0A1820" stroke-width="3.5"/>
+                <text x="38" y="23" text-anchor="middle" fill="#0A1820" font-family="Mono" font-size="16" font-weight="700" data-layout-ignore="true">CTRL+C</text>
+              </g>
+            </g>
+            <!-- Right Arm + CTRL+V Card -->
+            <g id="tito-arm-r" transform="translate(24, 38)">
+              <path d="M0 0 C24 -6, 38 -20, 46 -32" stroke="#FEF3C7" stroke-width="14" stroke-linecap="round"/>
+              <path d="M0 0 C24 -6, 38 -20, 46 -32" stroke="#0A1820" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+              <circle cx="48" cy="-34" r="9" fill="#F4B692" stroke="#0A1820" stroke-width="3.5"/>
+              <g transform="translate(12, -68) rotate(10)">
+                <rect x="0" y="0" width="76" height="34" rx="8" fill="#BAE6FD" stroke="#0A1820" stroke-width="3.5"/>
+                <text x="38" y="23" text-anchor="middle" fill="#0A1820" font-family="Mono" font-size="16" font-weight="700">CTRL+V</text>
+              </g>
+            </g>
+            <!-- Head -->
+            <g id="tito-head" transform="translate(0, 0)">
+              <circle cx="0" cy="4" r="28" fill="#F4B692" stroke="#0A1820" stroke-width="4.5"/>
+              <!-- Cheeks -->
+              <ellipse cx="-14" cy="11" rx="5" ry="3" fill="#F28482" opacity="0.65"/>
+              <ellipse cx="14" cy="11" rx="5" ry="3" fill="#F28482" opacity="0.65"/>
+              <!-- Expressive Eyes -->
+              <circle cx="-10" cy="2" r="5.5" fill="#FFF"/>
+              <circle cx="-9" cy="2" r="3" fill="#0A1820"/>
+              <circle cx="10" cy="2" r="5.5" fill="#FFF"/>
+              <circle cx="11" cy="2" r="3" fill="#0A1820"/>
+              <!-- Worried Eyebrows -->
+              <path d="M-16 -7 L-6 -4" stroke="#0A1820" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M16 -7 L6 -4" stroke="#0A1820" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Mouth (stressed "o") -->
+              <ellipse cx="0" cy="17" rx="6" ry="4.5" fill="#0A1820"/>
+              <!-- Yellow Hard Hat -->
+              <path d="M-28 -8 C-28 -30, 28 -30, 28 -8 Z" fill="#FBBF24" stroke="#0A1820" stroke-width="4.5"/>
+              <rect x="-33" y="-11" width="66" height="9" rx="4.5" fill="#F59E0B" stroke="#0A1820" stroke-width="4"/>
+              <path d="M-12 -22 C-4 -25, 4 -25, 10 -22" stroke="#FEF3C7" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Sweat drop -->
+              <path id="tito-sweat" d="M32 -12 C37 -4, 38 4, 32 4 C26 4, 27 -4, 32 -12 Z" fill="#38BDF8" stroke="#0A1820" stroke-width="2.5"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- ISLAND 3: FACTURAS (Bottom-Right) -->
+      <div id="isl-fact" class="island-wrap" style="left:602px;top:970px;width:390px;height:310px;">
+        <div class="island-tag" style="position:absolute;left:88px;top:-20px;border-color:#A78BFA;z-index:4;">3. FACTURAS</div>
+        <svg viewBox="0 0 390 280" width="390" height="280" style="position:absolute;top:24px;left:0;overflow:visible">
+          <ellipse cx="195" cy="248" rx="140" ry="22" fill="#051016" opacity="0.55"/>
+          <path d="M65 150 L105 224 L195 244 L285 224 L325 150 Z" fill="#4C1D95" stroke="#0A1820" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M135 158 L160 232 L195 244 L215 158 Z" fill="#3B0764"/>
+          <ellipse cx="195" cy="146" rx="140" ry="50" fill="#C4B5FD" stroke="#0A1820" stroke-width="5"/>
+          <ellipse cx="195" cy="142" rx="118" ry="36" fill="#EDE9FE"/>
+          <!-- Billing Press / Receipt Tower -->
+          <g transform="translate(130, 32)">
+            <rect x="6" y="10" width="118" height="106" rx="16" fill="#061117"/>
+            <rect x="0" y="0" width="118" height="106" rx="16" fill="#7C3AED" stroke="#0A1820" stroke-width="5"/>
+            <!-- Receipt shooting out top -->
+            <path id="fact-receipt" d="M26 -24 L92 -24 L92 14 L26 14 Z" fill="#FFF8EE" stroke="#0A1820" stroke-width="4"/>
+            <line x1="38" y1="-12" x2="80" y2="-12" stroke="#0A1820" stroke-width="3.5" stroke-linecap="round"/>
+            <line x1="38" y1="-2" x2="72" y2="-2" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- Screen -->
+            <rect x="16" y="24" width="86" height="44" rx="10" fill="#0A1820"/>
+            <text x="59" y="53" text-anchor="middle" fill="#FBBF24" font-family="Mono" font-size="22" font-weight="700">$$$ ?</text>
+            <!-- Warning Beacon -->
+            <circle id="fact-beacon" cx="104" cy="14" r="14" fill="#FF4D5A" stroke="#0A1820" stroke-width="4"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Foreground Deep Sea Abyss (Fills bottom below caption safe zone) -->
+    <svg class="abyss-sea" viewBox="0 0 1240 360" preserveAspectRatio="none">
+      <path d="M0 90 Q180 30 380 85 T780 75 T1240 90 L1240 360 L0 360 Z" fill="#07151D"/>
+      <path d="M0 140 Q260 95 540 145 T1040 130 T1240 145 L1240 360 L0 360 Z" fill="#040D12"/>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      const { curve, spring, anticipate } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+
+      // Frame 0 already alive: subtle camera arrival & island weight settle
+      tl.fromTo('#s1-hero', { y: -18, scale: 0.96 }, { y: 0, scale: 1, duration: 0.45, ease: curve('kit.land') }, 0);
+
+      // "copia" @ 1.45s & "pega" @ 1.94s -> Tito thrusts CTRL+C then CTRL+V
+      tl.fromTo('#tito-arm-l', { rotation: 0 }, { rotation: -22, y: -12, duration: 0.22, ease: curve('kit.whip') }, 1.40);
+      tl.to('#tito-arm-l', { rotation: 0, y: 0, duration: 0.30, ease: curve('kit.land') }, 1.68);
+      tl.fromTo('#tito-arm-r', { rotation: 0 }, { rotation: 22, y: -12, duration: 0.22, ease: curve('kit.whip') }, 1.90);
+      tl.to('#tito-arm-r', { rotation: 0, y: 0, duration: 0.30, ease: curve('kit.land') }, 2.18);
+      tl.fromTo('#tito-head', { y: 0 }, { y: -6, duration: 0.16, ease: curve('kit.whip') }, 1.45);
+      tl.to('#tito-head', { y: 0, duration: 0.24, ease: curve('kit.land') }, 1.65);
+
+      // "islas separadas" @ 4.85s -> X break medallions slam in & camera pulls slightly
+      tl.to('#cam', { scale: 0.97, duration: 0.55, ease: curve('kit.heavy') }, 4.65);
+      tl.fromTo('#s1-x1', { scale: 0.4 }, { scale: 1.15, duration: 0.22, ease: curve('kit.whip') }, 4.80);
+      tl.to('#s1-x1', { scale: 1, duration: 0.25, ease: curve('kit.land') }, 5.02);
+      tl.fromTo('#s1-x2', { scale: 0.4 }, { scale: 1.15, duration: 0.22, ease: curve('kit.whip') }, 5.05);
+      tl.to('#s1-x2', { scale: 1, duration: 0.25, ease: curve('kit.land') }, 5.27);
+
+      // "WhatsApp" @ 6.14s -> Island 1 pops + chat bubble springs out
+      const sp1 = spring({ response: 0.38, damping: 0.68 });
+      tl.fromTo('#isl-wa', { scale: 1, y: 0 }, { scale: 1.08, y: -14, duration: 0.26, ease: curve('kit.whip') }, 6.10);
+      tl.to('#isl-wa', { scale: 1, y: 0, duration: sp1.duration, ease: sp1.ease }, 6.38);
+      tl.fromTo('#wa-bubble', { scale: 0.3, y: 18 }, { scale: 1, y: 0, duration: 0.35, ease: 'back.out(1.6)' }, 6.18);
+      tl.fromTo('#wa-badge', { scale: 0.8 }, { scale: 1.25, duration: 0.18, ease: curve('kit.whip') }, 6.22);
+      tl.to('#wa-badge', { scale: 1, duration: 0.28, ease: curve('kit.land') }, 6.40);
+
+      // "Excel" @ 7.62s -> Island 2 pops + ledger stack wobbles
+      tl.fromTo('#isl-excel', { scale: 1, y: 0 }, { scale: 1.07, y: -12, duration: 0.26, ease: curve('kit.whip') }, 7.58);
+      tl.to('#isl-excel', { scale: 1, y: 0, duration: sp1.duration, ease: sp1.ease }, 7.86);
+      tl.fromTo('#excel-stack', { rotation: 0 }, { rotation: -7, duration: 0.18, ease: curve('kit.whip') }, 7.62);
+      tl.to('#excel-stack', { rotation: 0, duration: 0.40, ease: 'back.out(1.7)' }, 7.80);
+
+      // "facturas" @ 9.16s -> Island 3 pops + receipt shoots up + beacon flashes
+      tl.fromTo('#isl-fact', { scale: 1, y: 0 }, { scale: 1.08, y: -14, duration: 0.26, ease: curve('kit.whip') }, 9.12);
+      tl.to('#isl-fact', { scale: 1, y: 0, duration: sp1.duration, ease: sp1.ease }, 9.40);
+      tl.fromTo('#fact-receipt', { y: 18 }, { y: -10, duration: 0.32, ease: 'back.out(1.5)' }, 9.18);
+      tl.fromTo('#fact-beacon', { scale: 1 }, { scale: 1.35, duration: 0.18, ease: curve('kit.whip') }, 9.20);
+      tl.to('#fact-beacon', { scale: 1, duration: 0.28, ease: curve('kit.land') }, 9.38);
+
+      // Cut-the-curve LEFT exit: accelerates left mid-motion right into seam @ 11.12s
+      tl.to('#cam', { x: -280, duration: 0.30, ease: curve('kit.leave') }, 10.82);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene1-islas'] = tl;
+    })();
+  </script>
+</template>

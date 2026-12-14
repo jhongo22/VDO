@@ -1,0 +1,306 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #141B3A;
+      font-family: "League Gothic", "Nunito", sans-serif;
+    }
+    .s1-banner {
+      position: absolute;
+      left: 96px;
+      top: 292px;
+      width: 792px;
+      padding: 12px 24px 14px;
+      background: rgba(13, 18, 40, 0.92);
+      border: 4px solid #E8A44C;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(13, 18, 40, 0.55);
+      text-align: center;
+    }
+    .s1-h1 {
+      font-family: "League Gothic", sans-serif;
+      font-size: 102px;
+      line-height: 0.94;
+      letter-spacing: 1px;
+      color: #FFF6E8;
+      text-transform: uppercase;
+    }
+    .s1-accent {
+      color: #FFB86B;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-mito" data-width="1080" data-height="1920">
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-allow-overflow="true">
+      <defs>
+        <linearGradient id="s1-paper-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2E3A87" />
+          <stop offset="55%" stop-color="#4B4E9E" />
+          <stop offset="100%" stop-color="#232B66" />
+        </linearGradient>
+        <radialGradient id="s1-lantern-glow" cx="50%" cy="54%" r="48%">
+          <stop offset="0%" stop-color="#FFE4B5" stop-opacity="0.92" />
+          <stop offset="42%" stop-color="#FFB86B" stop-opacity="0.48" />
+          <stop offset="100%" stop-color="#2E3A87" stop-opacity="0" />
+        </radialGradient>
+        <filter id="s1-paper-grain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="7" result="noise" />
+          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.85  0 0 0 0.08 0" in="noise" result="tint" />
+          <feComposite in="tint" in2="SourceGraphic" operator="atop" />
+        </filter>
+      </defs>
+
+      <!-- Outer theater frame & backlit dusk screen -->
+      <rect x="0" y="0" width="1080" height="1920" fill="#141B3A" />
+      <g id="s1-cam">
+        <!-- Backlit translucent theater screen -->
+        <rect x="48" y="160" width="984" height="1560" rx="22" fill="url(#s1-paper-grad)" stroke="#E8A44C" stroke-width="6" />
+        <ellipse id="s1-glow-orb" cx="540" cy="860" rx="460" ry="520" fill="url(#s1-lantern-glow)" />
+
+        <!-- Far layer: industrial terrace silhouettes & hanging ropes (0.3x) -->
+        <g id="s1-far" opacity="0.34">
+          <path d="M48 1180 L210 1050 L210 1180 L340 1020 L480 1180 L670 980 L840 1180 L1032 1060 L1032 1280 L48 1280 Z" fill="#141B3A" />
+          <line x1="220" y1="160" x2="220" y2="560" stroke="#141B3A" stroke-width="4" />
+          <line x1="860" y1="160" x2="860" y2="540" stroke="#141B3A" stroke-width="4" />
+        </g>
+
+        <!-- Mid layer: hanging theater lantern & subtle paper grain (0.6x) -->
+        <g id="s1-mid">
+          <g transform="translate(540 160)">
+            <g id="s1-lantern-swing">
+              <line x1="0" y1="0" x2="0" y2="85" stroke="#0D1228" stroke-width="6" />
+              <path d="M-28 85 L28 85 L38 126 L-38 126 Z" fill="#0D1228" stroke="#E8A44C" stroke-width="3" />
+              <circle cx="0" cy="112" r="14" fill="#FFE4B5" />
+            </g>
+          </g>
+        </g>
+
+        <!-- World layer: Stage floor, Shadow Monster, Safe, Don Alvaro (1.0x) -->
+        <g id="s1-world">
+          <!-- Stage ridge ground + theater apron planks -->
+          <path d="M48 1110 Q540 1085 1032 1110 L1032 1720 L48 1720 Z" fill="#0D1228" />
+          <line x1="48" y1="1110" x2="1032" y2="1110" stroke="#E8A44C" stroke-width="4" opacity="0.7" />
+          <rect x="76" y="1355" width="928" height="16" rx="4" fill="#1A2246" stroke="#E8A44C" stroke-width="2" opacity="0.55" />
+          <circle cx="140" cy="1363" r="5" fill="#E8A44C" opacity="0.7" />
+          <circle cx="540" cy="1363" r="5" fill="#E8A44C" opacity="0.7" />
+          <circle cx="940" cy="1363" r="5" fill="#E8A44C" opacity="0.7" />
+          <rect x="76" y="1520" width="928" height="10" rx="4" fill="#1A2246" opacity="0.45" />
+
+          <!-- Giant 8-arm Shadow Monster towering over Don Alvaro -->
+          <g transform="translate(360 1110)">
+            <g id="s1-monster">
+              <ellipse id="s1-monster-shadow" cx="0" cy="4" rx="220" ry="20" fill="#0D1228" opacity="0.5" />
+              <g id="s1-monster-body">
+                <!-- 8 articulated tentacles with brass gear pins -->
+                <g id="s1-arm-1"><path d="M-90 -290 Q-260 -390 -245 -525 Q-225 -555 -200 -520 Q-205 -405 -60 -330 Z" fill="#0D1228" /><circle cx="-135" cy="-350" r="7" fill="#E8A44C" /></g>
+                <g id="s1-arm-2"><path d="M-75 -340 Q-210 -510 -120 -610 Q-85 -615 -95 -575 Q-145 -485 -40 -375 Z" fill="#0D1228" /><circle cx="-115" cy="-435" r="7" fill="#E8A44C" /></g>
+                <g id="s1-arm-3"><path d="M45 -350 Q165 -540 275 -565 Q305 -545 270 -515 Q175 -485 75 -330 Z" fill="#0D1228" /><circle cx="155" cy="-445" r="7" fill="#E8A44C" /></g>
+                <g id="s1-arm-4"><path d="M90 -285 Q280 -385 375 -470 Q405 -450 365 -420 Q265 -345 105 -255 Z" fill="#0D1228" /><circle cx="225" cy="-355" r="7" fill="#E8A44C" /></g>
+                <g id="s1-arm-5"><path d="M105 -220 Q290 -235 410 -295 Q425 -265 385 -245 Q265 -195 105 -185 Z" fill="#0D1228" /><circle cx="245" cy="-225" r="7" fill="#E8A44C" /></g>
+                <g id="s1-arm-6"><path d="M-110 -225 Q-275 -250 -310 -340 Q-285 -360 -260 -325 Q-235 -260 -105 -255 Z" fill="#0D1228" /></g>
+
+                <!-- Monster serrated silhouette torso & horned dome -->
+                <path d="M-135 0 Q-145 -220 -115 -340 Q-75 -450 0 -465 Q85 -450 120 -335 Q150 -215 135 0 Z" fill="#0D1228" />
+                <path d="M-95 -425 L-138 -520 L-58 -455 Z" fill="#0D1228" />
+                <path d="M95 -425 L145 -520 L58 -455 Z" fill="#0D1228" />
+                <!-- Broken gear rib cutouts -->
+                <circle cx="-12" cy="-190" r="44" fill="none" stroke="#E8A44C" stroke-width="4" stroke-dasharray="18 10" opacity="0.65" />
+                <!-- Glowing ember slit eyes -->
+                <path d="M-64 -345 L-16 -324 L-58 -305 Z" fill="#E85D5A" />
+                <path d="M68 -345 L20 -324 L62 -305 Z" fill="#E85D5A" />
+                <path d="M-46 -272 L-22 -255 L0 -272 L22 -255 L46 -272" fill="none" stroke="#FFB86B" stroke-width="5" stroke-linecap="round" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Heavy Padlocked Safe + Brake Bolt -->
+          <g transform="translate(650 1110)">
+            <g id="s1-safe">
+              <rect x="-86" y="-190" width="172" height="190" rx="14" fill="#0D1228" stroke="#E8A44C" stroke-width="5" />
+              <circle cx="0" cy="-95" r="42" fill="none" stroke="#E8A44C" stroke-width="5" />
+              <line x1="0" y1="-95" x2="26" y2="-116" stroke="#FFB86B" stroke-width="5" stroke-linecap="round" />
+              <!-- Padlock that slams on < 2.0s -->
+              <g transform="translate(0 -150)">
+                <g id="s1-padlock">
+                  <path d="M-18 -14 L-18 -34 A18 18 0 0 1 18 -34 L18 -14" fill="none" stroke="#FFB86B" stroke-width="7" stroke-linecap="round" />
+                  <rect x="-26" y="-14" width="52" height="40" rx="8" fill="#E8A44C" stroke="#0D1228" stroke-width="4" />
+                  <circle cx="0" cy="4" r="6" fill="#0D1228" />
+                </g>
+              </g>
+            </g>
+            <!-- Brake bolt dropping on "frena" cleanly to the right of Don Alvaro -->
+            <g transform="translate(275 -20)">
+              <g id="s1-brake" opacity="0">
+                <rect x="-22" y="-120" width="44" height="140" rx="8" fill="#E85D5A" stroke="#FFF6E8" stroke-width="4" />
+                <rect x="-34" y="-138" width="68" height="24" rx="6" fill="#E8A44C" stroke="#0D1228" stroke-width="4" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Don Alvaro Rig (Shadow-puppet silhouette with brass joints & puppet rods) -->
+          <g transform="translate(790 1110)">
+            <g id="s1-alvaro">
+              <ellipse id="s1-alvaro-shadow" cx="0" cy="4" rx="76" ry="14" fill="#0D1228" opacity="0.55" />
+              <g id="s1-alvaro-lift">
+                <g id="s1-alvaro-squash">
+                  <g id="s1-alvaro-breath">
+                    <!-- Puppet control rods -->
+                    <line x1="-68" y1="-150" x2="-68" y2="260" stroke="#E8A44C" stroke-width="3" opacity="0.65" />
+                    <line x1="60" y1="-145" x2="60" y2="260" stroke="#E8A44C" stroke-width="3" opacity="0.65" />
+                    <!-- Legs -->
+                    <rect id="s1-alvaro-leg-l" x="-38" y="-110" width="26" height="110" rx="8" fill="#0D1228" />
+                    <rect id="s1-alvaro-leg-r" x="10" y="-110" width="26" height="110" rx="8" fill="#0D1228" />
+                    <!-- Square torso -->
+                    <path d="M-56 -260 L54 -260 L64 -102 L-62 -102 Z" fill="#0D1228" stroke="#E8A44C" stroke-width="2" />
+                    <!-- Brass key ring at belt -->
+                    <circle cx="48" cy="-125" r="11" fill="none" stroke="#FFB86B" stroke-width="4" />
+                    <line x1="48" y1="-114" x2="48" y2="-92" stroke="#FFB86B" stroke-width="4" stroke-linecap="round" />
+                    <!-- Arms reaching to protect the safe -->
+                    <g id="s1-alvaro-arm-l">
+                      <path d="M-52 -240 L-115 -185 L-100 -165 L-42 -214 Z" fill="#0D1228" />
+                      <circle cx="-50" cy="-232" r="7" fill="#E8A44C" />
+                    </g>
+                    <g id="s1-alvaro-arm-r">
+                      <path d="M52 -240 L84 -158 L62 -148 L36 -218 Z" fill="#0D1228" />
+                      <circle cx="48" cy="-232" r="7" fill="#E8A44C" />
+                    </g>
+                    <!-- Head & Fedora -->
+                    <g id="s1-alvaro-head">
+                      <circle cx="-2" cy="-312" r="46" fill="#0D1228" />
+                      <path d="M-64 -344 L62 -354 L62 -342 L-64 -332 Z" fill="#0D1228" />
+                      <path d="M-38 -348 L-28 -396 L28 -402 L40 -352 Z" fill="#0D1228" />
+                      <line x1="-32" y1="-356" x2="36" y2="-362" stroke="#E8A44C" stroke-width="5" />
+                      <!-- Cut-out glowing eyes + lids -->
+                      <g class="s1-eye">
+                        <circle cx="-22" cy="-314" r="10" fill="#FFE4B5" />
+                        <circle class="s1-pupil" cx="-25" cy="-314" r="4" fill="#0D1228" />
+                        <rect class="s1-lid" x="-33" y="-325" width="22" height="22" fill="#0D1228" />
+                      </g>
+                      <g class="s1-eye">
+                        <circle cx="14" cy="-314" r="10" fill="#FFE4B5" />
+                        <circle class="s1-pupil" cx="11" cy="-314" r="4" fill="#0D1228" />
+                        <rect class="s1-lid" x="3" y="-325" width="22" height="22" fill="#0D1228" />
+                      </g>
+                      <path class="s1-brow-l" d="M-34 -330 L-10 -324" stroke="#FFB86B" stroke-width="4" stroke-linecap="round" />
+                      <path class="s1-brow-r" d="M2 -324 L26 -330" stroke="#FFB86B" stroke-width="4" stroke-linecap="round" />
+                    </g>
+                  </g>
+                </g>
+              </g>
+              <!-- Comic shock lines above fedora -->
+              <g id="s1-shock" opacity="0">
+                <line x1="-24" y1="-430" x2="-40" y2="-465" stroke="#FFB86B" stroke-width="6" stroke-linecap="round" />
+                <line x1="0" y1="-438" x2="0" y2="-478" stroke="#FFB86B" stroke-width="6" stroke-linecap="round" />
+                <line x1="24" y1="-430" x2="40" y2="-465" stroke="#FFB86B" stroke-width="6" stroke-linecap="round" />
+              </g>
+            </g>
+          </g>
+
+          <!-- Dust puff on padlock / brake landing -->
+          <g id="s1-dust" opacity="0">
+            <circle cx="620" cy="940" r="14" fill="#FFE4B5" />
+            <circle cx="680" cy="942" r="16" fill="#FFE4B5" />
+            <circle cx="650" cy="924" r="12" fill="#FFB86B" />
+          </g>
+
+          <!-- Center golden crack line building right before s2 paper-tear -->
+          <path id="s1-crack" d="M540 160 L526 420 L554 680 L530 960 L548 1240 L532 1520 L540 1720" fill="none" stroke="#FFE4B5" stroke-width="7" stroke-dasharray="1600" stroke-dashoffset="1600" />
+        </g>
+
+        <!-- Foreground: wooden theater frame vignette + subtle paper grain overlay (1.35x) -->
+        <rect x="48" y="160" width="984" height="1560" rx="22" fill="none" filter="url(#s1-paper-grain)" pointer-events="none" />
+        <g id="s1-fg" pointer-events="none">
+          <rect x="0" y="0" width="1080" height="164" fill="#0D1228" />
+          <rect x="0" y="1716" width="1080" height="204" fill="#0D1228" />
+          <rect x="0" y="0" width="52" height="1920" fill="#0D1228" />
+          <rect x="1028" y="0" width="52" height="1920" fill="#0D1228" />
+          <circle cx="52" cy="164" r="10" fill="#E8A44C" />
+          <circle cx="1028" cy="164" r="10" fill="#E8A44C" />
+          <circle cx="52" cy="1716" r="10" fill="#E8A44C" />
+          <circle cx="1028" cy="1716" r="10" fill="#E8A44C" />
+        </g>
+      </g>
+    </svg>
+
+    <!-- Frame 0 Immediate Hook Banner (dead still, high contrast) -->
+    <div id="s1-banner" class="s1-banner">
+      <div class="s1-h1">
+        <span data-var-text="hookLine1">NO ES MIEDO</span><br />
+        <span data-var-text="hookLine2">A LA</span> <span class="s1-accent" data-var-text="hookAccent">IA</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      window.__timelines = window.__timelines || {};
+      const root = document.querySelector('[data-composition-id="s1-mito"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+
+      function mulberry32(a) {
+        return () => {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(101);
+
+      // Initial pose at Frame 0 (NO fade from black!)
+      gsap.set(q("#s1-banner"), { opacity: 1 });
+      gsap.set(qa(".s1-lid"), { scaleY: 0, transformOrigin: "50% 0%" });
+      gsap.set(q("#s1-alvaro-breath"), { scaleY: 1, transformOrigin: "50% 100%" });
+      gsap.set(q("#s1-brake"), { opacity: 0, y: -260 });
+
+      // Immediate < 0.5s action: monster looms & safe trembles
+      tl.fromTo(q("#s1-monster-body"), { scale: 0.96, transformOrigin: "50% 100%" }, { scale: 1.06, duration: 0.44, ease: "back.out(1.6)" }, 0.02);
+      tl.fromTo(q("#s1-arm-3"), { rotation: -12, transformOrigin: "10% 80%" }, { rotation: 8, duration: 0.42, ease: "back.out(1.5)" }, 0.04);
+      tl.fromTo(q("#s1-arm-4"), { rotation: -8, transformOrigin: "0% 70%" }, { rotation: 10, duration: 0.44, ease: "back.out(1.5)" }, 0.06);
+      tl.fromTo(q("#s1-safe"), { x: -7 }, { x: 7, duration: 0.07, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0.05);
+      tl.to(q("#s1-safe"), { x: 0, duration: 0.08, ease: "power2.out" }, 0.47);
+
+      // < 2.0s second visible beat: padlock slams + dust puff + lantern sway
+      tl.fromTo(q("#s1-padlock"), { y: -42, scaleY: 1.14, scaleX: 0.9, transformOrigin: "50% 50%" }, { y: 0, scaleY: 0.86, scaleX: 1.12, duration: 0.14, ease: "power2.in" }, 1.22);
+      tl.to(q("#s1-padlock"), { scaleY: 1, scaleX: 1, duration: 0.35, ease: "elastic.out(1, 0.5)" }, 1.36);
+      tl.fromTo(q("#s1-dust"), { opacity: 0.85, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 0, scale: 1.45, duration: 0.38, ease: "power2.out" }, 1.35);
+
+      // Subtle seeded lantern flicker & gentle swing
+      for (let t = 0; t < 8.4; t += 0.35) {
+        const op = 0.72 + rand() * 0.28;
+        tl.to(q("#s1-glow-orb"), { opacity: op, duration: 0.32, ease: "sine.inOut" }, t);
+      }
+      tl.fromTo(q("#s1-lantern-swing"), { rotation: -4, transformOrigin: "50% 0%" }, { rotation: 4, duration: 1.4, yoyo: true, repeat: 5, ease: "sine.inOut" }, 0);
+
+      // Alvaro breathing & blinks
+      tl.to(q("#s1-alvaro-breath"), { scaleY: 1.03, duration: 0.8, yoyo: true, repeat: 9, ease: "sine.inOut", transformOrigin: "50% 100%" }, 0);
+      for (let t = 0.6; t < 8.2; t += 2.1 + rand() * 1.6) {
+        tl.to(qa(".s1-lid"), { scaleY: 1, duration: 0.05, ease: "power2.in", transformOrigin: "50% 0%" }, t);
+        tl.to(qa(".s1-lid"), { scaleY: 0, duration: 0.08, ease: "power2.out" }, t + 0.06);
+      }
+
+      // 3.52s ("monstruo"): monster surges & Alvaro reacts with shock marks
+      tl.to(q("#s1-monster-body"), { scale: 1.12, duration: 0.36, ease: "back.out(1.7)" }, 3.48);
+      tl.to(q("#s1-arm-5"), { rotation: 16, duration: 0.34, ease: "back.out(1.6)", transformOrigin: "0% 50%" }, 3.52);
+      tl.fromTo(q("#s1-alvaro-squash"), { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 0.88, scaleX: 1.10, duration: 0.12, ease: "power2.in" }, 3.50);
+      tl.to(q("#s1-alvaro-squash"), { scaleY: 1, scaleX: 1, duration: 0.38, ease: "elastic.out(1, 0.5)" }, 3.62);
+      tl.fromTo(q("#s1-shock"), { opacity: 0, scale: 0.5, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1.08, duration: 0.18, ease: "back.out(2)" }, 3.58);
+      tl.to(q("#s1-shock"), { opacity: 0, duration: 0.22, ease: "power2.in" }, 4.15);
+
+      // 5.86s ("frena"): heavy brake bolt drops + camera mini shake
+      tl.fromTo(q("#s1-brake"), { opacity: 1, y: -260 }, { y: 0, duration: 0.22, ease: "power2.in", immediateRender: false }, 5.65);
+      tl.fromTo(q("#s1-cam"), { x: 0, y: 0 }, { x: 8, y: 6, duration: 0.05, yoyo: true, repeat: 3, ease: "sine.inOut" }, 5.87);
+      tl.to(q("#s1-cam"), { x: 0, y: 0, duration: 0.06, ease: "power2.out" }, 6.08);
+
+      // 8.20s -> 8.74s: glowing amber crack prepares the paper-tear
+      tl.to(q("#s1-crack"), { strokeDashoffset: 0, duration: 0.50, ease: "power2.inOut" }, 8.20);
+
+      window.__timelines["s1-mito"] = tl;
+    })();
+  </script>
+</template>

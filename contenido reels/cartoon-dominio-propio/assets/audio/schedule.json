@@ -1,0 +1,63 @@
+{
+  "slug": "cartoon-dominio-propio",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transition_dur": 0.35,
+  "gap": 0.16,
+  "end_hold": 1.4,
+  "total_duration": 49.953,
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_multilingual_v2"
+  },
+  "bgm": "assets/bgm/upbeat_bed.mp3",
+  "scenes": {
+    "scene1-tarjeta": {
+      "start": 0.0,
+      "duration": 9.117,
+      "end": 9.117,
+      "vo_id": "vo-1",
+      "vo_start": 0.08,
+      "vo_duration": 8.777,
+      "vo_end": 8.857
+    },
+    "scene2-desconfianza": {
+      "start": 8.767,
+      "duration": 11.284,
+      "end": 20.051,
+      "vo_id": "vo-2",
+      "vo_start": 9.017,
+      "vo_duration": 10.774,
+      "vo_end": 19.791
+    },
+    "scene3-autoridad": {
+      "start": 19.701,
+      "duration": 9.705,
+      "end": 29.406,
+      "vo_id": "vo-3",
+      "vo_start": 19.951,
+      "vo_duration": 9.195,
+      "vo_end": 29.146
+    },
+    "scene4-confianza": {
+      "start": 29.056,
+      "duration": 9.937,
+      "end": 38.993,
+      "vo_id": "vo-4",
+      "vo_start": 29.306,
+      "vo_duration": 9.427,
+      "vo_end": 38.733
+    },
+    "scene5-cta": {
+      "start": 38.643,
+      "duration": 11.31,
+      "end": 49.953,
+      "vo_id": "vo-5",
+      "vo_start": 38.893,
+      "vo_duration": 9.66,
+      "vo_end": 48.553
+    }
+  }
+}

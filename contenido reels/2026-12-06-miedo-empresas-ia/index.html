@@ -1,0 +1,203 @@
+<!doctype html>
+<html
+  lang="es"
+  data-composition-variables='[
+    {"id":"hookLine1","type":"string","label":"Titular línea 1","default":"NO ES MIEDO"},
+    {"id":"hookLine2","type":"string","label":"Titular línea 2","default":"A LA"},
+    {"id":"hookAccent","type":"string","label":"Palabra acento","default":"IA"},
+    {"id":"moralTitle","type":"string","label":"Palabra cierre","default":"ORDEN"},
+    {"id":"brandUrl","type":"string","label":"URL de marca","default":"autonomek.com"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --dusk-ground: #141B3A;
+        --paper-top: #2E3A87;
+        --paper-bot: #4B4E9E;
+        --ink: #0D1228;
+        --brass: #E8A44C;
+        --amber: #FFB86B;
+        --cream: #FFF6E8;
+        --teal: #3BB3A8;
+        --ember: #E85D5A;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--dusk-ground);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--dusk-ground);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="48.27"
+      data-width="1080"
+      data-height="1920"
+      data-fps="30"
+    >
+      <div
+        id="s1-mito"
+        class="clip scene-host"
+        style="z-index: 1"
+        data-composition-id="s1-mito"
+        data-composition-src="compositions/s1-mito.html"
+        data-start="0"
+        data-duration="8.74"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="s2-rasgado"
+        class="clip scene-host"
+        style="z-index: 2"
+        data-composition-id="s2-rasgado"
+        data-composition-src="compositions/s2-rasgado.html"
+        data-start="8.54"
+        data-duration="9.88"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="s3-caos"
+        class="clip scene-host"
+        style="z-index: 3"
+        data-composition-id="s3-caos"
+        data-composition-src="compositions/s3-caos.html"
+        data-start="18.22"
+        data-duration="8.42"
+        data-track-index="2"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="s4-control"
+        class="clip scene-host"
+        style="z-index: 4"
+        data-composition-id="s4-control"
+        data-composition-src="compositions/s4-control.html"
+        data-start="26.44"
+        data-duration="7.82"
+        data-track-index="3"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="s5-moral"
+        class="clip scene-host"
+        style="z-index: 5"
+        data-composition-id="s5-moral"
+        data-composition-src="compositions/s5-moral.html"
+        data-start="34.06"
+        data-duration="14.21"
+        data-track-index="4"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <div
+        id="captions"
+        class="clip scene-host"
+        style="z-index: 20"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="48.27"
+        data-track-index="5"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+      ></div>
+
+      <!-- ElevenLabs Liam voiceover tracks -->
+      <audio id="vo-l01" class="clip" src="assets/voice/l01.wav" data-start="0.2" data-duration="2.022" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l02" class="clip" src="assets/voice/l02.wav" data-start="2.383" data-duration="3.031" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l03" class="clip" src="assets/voice/l03.wav" data-start="5.574" data-duration="2.77" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l04" class="clip" src="assets/voice/l04.wav" data-start="8.724" data-duration="3.089" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l05" class="clip" src="assets/voice/l05.wav" data-start="11.973" data-duration="3.339" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l06" class="clip" src="assets/voice/l06.wav" data-start="15.472" data-duration="2.585" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l07" class="clip" src="assets/voice/l07.wav" data-start="18.397" data-duration="4.391" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l08" class="clip" src="assets/voice/l08.wav" data-start="22.948" data-duration="3.332" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l09" class="clip" src="assets/voice/l09.wav" data-start="26.62" data-duration="3.537" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l10" class="clip" src="assets/voice/l10.wav" data-start="30.317" data-duration="3.58" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l11" class="clip" src="assets/voice/l11.wav" data-start="34.237" data-duration="2.976" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l12" class="clip" src="assets/voice/l12.wav" data-start="37.373" data-duration="2.271" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l13" class="clip" src="assets/voice/l13.wav" data-start="39.804" data-duration="2.192" data-volume="1" data-track-index="10"></audio>
+      <audio id="vo-l14" class="clip" src="assets/voice/l14.wav" data-start="42.156" data-duration="3.909" data-volume="1" data-track-index="10"></audio>
+
+      <!-- Music bed with ducking envelope -->
+      <audio
+        id="bgm-theater"
+        class="clip"
+        src="assets/bgm/bgm-theater.mp3"
+        data-start="0"
+        data-duration="48.27"
+        data-volume="0.34"
+        data-fade-out="1.2"
+        data-automation='{"version":1,"lanes":[{"target":"volume","points":[{"t":0.0,"v":1.0},{"t":0.08,"v":1.0},{"t":0.2,"v":0.35},{"t":2.223,"v":0.35},{"t":5.414,"v":0.35},{"t":8.344,"v":0.35},{"t":8.464,"v":1.0},{"t":8.604,"v":1.0},{"t":8.724,"v":0.35},{"t":11.813,"v":0.35},{"t":15.312,"v":0.35},{"t":18.057,"v":0.35},{"t":18.177,"v":1.0},{"t":18.277,"v":1.0},{"t":18.397,"v":0.35},{"t":22.788,"v":0.35},{"t":26.28,"v":0.35},{"t":26.4,"v":1.0},{"t":26.5,"v":1.0},{"t":26.62,"v":0.35},{"t":30.157,"v":0.35},{"t":33.897,"v":0.35},{"t":34.017,"v":1.0},{"t":34.117,"v":1.0},{"t":34.237,"v":0.35},{"t":37.213,"v":0.35},{"t":39.644,"v":0.35},{"t":41.996,"v":0.35},{"t":46.065,"v":0.35},{"t":46.415,"v":1.0},{"t":48.27,"v":1.0}]}]}'
+        data-track-index="11"
+      ></audio>
+
+      <!-- Synced sound effects (placed on visible hits, peak 1 frame after picture) -->
+      <audio id="sfx-hook-hit" class="clip" src="assets/sfx/impact-bass.mp3" data-start="0.02" data-duration="1.20" data-volume="0.40" data-fade-out="0.35" data-track-index="12"></audio>
+      <audio id="sfx-padlock-click" class="clip" src="assets/sfx/click.mp3" data-start="1.37" data-duration="0.16" data-volume="0.38" data-track-index="13"></audio>
+      <audio id="sfx-brake-click" class="clip" src="assets/sfx/click.mp3" data-start="5.89" data-duration="0.16" data-volume="0.38" data-track-index="12"></audio>
+      <audio id="sfx-tear-1" class="clip" src="assets/sfx/paper-rip.mp3" data-start="9.08" data-duration="1.5" data-volume="0.42" data-fade-out="0.2" data-track-index="12"></audio>
+      <audio id="sfx-bot-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="15.50" data-duration="0.4" data-volume="0.36" data-track-index="12"></audio>
+      <audio id="sfx-seal-crack" class="clip" src="assets/sfx/impact-bass.mp3" data-start="17.00" data-duration="1.1" data-volume="0.32" data-fade-out="0.4" data-track-index="13"></audio>
+      <audio id="sfx-pan-whoosh" class="clip" src="assets/sfx/whoosh.mp3" data-start="18.24" data-duration="0.85" data-volume="0.36" data-track-index="12"></audio>
+      <audio id="sfx-spin-glitch" class="clip" src="assets/sfx/glitch.mp3" data-start="25.76" data-duration="0.4" data-volume="0.36" data-track-index="12"></audio>
+      <audio id="sfx-tear-2" class="clip" src="assets/sfx/paper-rip.mp3" data-start="26.46" data-duration="1.5" data-volume="0.40" data-fade-out="0.2" data-track-index="12"></audio>
+      <audio id="sfx-shutters-click" class="clip" src="assets/sfx/click.mp3" data-start="30.58" data-duration="0.16" data-volume="0.40" data-track-index="12"></audio>
+      <audio id="sfx-dawn-chime" class="clip" src="assets/sfx/chime.mp3" data-start="34.10" data-duration="0.32" data-volume="0.38" data-track-index="12"></audio>
+      <audio id="sfx-connect-click" class="clip" src="assets/sfx/click.mp3" data-start="39.92" data-duration="0.26" data-volume="0.38" data-track-index="12"></audio>
+      <audio id="sfx-brand-chime" class="clip" src="assets/sfx/chime.mp3" data-start="46.27" data-duration="0.32" data-volume="0.40" data-track-index="12"></audio>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 0.01 }, 48.26);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

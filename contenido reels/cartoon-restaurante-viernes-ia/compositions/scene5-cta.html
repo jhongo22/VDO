@@ -1,0 +1,158 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #1B1931;
+      overflow: hidden;
+      font-family: 'Figtree', sans-serif;
+      color: #FEF3C7;
+    }
+    .r5-frame {
+      position: absolute;
+      inset: 52px;
+      border-radius: 36px;
+      border: 8px solid #F59E0B;
+      box-shadow: inset 0 0 0 8px #14121D;
+      pointer-events: none;
+    }
+    .r5-logo-wrap {
+      position: absolute;
+      left: 190px;
+      top: 295px;
+      width: 700px;
+      display: flex;
+      justify-content: center;
+      z-index: 10;
+    }
+    .r5-logo {
+      width: 490px;
+      height: auto;
+      display: block;
+    }
+    .r5-head-wrap {
+      position: absolute;
+      left: 158px;
+      top: 495px;
+      width: 764px;
+      text-align: center;
+      z-index: 12;
+    }
+    .r5-headline {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 72px;
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #FEF3C7;
+    }
+    .r5-mint { color: #10B981; }
+    .r5-sub {
+      margin-top: 26px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #F59E0B;
+    }
+    .r5-cta-wrap {
+      position: absolute;
+      left: 190px;
+      top: 855px;
+      width: 700px;
+      display: flex;
+      justify-content: center;
+      z-index: 14;
+    }
+    .r5-cta-btn {
+      position: relative;
+      background: #10B981;
+      color: #14121D;
+      border: 6px solid #14121D;
+      border-radius: 999px;
+      padding: 24px 48px;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 12px 0 #14121D;
+    }
+    .r5-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      z-index: 16;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5-cta" data-width="1080" data-height="1920">
+    <svg class="r5-svg" viewBox="0 0 1080 1920" style="z-index: 1" data-layout-allow-overflow="true">
+      <defs>
+        <pattern id="r5-halftone" width="24" height="24" patternUnits="userSpaceOnUse">
+          <circle cx="12" cy="12" r="4" fill="#312E59" opacity="0.65"/>
+        </pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#r5-halftone)"/>
+    </svg>
+
+    <div class="r5-frame" data-layout-allow-overflow="true"></div>
+
+    <div id="r5-logo-wrap" class="r5-logo-wrap" data-layout-allow-safe-zone="true">
+      <img class="r5-logo" src="assets/brand/lockup-horizontal-white.svg" alt="Autonomek" />
+    </div>
+
+    <div id="r5-head-wrap" class="r5-head-wrap" data-layout-allow-safe-zone="true">
+      <div class="r5-headline">Tu cocina cocina.<br><span class="r5-mint">Tu IA vende.</span></div>
+      <div id="r5-sub" class="r5-sub">autonomek.com</div>
+    </div>
+
+    <div id="r5-cta-wrap" class="r5-cta-wrap" data-layout-allow-safe-zone="true">
+      <div id="r5-cta-btn" class="r5-cta-btn">Automatiza tu negocio</div>
+    </div>
+
+    <svg class="r5-svg" viewBox="0 0 1080 1920" data-layout-allow-overlap="true" data-layout-allow-overflow="true">
+      <circle id="r5-ripple" cx="766" cy="962" r="24" fill="none" stroke="#F59E0B" stroke-width="8" opacity="0"/>
+      <g transform="translate(796 1030)">
+        <g id="r5-pointer">
+          <path d="M-20,90 L-20,10 C-20,-10 5,-10 5,10 L5,-62 C5,-82 32,-82 32,-62 L32,18 L58,10 C76,6 84,26 66,38 L46,90 Z" fill="#FEF3C7" stroke="#14121D" stroke-width="7" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="scene5-cta"]');
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(q('#r5-logo-wrap'), { opacity: 0, y: -28 }, { opacity: 1, y: 0, duration: 0.42, ease: 'expo.out' }, 0.12);
+      tl.fromTo(q('#r5-head-wrap'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: 'expo.out' }, 0.35);
+      tl.fromTo(q('#r5-cta-wrap'), { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.48, ease: 'back.out(1.6)' }, 0.72);
+
+      tl.fromTo(q('#r5-pointer'), { x: 180, y: 150, opacity: 0 }, { x: -42, y: 2, opacity: 1, duration: 0.55, ease: 'power2.out' }, 4.2);
+      tl.to(q('#r5-pointer'), { scale: 0.9, y: 14, duration: 0.12 }, 4.85)
+        .to(q('#r5-pointer'), { scale: 1, y: 2, duration: 0.22, ease: 'back.out(1.6)' }, 4.97);
+      tl.to(q('#r5-cta-btn'), { scale: 0.94, duration: 0.12 }, 4.85)
+        .to(q('#r5-cta-btn'), { scale: 1.03, duration: 0.26, ease: 'elastic.out(1, 0.45)' }, 4.97);
+      tl.fromTo(q('#r5-ripple'), { attr: { r: 30 }, opacity: 0.95 }, { attr: { r: 220 }, opacity: 0, duration: 0.65, ease: 'power2.out' }, 4.9);
+
+      window.__timelines["scene5-cta"] = tl;
+    })();
+  </script>
+</template>

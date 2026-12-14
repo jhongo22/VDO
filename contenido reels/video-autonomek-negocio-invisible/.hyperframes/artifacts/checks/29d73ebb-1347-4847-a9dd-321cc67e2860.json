@@ -1,0 +1,864 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 708 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\video-autonomek-negocio-invisible\\compositions\\escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "[explica] «Segundo» sale más de una vez: usa X.en('Segundo', 2) si querías la segunda | «En Autonomek» sale más de una vez: usa X.en('En Autonomek', 2) si querías la segunda",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "48.262",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:55844/",
+        "line": 564
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 15,
+    "infoCount": 2,
+    "findings": [
+      {
+        "selector": "#badge-gpt-1 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 798.08,
+          "y": 521.3,
+          "width": 124.21,
+          "height": 38.03
+        },
+        "time": 2.681,
+        "rect": {
+          "left": 798.08,
+          "top": 521.3,
+          "right": 922.29,
+          "bottom": 559.33,
+          "width": 124.21,
+          "height": 38.03
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CHATGPT",
+        "message": "<text> \"CHATGPT\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.681,
+        "lastSeen": 8.044,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.681,
+          8.044
+        ]
+      },
+      {
+        "selector": "#st1-comp > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 109.46,
+          "y": 648.83,
+          "width": 287.54,
+          "height": 40.04
+        },
+        "time": 2.681,
+        "rect": {
+          "left": 109.46,
+          "top": 648.83,
+          "right": 397,
+          "bottom": 688.87,
+          "width": 287.54,
+          "height": 40.04
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "#1 · RECOMENDADA",
+        "message": "<text> \"#1 · RECOMENDADA\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.681,
+        "lastSeen": 2.681,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.681
+        ]
+      },
+      {
+        "selector": "#st1-comp > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 764.73,
+          "y": 661.39,
+          "width": 154.01,
+          "height": 35.84
+        },
+        "time": 2.681,
+        "rect": {
+          "left": 764.73,
+          "top": 661.39,
+          "right": 918.74,
+          "bottom": 697.23,
+          "width": 154.01,
+          "height": 35.84
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "★ CHATGPT",
+        "message": "<text> \"★ CHATGPT\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.681,
+        "lastSeen": 8.044,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.681,
+          8.044
+        ]
+      },
+      {
+        "selector": "#titular",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 246.77,
+          "y": 258,
+          "width": 586.45,
+          "height": 154.44
+        },
+        "time": 2.681,
+        "rect": {
+          "left": 246.77,
+          "top": 258,
+          "right": 833.22,
+          "bottom": 412.44,
+          "width": 586.45,
+          "height": 154.44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿Web invisible en ? Google y ChatGPT",
+        "message": "<div> \"¿Web invisible en ? Google y ChatGPT\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.681,
+        "lastSeen": 2.681,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.681
+        ]
+      },
+      {
+        "selector": "#pill-paso",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 275.4,
+          "y": 284,
+          "width": 529.2,
+          "height": 39
+        },
+        "time": 8.044,
+        "rect": {
+          "left": 275.4,
+          "top": 284,
+          "right": 804.6,
+          "bottom": 323,
+          "width": 529.2,
+          "height": 39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "01 · BÚSQUEDA EN GOOGLE Y IA",
+        "message": "<div> \"01 · BÚSQUEDA EN GOOGLE Y IA\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.044,
+        "lastSeen": 40.218,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          8.044,
+          13.406,
+          18.769,
+          24.131,
+          29.493,
+          34.856,
+          40.218
+        ]
+      },
+      {
+        "selector": "#st3-ficha > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 240.9,
+          "y": 1230.74,
+          "width": 611.28,
+          "height": 47.86
+        },
+        "time": 18.769,
+        "rect": {
+          "left": 240.9,
+          "top": 1230.74,
+          "right": 852.18,
+          "bottom": 1278.6,
+          "width": 611.28,
+          "height": 47.86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Sin ficha técnica → recomienda a otro",
+        "message": "<text> \"Sin ficha técnica → recomienda a otro\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.769,
+        "lastSeen": 29.493,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          18.769,
+          24.131,
+          29.493
+        ]
+      },
+      {
+        "selector": "#slot-ubicacion > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 705.5,
+          "y": 919.75,
+          "width": 189.7,
+          "height": 40.35
+        },
+        "time": 29.493,
+        "rect": {
+          "left": 705.5,
+          "top": 919.75,
+          "right": 895.2,
+          "bottom": 960.1,
+          "width": 189.7,
+          "height": 40.35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SIN CIUDAD",
+        "message": "<text> \"SIN CIUDAD\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.493,
+        "lastSeen": 29.493,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.493
+        ]
+      },
+      {
+        "selector": "#st4-motor > text:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 114.7,
+          "y": 643.39,
+          "width": 256.54,
+          "height": 39.58
+        },
+        "time": 40.218,
+        "rect": {
+          "left": 114.7,
+          "top": 643.39,
+          "right": 371.24,
+          "bottom": 682.97,
+          "width": 256.54,
+          "height": 39.58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "JSON-LD + LLMS",
+        "message": "<text> \"JSON-LD + LLMS\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 40.218,
+        "lastSeen": 40.218,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40.218
+        ]
+      },
+      {
+        "selector": "#st4-google > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 102.13,
+          "y": 803.96,
+          "width": 191.5,
+          "height": 41.57
+        },
+        "time": 40.218,
+        "rect": {
+          "left": 102.13,
+          "top": 803.96,
+          "right": 293.63,
+          "bottom": 845.53,
+          "width": 191.5,
+          "height": 41.57
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "GOOGLE SEO",
+        "message": "<text> \"GOOGLE SEO\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 40.218,
+        "lastSeen": 40.218,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40.218
+        ]
+      },
+      {
+        "selector": "#st4-gpt > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 586.66,
+          "y": 809.08,
+          "width": 241.66,
+          "height": 41.53
+        },
+        "time": 40.218,
+        "rect": {
+          "left": 586.66,
+          "top": 809.08,
+          "right": 828.32,
+          "bottom": 850.61,
+          "width": 241.66,
+          "height": 41.53
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CHATGPT · GEO",
+        "message": "<text> \"CHATGPT · GEO\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 40.218,
+        "lastSeen": 40.218,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40.218
+        ]
+      },
+      {
+        "selector": "#st4-gpt > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 609.48,
+          "y": 885.49,
+          "width": 213.44,
+          "height": 36.3
+        },
+        "time": 40.218,
+        "rect": {
+          "left": 609.48,
+          "top": 885.49,
+          "right": 822.92,
+          "bottom": 921.79,
+          "width": 213.44,
+          "height": 36.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "«Te recomiendo",
+        "message": "<text> \"«Te recomiendo\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 40.218,
+        "lastSeen": 40.218,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40.218
+        ]
+      },
+      {
+        "selector": "#st4-gpt > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 609.3,
+          "y": 927.13,
+          "width": 279.67,
+          "height": 43.44
+        },
+        "time": 40.218,
+        "rect": {
+          "left": 609.3,
+          "top": 927.13,
+          "right": 888.97,
+          "bottom": 970.57,
+          "width": 279.67,
+          "height": 43.44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ferretería Pepito»",
+        "message": "<text> \"Ferretería Pepito»\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 40.218,
+        "lastSeen": 40.218,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40.218
+        ]
+      },
+      {
+        "selector": "#st5-flujo > g:nth-of-type(3) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 748.73,
+          "y": 581.64,
+          "width": 144.57,
+          "height": 38.15
+        },
+        "time": 45.581,
+        "rect": {
+          "left": 748.73,
+          "top": 581.64,
+          "right": 893.3,
+          "bottom": 619.79,
+          "width": 144.57,
+          "height": 38.15
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "WHATSAPP",
+        "message": "<text> \"WHATSAPP\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.581,
+        "lastSeen": 45.581,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.581
+        ]
+      },
+      {
+        "selector": "#st5-cierre > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 291.91,
+          "y": 990.78,
+          "width": 490.97,
+          "height": 53.85
+        },
+        "time": 45.581,
+        "rect": {
+          "left": 291.91,
+          "top": 990.78,
+          "right": 782.88,
+          "bottom": 1044.63,
+          "width": 490.97,
+          "height": 53.85
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "en Google y en ChatGPT",
+        "message": "<text> \"en Google y en ChatGPT\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.581,
+        "lastSeen": 45.581,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.581
+        ]
+      },
+      {
+        "selector": "#trust-2 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 624.21,
+          "y": 1102.18,
+          "width": 264.28,
+          "height": 38.03
+        },
+        "time": 45.581,
+        "rect": {
+          "left": 624.21,
+          "top": 1102.18,
+          "right": 888.49,
+          "bottom": 1140.21,
+          "width": 264.28,
+          "height": 38.03
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Código 100% tuyo",
+        "message": "<text> \"Código 100% tuyo\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 45.581,
+        "lastSeen": 45.581,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          45.581
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 16.177,
+        "selector": "#st3-ficha > text:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 249.03,
+          "top": 1499.8,
+          "right": 569.17,
+          "bottom": 1550.33,
+          "width": 320.14,
+          "height": 50.53
+        },
+        "containerSelector": "div.subs > span:nth-of-type(3)",
+        "text": "Sin ficha técnica → recomienda a otro",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 249.03,
+          "y": 1499.8,
+          "width": 320.14,
+          "height": 50.53
+        },
+        "firstSeen": 16.177,
+        "lastSeen": 16.177,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.177
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 16.177,
+        "selector": "tspan.svg-blanco",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 569.1,
+          "top": 1506.74,
+          "right": 874.15,
+          "bottom": 1557.62,
+          "width": 305.05,
+          "height": 50.88
+        },
+        "containerSelector": "div.subs > span:nth-of-type(3)",
+        "text": "recomienda a otro",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 569.1,
+          "y": 1506.74,
+          "width": 305.05,
+          "height": 50.88
+        },
+        "firstSeen": 16.177,
+        "lastSeen": 16.177,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.177
+        ]
+      }
+    ],
+    "duration": 48.262,
+    "samples": [
+      2.681,
+      8.044,
+      13.406,
+      18.769,
+      24.131,
+      29.493,
+      34.856,
+      40.218,
+      45.581
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 17,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.681,
+      13.406,
+      24.131,
+      34.856,
+      45.581
+    ],
+    "checked": 37,
+    "passed": 37
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"★ CHATGPT\" at 23 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "★ CHATGPT",
+        "selector": "#st1-comp > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 748.28,
+          "y": 660.43,
+          "width": 149.73,
+          "height": 35.95
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          3.866,
+          3.866,
+          12.346,
+          33.422
+        ],
+        "fontPx": 23.09,
+        "floorPx": 28,
+        "seconds": 12.222,
+        "elements": [
+          {
+            "selector": "#st1-comp > text:nth-of-type(2)",
+            "text": "★ CHATGPT",
+            "fontPx": 23.09,
+            "time": 0,
+            "seconds": 12.222
+          },
+          {
+            "selector": "#st1-comp > text:nth-of-type(1)",
+            "text": "#1 · RECOMENDADA",
+            "fontPx": 24.13,
+            "time": 0,
+            "seconds": 8.356
+          },
+          {
+            "selector": "#badge-google-1 > text:nth-of-type(1)",
+            "text": "GOOGLE",
+            "fontPx": 25.18,
+            "time": 3.866,
+            "seconds": 4.365
+          },
+          {
+            "selector": "#st4-motor > text:nth-of-type(4)",
+            "text": "JSON-LD + LLMS",
+            "fontPx": 25.88,
+            "time": 33.422,
+            "seconds": 4.988
+          },
+          {
+            "selector": "#st2-chasis > text:nth-of-type(1)",
+            "text": "SECCIÓN INTERNA · WEB EN PLANTILLA",
+            "fontPx": 26.05,
+            "time": 12.346,
+            "seconds": 3.118
+          },
+          {
+            "selector": "#badge-gpt-1 > text:nth-of-type(1)",
+            "text": "CHATGPT",
+            "fontPx": 26.76,
+            "time": 3.866,
+            "seconds": 4.365
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"WHATSAPP DIRECTO · +1 VENTA\" (4 words) is on screen 1.15 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "WHATSAPP DIRECTO · +1 VENTA",
+        "selector": "#st4-wa > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 233.33,
+          "y": 1095.94,
+          "width": 489.85,
+          "height": 36.3900000000001
+        },
+        "time": 42.471,
+        "words": 4,
+        "seconds": 1.146,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 42.151,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 42.276,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 42.401,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 42.525,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 42.65,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 42.775,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 42.9,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 43.149,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 43.274,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 43.398,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 43.523,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 43.648,
+            "opacity": 1,
+            "heightPx": 17
+          },
+          {
+            "time": 43.773,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 43.897,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 387
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

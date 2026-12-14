@@ -1,0 +1,151 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #1F1A17;
+      overflow: hidden;
+      font-family: 'Figtree', sans-serif;
+      color: #FBF5E6;
+    }
+    .s5-frame {
+      position: absolute;
+      inset: 52px;
+      border-radius: 42px;
+      border: 6px solid #FBF5E6;
+      box-shadow: inset 0 0 0 8px #1F1A17, inset 0 0 0 12px #D97706;
+      pointer-events: none;
+    }
+    .s5-logo-wrap {
+      position: absolute;
+      left: 190px;
+      top: 295px;
+      width: 700px;
+      display: flex;
+      justify-content: center;
+      z-index: 10;
+    }
+    .s5-logo {
+      width: 490px;
+      height: auto;
+      display: block;
+    }
+    .s5-head-wrap {
+      position: absolute;
+      left: 158px;
+      top: 495px;
+      width: 764px;
+      text-align: center;
+      z-index: 12;
+    }
+    .s5-headline {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      color: #FBF5E6;
+    }
+    .s5-green { color: #22C55E; }
+    .s5-sub {
+      margin-top: 26px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #FDE68A;
+    }
+    .s5-cta-wrap {
+      position: absolute;
+      left: 190px;
+      top: 855px;
+      width: 700px;
+      display: flex;
+      justify-content: center;
+      z-index: 14;
+    }
+    .s5-cta-btn {
+      position: relative;
+      background: #16A34A;
+      color: #FBF5E6;
+      border: 6px solid #FBF5E6;
+      border-radius: 999px;
+      padding: 24px 48px;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 12px 0 #14532D;
+    }
+    .s5-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      z-index: 16;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5-cta" data-width="1080" data-height="1920">
+    <div class="s5-frame" data-layout-allow-overflow="true"></div>
+
+    <div id="s5-logo-wrap" class="s5-logo-wrap" data-layout-allow-safe-zone="true">
+      <img class="s5-logo" src="assets/brand/lockup-horizontal-white.svg" alt="Autonomek" />
+    </div>
+
+    <div id="s5-head-wrap" class="s5-head-wrap" data-layout-allow-safe-zone="true">
+      <div class="s5-headline">Deja de esconder<br><span class="s5-green">tus ventas.</span></div>
+      <div id="s5-sub" class="s5-sub">autonomek.com</div>
+    </div>
+
+    <div id="s5-cta-wrap" class="s5-cta-wrap" data-layout-allow-safe-zone="true">
+      <div id="s5-cta-btn" class="s5-cta-btn">Hablemos por WhatsApp</div>
+    </div>
+
+    <!-- Cartoon Gloved Pointer & Ripple -->
+    <svg class="s5-svg" viewBox="0 0 1080 1920" data-layout-allow-overlap="true" data-layout-allow-overflow="true">
+      <circle id="s5-ripple" cx="761" cy="962" r="24" fill="none" stroke="#22C55E" stroke-width="8" opacity="0"/>
+      <g transform="translate(791 1030)">
+        <g id="s5-pointer">
+          <path d="M-20,90 L-20,10 C-20,-10 5,-10 5,10 L5,-62 C5,-82 32,-82 32,-62 L32,18 L58,10 C76,6 84,26 66,38 L46,90 Z" fill="#FBF5E6" stroke="#1F1A17" stroke-width="7" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="scene5-cta"]');
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(q('#s5-logo-wrap'), { opacity: 0, y: -28 }, { opacity: 1, y: 0, duration: 0.42, ease: 'expo.out' }, 0.12);
+      tl.fromTo(q('#s5-head-wrap'), { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: 'expo.out' }, 0.35);
+      tl.fromTo(q('#s5-cta-wrap'), { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.48, ease: 'back.out(1.6)' }, 0.72);
+
+      // Gloved pointer enters and taps bottom-right edge cleanly at 4.5s
+      tl.fromTo(q('#s5-pointer'), { x: 180, y: 150, opacity: 0 }, { x: -42, y: 2, opacity: 1, duration: 0.55, ease: 'power2.out' }, 3.85);
+      tl.to(q('#s5-pointer'), { scale: 0.9, y: 14, duration: 0.12 }, 4.5)
+        .to(q('#s5-pointer'), { scale: 1, y: 2, duration: 0.22, ease: 'back.out(1.6)' }, 4.62);
+      tl.to(q('#s5-cta-btn'), { scale: 0.94, duration: 0.12 }, 4.5)
+        .to(q('#s5-cta-btn'), { scale: 1.03, duration: 0.26, ease: 'elastic.out(1, 0.45)' }, 4.62);
+      tl.fromTo(q('#s5-ripple'), { attr: { r: 30 }, opacity: 0.95 }, { attr: { r: 220 }, opacity: 0, duration: 0.65, ease: 'power2.out' }, 4.55);
+
+      window.__timelines["scene5-cta"] = tl;
+    })();
+  </script>
+</template>

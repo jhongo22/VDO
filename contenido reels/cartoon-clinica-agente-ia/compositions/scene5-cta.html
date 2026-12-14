@@ -1,0 +1,284 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mono';
+      src: url('../assets/fonts/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #0F172A;
+      font-family: 'Figtree', 'Inter', sans-serif;
+      color: #F8FAFC;
+      overflow: hidden;
+    }
+    .s5-cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 760px;
+    }
+    .s5-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* Autonomek Official Logo Lockup Area centered on x = 540 */
+    .s5-brand-wrap {
+      position: absolute;
+      left: 190px;
+      top: 222px;
+      width: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      z-index: 12;
+    }
+    .s5-logo-img {
+      width: 500px;
+      height: auto;
+      display: block;
+    }
+    .s5-brand-line {
+      width: 240px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #06B6D4 0%, #10B981 100%);
+    }
+
+    /* Hero Headline centered on x = 540 */
+    .s5-headline-wrap {
+      position: absolute;
+      left: 158px;
+      top: 760px;
+      width: 764px;
+      text-align: center;
+      z-index: 14;
+    }
+    .s5-headline {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #F8FAFC;
+    }
+    .s5-hl-mint { color: #10B981; }
+    .s5-sub {
+      margin-top: 16px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #CBD5E1;
+    }
+
+    /* Tactile Turquoise CTA Button (#06B6D4 with #0F172A text) centered on x = 540 */
+    .s5-cta-wrap {
+      position: absolute;
+      left: 190px;
+      top: 1004px;
+      width: 700px;
+      display: flex;
+      justify-content: center;
+      z-index: 16;
+    }
+    .s5-cta-btn {
+      position: relative;
+      overflow: hidden;
+      background: #06B6D4;
+      color: #0F172A;
+      border: 5px solid #F8FAFC;
+      border-radius: 999px;
+      padding: 22px 52px;
+      box-shadow: 0 10px 0 #0891B2, 0 22px 48px rgba(6, 182, 212, 0.35);
+      font-family: 'Bricolage', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      transform-origin: center center;
+    }
+    .s5-shine {
+      position: absolute;
+      top: -20px;
+      left: -140px;
+      width: 90px;
+      height: 150px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.72) 50%, transparent 100%);
+      transform: skewX(-24deg);
+      pointer-events: none;
+    }
+
+    .s5-trust-row {
+      position: absolute;
+      left: 158px;
+      top: 1152px;
+      width: 764px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      z-index: 14;
+    }
+    .s5-trust-pill {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0F172A;
+      background: #10B981;
+      border: 3.5px solid #F8FAFC;
+      border-radius: 999px;
+      padding: 10px 22px;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5-cta" data-width="1080" data-height="1920">
+    <div id="s5-cam" class="s5-cam" data-layout-allow-overflow="true">
+      <svg class="s5-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+        <defs>
+          <radialGradient id="s5Glow" cx="50%" cy="36%" r="55%">
+            <stop offset="0%" stop-color="#164E63" stop-opacity="0.72"/>
+            <stop offset="55%" stop-color="#0F172A" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#0F172A" stop-opacity="1"/>
+          </radialGradient>
+        </defs>
+
+        <rect x="0" y="0" width="1080" height="1920" fill="#0F172A"/>
+        <rect x="0" y="0" width="1080" height="1920" fill="url(#s5Glow)"/>
+        <g stroke="#06B6D4" stroke-width="2" opacity="0.12">
+          <line x1="180" y1="0" x2="180" y2="1920"/>
+          <line x1="540" y1="0" x2="540" y2="1920"/>
+          <line x1="900" y1="0" x2="900" y2="1920"/>
+          <line x1="0" y1="480" x2="1080" y2="480"/>
+          <line x1="0" y1="960" x2="1080" y2="960"/>
+          <line x1="0" y1="1440" x2="1080" y2="1440"/>
+        </g>
+
+        <g id="s5-sparkles" fill="#FACC15">
+          <circle cx="176" cy="480" r="8"/>
+          <circle cx="894" cy="470" r="9"/>
+          <circle cx="146" cy="960" r="7" fill="#10B981"/>
+          <circle cx="932" cy="980" r="8" fill="#06B6D4"/>
+        </g>
+
+        <!-- CLINIBOT WAVING CHEERFULLY (outer static translate, inner #s5-bot animated!) -->
+        <g transform="translate(540, 578)">
+          <g id="s5-bot">
+            <circle cx="0" cy="-16" r="164" fill="#06B6D4" opacity="0.16"/>
+            <g id="s5-bot-arm-r">
+              <path d="M 92 18 C 142 -14 168 -62 146 -102" fill="none" stroke="#F8FAFC" stroke-width="26" stroke-linecap="round"/>
+              <path d="M 92 18 C 142 -14 168 -62 146 -102" fill="none" stroke="#06B6D4" stroke-width="16" stroke-linecap="round"/>
+              <circle cx="146" cy="-108" r="20" fill="#10B981" stroke="#F8FAFC" stroke-width="4"/>
+            </g>
+            <path d="M -92 28 C -126 52 -130 90 -104 108" fill="none" stroke="#F8FAFC" stroke-width="26" stroke-linecap="round"/>
+            <path d="M -92 28 C -126 52 -130 90 -104 108" fill="none" stroke="#06B6D4" stroke-width="16" stroke-linecap="round"/>
+            <circle cx="-104" cy="112" r="19" fill="#10B981" stroke="#F8FAFC" stroke-width="4"/>
+
+            <rect x="-72" y="22" width="144" height="102" rx="38" fill="#F8FAFC" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-34" y="48" width="68" height="48" rx="15" fill="#10B981" stroke="#0F172A" stroke-width="4"/>
+            <rect x="-7" y="56" width="14" height="32" rx="4" fill="#F8FAFC"/>
+            <rect x="-16" y="65" width="32" height="14" rx="4" fill="#F8FAFC"/>
+
+            <line x1="0" y1="-120" x2="0" y2="-156" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="0" cy="-166" r="15" fill="#FACC15" stroke="#0F172A" stroke-width="4"/>
+
+            <rect x="-100" y="-120" width="200" height="150" rx="62" fill="#06B6D4" stroke="#F8FAFC" stroke-width="4"/>
+            <rect x="-76" y="-94" width="152" height="94" rx="36" fill="#0F172A"/>
+            <path d="M -46 -48 Q -32 -70 -18 -48" fill="none" stroke="#22D3EE" stroke-width="9" stroke-linecap="round"/>
+            <path d="M 18 -48 Q 32 -70 46 -48" fill="none" stroke="#22D3EE" stroke-width="9" stroke-linecap="round"/>
+            <path d="M -20 -20 Q 0 -2 20 -20" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round"/>
+          </g>
+        </g>
+
+        <!-- Cartoon Pointer Cursor (outer static translate, inner #s5-cursor animated!) -->
+        <g transform="translate(690, 1082)">
+          <g id="s5-cursor" opacity="0">
+            <path d="M 0 0 L 0 58 L 16 44 L 30 70 L 42 64 L 28 38 L 48 36 Z" fill="#FACC15" stroke="#0F172A" stroke-width="4" stroke-linejoin="round"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- OFFICIAL AUTONOMEK LOCKUP -->
+      <div id="s5-brand" class="s5-brand-wrap">
+        <svg class="s5-logo-img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1592 256" role="img" aria-label="Autonomek" data-layout-ignore="true">
+          <g fill="#a4cebb">
+            <path d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z"/>
+            <path d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z"/>
+          </g>
+          <g fill="#ffffff">
+            <path d="M 246 34.12 L 279.64 34.12 L 279.64 158.39 A 33.64 33.64 0 0 0 346.91 158.39 L 346.91 34.12 L 380.55 34.12 L 380.55 158.39 A 67.28 67.28 0 0 1 246 158.39 Z"/>
+            <path d="M 401.11 34.12 L 528.19 34.12 L 528.19 63.72 L 481.47 63.72 L 481.47 221 L 447.83 221 L 447.83 63.72 L 401.11 63.72 Z"/>
+            <path fill-rule="evenodd" d="M 614.15 29.45 A 74.75 98.11 0 1 1 614.15 225.67 A 74.75 98.11 0 1 1 614.15 29.45 Z  M 614.15 59.05 A 41.11 68.51 0 1 0 614.15 196.07 A 41.11 68.51 0 1 0 614.15 59.05 Z"/>
+            <path d="M 712.26 34.12 L 743.88 34.12 L 816.04 159.1 L 816.04 34.12 L 847.66 34.12 L 847.66 221 L 816.04 221 L 743.88 96.02 L 743.88 221 L 712.26 221 Z"/>
+            <path fill-rule="evenodd" d="M 945.77 29.45 A 74.75 98.11 0 1 1 945.77 225.67 A 74.75 98.11 0 1 1 945.77 29.45 Z  M 945.77 59.05 A 41.11 68.51 0 1 0 945.77 196.07 A 41.11 68.51 0 1 0 945.77 59.05 Z"/>
+            <path d="M 1043.88 34.12 L 1073.82 34.12 L 1160.94 185.03 L 1248.07 34.12 L 1278 34.12 L 1278 221 L 1248.07 221 L 1248.07 96.02 L 1175.91 221 L 1145.97 221 L 1073.82 96.02 L 1073.82 221 L 1043.88 221 Z"/>
+            <path d="M 1305.11 34.12 L 1420.98 34.12 L 1420.98 63.72 L 1338.75 63.72 L 1338.75 109.02 L 1403.6 109.02 L 1403.6 138.62 L 1338.75 138.62 L 1338.75 191.4 L 1420.98 191.4 L 1420.98 221 L 1305.11 221 Z"/>
+            <path d="M 1446.21 34.12 L 1479.85 34.12 L 1479.85 80 L 1525.72 34.12 L 1573.29 34.12 L 1479.85 127.56 L 1573.29 221 L 1525.72 221 L 1479.85 175.13 L 1479.85 221 L 1446.21 221 Z"/>
+          </g>
+        </svg>
+        <div class="s5-brand-line" data-layout-ignore="true"></div>
+      </div>
+
+      <!-- HEADLINE -->
+      <div id="s5-headline-wrap" class="s5-headline-wrap">
+        <h1 class="s5-headline">Automatiza tu <span class="s5-hl-mint">clínica</span> hoy.</h1>
+        <div class="s5-sub">Atención inmediata 24/7 en WhatsApp, IG y Web</div>
+      </div>
+
+      <!-- TURQUOISE CTA BUTTON -->
+      <div class="s5-cta-wrap">
+        <div id="s5-cta-btn" class="s5-cta-btn">
+          <div id="s5-shine" class="s5-shine" data-layout-ignore="true"></div>
+          Solicita una demo
+        </div>
+      </div>
+
+      <div id="s5-trust-row" class="s5-trust-row">
+        <span class="s5-trust-pill">✓ Respuesta 3 seg</span>
+        <span class="s5-trust-pill">✓ Agenda directa 24/7</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    // Immediate arrival with hero CliniBot & Headline already visible during zoom settle
+    tl.fromTo("#s5-cam", { scale: 1.16, opacity: 0.78 }, { scale: 1, opacity: 1, duration: 0.35, ease: "power3.out" }, 0.0);
+
+    tl.fromTo("#s5-brand", { y: -22, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.36, ease: "power4.out" }, 0.02)
+      .fromTo("#s5-bot", { y: 24, scale: 0.85, opacity: 0.6 }, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: "elastic.out(1, 0.5)", svgOrigin: "0 0" }, 0.04)
+      .fromTo("#s5-bot-arm-r", { rotation: -12 }, { rotation: 22, duration: 0.38, repeat: 10, yoyo: true, ease: "sine.inOut", svgOrigin: "92 18" }, 0.40)
+      .fromTo("#s5-headline-wrap", { y: 26, opacity: 0.35 }, { y: 0, opacity: 1, duration: 0.40, ease: "power4.out" }, 0.08)
+      .fromTo("#s5-cta-btn", { scale: 0.84, y: 20, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.45, ease: "back.out(1.7)" }, 0.45)
+      .fromTo("#s5-trust-row", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power4.out" }, 0.78);
+
+    tl.fromTo("#s5-shine", { x: 0 }, { x: 760, duration: 0.75, ease: "power2.inOut" }, 1.45)
+      .fromTo("#s5-shine", { x: 0 }, { x: 760, duration: 0.75, ease: "power2.inOut", immediateRender: false }, 2.95);
+
+    tl.fromTo("#s5-cursor", { x: 140, y: 120, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.45, ease: "power3.out" }, 3.25)
+      .to("#s5-cta-btn", { scale: 0.93, duration: 0.10, ease: "power2.in" }, 3.74)
+      .to("#s5-cta-btn", { scale: 1.04, duration: 0.14, ease: "back.out(2.0)" }, 3.84)
+      .to("#s5-cta-btn", { scale: 1, duration: 0.18, ease: "power2.out" }, 3.98);
+
+    window.__timelines["scene5-cta"] = tl;
+  </script>
+</template>

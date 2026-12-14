@@ -1,0 +1,1497 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 11,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene-1-pinocho.html\" is missing `data-composition-id`.",
+        "selector": "#host-scene-1",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene-2-bots-baratos.html\" is missing `data-composition-id`.",
+        "selector": "#host-scene-2",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene-3-solucion-autonomek.html\" is missing `data-composition-id`.",
+        "selector": "#host-scene-3",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/scene-4-control-total.html\" is missing `data-composition-id`.",
+        "selector": "#host-scene-4",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "host_missing_composition_id",
+        "severity": "error",
+        "message": "Composition host for \"compositions/captions.html\" is missing `data-composition-id`.",
+        "selector": "#host-captions",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Set `data-composition-id` on every `data-composition-src` host element."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: plus jakarta sans. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: plus jakarta sans. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s1-product-box\" for x, y between 4.92s and 5.08s.",
+        "selector": "#s1-product-box",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\compositions\\scene-1-pinocho.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 403 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\compositions\\scene-1-pinocho.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: plus jakarta sans. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\compositions\\scene-1-pinocho.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: plus jakarta sans. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\compositions\\scene-2-bots-baratos.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: plus jakarta sans. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\compositions\\scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font family used without @font-face declaration: plus jakarta sans. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\cartoon-bot-pinocho-autonomek\\compositions\\scene-4-control-total.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      }
+    ],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 26,
+    "infoCount": 3,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 1.922,
+        "selector": "[data-composition-id=\"scene-1-pinocho\"] > svg:nth-of-type(1) > g:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -220,
+          "top": 1080,
+          "right": 1300,
+          "bottom": 1920,
+          "width": 1520,
+          "height": 840
+        },
+        "containerSelector": "[data-composition-id=\"scene-1-pinocho\"] > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 220,
+          "right": 220
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-pinocho.html",
+        "bbox": {
+          "x": -220,
+          "y": 1080,
+          "width": 1520,
+          "height": 840
+        },
+        "firstSeen": 1.922,
+        "lastSeen": 5.767,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.922,
+          5.767
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 1.922,
+        "selector": "[data-composition-id=\"scene-1-pinocho\"] > svg:nth-of-type(1) > polygon:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -20,
+          "top": 1082,
+          "right": 320,
+          "bottom": 1920,
+          "width": 340,
+          "height": 838
+        },
+        "containerSelector": "[data-composition-id=\"scene-1-pinocho\"] > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 20
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-pinocho.html",
+        "bbox": {
+          "x": -20,
+          "y": 1082,
+          "width": 340,
+          "height": 838
+        },
+        "firstSeen": 1.922,
+        "lastSeen": 5.767,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.922,
+          5.767
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 9.611,
+        "selector": "[data-composition-id=\"scene-2-bots-baratos\"] > svg:nth-of-type(1) > g:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -40,
+          "top": 260,
+          "right": 1120,
+          "bottom": 1280,
+          "width": 1160,
+          "height": 1020
+        },
+        "containerSelector": "[data-composition-id=\"scene-2-bots-baratos\"] > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 40,
+          "right": 40
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2-bots-baratos.html",
+        "bbox": {
+          "x": -40,
+          "y": 260,
+          "width": 1160,
+          "height": 1020
+        },
+        "firstSeen": 9.611,
+        "lastSeen": 13.456,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          9.611,
+          13.456
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 9.611,
+        "selector": "#s2-bot-head",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -113,
+          "top": 491.57,
+          "right": 852,
+          "bottom": 1350,
+          "width": 965,
+          "height": 858.43
+        },
+        "containerSelector": "#s2-stage > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 113
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2-bots-baratos.html",
+        "bbox": {
+          "x": -113,
+          "y": 491.57,
+          "width": 965,
+          "height": 858.43
+        },
+        "firstSeen": 9.611,
+        "lastSeen": 13.456,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          9.611,
+          13.456
+        ]
+      },
+      {
+        "selector": "#s1-banner",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-pinocho.html",
+        "bbox": {
+          "x": 373.23,
+          "y": 150,
+          "width": 331.2,
+          "height": 40.97
+        },
+        "time": 1.922,
+        "rect": {
+          "left": 373.23,
+          "top": 150,
+          "right": 704.43,
+          "bottom": 190.97,
+          "width": 331.2,
+          "height": 40.97
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "EL MIEDO #1 CON LA IA",
+        "message": "<div> \"EL MIEDO #1 CON LA IA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.922,
+        "lastSeen": 5.767,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.922,
+          5.767
+        ]
+      },
+      {
+        "selector": "div.banner-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-pinocho.html",
+        "bbox": {
+          "x": 282.74,
+          "y": 192.84,
+          "width": 509.39,
+          "height": 70.26
+        },
+        "time": 1.922,
+        "rect": {
+          "left": 282.74,
+          "top": 192.84,
+          "right": 792.13,
+          "bottom": 263.1,
+          "width": 509.39,
+          "height": 70.26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "QUE INVENTE PRECIOS",
+        "message": "<div> \"QUE INVENTE PRECIOS\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.922,
+        "lastSeen": 5.767,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.922,
+          5.767
+        ]
+      },
+      {
+        "selector": "div.fake-offer-text",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-pinocho.html",
+        "bbox": {
+          "x": 153.83,
+          "y": 1237,
+          "width": 374.33,
+          "height": 45
+        },
+        "time": 1.922,
+        "rect": {
+          "left": 153.83,
+          "top": 1237,
+          "right": 528.16,
+          "bottom": 1282,
+          "width": 374.33,
+          "height": 45
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡LLÉVATELO POR $50",
+        "message": "<div> \"¡LLÉVATELO POR $50\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.922,
+        "lastSeen": 5.767,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.922,
+          5.767
+        ]
+      },
+      {
+        "selector": "#s1-fake-sign",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-pinocho.html",
+        "bbox": {
+          "x": 241.64,
+          "y": 1292.39,
+          "width": 198.7,
+          "height": 30
+        },
+        "time": 1.922,
+        "rect": {
+          "left": 241.64,
+          "top": 1292.39,
+          "right": 440.34,
+          "bottom": 1322.39,
+          "width": 198.7,
+          "height": 30
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Y ENVÍO GRATIS!",
+        "message": "<div> \"Y ENVÍO GRATIS!\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.922,
+        "lastSeen": 5.767,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.922,
+          5.767
+        ]
+      },
+      {
+        "selector": "[data-composition-id=\"captions\"]",
+        "dataAttributes": {
+          "data-composition-id": "captions",
+          "data-hf-inner-root": "true",
+          "data-hf-authored-id": "root"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 251.56,
+          "y": 1510.94,
+          "width": 570.47,
+          "height": 62.06
+        },
+        "time": 1.922,
+        "rect": {
+          "left": 251.56,
+          "top": 1510.94,
+          "right": 822.03,
+          "bottom": 1573,
+          "width": 570.47,
+          "height": 62.06
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "artificial en tu WhatsApp",
+        "message": "<div> \"artificial en tu WhatsApp\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.922,
+        "lastSeen": 32.678,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          1.922,
+          5.767,
+          9.611,
+          13.456,
+          17.3,
+          21.144,
+          24.989,
+          28.833,
+          32.678
+        ]
+      },
+      {
+        "selector": "#s2-header",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2-bots-baratos.html",
+        "bbox": {
+          "x": 268.81,
+          "y": 149,
+          "width": 542.38,
+          "height": 51
+        },
+        "time": 9.611,
+        "rect": {
+          "left": 268.81,
+          "top": 149,
+          "right": 811.19,
+          "bottom": 200,
+          "width": 542.38,
+          "height": 51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ASÍ PIENSA UN BOT BARATO",
+        "message": "<div> \"ASÍ PIENSA UN BOT BARATO\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 9.611,
+        "lastSeen": 13.456,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          9.611,
+          13.456
+        ]
+      },
+      {
+        "selector": "#s2-bubble-1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2-bots-baratos.html",
+        "bbox": {
+          "x": 145.78,
+          "y": 287,
+          "width": 352.42,
+          "height": 77.75
+        },
+        "time": 13.456,
+        "rect": {
+          "left": 145.78,
+          "top": 287,
+          "right": 498.2,
+          "bottom": 364.75,
+          "width": 352.42,
+          "height": 77.75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“¿Stock? ¡Sí, tengo un millón!”",
+        "message": "<div> \"“¿Stock? ¡Sí, tengo un millón!”\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.456,
+        "lastSeen": 13.456,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.456
+        ]
+      },
+      {
+        "selector": "#s2-bubble-2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2-bots-baratos.html",
+        "bbox": {
+          "x": 557.09,
+          "y": 431,
+          "width": 411.82,
+          "height": 40
+        },
+        "time": 13.456,
+        "rect": {
+          "left": 557.09,
+          "top": 431,
+          "right": 968.91,
+          "bottom": 471,
+          "width": 411.82,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“Descuento del 90% hoy”",
+        "message": "<div> \"“Descuento del 90% hoy”\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.456,
+        "lastSeen": 13.456,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.456
+        ]
+      },
+      {
+        "selector": "#s2-mateo-shout",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-2-bots-baratos.html",
+        "bbox": {
+          "x": 452,
+          "y": 1037.97,
+          "width": 555.67,
+          "height": 90.61
+        },
+        "time": 13.456,
+        "rect": {
+          "left": 452,
+          "top": 1037.97,
+          "right": 1007.67,
+          "bottom": 1128.58,
+          "width": 555.67,
+          "height": 90.61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“¡PERO SI ESO NI EXISTE EN MI CATÁLOGO!”",
+        "message": "<div> \"“¡PERO SI ESO NI EXISTE EN MI CATÁLOGO!”\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.456,
+        "lastSeen": 13.456,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.456
+        ]
+      },
+      {
+        "selector": "#s3-header",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 172.64,
+          "y": 143,
+          "width": 734.72,
+          "height": 47
+        },
+        "time": 17.3,
+        "rect": {
+          "left": 172.64,
+          "top": 143,
+          "right": 907.36,
+          "bottom": 190,
+          "width": 734.72,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "LA SOLUCIÓN: AGENTE IA AUTONOMEK",
+        "message": "<div> \"LA SOLUCIÓN: AGENTE IA AUTONOMEK\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.3,
+        "lastSeen": 24.989,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.3,
+          21.144,
+          24.989
+        ]
+      },
+      {
+        "selector": "div.q-text",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 185,
+          "y": 284,
+          "width": 333.03,
+          "height": 74
+        },
+        "time": 21.144,
+        "rect": {
+          "left": 185,
+          "top": 284,
+          "right": 518.03,
+          "bottom": 358,
+          "width": 333.03,
+          "height": 74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "“¿Cuánto vale y tienen disponibilidad?”",
+        "message": "<div> \"“¿Cuánto vale y tienen disponibilidad?”\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.144,
+        "lastSeen": 24.989,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          21.144,
+          24.989
+        ]
+      },
+      {
+        "selector": "div.doc-name",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 693.97,
+          "y": 554,
+          "width": 240.05,
+          "height": 35
+        },
+        "time": 24.989,
+        "rect": {
+          "left": 693.97,
+          "top": 554,
+          "right": 934.02,
+          "bottom": 589,
+          "width": 240.05,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Tarifas_2026.pdf",
+        "message": "<div> \"Tarifas_2026.pdf\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.989,
+        "lastSeen": 24.989,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.989
+        ]
+      },
+      {
+        "selector": "div.wa-head > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 113,
+          "y": 1103,
+          "width": 506.58,
+          "height": 32
+        },
+        "time": 24.989,
+        "rect": {
+          "left": 113,
+          "top": 1103,
+          "right": 619.58,
+          "bottom": 1135,
+          "width": 506.58,
+          "height": 32
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓ AGENTE IA AUTONOMEK · WHATSAPP",
+        "message": "<span> \"✓ AGENTE IA AUTONOMEK · WHATSAPP\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.989,
+        "lastSeen": 24.989,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.989
+        ]
+      },
+      {
+        "selector": "div.wa-head > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 852,
+          "y": 1103,
+          "width": 115,
+          "height": 32
+        },
+        "time": 24.989,
+        "rect": {
+          "left": 852,
+          "top": 1103,
+          "right": 967,
+          "bottom": 1135,
+          "width": 115,
+          "height": 32
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "EN LÍNEA",
+        "message": "<span> \"EN LÍNEA\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.989,
+        "lastSeen": 24.989,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.989
+        ]
+      },
+      {
+        "selector": "#s3-row-1 > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 711.34,
+          "y": 1186,
+          "width": 230.66,
+          "height": 43
+        },
+        "time": 24.989,
+        "rect": {
+          "left": 711.34,
+          "top": 1186,
+          "right": 942,
+          "bottom": 1229,
+          "width": 230.66,
+          "height": 43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$2,000 USD ✓",
+        "message": "<span> \"$2,000 USD ✓\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.989,
+        "lastSeen": 24.989,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.989
+        ]
+      },
+      {
+        "selector": "#s3-row-2 > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 138,
+          "y": 1275.5,
+          "width": 256.7,
+          "height": 34
+        },
+        "time": 24.989,
+        "rect": {
+          "left": 138,
+          "top": 1275.5,
+          "right": 394.7,
+          "bottom": 1309.5,
+          "width": 256.7,
+          "height": 34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Disponibilidad real:",
+        "message": "<span> \"Disponibilidad real:\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.989,
+        "lastSeen": 24.989,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.989
+        ]
+      },
+      {
+        "selector": "#s3-row-2 > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 623.28,
+          "y": 1271,
+          "width": 318.72,
+          "height": 43
+        },
+        "time": 24.989,
+        "rect": {
+          "left": 623.28,
+          "top": 1271,
+          "right": 942,
+          "bottom": 1314,
+          "width": 318.72,
+          "height": 43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "En stock (12 uds) ✓",
+        "message": "<span> \"En stock (12 uds) ✓\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.989,
+        "lastSeen": 24.989,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          24.989
+        ]
+      },
+      {
+        "selector": "#s4-top",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-4-control-total.html",
+        "bbox": {
+          "x": 148.98,
+          "y": 145,
+          "width": 782.02,
+          "height": 47
+        },
+        "time": 28.833,
+        "rect": {
+          "left": 148.98,
+          "top": 145,
+          "right": 931,
+          "bottom": 192,
+          "width": 782.02,
+          "height": 47
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0% PRECIOS INVENTADOS · VENTAS 24/7",
+        "message": "<div> \"0% PRECIOS INVENTADOS · VENTAS 24/7\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.833,
+        "lastSeen": 32.678,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.833,
+          32.678
+        ]
+      },
+      {
+        "selector": "div.receipt-label",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-4-control-total.html",
+        "bbox": {
+          "x": 739.88,
+          "y": 349,
+          "width": 226.25,
+          "height": 25
+        },
+        "time": 32.678,
+        "rect": {
+          "left": 739.88,
+          "top": 349,
+          "right": 966.13,
+          "bottom": 374,
+          "width": 226.25,
+          "height": 25
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓ VENTA VERIFICADA",
+        "message": "<div> \"✓ VENTA VERIFICADA\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 32.678,
+        "lastSeen": 32.678,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.678
+        ]
+      },
+      {
+        "selector": "div.receipt-val",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-4-control-total.html",
+        "bbox": {
+          "x": 744.17,
+          "y": 375,
+          "width": 217.64,
+          "height": 43
+        },
+        "time": 32.678,
+        "rect": {
+          "left": 744.17,
+          "top": 375,
+          "right": 961.81,
+          "bottom": 418,
+          "width": 217.64,
+          "height": 43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "+$2,000 USD",
+        "message": "<div> \"+$2,000 USD\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 32.678,
+        "lastSeen": 32.678,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.678
+        ]
+      },
+      {
+        "selector": "div.cta-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-4-control-total.html",
+        "bbox": {
+          "x": 262.53,
+          "y": 1229,
+          "width": 554.94,
+          "height": 35
+        },
+        "time": 32.678,
+        "rect": {
+          "left": 262.53,
+          "top": 1229,
+          "right": 817.47,
+          "bottom": 1264,
+          "width": 554.94,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Agentes IA conectados a tu catálogo real",
+        "message": "<div> \"Agentes IA conectados a tu catálogo real\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 32.678,
+        "lastSeen": 32.678,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.678
+        ]
+      },
+      {
+        "selector": "#s4-btn",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-4-control-total.html",
+        "bbox": {
+          "x": 193.42,
+          "y": 1303.52,
+          "width": 693.16,
+          "height": 45.96
+        },
+        "time": 32.678,
+        "rect": {
+          "left": 193.42,
+          "top": 1303.52,
+          "right": 886.58,
+          "bottom": 1349.48,
+          "width": 693.16,
+          "height": 45.96
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Blinda tu WhatsApp · autonomek.com",
+        "message": "<div> \"Blinda tu WhatsApp · autonomek.com\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 32.678,
+        "lastSeen": 32.678,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.678
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 5.767,
+        "selector": "#s1-mateo",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -28.5,
+          "top": 281.06,
+          "right": 333.8,
+          "bottom": 944.31,
+          "width": 362.3,
+          "height": 663.25
+        },
+        "containerSelector": "#s1-stage > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 28.5
+        },
+        "dataAttributes": {
+          "data-svg-origin": "-2.5 402.75"
+        },
+        "sourceFile": "compositions/scene-1-pinocho.html",
+        "bbox": {
+          "x": -28.5,
+          "y": 281.06,
+          "width": 362.3,
+          "height": 663.25
+        },
+        "firstSeen": 5.767,
+        "lastSeen": 5.767,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.767
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 5.767,
+        "selector": "#s1-pinocho",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -10.36,
+          "top": 678.84,
+          "right": 490.52,
+          "bottom": 1412,
+          "width": 500.88,
+          "height": 733.16
+        },
+        "containerSelector": "#s1-stage > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 10.36
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-pinocho.html",
+        "bbox": {
+          "x": -10.36,
+          "y": 678.84,
+          "width": 500.88,
+          "height": 733.16
+        },
+        "firstSeen": 5.767,
+        "lastSeen": 5.767,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5.767
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 21.144,
+        "selector": "#s3-vault",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 616,
+          "top": 646,
+          "right": 2380,
+          "bottom": 2536,
+          "width": 1764,
+          "height": 1890
+        },
+        "containerSelector": "#s3-stage > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 1300,
+          "bottom": 616
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 616,
+          "y": 646,
+          "width": 1764,
+          "height": 1890
+        },
+        "firstSeen": 21.144,
+        "lastSeen": 21.144,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.144
+        ]
+      }
+    ],
+    "duration": 34.6,
+    "samples": [
+      1.922,
+      5.767,
+      9.611,
+      13.456,
+      17.3,
+      21.144,
+      24.989,
+      28.833,
+      32.678
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 29,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      1.922,
+      9.611,
+      17.3,
+      24.989,
+      32.678
+    ],
+    "checked": 41,
+    "passed": 41
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, the smallest \"PRECIO REAL:\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "PRECIO REAL:",
+        "selector": "div.real-price-label",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-1-pinocho.html",
+        "bbox": {
+          "x": 456.17,
+          "y": 351,
+          "width": 167.64,
+          "height": 28
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 8.119,
+        "elements": [
+          {
+            "selector": "div.real-price-label",
+            "text": "PRECIO REAL:",
+            "fontPx": 22,
+            "time": 0,
+            "seconds": 8.119
+          },
+          {
+            "selector": "div.fake-offer-sub",
+            "text": "Y ENVÍO GRATIS!",
+            "fontPx": 24,
+            "time": 0,
+            "seconds": 8.119
+          },
+          {
+            "selector": "div.banner-kicker",
+            "text": "EL MIEDO #1 CON LA IA",
+            "fontPx": 26,
+            "time": 0,
+            "seconds": 8.119
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"✓ CATÁLOGO VERIFICADO\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "✓ CATÁLOGO VERIFICADO",
+        "selector": "div.doc-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-3-solucion-autonomek.html",
+        "bbox": {
+          "x": 752.42,
+          "y": 521.35,
+          "width": 123.17,
+          "height": 45.95
+        },
+        "time": 22.359,
+        "times": [
+          22.359,
+          23.233,
+          23.233,
+          23.483,
+          24.357,
+          25.107
+        ],
+        "fontPx": 18.02,
+        "floorPx": 28,
+        "seconds": 4.497,
+        "elements": [
+          {
+            "selector": "div.doc-tag",
+            "text": "✓ CATÁLOGO VERIFICADO",
+            "fontPx": 18.02,
+            "time": 22.359,
+            "seconds": 4.497
+          },
+          {
+            "selector": "div.wa-head > span:nth-of-type(1)",
+            "text": "✓ AGENTE IA AUTONOMEK · WHATSAPP",
+            "fontPx": 25,
+            "time": 23.233,
+            "seconds": 3.623
+          },
+          {
+            "selector": "div.wa-head > span:nth-of-type(2)",
+            "text": "EN LÍNEA",
+            "fontPx": 25,
+            "time": 23.233,
+            "seconds": 3.623
+          },
+          {
+            "selector": "#s3-pill",
+            "text": "0% PRECIOS INVENTADOS · 100% CATÁLOGO OFICIAL",
+            "fontPx": 25,
+            "time": 25.107,
+            "seconds": 1.749
+          },
+          {
+            "selector": "#s3-row-1 > span:nth-of-type(1)",
+            "text": "Precio oficial verificado:",
+            "fontPx": 27,
+            "time": 23.483,
+            "seconds": 3.248
+          },
+          {
+            "selector": "#s3-row-2 > span:nth-of-type(1)",
+            "text": "Disponibilidad real:",
+            "fontPx": 27,
+            "time": 24.357,
+            "seconds": 2.374
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"✓ VENTA VERIFICADA\" renders at 20 px for 5.37 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "✓ VENTA VERIFICADA",
+        "selector": "div.receipt-label",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene-4-control-total.html",
+        "bbox": {
+          "x": 739.88,
+          "y": 355.53,
+          "width": 226.25,
+          "height": 25
+        },
+        "time": 29.229,
+        "times": [
+          29.229
+        ],
+        "fontPx": 20,
+        "floorPx": 28,
+        "seconds": 5.371,
+        "elements": [
+          {
+            "selector": "div.receipt-label",
+            "text": "✓ VENTA VERIFICADA",
+            "fontPx": 20,
+            "time": 29.229,
+            "seconds": 5.371
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 277
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

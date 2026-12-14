@@ -1,0 +1,448 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #F3ECDE; }
+    #lienzo { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #F3ECDE; font-family: 'Figtree', sans-serif; color: #0B100E; }
+
+    /* Papel archival + trama halftone editorial */
+    .paper-bg {
+      position: absolute; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(circle at 2px 2px, rgba(11, 16, 14, 0.08) 1.5px, transparent 0),
+        radial-gradient(880px 760px at 50% 42%, #FBF7EE 0%, #F1E6D0 68%, #E6D8BC 100%);
+      background-size: 16px 16px, 100% 100%;
+    }
+    .vignette-vox {
+      position: absolute; inset: 0; pointer-events: none; z-index: 48;
+      background: radial-gradient(115% 90% at 50% 45%, transparent 58%, rgba(11, 16, 14, 0.28) 100%);
+    }
+
+    /* Clases explícitas de color SVG (garantiza contraste WCAG AA) */
+    .vx-title { font-family: 'Bricolage', sans-serif; font-weight: 700; letter-spacing: -1.5px; }
+    .vx-mono { font-family: 'Mono', monospace; font-weight: 700; letter-spacing: 1.5px; }
+    .f-ink { fill: #0B100E; }
+    .f-white { fill: #FFFFFF; }
+    .f-cream { fill: #FBF7EE; }
+    .f-red { fill: #B8312A; }
+    .f-jade { fill: #55D099; }
+    .f-forest { fill: #2C7052; }
+    .f-gold { fill: #E8B931; }
+
+    /* Etiqueta editorial superior */
+    .ed-chip {
+      position: absolute; left: 50%; top: 210px; transform: translateX(-50%);
+      z-index: 22; padding: 12px 30px; background: #0B100E; color: #FBF7EE;
+      font-family: 'Mono', monospace; font-weight: 700; font-size: 28px; letter-spacing: 2px;
+      white-space: nowrap; box-shadow: 8px 8px 0 #B8312A;
+    }
+    .ed-chip.jade { box-shadow: 8px 8px 0 #55D099; color: #55D099; }
+
+    /* Subtítulos Vox + Caption Animation (y=1380, alta legibilidad sobre papel y oscuro) */
+    #subs { position: absolute; left: 95px; right: 95px; top: 1380px; z-index: 35; text-align: center; }
+    .subs-vx {
+      display: inline-block; padding: 16px 32px; border-radius: 18px;
+      background: rgba(11, 16, 14, 0.94); border: 2px solid rgba(251, 247, 238, 0.22);
+      box-shadow: 0 12px 28px rgba(11, 16, 14, 0.35);
+      font-family: 'Bricolage', 'Figtree', sans-serif; font-weight: 700;
+      font-size: 64px; line-height: 1.14; color: #FFFFFF;
+    }
+    .subs-vx span { display: inline-block; margin: 0 10px; }
+    .subs-vx span.active { color: #55D099; }
+    .subs-vx.red span.active { color: #E8B931; }
+
+    /* Tarjeta de cierre oficial 03-mineral-jade */
+    #cta-overlay {
+      position: absolute; inset: 0; z-index: 28; background: #050706;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+      padding-top: 320px; opacity: 0;
+    }
+    .cta-halo {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(860px 680px at 50% 35%, rgba(44,112,82,0.34) 0%, rgba(11,16,14,0.9) 60%, #050706 100%);
+    }
+    .cta-card {
+      position: relative; z-index: 2; width: 820px; padding: 56px 52px; border-radius: 34px;
+      background: #121B17; border: 2px solid rgba(164, 206, 187, 0.38);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72); text-align: center;
+    }
+    .cta-logo { width: 520px; height: auto; display: block; margin: 0 auto 34px; }
+    .cta-kicker { font-family: 'Mono', monospace; font-weight: 700; font-size: 28px; letter-spacing: 3px; color: #A4CEBB; margin-bottom: 18px; }
+    .cta-headline { font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 52px; line-height: 1.08; color: #FFFFFF; margin-bottom: 34px; }
+    .cta-btn { display: inline-block; padding: 22px 44px; border-radius: 999px; background: #55D099; color: #050706; font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 40px; margin-bottom: 28px; }
+    .cta-meta { font-family: 'Mono', monospace; font-weight: 700; font-size: 30px; color: #B8C2BD; line-height: 1.5; }
+    .cta-meta strong { color: #FFFFFF; }
+    .progreso { position: absolute; left: 0; top: 0; height: 10px; z-index: 45; background: #2C7052; }
+  </style>
+
+  <div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+    <div id="lienzo">
+      <div class="paper-bg" data-layout-ignore data-layout-allow-occlusion></div>
+
+      <svg id="mundo-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <!-- TOMA 1 (0s -> doble): Declaración cinética en tiras de papel rasgado -->
+        <g id="shot-hook">
+          <g id="strip-1" transform="translate(540, 445) rotate(-1.5)">
+            <polygon points="-380,-68 380,-74 392,-20 374,25 388,68 -375,72 -392,18 -372,-28" fill="#0B100E" opacity="0.16" transform="translate(12, 14)"/>
+            <polygon points="-380,-68 380,-74 392,-20 374,25 388,68 -375,72 -392,18 -372,-28" fill="#FBF7EE" stroke="#0B100E" stroke-width="5"/>
+            <text x="0" y="24" text-anchor="middle" class="vx-title f-ink" font-size="72">CONTRATAR MÁS</text>
+          </g>
+          <g id="strip-2" transform="translate(540, 625) rotate(1.2)">
+            <polygon points="-365,-65 370,-60 384,-10 366,35 378,66 -362,64 -380,15 -360,-22" fill="#0B100E" opacity="0.16" transform="translate(12, 14)"/>
+            <polygon points="-365,-65 370,-60 384,-10 366,35 378,66 -362,64 -380,15 -360,-22" fill="#FBF7EE" stroke="#0B100E" stroke-width="5"/>
+            <text x="0" y="24" text-anchor="middle" class="vx-title f-ink" font-size="68">NO ARREGLA UN</text>
+          </g>
+          <g id="strip-3" transform="translate(540, 815) rotate(-1.0)">
+            <polygon points="-390,-76 392,-70 404,-12 385,36 398,74 -388,76 -404,20 -382,-26" fill="#0B100E" opacity="0.24" transform="translate(14, 16)"/>
+            <polygon points="-390,-76 392,-70 404,-12 385,36 398,74 -388,76 -404,20 -382,-26" fill="#B8312A" stroke="#0B100E" stroke-width="5"/>
+            <text x="0" y="26" text-anchor="middle" class="vx-title f-white" font-size="76">PROCESO ROTO</text>
+          </g>
+        </g>
+
+        <!-- TOMA 2 (doble -> caos): Tarjetas simétricas 2x VENTAS = 2x NÓMINA -->
+        <g id="shot-doble" opacity="0">
+          <g transform="translate(300, 660) rotate(-1)">
+            <polygon points="-185,-190 185,-194 194,0 182,192 -185,188 -195,-15" fill="#0B100E" opacity="0.18" transform="translate(12, 14)"/>
+            <polygon points="-185,-190 185,-194 194,0 182,192 -185,188 -195,-15" fill="#FBF7EE" stroke="#0B100E" stroke-width="5"/>
+            <text x="0" y="-40" text-anchor="middle" class="vx-title f-forest" font-size="112">2×</text>
+            <text x="0" y="55" text-anchor="middle" class="vx-title f-ink" font-size="48">VENTAS</text>
+            <text x="0" y="120" text-anchor="middle" class="vx-mono f-ink" font-size="24">META DE CRECER</text>
+          </g>
+          <text x="540" y="685" text-anchor="middle" class="vx-title f-ink" font-size="88">=</text>
+          <g transform="translate(780, 660) rotate(1)">
+            <polygon points="-185,-190 185,-194 194,0 182,192 -185,188 -195,-15" fill="#0B100E" opacity="0.18" transform="translate(12, 14)"/>
+            <polygon points="-185,-190 185,-194 194,0 182,192 -185,188 -195,-15" fill="#B8312A" stroke="#0B100E" stroke-width="5"/>
+            <text x="0" y="-40" text-anchor="middle" class="vx-title f-white" font-size="112">2×</text>
+            <text x="0" y="55" text-anchor="middle" class="vx-title f-white" font-size="48">NÓMINA</text>
+            <text x="0" y="120" text-anchor="middle" class="vx-mono f-cream" font-size="24">MITO CLÁSICO</text>
+          </g>
+        </g>
+
+        <!-- TOMA 3 (caos -> ochenta): Grid simétrico 3x3 de tarjetas que se tornan ERROR -->
+        <g id="shot-grid" opacity="0">
+          <g id="grid-tiles"></g>
+        </g>
+
+        <!-- TOMA 4 (ochenta -> margen): Contador real $45-$80/usuario/mes + facturas apiladas -->
+        <g id="shot-saas" opacity="0">
+          <g transform="translate(540, 440) rotate(1.5)">
+            <rect x="-290" y="-85" width="580" height="170" fill="#E8DFCA" stroke="#0B100E" stroke-width="4"/>
+            <text x="0" y="-32" text-anchor="middle" class="vx-mono f-ink" font-size="26">LICENCIA SAAS #3 · MENSUAL</text>
+          </g>
+          <g transform="translate(540, 535) rotate(-1.5)">
+            <rect x="-310" y="-95" width="620" height="190" fill="#FBF7EE" stroke="#0B100E" stroke-width="4"/>
+          </g>
+          <g transform="translate(540, 680)">
+            <polygon points="-350,-170 355,-166 364,0 350,172 -352,168 -362,-12" fill="#0B100E" opacity="0.2" transform="translate(14, 16)"/>
+            <polygon points="-350,-170 355,-166 364,0 350,172 -352,168 -362,-12" fill="#B8312A" stroke="#0B100E" stroke-width="6"/>
+            <text x="0" y="-85" text-anchor="middle" class="vx-mono f-cream" font-size="30">COSTO POR ASIENTO NUEVO</text>
+            <text id="cnt-saas" x="0" y="38" text-anchor="middle" class="vx-title f-white" font-size="112">$80</text>
+            <text x="0" y="112" text-anchor="middle" class="vx-mono f-cream" font-size="30">USD / USUARIO / MES</text>
+          </g>
+        </g>
+
+        <!-- TOMA 5 (margen -> procesos): Gráfica stepped Ingresos vs Costo (margen comprimido) -->
+        <g id="shot-margen" opacity="0">
+          <polygon points="110,370 970,366 978,960 112,964" fill="#0B100E" opacity="0.16" transform="translate(12, 14)"/>
+          <polygon points="110,370 970,366 978,960 112,964" fill="#FBF7EE" stroke="#0B100E" stroke-width="5"/>
+          <text x="170" y="445" class="vx-title f-ink" font-size="44">MARGEN COMPRIMIDO</text>
+          <!-- Ejes -->
+          <line x1="185" y1="860" x2="905" y2="860" stroke="#0B100E" stroke-width="5"/>
+          <line x1="185" y1="505" x2="185" y2="860" stroke="#0B100E" stroke-width="5"/>
+          <!-- Área roja de pérdida de margen -->
+          <polygon points="220,795 450,700 680,625 870,565 870,615 680,695 450,765 220,825" fill="#B8312A" opacity="0.22"/>
+          <polyline id="ln-ingresos" points="220,795 450,700 680,625 870,565" fill="none" stroke="#2C7052" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline id="ln-costos" points="220,825 450,765 680,695 870,615" fill="none" stroke="#B8312A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="690" y="545" class="vx-mono f-forest" font-size="28">VENTAS</text>
+          <text x="650" y="755" class="vx-mono f-red" font-size="28">COSTO MANUAL</text>
+        </g>
+
+        <!-- TOMA 6 (procesos -> segundo): Giro total negro obsidiana + círculo marcador jade -->
+        <g id="shot-twist" opacity="0">
+          <rect x="0" y="0" width="1080" height="1920" fill="#0B100E" data-layout-ignore data-layout-allow-occlusion/>
+          <text x="540" y="575" text-anchor="middle" class="vx-mono f-jade" font-size="34">LA SALIDA REAL</text>
+          <text x="540" y="700" text-anchor="middle" class="vx-title f-white" font-size="96">MEJORES</text>
+          <text x="540" y="818" text-anchor="middle" class="vx-title f-jade" font-size="96">PROCESOS</text>
+          <ellipse id="circulo-marcador" cx="540" cy="795" rx="300" ry="76" fill="none" stroke="#55D099" stroke-width="10" stroke-linecap="round" transform="rotate(-1.5 540 795)"/>
+        </g>
+
+        <!-- TOMA 7 (segundo -> facturación): Tarjeta editorial AGENTE IA 24/7 (< 1,2 s) -->
+        <g id="shot-agente" opacity="0">
+          <polygon points="120,375 960,370 968,975 115,980" fill="#0B100E" opacity="0.2" transform="translate(14, 16)"/>
+          <polygon points="120,375 960,370 968,975 115,980" fill="#121B17" stroke="#0B100E" stroke-width="5"/>
+          <text x="540" y="460" text-anchor="middle" class="vx-title f-white" font-size="54">AGENTE IA 24/7</text>
+          <rect x="330" y="492" width="420" height="66" rx="33" fill="#55D099"/>
+          <text x="540" y="536" text-anchor="middle" class="vx-mono f-ink" font-size="32">RESPUESTA &lt; 1,2 s</text>
+          <!-- 3 Burbujas stepped -->
+          <g id="chat-1" transform="translate(185, 615)">
+            <rect x="0" y="0" width="490" height="76" rx="18" fill="#FBF7EE"/>
+            <text x="28" y="48" class="vx-title f-ink" font-size="32">¿Tienen disponibilidad hoy?</text>
+          </g>
+          <g id="chat-2" transform="translate(310, 720)">
+            <rect x="0" y="0" width="585" height="76" rx="18" fill="#2C7052"/>
+            <text x="28" y="48" class="vx-title f-white" font-size="32">Sí, 3:00 PM libre. ¿Confirmamos?</text>
+          </g>
+          <g id="chat-3" transform="translate(215, 825)">
+            <rect x="0" y="0" width="530" height="76" rx="18" fill="#55D099"/>
+            <text x="28" y="48" class="vx-title f-ink" font-size="32">Cita agendada en calendario ✓</text>
+          </g>
+        </g>
+
+        <!-- TOMA 8 (facturación -> operativa): 2 Tarjetas simétricas Flujos + Software Propio -->
+        <g id="shot-pilares" opacity="0">
+          <g transform="translate(300, 675) rotate(-0.8)">
+            <polygon points="-195,-230 195,-234 202,0 192,232 -195,228 -202,-14" fill="#0B100E" opacity="0.18" transform="translate(12, 14)"/>
+            <polygon points="-195,-230 195,-234 202,0 192,232 -195,228 -202,-14" fill="#FBF7EE" stroke="#0B100E" stroke-width="5"/>
+            <text x="0" y="-120" text-anchor="middle" class="vx-mono f-forest" font-size="26">AUTOMATIZACIÓN</text>
+            <text x="0" y="-42" text-anchor="middle" class="vx-title f-ink" font-size="46">FLUJOS n8n</text>
+            <rect x="-145" y="5" width="290" height="74" rx="14" fill="#2C7052"/>
+            <text x="0" y="54" text-anchor="middle" class="vx-title f-white" font-size="42">+25 h / SEM</text>
+            <text x="0" y="145" text-anchor="middle" class="vx-mono f-ink" font-size="24">VENTAS → FACTURA</text>
+          </g>
+          <g transform="translate(780, 675) rotate(0.8)">
+            <polygon points="-195,-230 195,-234 202,0 192,232 -195,228 -202,-14" fill="#0B100E" opacity="0.18" transform="translate(12, 14)"/>
+            <polygon points="-195,-230 195,-234 202,0 192,232 -195,228 -202,-14" fill="#121B17" stroke="#0B100E" stroke-width="5"/>
+            <text x="0" y="-120" text-anchor="middle" class="vx-mono f-jade" font-size="26">PLATAFORMA PROPIA</text>
+            <text x="0" y="-42" text-anchor="middle" class="vx-title f-white" font-size="44">100 % TUYA</text>
+            <rect x="-145" y="5" width="290" height="74" rx="14" fill="#55D099"/>
+            <text x="0" y="54" text-anchor="middle" class="vx-title f-ink" font-size="40">$0 / USUARIO</text>
+            <text x="0" y="145" text-anchor="middle" class="vx-mono f-cream" font-size="24">SIN RENTAS SAAS</text>
+          </g>
+        </g>
+
+        <!-- TOMA 9 (operativa -> diagnóstico): Gráfica comparativa final (escala sin caos) -->
+        <g id="shot-escala" opacity="0">
+          <polygon points="105,365 975,360 982,970 108,975" fill="#0B100E" opacity="0.18" transform="translate(12, 14)"/>
+          <polygon points="105,365 975,360 982,970 108,975" fill="#FBF7EE" stroke="#0B100E" stroke-width="5"/>
+          <text x="170" y="440" class="vx-title f-ink" font-size="44">ESCALA SIN CARGA MANUAL</text>
+          <line x1="180" y1="885" x2="900" y2="885" stroke="#0B100E" stroke-width="5"/>
+          <line x1="180" y1="505" x2="180" y2="885" stroke="#0B100E" stroke-width="5"/>
+          <polyline id="ln-escala-v" points="215,845 430,740 650,610 870,505" fill="none" stroke="#2C7052" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+          <polyline id="ln-escala-m" points="215,850 430,765 650,665 870,565" fill="none" stroke="#B8312A" stroke-width="8" stroke-dasharray="18 14" stroke-linecap="round"/>
+          <polyline id="ln-escala-a" points="215,850 430,835 650,828 870,822" fill="none" stroke="#55D099" stroke-width="12" stroke-linecap="round"/>
+          <text x="650" y="495" class="vx-mono f-forest" font-size="26">VENTAS 3×</text>
+          <text x="740" y="665" class="vx-mono f-red" font-size="24">MANUAL</text>
+          <rect x="520" y="750" width="350" height="48" rx="10" fill="#121B17"/>
+          <text x="695" y="783" text-anchor="middle" class="vx-mono f-jade" font-size="24">MISMO EQUIPO ✓</text>
+        </g>
+      </svg>
+
+      <div id="chip-prob" class="ed-chip" style="opacity:0">ECONOMÍA OPERATIVA</div>
+      <div id="chip-sol" class="ed-chip jade" style="opacity:0">SISTEMAS AUTONOMEK</div>
+
+      <!-- Cierre oficial 03-mineral-jade -->
+      <div id="cta-overlay" data-layout-ignore data-layout-allow-occlusion>
+        <div class="cta-halo" data-layout-ignore data-layout-allow-occlusion></div>
+        <div id="cta-card" class="cta-card">
+          <img class="cta-logo" src="assets/marca/horizontal-oscuro.png" alt="Autonomek" />
+          <div class="cta-kicker">MEJORES PROCESOS. NO MÁS CAOS.</div>
+          <div class="cta-headline">Escala tu operación<br/>sin inflar tu nómina</div>
+          <div class="cta-btn">DIAGNÓSTICO GRATIS</div>
+          <div class="cta-meta">
+            <strong>autonomek.com</strong><br/>
+            WhatsApp: <strong>+57 301 014 7443</strong>
+          </div>
+        </div>
+      </div>
+
+      <div id="subs" data-layout-allow-caption-zone data-layout-allow-safe-zone></div>
+      <div id="barra" class="progreso" data-layout-ignore></div>
+      <div class="vignette-vox" data-layout-ignore data-layout-allow-occlusion></div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["escena"] = X.listo(() => {
+      const $ = (id) => document.getElementById(id);
+
+      const A = {
+        roto: X.debe(X.en('roto'), 'roto'),
+        doble: X.debe(X.en('doble'), 'doble'),
+        caos: X.debe(X.en('caos'), 'caos'),
+        errores: X.debe(X.en('errores'), 'errores'),
+        ochenta: X.debe(X.en('ochenta'), 'ochenta'),
+        margen: X.debe(X.en('margen'), 'margen'),
+        procesos: X.debe(X.en('procesos'), 'procesos'),
+        segundo: X.debe(X.en('segundo'), 'segundo'),
+        facturacion: X.debe(X.en('facturación'), 'facturación'),
+        cero: X.debe(X.en('cero'), 'cero'),
+        operativa: X.debe(X.en('operativa'), 'operativa'),
+        diagnostico: X.debe(X.en('diagnóstico'), 'diagnóstico'),
+      };
+
+      // Construir grid simétrico 3x3 para Toma 3
+      const NS = 'http://www.w3.org/2000/svg';
+      const tiles = [];
+      for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 3; col++) {
+          const i = row * 3 + col;
+          const x = 225 + col * 315;
+          const y = 440 + row * 215;
+          const g = document.createElementNS(NS, 'g');
+          g.setAttribute('transform', `translate(${x}, ${y})`);
+          g.innerHTML = `
+            <rect x="-132" y="-84" width="264" height="168" fill="#0B100E" opacity="0.16" transform="translate(8, 10)"/>
+            <rect class="tile-bg" x="-132" y="-84" width="264" height="168" fill="#FBF7EE" stroke="#0B100E" stroke-width="5"/>
+            <text class="tile-lbl vx-mono f-ink" x="0" y="-12" text-anchor="middle" font-size="24">PEDIDO #${i + 101}</text>
+            <text class="tile-st vx-title f-forest" x="0" y="38" text-anchor="middle" font-size="36">OK</text>
+          `;
+          $('grid-tiles').appendChild(g);
+          tiles.push({ g, bg: g.querySelector('.tile-bg'), lbl: g.querySelector('.tile-lbl'), st: g.querySelector('.tile-st'), idx: i });
+        }
+      }
+
+      const cntSaas = X.contador($('cnt-saas'), { desde: 45, hasta: 80, prefijo: '$', decimales: 0 });
+      const grano = X.grano($('lienzo'), 0.055);
+
+      // Subtítulos editoriales con contraste garantizado
+      const pal = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      const K = new Set(['roto', 'doble', 'caos', 'errores', 'ochenta', 'margen', 'procesos', 'segundo', 'facturacion', 'cero', 'operativa', 'autonomek']);
+      const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+      const pages = [];
+      let cur = [];
+      pal.forEach((w, idx) => {
+        cur.push(w);
+        const nxt = pal[idx + 1];
+        const endPunct = /[.,;:!?…]$/.test(w.w);
+        const cleanLen = w.w.replace(/[.,;:!?…]+$/, '').length;
+        const hold = cur.length === 1 && cleanLen <= 2 && !endPunct && nxt;
+        if (!hold && (endPunct || !nxt || (nxt.s - w.e > 0.35) || cur.length >= 3)) {
+          pages.push(cur);
+          cur = [];
+        }
+      });
+      if (cur.length) pages.push(cur);
+      const subBox = document.createElement('div');
+      subBox.className = 'subs-vx';
+      $('subs').appendChild(subBox);
+      let lastP = -1;
+
+      function renderCaptions(t) {
+        subBox.className = t >= A.procesos - 0.2 ? 'subs-vx' : 'subs-vx red';
+        const pIdx = pages.findIndex((pg, j) => {
+          const s = pg[0].s - 0.05;
+          const e = pages[j + 1] ? pages[j + 1][0].s - 0.05 : pg[pg.length - 1].e + 0.5;
+          return t >= s && t < e;
+        });
+        if (pIdx !== lastP) {
+          lastP = pIdx;
+          subBox.innerHTML = '';
+          if (pIdx >= 0) {
+            pages[pIdx].forEach((w, idx) => {
+              if (idx > 0) subBox.appendChild(document.createTextNode(' '));
+              const sp = document.createElement('span');
+              sp.textContent = w.w.replace(/[.,;:!?…]+$/, '');
+              sp.dataset.s = w.s;
+              sp.dataset.e = w.e;
+              subBox.appendChild(sp);
+            });
+          }
+        }
+        let anyVis = false;
+        subBox.querySelectorAll('span').forEach((sp) => {
+          const ws = +sp.dataset.s, we = +sp.dataset.e;
+          const u = t < ws - 0.04 ? 0 : X.C.blando((t - (ws - 0.04)) / 0.22);
+          if (u > 0.02) anyVis = true;
+          const isAct = (t >= ws - 0.03 && t <= we + 0.14) || K.has(norm(sp.textContent));
+          sp.className = isAct ? 'active' : '';
+          sp.style.opacity = X.limita(u * 2.2).toFixed(3);
+          sp.style.transform = `translateY(${(12 * (1 - Math.min(1, u))).toFixed(1)}px)`;
+        });
+        subBox.style.opacity = (pIdx >= 0 && anyVis) ? '1' : '0';
+      }
+
+      // Stepped motion helper on twos (12 poses/s at 24fps cadence)
+      const stepPose = (u) => Math.floor(X.limita(u) * 8) / 8;
+
+      return (t) => {
+        const ts = Math.floor(t * 12) / 12; // Reloj cuantizado on twos
+        grano(ts);
+        $('barra').style.width = (100 * t / X.dur).toFixed(2) + '%';
+
+        // Chips superiores
+        $('chip-prob').style.opacity = (ts >= A.doble - 0.2 && ts < A.procesos - 0.3) ? '1' : '0';
+        $('chip-sol').style.opacity = (ts >= A.segundo - 0.5 && ts < A.diagnostico - 0.1) ? '1' : '0';
+
+        // Tomas activas (cortes editoriales secos on twos)
+        const sHook = ts < A.doble - 0.2;
+        const sDoble = ts >= A.doble - 0.2 && ts < A.caos - 0.2;
+        const sGrid = ts >= A.caos - 0.2 && ts < A.ochenta - 0.2;
+        const sSaas = ts >= A.ochenta - 0.2 && ts < A.margen - 0.3;
+        const sMargen = ts >= A.margen - 0.3 && ts < A.procesos - 0.3;
+        const sTwist = ts >= A.procesos - 0.3 && ts < A.segundo - 0.5;
+        const sAgente = ts >= A.segundo - 0.5 && ts < A.facturacion - 0.4;
+        const sPilares = ts >= A.facturacion - 0.4 && ts < A.operativa - 0.6;
+        const sEscala = ts >= A.operativa - 0.6 && ts < A.diagnostico - 0.1;
+
+        $('shot-hook').setAttribute('opacity', sHook ? '1' : '0');
+        $('shot-doble').setAttribute('opacity', sDoble ? '1' : '0');
+        $('shot-grid').setAttribute('opacity', sGrid ? '1' : '0');
+        $('shot-saas').setAttribute('opacity', sSaas ? '1' : '0');
+        $('shot-margen').setAttribute('opacity', sMargen ? '1' : '0');
+        $('shot-twist').setAttribute('opacity', sTwist ? '1' : '0');
+        $('shot-agente').setAttribute('opacity', sAgente ? '1' : '0');
+        $('shot-pilares').setAttribute('opacity', sPilares ? '1' : '0');
+        $('shot-escala').setAttribute('opacity', sEscala ? '1' : '0');
+
+        // 1. Hook strips visibles desde Frame 0 como miniatura fuerte, con golpe stepped en 0.25s y 0.6s
+        if (sHook) {
+          const p2 = ts >= 0.25 ? 1 : 0;
+          const p3 = ts >= 0.6 ? 1 : 0;
+          $('strip-2').setAttribute('opacity', '1');
+          $('strip-2').setAttribute('transform', `translate(540, ${(p2 ? 625 : 636).toFixed(1)}) rotate(${p2 ? '1.2' : '0.4'})`);
+          $('strip-3').setAttribute('opacity', '1');
+          $('strip-3').setAttribute('transform', `translate(540, ${(p3 ? 815 : 832).toFixed(1)}) rotate(${p3 ? '-1.0' : '-2.2'}) scale(${p3 ? '1' : '0.96'})`);
+        }
+
+        // 3. Grid 3x3 flips on twos
+        if (sGrid) {
+          const badSet = new Set([1, 2, 4, 5, 7, 8]);
+          const labels = ['ERROR', 'RETRASO', 'REPETIDO'];
+          tiles.forEach((tl) => {
+            const flipAt = A.caos + tl.idx * 0.28;
+            const isBad = badSet.has(tl.idx) && ts >= flipAt;
+            tl.bg.setAttribute('fill', isBad ? '#B8312A' : '#FBF7EE');
+            tl.lbl.setAttribute('class', isBad ? 'tile-lbl vx-mono f-cream' : 'tile-lbl vx-mono f-ink');
+            tl.st.setAttribute('class', isBad ? 'tile-st vx-title f-white' : 'tile-st vx-title f-forest');
+            tl.st.textContent = isBad ? labels[tl.idx % 3] : 'OK';
+          });
+        }
+
+        // 4. Contador SaaS stepped
+        if (sSaas) {
+          cntSaas.dibuja(ts, A.ochenta - 0.2, 1.0);
+        }
+
+        // 5. Gráfica stepped Margen
+        if (sMargen) {
+          X.traza($('ln-ingresos'), ts, A.margen - 0.25, 0.9, 'lineal');
+          X.traza($('ln-costos'), ts, A.margen + 0.1, 0.9, 'lineal');
+        }
+
+        // 6. Twist círculo marcador
+        if (sTwist) {
+          X.traza($('circulo-marcador'), ts, A.procesos - 0.1, 0.75, 'lineal');
+        }
+
+        // 7. Chat bubbles stepped
+        if (sAgente) {
+          $('chat-1').setAttribute('opacity', ts >= A.segundo - 0.4 ? '1' : '0');
+          $('chat-2').setAttribute('opacity', ts >= A.segundo + 0.35 ? '1' : '0');
+          $('chat-3').setAttribute('opacity', ts >= A.segundo + 1.1 ? '1' : '0');
+        }
+
+        // 9. Gráfica comparativa final
+        if (sEscala) {
+          X.traza($('ln-escala-v'), ts, A.operativa - 0.5, 0.85, 'lineal');
+          X.traza($('ln-escala-m'), ts, A.operativa - 0.3, 0.85, 'lineal');
+          X.traza($('ln-escala-a'), ts, A.operativa - 0.1, 0.85, 'lineal');
+        }
+
+        // Cierre oficial 03-mineral-jade
+        const ctaOp = ts >= A.diagnostico - 0.1 ? 1 : 0;
+        $('cta-overlay').style.opacity = ctaOp;
+
+        renderCaptions(t);
+      };
+    }, { id: 'escena' });
+  </script>
+</template>

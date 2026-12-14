@@ -1,0 +1,236 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: transparent;
+      font-family: "League Gothic", "Nunito", sans-serif;
+    }
+    .s2-placard {
+      position: absolute;
+      left: 112px;
+      top: 290px;
+      width: 760px;
+      padding: 14px 24px;
+      background: rgba(13, 18, 40, 0.92);
+      border: 4px solid #E8A44C;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(13, 18, 40, 0.5);
+    }
+    .s2-placard-num {
+      font-family: "Nunito", sans-serif;
+      font-size: 48px;
+      font-weight: 800;
+      color: #FFB86B;
+      letter-spacing: 1px;
+    }
+    .s2-placard-title {
+      font-family: "League Gothic", sans-serif;
+      font-size: 98px;
+      line-height: 0.96;
+      color: #FFF6E8;
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-rasgado" data-width="1080" data-height="1920">
+    <svg viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-allow-overflow="true">
+      <defs>
+        <linearGradient id="s2-backstage-grad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#22295C" />
+          <stop offset="55%" stop-color="#3F4286" />
+          <stop offset="100%" stop-color="#1E2350" />
+        </linearGradient>
+        <radialGradient id="s2-warm-beam" cx="50%" cy="62%" r="48%">
+          <stop offset="0%" stop-color="#FFE4B5" stop-opacity="0.95" />
+          <stop offset="48%" stop-color="#FFB86B" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#3F4286" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="s2-paper-halves" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2E3A87" />
+          <stop offset="100%" stop-color="#4B4E9E" />
+        </linearGradient>
+      </defs>
+
+      <!-- Backstage lit world revealed when the paper curtain tears -->
+      <rect x="48" y="160" width="984" height="1560" fill="url(#s2-backstage-grad)" />
+      <ellipse id="s2-stage-glow" cx="540" cy="890" rx="450" ry="470" fill="url(#s2-warm-beam)" />
+
+      <!-- Stage floor & backstage truss -->
+      <g id="s2-world">
+        <path d="M48 1110 L1032 1110 L1032 1720 L48 1720 Z" fill="#0D1228" />
+        <line x1="48" y1="1110" x2="1032" y2="1110" stroke="#E8A44C" stroke-width="4" />
+
+        <!-- Tiny Wheeled Brass Lantern-Compass (the real source behind the giant shadow) -->
+        <g transform="translate(260 1110)">
+          <g id="s2-lantern-cart">
+            <ellipse cx="0" cy="4" rx="58" ry="11" fill="#0D1228" opacity="0.55" />
+            <!-- Wheels -->
+            <circle cx="-26" cy="-16" r="16" fill="#0D1228" stroke="#E8A44C" stroke-width="4" />
+            <circle cx="26" cy="-16" r="16" fill="#0D1228" stroke="#E8A44C" stroke-width="4" />
+            <!-- Brass lantern body -->
+            <rect x="-36" y="-88" width="72" height="58" rx="10" fill="#0D1228" stroke="#E8A44C" stroke-width="4" />
+            <circle cx="0" cy="-59" r="16" fill="#FFE4B5" />
+            <!-- Compass needle atop -->
+            <line x1="0" y1="-88" x2="0" y2="-118" stroke="#E8A44C" stroke-width="4" />
+            <polygon points="0,-134 10,-112 -10,-112" fill="#FFB86B" />
+          </g>
+        </g>
+
+        <!-- Pedestal + Glowing CONFIANZA Wax Seal (cracks at local 8.44s) -->
+        <g transform="translate(650 1110)">
+          <rect x="-56" y="-175" width="112" height="175" rx="8" fill="#0D1228" stroke="#E8A44C" stroke-width="4" />
+          <g transform="translate(0 -232)">
+            <g id="s2-seal-left">
+              <path d="M0 -48 A48 48 0 0 0 0 48 L-6 18 L6 -12 Z" fill="#E8A44C" stroke="#FFF6E8" stroke-width="4" />
+            </g>
+            <g id="s2-seal-right">
+              <path d="M0 -48 A48 48 0 0 1 0 48 L-6 18 L6 -12 Z" fill="#E8A44C" stroke="#FFF6E8" stroke-width="4" />
+            </g>
+          </g>
+          <rect x="-92" y="-128" width="184" height="58" rx="10" fill="#0D1228" stroke="#E8A44C" stroke-width="3" />
+          <text x="0" y="-83" text-anchor="middle" font-family="League Gothic, sans-serif" font-size="48" fill="#FFF6E8" letter-spacing="1">CONFIANZA</text>
+        </g>
+
+        <!-- Wobbly Cardboard "BOT" Marionette with MAGIA tag -->
+        <g transform="translate(470 1110)">
+          <g id="s2-bot">
+            <line x1="0" y1="-340" x2="0" y2="-480" stroke="#E8A44C" stroke-width="3" opacity="0.7" />
+            <ellipse cx="0" cy="4" rx="52" ry="10" fill="#0D1228" opacity="0.45" />
+            <g id="s2-bot-body">
+              <rect x="-18" y="-110" width="14" height="110" rx="4" fill="#0D1228" />
+              <rect x="6" y="-110" width="14" height="110" rx="4" fill="#0D1228" />
+              <rect x="-46" y="-235" width="92" height="128" rx="10" fill="#0D1228" stroke="#E85D5A" stroke-width="4" />
+              <text x="0" y="-158" text-anchor="middle" font-family="League Gothic, sans-serif" font-size="52" fill="#FFB86B">BOT</text>
+              <!-- Spring neck + box head -->
+              <g id="s2-bot-head">
+                <path d="M-8 -235 L8 -248 L-8 -260 L8 -272" fill="none" stroke="#E8A44C" stroke-width="4" />
+                <rect x="-38" y="-338" width="76" height="66" rx="10" fill="#0D1228" stroke="#E8A44C" stroke-width="4" />
+                <circle cx="-14" cy="-306" r="8" fill="#FFE4B5" />
+                <circle cx="14" cy="-306" r="8" fill="#FFE4B5" />
+              </g>
+              <!-- Magic wand arm -->
+              <g id="s2-bot-wand">
+                <line x1="42" y1="-205" x2="112" y2="-250" stroke="#E8A44C" stroke-width="6" stroke-linecap="round" />
+                <polygon points="118,-268 124,-250 142,-250 128,-238 134,-220 118,-230 102,-220 108,-238 94,-250 112,-250" fill="#FFB86B" />
+              </g>
+            </g>
+            <!-- Glitch spark lines on failure -->
+            <g id="s2-sparks" opacity="0">
+              <polyline points="-60,-340 -95,-375 -75,-395 -115,-420" fill="none" stroke="#E85D5A" stroke-width="6" stroke-linecap="round" />
+              <polyline points="55,-340 92,-370 72,-392 110,-425" fill="none" stroke="#FFB86B" stroke-width="6" stroke-linecap="round" />
+              <line x1="0" y1="-365" x2="0" y2="-430" stroke="#E85D5A" stroke-width="6" stroke-linecap="round" />
+            </g>
+          </g>
+        </g>
+
+        <!-- Don Alvaro Rig on right side reacting -->
+        <g transform="translate(835 1110)">
+          <g id="s2-alvaro">
+            <ellipse cx="0" cy="4" rx="70" ry="12" fill="#0D1228" opacity="0.5" />
+            <g id="s2-alvaro-squash">
+              <g id="s2-alvaro-breath">
+                <line x1="-58" y1="-150" x2="-58" y2="260" stroke="#E8A44C" stroke-width="3" opacity="0.6" />
+                <rect x="-36" y="-110" width="24" height="110" rx="8" fill="#0D1228" />
+                <rect x="10" y="-110" width="24" height="110" rx="8" fill="#0D1228" />
+                <path d="M-52 -256 L52 -256 L60 -104 L-58 -104 Z" fill="#0D1228" stroke="#E8A44C" stroke-width="2" />
+                <g id="s2-alvaro-arm-l">
+                  <path d="M-48 -238 L-108 -205 L-96 -184 L-38 -214 Z" fill="#0D1228" />
+                  <circle cx="-46" cy="-230" r="7" fill="#E8A44C" />
+                </g>
+                <g id="s2-alvaro-head">
+                  <circle cx="0" cy="-308" r="44" fill="#0D1228" />
+                  <path d="M-60 -340 L60 -348 L60 -336 L-60 -328 Z" fill="#0D1228" />
+                  <path d="M-36 -344 L-26 -390 L26 -396 L38 -348 Z" fill="#0D1228" />
+                  <line x1="-30" y1="-352" x2="34" y2="-358" stroke="#E8A44C" stroke-width="5" />
+                  <g class="s2-eye">
+                    <circle cx="-18" cy="-310" r="10" fill="#FFE4B5" />
+                    <circle cx="-22" cy="-310" r="4" fill="#0D1228" />
+                    <rect class="s2-lid" x="-29" y="-321" width="22" height="22" fill="#0D1228" />
+                  </g>
+                  <g class="s2-eye">
+                    <circle cx="16" cy="-310" r="10" fill="#FFE4B5" />
+                    <circle cx="12" cy="-310" r="4" fill="#0D1228" />
+                    <rect class="s2-lid" x="5" y="-321" width="22" height="22" fill="#0D1228" />
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- HERO SIGNATURE PAPER-TEAR CURTAIN HALVES (sit over backstage until local 0.52s) -->
+      <g id="s2-tear-left">
+        <path d="M48 160 L540 160 L526 420 L554 680 L530 960 L548 1240 L532 1520 L540 1720 L48 1720 Z" fill="url(#s2-paper-halves)" />
+        <path d="M540 160 L526 420 L554 680 L530 960 L548 1240 L532 1520 L540 1720" fill="none" stroke="#FFE4B5" stroke-width="7" />
+        <!-- Left shadow monster echo before tear -->
+        <path d="M210 1110 Q210 780 350 675 Q440 650 510 760 L510 1110 Z" fill="#0D1228" opacity="0.85" />
+      </g>
+      <g id="s2-tear-right">
+        <path d="M540 160 L1032 160 L1032 1720 L540 1720 L532 1520 L548 1240 L530 960 L554 680 L526 420 Z" fill="url(#s2-paper-halves)" />
+        <path d="M540 160 L526 420 L554 680 L530 960 L548 1240 L532 1520 L540 1720" fill="none" stroke="#FFE4B5" stroke-width="7" />
+        <path d="M790 1110 L790 830 Q840 770 865 830 L865 1110 Z" fill="#0D1228" opacity="0.85" />
+      </g>
+
+      <!-- Theater Frame Border -->
+      <g pointer-events="none">
+        <rect x="0" y="0" width="1080" height="164" fill="#0D1228" />
+        <rect x="0" y="1716" width="1080" height="204" fill="#0D1228" />
+        <rect x="0" y="0" width="52" height="1920" fill="#0D1228" />
+        <rect x="1028" y="0" width="52" height="1920" fill="#0D1228" />
+      </g>
+    </svg>
+
+    <div id="s2-placard" class="s2-placard">
+      <div class="s2-placard-num">FRENO 1 DE 3</div>
+      <div class="s2-placard-title">UN BOT QUE ROMPIÓ CONFIANZA</div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      window.__timelines = window.__timelines || {};
+      const root = document.querySelector('[data-composition-id="s2-rasgado"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+
+      gsap.set(q("#s2-placard"), { opacity: 0, y: -24 });
+      gsap.set(q("#s2-bot"), { x: -340, opacity: 0 });
+      gsap.set(qa(".s2-lid"), { scaleY: 0, transformOrigin: "50% 0%" });
+
+      // 0.52s ("rasgas", global 9.06s): HERO PAPER-TEAR splits halves & reveals tiny lantern
+      tl.fromTo(q("#s2-tear-left"), { x: 0, y: 0, rotation: 0, opacity: 1, transformOrigin: "0% 50%" }, { x: -780, y: 420, rotation: -24, opacity: 0, duration: 0.68, ease: "power2.in" }, 0.52);
+      tl.fromTo(q("#s2-tear-right"), { x: 0, y: 0, rotation: 0, opacity: 1, transformOrigin: "100% 50%" }, { x: 780, y: 440, rotation: 24, opacity: 0, duration: 0.68, ease: "power2.in" }, 0.52);
+      tl.fromTo(q("#s2-lantern-cart"), { scale: 0.72, transformOrigin: "50% 100%" }, { scale: 1.0, duration: 0.45, ease: "back.out(1.6)" }, 0.78);
+
+      // 3.43s ("Primero:", global 11.97s): Placard 1 lands crisp (no bounce) + BOT rolls in
+      tl.to(q("#s2-placard"), { opacity: 1, y: 0, duration: 0.24, ease: "expo.out" }, 3.43);
+      tl.to(q("#s2-bot"), { x: 0, opacity: 1, duration: 0.55, ease: "back.out(1.5)" }, 3.85);
+      tl.fromTo(q("#s2-bot-wand"), { rotation: -14, transformOrigin: "0% 100%" }, { rotation: 14, duration: 0.4, yoyo: true, repeat: 5, ease: "sine.inOut" }, 4.4);
+
+      // 6.93s ("falló", global 15.47s): BOT sparks and head pops sideways
+      tl.fromTo(q("#s2-sparks"), { opacity: 0, scale: 0.5, transformOrigin: "50% 100%" }, { opacity: 1, scale: 1.15, duration: 0.14, ease: "power2.out" }, 6.93);
+      tl.to(q("#s2-sparks"), { opacity: 0, duration: 0.25, ease: "power2.in" }, 7.35);
+      tl.fromTo(q("#s2-bot-head"), { rotation: 0, transformOrigin: "50% 100%" }, { rotation: -34, x: -16, duration: 0.24, ease: "elastic.out(1, 0.4)" }, 6.95);
+
+      // 8.44s ("rompió", global 16.98s): Wax seal CONFIANZA cracks open; Alvaro recoils
+      tl.fromTo(q("#s2-seal-left"), { x: 0, rotation: 0, transformOrigin: "50% 50%" }, { x: -24, y: 12, rotation: -18, duration: 0.28, ease: "back.out(1.5)" }, 8.44);
+      tl.fromTo(q("#s2-seal-right"), { x: 0, rotation: 0, transformOrigin: "50% 50%" }, { x: 24, y: 14, rotation: 18, duration: 0.28, ease: "back.out(1.5)" }, 8.44);
+      tl.fromTo(q("#s2-alvaro-squash"), { scaleY: 1, scaleX: 1, transformOrigin: "50% 100%" }, { scaleY: 0.88, scaleX: 1.1, duration: 0.12, ease: "power2.in" }, 8.46);
+      tl.to(q("#s2-alvaro-squash"), { scaleY: 1, scaleX: 1, duration: 0.36, ease: "elastic.out(1, 0.5)" }, 8.58);
+
+      // Alvaro blinks
+      tl.to(qa(".s2-lid"), { scaleY: 1, duration: 0.05, transformOrigin: "50% 0%" }, 2.6);
+      tl.to(qa(".s2-lid"), { scaleY: 0, duration: 0.08 }, 2.66);
+      tl.to(qa(".s2-lid"), { scaleY: 1, duration: 0.05, transformOrigin: "50% 0%" }, 6.2);
+      tl.to(qa(".s2-lid"), { scaleY: 0, duration: 0.08 }, 6.26);
+
+      tl.to({}, { duration: 0.01 }, 9.87);
+      window.__timelines["s2-rasgado"] = tl;
+    })();
+  </script>
+</template>

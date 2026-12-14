@@ -1,0 +1,202 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background: #FBF5E6;
+      overflow: hidden;
+      font-family: 'Figtree', sans-serif;
+    }
+    .s4-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene4-solucion" data-width="1080" data-height="1920">
+    <svg class="s4-svg" viewBox="0 0 1080 1920" data-layout-allow-overlap="true" data-layout-allow-overflow="true">
+      <defs>
+        <filter id="s4-grain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="17"/>
+          <feColorMatrix type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.10  0 0 0 0 0.09  0 0 0 0.04 0"/>
+        </filter>
+      </defs>
+
+      <g id="s4-cam" data-layout-allow-overflow="true">
+        <rect x="-120" y="-120" width="1320" height="2160" fill="#FBF5E6"/>
+        <!-- Sunburst rays behind solution -->
+        <g id="s4-rays" transform="translate(540 690)" opacity="0.22">
+          <polygon points="0,0 -180,-750 180,-750" fill="#22C55E"/>
+          <polygon points="0,0 520,-620 760,-340" fill="#22C55E"/>
+          <polygon points="0,0 780,120 720,450" fill="#22C55E"/>
+          <polygon points="0,0 -780,120 -720,450" fill="#22C55E"/>
+          <polygon points="0,0 -520,-620 -760,-340" fill="#22C55E"/>
+        </g>
+
+        <!-- Clean counter -->
+        <rect x="-80" y="1350" width="1240" height="630" fill="#F2E6CC"/>
+        <line x1="-80" y1="1350" x2="1160" y2="1350" stroke="#1F1A17" stroke-width="8"/>
+
+        <!-- RUBBER-HOSE SMARTPHONE WITH FAST WEB + PROMINENT WHATSAPP -->
+        <g transform="translate(460 720)">
+          <ellipse cx="0" cy="405" rx="235" ry="26" fill="#1F1A17" opacity="0.22"/>
+          <g id="s4-phone">
+            <rect x="-245" y="-360" width="490" height="745" rx="48" fill="#1F1A17"/>
+            <rect x="-220" y="-332" width="440" height="685" rx="34" fill="#FFFDF5" stroke="#1F1A17" stroke-width="6"/>
+            <!-- Fast Web badge + speed bar -->
+            <g transform="translate(0 -248)">
+              <rect x="-175" y="-34" width="350" height="68" rx="18" fill="#1F1A17" stroke="#D97706" stroke-width="5"/>
+              <text x="0" y="15" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#FDE68A">WEB RÁPIDA</text>
+            </g>
+            <!-- Speed progress bar -->
+            <rect x="-170" y="-155" width="340" height="28" rx="14" fill="#E6D5B8" stroke="#1F1A17" stroke-width="5"/>
+            <rect id="s4-speed-bar" x="-166" y="-151" width="20" height="20" rx="10" fill="#16A34A"/>
+
+            <!-- Zero form clutter: clean product line + HUGE WHATSAPP BUTTON -->
+            <rect x="-170" y="-92" width="230" height="24" rx="10" fill="#CBD5E1"/>
+            <rect x="-170" y="-52" width="300" height="20" rx="10" fill="#E2E8F0"/>
+
+            <g id="s4-wa-btn" transform="translate(0 70)">
+              <rect x="-200" y="-58" width="400" height="116" rx="34" fill="#16A34A" stroke="#1F1A17" stroke-width="8"/>
+              <text x="26" y="18" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#FBF5E6">WHATSAPP</text>
+              <circle cx="-150" cy="0" r="24" fill="#FBF5E6" stroke="#1F1A17" stroke-width="5"/>
+            </g>
+
+            <!-- Wasa mascot cheering on phone -->
+            <g id="s4-wasa" transform="translate(155 -305)">
+              <circle cx="0" cy="0" r="56" fill="#22C55E" stroke="#1F1A17" stroke-width="6"/>
+              <ellipse cx="-14" cy="-12" rx="10" ry="14" fill="#FBF5E6" stroke="#1F1A17" stroke-width="4"/>
+              <ellipse cx="14" cy="-12" rx="10" ry="14" fill="#FBF5E6" stroke="#1F1A17" stroke-width="4"/>
+              <circle cx="-12" cy="-12" r="4.5" fill="#1F1A17"/>
+              <circle cx="16" cy="-12" r="4.5" fill="#1F1A17"/>
+              <path d="M-16,14 Q0,32 16,14 Z" fill="#1F1A17"/>
+            </g>
+
+            <!-- Instant Chat Bubbles -->
+            <g id="s4-bub1" transform="translate(-35 205)">
+              <rect x="-150" y="-34" width="300" height="68" rx="22" fill="#E2E8F0" stroke="#1F1A17" stroke-width="5"/>
+              <text x="0" y="14" text-anchor="middle" font-family="Figtree" font-size="48" font-weight="700" fill="#1F1A17">¿Precio?</text>
+            </g>
+            <g id="s4-bub2" transform="translate(35 292)">
+              <rect x="-165" y="-36" width="330" height="72" rx="22" fill="#DCFCE7" stroke="#14532D" stroke-width="5"/>
+              <text x="0" y="14" text-anchor="middle" font-family="Bricolage" font-size="48" font-weight="700" fill="#14532D">¡En 3 seg!</text>
+            </g>
+          </g>
+        </g>
+
+        <!-- HAPPY DON LUIS TAPPING BUTTON -->
+        <g transform="translate(195 1030)">
+          <g id="s4-luis">
+            <ellipse cx="0" cy="118" rx="85" ry="18" fill="#1F1A17" opacity="0.22"/>
+            <path d="M-24,52 Q-42,88 -34,112" fill="none" stroke="#1F1A17" stroke-width="15" stroke-linecap="round"/>
+            <path d="M24,52 Q42,88 34,112" fill="none" stroke="#1F1A17" stroke-width="15" stroke-linecap="round"/>
+            <ellipse cx="0" cy="16" rx="58" ry="52" fill="#2563EB" stroke="#1F1A17" stroke-width="7"/>
+            <!-- Tapping arm -->
+            <path id="s4-arm" d="M52,0 Q135,-10 175,-120" fill="none" stroke="#1F1A17" stroke-width="15" stroke-linecap="round"/>
+            <circle id="s4-glove" cx="178" cy="-125" r="22" fill="#FBF5E6" stroke="#1F1A17" stroke-width="6"/>
+            <g transform="translate(0 -64)">
+              <circle cx="0" cy="0" r="52" fill="#FDE6C4" stroke="#1F1A17" stroke-width="7"/>
+              <ellipse cx="-16" cy="-6" rx="11" ry="15" fill="#FBF5E6" stroke="#1F1A17" stroke-width="4"/>
+              <ellipse cx="16" cy="-6" rx="11" ry="15" fill="#FBF5E6" stroke="#1F1A17" stroke-width="4"/>
+              <circle cx="-13" cy="-6" r="4.5" fill="#1F1A17"/>
+              <circle cx="19" cy="-6" r="4.5" fill="#1F1A17"/>
+              <path d="M-22,14 Q0,38 22,14 Z" fill="#1F1A17"/>
+              <g transform="translate(0 -44)">
+                <path d="M-38,0 C-38,-36 38,-36 38,0 Z" fill="#1F1A17"/>
+                <ellipse cx="0" cy="2" rx="58" ry="10" fill="#1F1A17"/>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- VINTAGE CASH REGISTER & BOUNCING COINS -->
+        <g transform="translate(835 1265)">
+          <g id="s4-register">
+            <ellipse cx="0" cy="110" rx="135" ry="22" fill="#1F1A17" opacity="0.22"/>
+            <!-- Base & Drawer -->
+            <rect x="-125" y="18" width="250" height="82" rx="14" fill="#B45309" stroke="#1F1A17" stroke-width="7"/>
+            <rect id="s4-drawer" x="-110" y="54" width="220" height="40" rx="8" fill="#F59E0B" stroke="#1F1A17" stroke-width="6"/>
+            <!-- Upper brass body -->
+            <path d="M-105,18 L-85,-80 L85,-80 L105,18 Z" fill="#D97706" stroke="#1F1A17" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="-60" y="-128" width="120" height="48" rx="10" fill="#1F1A17"/>
+            <text x="0" y="-90" text-anchor="middle" font-family="Bricolage" font-size="38" fill="#22C55E">$$$</text>
+          </g>
+          <!-- Coins flying into register -->
+          <g id="s4-coin1" transform="translate(-140 -260)">
+            <circle cx="0" cy="0" r="30" fill="#FACC15" stroke="#1F1A17" stroke-width="6"/>
+            <text x="0" y="12" text-anchor="middle" font-family="Bricolage" font-size="34" fill="#1F1A17" data-layout-ignore="true">$</text>
+          </g>
+          <g id="s4-coin2" transform="translate(-40 -310)">
+            <circle cx="0" cy="0" r="30" fill="#FACC15" stroke="#1F1A17" stroke-width="6"/>
+            <text x="0" y="12" text-anchor="middle" font-family="Bricolage" font-size="34" fill="#1F1A17" data-layout-ignore="true">$</text>
+          </g>
+          <g id="s4-coin3" transform="translate(60 -265)">
+            <circle cx="0" cy="0" r="30" fill="#22C55E" stroke="#1F1A17" stroke-width="6"/>
+            <text x="0" y="12" text-anchor="middle" font-family="Bricolage" font-size="34" fill="#FBF5E6" data-layout-ignore="true">$</text>
+          </g>
+        </g>
+
+        <!-- Iris close circle for clean transition to CTA -->
+        <circle id="s4-iris" cx="540" cy="840" r="0" fill="#1F1A17"/>
+      </g>
+
+      <rect width="1080" height="1920" filter="url(#s4-grain)" pointer-events="none"/>
+    </svg>
+  </div>
+
+  <script>
+    (() => {
+      const root = document.querySelector('[data-composition-id="scene4-solucion"]');
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+
+      // Phone pops in + fast bar zips to 100%
+      tl.fromTo(q('#s4-phone'), { scale: 0.72, y: 120, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.48, ease: 'back.out(1.6)' }, 0.05);
+      tl.fromTo(q('#s4-wasa'), { scale: 0, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.45, ease: 'elastic.out(1, 0.45)' }, 0.42);
+      tl.to(q('#s4-speed-bar'), { attr: { width: 332 }, duration: 0.65, ease: 'expo.out' }, 0.6);
+
+      // Rays gentle rotation
+      tl.to(q('#s4-rays'), { rotation: 28, duration: 9.0, ease: 'none', svgOrigin: '540 690' }, 0.0);
+
+      // Don Luis arrives and taps WhatsApp button
+      tl.fromTo(q('#s4-luis'), { x: -240, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: 'back.out(1.4)' }, 2.6);
+      tl.to(q('#s4-wa-btn'), { scale: 0.92, duration: 0.12, svgOrigin: '0 70' }, 3.35)
+        .to(q('#s4-wa-btn'), { scale: 1.04, duration: 0.28, ease: 'elastic.out(1, 0.45)' }, 3.47);
+
+      // Instant chat bubbles pop
+      tl.fromTo(q('#s4-bub1'), { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: 'back.out(1.7)' }, 3.75);
+      tl.fromTo(q('#s4-bub2'), { scale: 0.3, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'elastic.out(1, 0.5)' }, 4.55);
+
+      // Cash register bounces in & drawer pops open with coins arcing inside!
+      tl.fromTo(q('#s4-register'), { scale: 0.2, y: 180, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.48, ease: 'back.out(1.6)' }, 6.05);
+      tl.to(q('#s4-drawer'), { y: 26, duration: 0.22, ease: 'back.out(2)' }, 6.55);
+      tl.fromTo(q('#s4-coin1'), { y: -120, opacity: 0 }, { y: 0, x: 0, opacity: 1, duration: 0.35, ease: 'power2.in' }, 6.65)
+        .to(q('#s4-coin1'), { y: 240, x: 115, opacity: 0, duration: 0.42, ease: 'power2.in' }, 7.0);
+      tl.fromTo(q('#s4-coin2'), { y: -140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power2.in' }, 6.85)
+        .to(q('#s4-coin2'), { y: 265, x: 35, opacity: 0, duration: 0.42, ease: 'power2.in' }, 7.2);
+      tl.fromTo(q('#s4-coin3'), { y: -120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power2.in' }, 7.05)
+        .to(q('#s4-coin3'), { y: 230, x: -45, opacity: 0, duration: 0.42, ease: 'power2.in' }, 7.4);
+
+      // Iris close into CTA scene
+      tl.to(q('#s4-iris'), { attr: { r: 1500 }, duration: 0.42, ease: 'power2.inOut' }, 9.28);
+
+      window.__timelines["scene4-solucion"] = tl;
+    })();
+  </script>
+</template>

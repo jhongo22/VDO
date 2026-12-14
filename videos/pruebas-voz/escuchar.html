@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pruebas de voz (29 opciones) · Autonomek Reels</title>
+  <style>
+    :root {
+      --bg: #050706;
+      --bg2: #0b100e;
+      --card: #121b17;
+      --border: rgba(164, 206, 187, 0.18);
+      --primary: #a4cebb;
+      --accent: #55d099;
+      --secondary: #2c7052;
+      --text: #eef5f1;
+      --muted: #98b2a6;
+      --amber: #f5c56b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 36px 20px 64px;
+      background: radial-gradient(circle at top right, #0e1914 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    header {
+      margin-bottom: 22px;
+      padding: 24px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .phrase {
+      margin: 12px 0 0;
+      padding: 12px 16px;
+      background: var(--card);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      color: var(--primary);
+      font-size: 15px;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 0 0 26px;
+    }
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg2);
+      color: var(--muted);
+      padding: 9px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--text);
+    }
+    .filter-btn.active {
+      background: rgba(85, 208, 153, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .section {
+      margin-bottom: 34px;
+    }
+    .section.hidden {
+      display: none;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .section-note {
+      margin: 4px 0 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease;
+    }
+    .card:hover {
+      border-color: var(--accent);
+    }
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .name {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .num {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(164, 206, 187, 0.12);
+      color: var(--primary);
+    }
+    .badge.es {
+      background: rgba(85, 208, 153, 0.16);
+      color: var(--accent);
+    }
+    .badge.co {
+      background: rgba(245, 197, 107, 0.16);
+      color: var(--amber);
+    }
+    .style {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 36px;
+    }
+    .voice-id {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.85;
+    }
+    audio {
+      width: 100%;
+      height: 38px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+    }
+    footer {
+      margin-top: 24px;
+      padding: 20px 24px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer h2 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: var(--primary);
+    }
+    footer p {
+      margin: 6px 0;
+    }
+    code {
+      background: rgba(164, 206, 187, 0.12);
+      color: var(--primary);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">Autonomek · Audición de voces (ElevenLabs) · 29 opciones</div>
+      <h1>Elige la voz ideal para tus 3 Reels</h1>
+      <p style="margin:0;color:var(--muted);font-size:14px;">
+        Aquí tienes <strong>11 voces nativas de Colombia, Latinoamérica y España</strong> (muestras oficiales, 0 créditos consumidos) y <strong>18 voces automáticas por API</strong> con la frase de Autonomek usando <code>eleven_multilingual_v2</code>. Al reproducir una, las demás se pausan automáticamente.
+      </p>
+      <div class="phrase">Frase de prueba (API): “Tu negocio no necesita más empleados, necesita mejores procesos.”</div>
+    </header>
+
+    <div class="filters" role="tablist" aria-label="Filtrar categorías de voces">
+      <button class="filter-btn active" data-filter="all">Todas (29)</button>
+      <button class="filter-btn" data-filter="nativas">Nativas LatAm / Colombia / ES (11)</button>
+      <button class="filter-btn" data-filter="api2">API Directa · Nuevas (8)</button>
+      <button class="filter-btn" data-filter="api1">API Directa · Lote 1 (10)</button>
+    </div>
+
+    <section class="section" data-section="nativas">
+      <div class="section-head">
+        <h2 class="section-title">1. Voces Nativas de Colombia, Latinoamérica y España (11 voces · 0 créditos usados)</h2>
+      </div>
+      <p class="section-note">
+        Estas son muestras oficiales de voces nativas en español (habilitadas para cuentas gratuitas en <strong>elevenlabs.io</strong>). La API gratuita bloquea su generación automática (HTTP 402), así que si eliges una de estas, te paso los 3 guiones listos para copiar en la web de ElevenLabs con tus mismos créditos y yo sincronizo tus <code>.mp3</code> automáticamente palabra a palabra con <code>voz.py --alinear</code>.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><h3 class="name">Fernando Martínez</h3><span class="num">#N01 · 6.64 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge es">Latinoamérica</span><span class="badge">Web Free</span></div>
+          <p class="style">Rápido, persuasivo y con ritmo ágil para Reels y narrativa.</p>
+          <div class="voice-id">ID: dlGxemPxFMTY7iXagmOj</div>
+          <audio controls preload="metadata" src="nativas/n01-fernando-latam.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Alberto Rodríguez</h3><span class="num">#N02 · 8.72 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge es">Latinoamérica</span><span class="badge">Web Free</span></div>
+          <p class="style">Serio, narrativo y con autoridad ejecutiva.</p>
+          <div class="voice-id">ID: l1zE9xgNpUTaQCZzpNJa</div>
+          <audio controls preload="metadata" src="nativas/n02-alberto-latam.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Antonio</h3><span class="num">#N03 · 7.39 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge es">Latinoamérica</span><span class="badge">Web Free</span></div>
+          <p class="style">Seguro, amable, claro y muy conversacional.</p>
+          <div class="voice-id">ID: htFfPSZGJwjBv1CL0aMD</div>
+          <audio controls preload="metadata" src="nativas/n03-antonio-latam.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Mauricio</h3><span class="num">#N04 · 2.41 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge es">Latinoamérica</span><span class="badge">Web Free</span></div>
+          <p class="style">Tranquilo, cercano y natural estilo charla.</p>
+          <div class="voice-id">ID: 94zOad0g7T7K4oa7zhDq</div>
+          <audio controls preload="metadata" src="nativas/n04-mauricio-latam.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Miguel</h3><span class="num">#N05 · 9.98 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge es">Latinoamérica</span><span class="badge">Web Free</span></div>
+          <p class="style">Profundo, rico y cinematográfico para explicar con fuerza.</p>
+          <div class="voice-id">ID: k8cFOyAg7B9qwBlDDNTC</div>
+          <audio controls preload="metadata" src="nativas/n05-miguel-latam.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Robert (Paisa)</h3><span class="num">#N06 · 3.53 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge co">Colombiano · Paisa</span><span class="badge">Web Free</span></div>
+          <p class="style">Narrador colombiano paisa, cercano y muy auténtico.</p>
+          <div class="voice-id">ID: AQkGeuTY47dqKKfZBMOO</div>
+          <audio controls preload="metadata" src="nativas/n06-robert-colombia-paisa.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Lina</h3><span class="num">#N07 · 8.75 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge co">Colombiana</span><span class="badge">Social Media</span></div>
+          <p class="style">Colombiana cálida, segura y optimizada para redes sociales.</p>
+          <div class="voice-id">ID: yfUfwZTRubVrsUZWqzwp</div>
+          <audio controls preload="metadata" src="nativas/n07-lina-colombia.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Claudia Isabel</h3><span class="num">#N08 · 12.56 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge co">Colombiana</span><span class="badge">Web Free</span></div>
+          <p class="style">Narradora colombiana cálida, articulada y confiable.</p>
+          <div class="voice-id">ID: heUagVbSyc7SphaYWFT3</div>
+          <audio controls preload="metadata" src="nativas/n08-claudia-colombia.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Nathalia</h3><span class="num">#N09 · 5.46 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge es">Latinoamérica</span><span class="badge">Social Media</span></div>
+          <p class="style">Neutra, dulce y amigable para videos cortos.</p>
+          <div class="voice-id">ID: tTQzD8U9VSnJgfwC6HbY</div>
+          <audio controls preload="metadata" src="nativas/n09-nathalia-latam.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Cristina Campos</h3><span class="num">#N10 · 9.74 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge es">Latinoamérica</span><span class="badge">Web Free</span></div>
+          <p class="style">Amigable, suave y muy natural para marcas modernas.</p>
+          <div class="voice-id">ID: CaJslL1xziwefCeTNzHv</div>
+          <audio controls preload="metadata" src="nativas/n10-cristina-latam.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">David Martin</h3><span class="num">#N11 · 10.89 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge es">España</span><span class="badge">Web</span></div>
+          <p class="style">Seguro y equilibrado (voz de referencia del estilo explicativo).</p>
+          <div class="voice-id">ID: Nh2zY9kknu6z4pZy6FhD</div>
+          <audio controls preload="metadata" src="nativas/n11-david-espana.mp3"></audio>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" data-section="api2">
+      <div class="section-head">
+        <h2 class="section-title">2. Voces por API directa · Nuevas (#11–#18 · 100% automático)</h2>
+      </div>
+      <p class="section-note">
+        Disponibles en el plan gratuito directamente por API con tiempos palabra a palabra exactos. Si eliges cualquiera de estas, puedo re-locutar y renderizar los 3 videos automáticamente sin que tengas que descargar nada.
+      </p>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><h3 class="name">Chris</h3><span class="num">#11 · 3.72 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge">API Directa</span></div>
+          <p class="style">Cercano, natural y conversacional, con buen ritmo.</p>
+          <div class="voice-id">ID: iP95p4xoKVk53GoZ742B</div>
+          <audio controls preload="metadata" src="11-chris.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Daniel</h3><span class="num">#12 · 4.37 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge">API Directa</span></div>
+          <p class="style">Locutor estable, sobrio y de corte educativo.</p>
+          <div class="voice-id">ID: onwK4e9ZLuTAKqWW03F9</div>
+          <audio controls preload="metadata" src="12-daniel.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Laura</h3><span class="num">#13 · 4.09 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge">API Directa</span></div>
+          <p class="style">Entusiasta, ágil y con tono directo de redes sociales.</p>
+          <div class="voice-id">ID: FGY2WhTYpPnrIDTdsKH5</div>
+          <audio controls preload="metadata" src="13-laura.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Alice</h3><span class="num">#14 · 4.23 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge">API Directa</span></div>
+          <p class="style">Clara, articulada y didáctica estilo presentadora.</p>
+          <div class="voice-id">ID: Xb7hH8MSUJpSbSDYk0k2</div>
+          <audio controls preload="metadata" src="14-alice.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Bella</h3><span class="num">#15 · 4.27 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge">API Directa</span></div>
+          <p class="style">Profesional, cálida y luminosa para marca SaaS.</p>
+          <div class="voice-id">ID: hpp4J3VqNfWAUOO0d1Us</div>
+          <audio controls preload="metadata" src="15-bella.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Lily</h3><span class="num">#16 · 3.95 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge">API Directa</span></div>
+          <p class="style">Aterciopelada, narrativa y elegante.</p>
+          <div class="voice-id">ID: pFZP5JQG7iQjIQuC4Bku</div>
+          <audio controls preload="metadata" src="16-lily.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">River</h3><span class="num">#17 · 3.85 s</span></div>
+          <div class="badges"><span class="badge">Neutra</span><span class="badge">API Directa</span></div>
+          <p class="style">Relajada, neutra e informativa, ideal para explicar procesos.</p>
+          <div class="voice-id">ID: SAz9YHcvj6GT2YYXdXww</div>
+          <audio controls preload="metadata" src="17-river.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Bill</h3><span class="num">#18 · 3.90 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge">API Directa</span></div>
+          <p class="style">Madura, equilibrada y con tono publicitario clásico.</p>
+          <div class="voice-id">ID: pqHfZKP75CvOlQylNhV4</div>
+          <audio controls preload="metadata" src="18-bill.mp3"></audio>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" data-section="api1">
+      <div class="section-head">
+        <h2 class="section-title">3. Voces por API directa · Lote anterior (#01–#10)</h2>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <div class="card-top"><h3 class="name">Adam</h3><span class="num">#01 · 4.46 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge">Estilo Reels</span></div>
+          <p class="style">Firme, directo, presencia fuerte para ganchos y CTA.</p>
+          <div class="voice-id">ID: pNInz6obpgDQGcFmaJgB</div>
+          <audio controls preload="metadata" src="01-adam.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Liam</h3><span class="num">#02 · 4.13 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge">Social Media</span></div>
+          <p class="style">Joven, enérgico, ritmo ágil para redes sociales.</p>
+          <div class="voice-id">ID: TX3LPaxmHKxFdv7VOQHJ</div>
+          <audio controls preload="metadata" src="02-liam.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Charlie</h3><span class="num">#03 · 3.81 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge es">ES verificado</span></div>
+          <p class="style">Joven, profunda, segura y conversacional.</p>
+          <div class="voice-id">ID: IKne3meq5aSn9XLyUdCD</div>
+          <audio controls preload="metadata" src="03-charlie.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Brian</h3><span class="num">#04 · 4.04 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge">Documental</span></div>
+          <p class="style">Grave, resonante y reconfortante; muy limpia para explicar.</p>
+          <div class="voice-id">ID: nPczCjzI2devNBz1zQrb</div>
+          <audio controls preload="metadata" src="04-brian.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">George</h3><span class="num">#05 · 4.18 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge es">ES verificado</span></div>
+          <p class="style">Narrador cálido y envolvente, ideal para storytelling.</p>
+          <div class="voice-id">ID: JBFqnCBsd6RMkjVDRZzb</div>
+          <audio controls preload="metadata" src="05-george.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Will</h3><span class="num">#06 · 4.18 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge es">ES verificado</span></div>
+          <p class="style">Joven, relajado y optimista; tono cercano de marca.</p>
+          <div class="voice-id">ID: bIHbv24MWmeRgasZH58o</div>
+          <audio controls preload="metadata" src="06-will.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Roger</h3><span class="num">#07 · 4.27 s</span></div>
+          <div class="badges"><span class="badge">Masculina</span><span class="badge es">ES verificado</span></div>
+          <p class="style">Casual, conversacional y resonante.</p>
+          <div class="voice-id">ID: CwhRBWXzGAHq8TQ4Fs17</div>
+          <audio controls preload="metadata" src="07-roger.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Sarah</h3><span class="num">#08 · 4.50 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge es">ES verificado</span></div>
+          <p class="style">Clara, segura, madura y confiable.</p>
+          <div class="voice-id">ID: EXAVITQu4vr4xnSDxMaL</div>
+          <audio controls preload="metadata" src="08-sarah.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Matilda</h3><span class="num">#09 · 4.23 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge es">ES verificado</span></div>
+          <p class="style">Profesional, experta y educativa.</p>
+          <div class="voice-id">ID: XrExE9yKIg1WjnnlVkGX</div>
+          <audio controls preload="metadata" src="09-matilda.mp3"></audio>
+        </article>
+
+        <article class="card">
+          <div class="card-top"><h3 class="name">Jessica</h3><span class="num">#10 · 3.99 s</span></div>
+          <div class="badges"><span class="badge">Femenina</span><span class="badge">Dinámica</span></div>
+          <p class="style">Cálida, luminosa y expresiva.</p>
+          <div class="voice-id">ID: cgSgspJ2msm6clMCkdW9</div>
+          <audio controls preload="metadata" src="10-jessica.mp3"></audio>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <h2>¿Cómo aplicamos tu elección?</h2>
+      <p>
+        • <strong>Si eliges una voz de las secciones 2 o 3 (API directa):</strong> me dices el nombre (o cuáles para cada video) y yo regenero las 3 locuciones, subtítulos, mezcla y renderizado automáticamente.
+      </p>
+      <p>
+        • <strong>Si eliges una voz nativa de la sección 1 (Colombia / LatAm / España):</strong> te entrego los 3 textos de <code>voz.txt</code> para que generes los 3 <code>.mp3</code> en <strong>elevenlabs.io</strong> (gratis con tus mismos 4,368 créditos disponibles) y me indiques dónde quedaron; yo los alineo palabra a palabra con <code>voz.py --alinear</code> y reconstruyo los 3 Reels con cada animación sincronizada.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    const players = Array.from(document.querySelectorAll('audio'));
+    players.forEach((audio) => {
+      audio.addEventListener('play', () => {
+        players.forEach((other) => {
+          if (other !== audio && !other.paused) other.pause();
+        });
+      });
+    });
+
+    const buttons = Array.from(document.querySelectorAll('.filter-btn'));
+    const sections = Array.from(document.querySelectorAll('.section'));
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const target = btn.dataset.filter;
+        sections.forEach((sec) => {
+          sec.classList.toggle('hidden', target !== 'all' && sec.dataset.section !== target);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

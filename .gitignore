@@ -1,0 +1,38 @@
+# Videos renderizados (no subir MP4 ni otros archivos de video pesados)
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+videos/*.mp4
+contenido reels/**/renders/
+contenido reels/**/resultados/**/*.mp4
+contenido reels/**/*.mp4
+
+# Variables de entorno y credenciales
+.env
+.env.local
+.env.*.local
+
+# Dependencias y cachés
+node_modules/
+**/node_modules/
+__pycache__/
+**/__pycache__/
+*.pyc
+.hyperframes/cache/
+.hyperframes/preview/
+.hyperframes/artifacts/
+
+# Archivos de sistema operativo y editores
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+*.temp

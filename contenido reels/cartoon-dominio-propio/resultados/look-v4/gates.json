@@ -1,0 +1,82 @@
+{
+ "film": "resultados/dominio-propio-v4.mp4",
+ "duration": 49.966667,
+ "fps": 60.0,
+ "gates": [
+  {
+   "id": "G0",
+   "name": "render exists",
+   "status": "PASS",
+   "detail": "duration 49.97 s matches --expect 49.95 s; audio stream present"
+  },
+  {
+   "id": "G2",
+   "name": "no empty frame",
+   "status": "PASS",
+   "detail": "no run of > 3 flat frames"
+  },
+  {
+   "id": "G3",
+   "name": "end card hold, CTA share",
+   "status": "FAIL",
+   "detail": "end hold 0.12 s: ends mid-motion (NOTE: fine when intended); final shot 16.12 s = 32 % of the film (> 25 %)"
+  }
+ ],
+ "motion_mean_luma_diff": 0.75,
+ "human_band": {
+  "median": 6.8,
+  "q1": 4.4,
+  "q3": 9.8
+ },
+ "audio": {
+  "dur": 49.966667,
+  "audible": [
+   0.02,
+   49.92
+  ],
+  "lead": 0.02,
+  "tail": 0.04666699999999935,
+  "dropouts": [],
+  "onsets": [
+   1.33,
+   5.76,
+   6.2700000000000005,
+   9.53,
+   10.51,
+   13.34,
+   15.36,
+   24.96,
+   26.85,
+   31.95,
+   32.57,
+   32.84,
+   33.19,
+   33.8,
+   33.96,
+   37.84,
+   39.76,
+   40.72,
+   43.53,
+   45.52,
+   46.72,
+   47.44,
+   49.36
+  ],
+  "silent": false,
+  "cut_offsets": [
+   [
+    3.05,
+    -1.7199999999999998
+   ],
+   [
+    33.85,
+    -0.05000000000000426
+   ]
+  ]
+ },
+ "loudness": {
+  "integrated_lufs": "-14.0",
+  "lra_lu": "0.9",
+  "true_peak_dbfs": "-1.1"
+ }
+}

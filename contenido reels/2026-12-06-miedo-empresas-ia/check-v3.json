@@ -1,0 +1,201 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-connect-click\" is 0.16s but its slot (data-duration) is 0.26s — the slot is shortened to the media length when rendered. Set data-duration to ~0.16s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "48.27",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#s5-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-moral.html",
+        "bbox": {
+          "x": 185.39,
+          "y": 255,
+          "width": 613.2,
+          "height": 132
+        },
+        "time": 34.862,
+        "rect": {
+          "left": 185.39,
+          "top": 255,
+          "right": 798.59,
+          "bottom": 387,
+          "width": 613.2,
+          "height": 132
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "LA IA NO REEMPLAZA TU CRITERIO",
+        "message": "<div> \"LA IA NO REEMPLAZA TU CRITERIO\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.862,
+        "lastSeen": 34.862,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.862
+        ]
+      },
+      {
+        "selector": "#s5-auto-box > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-moral.html",
+        "bbox": {
+          "x": 220.16,
+          "y": 235,
+          "width": 543.67,
+          "height": 132
+        },
+        "time": 40.225,
+        "rect": {
+          "left": 220.16,
+          "top": 235,
+          "right": 763.83,
+          "bottom": 367,
+          "width": 543.67,
+          "height": 132
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CON LOS AGENTES DE AUTONOMEK",
+        "message": "<div> \"CON LOS AGENTES DE AUTONOMEK\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 40.225,
+        "lastSeen": 45.588,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          40.225,
+          45.588
+        ]
+      }
+    ],
+    "duration": 48.27,
+    "samples": [
+      2.682,
+      8.045,
+      13.408,
+      18.772,
+      24.135,
+      29.498,
+      34.862,
+      40.225,
+      45.588
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.682,
+      13.408,
+      24.135,
+      34.862,
+      45.588
+    ],
+    "checked": 28,
+    "passed": 28
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 387
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "dc69e509-dd24-4972-a517-1b890e3f0e89",
+    "revision": "708979a7-bd90-4ad3-a774-2c56ba7b46cd",
+    "report": "c:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\2026-12-06-miedo-empresas-ia\\.hyperframes\\artifacts\\checks\\dc69e509-dd24-4972-a517-1b890e3f0e89.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.15",
+    "updateAvailable": false
+  }
+}

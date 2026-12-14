@@ -1,0 +1,63 @@
+{
+  "slug": "cartoon-integracion-sistemas",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "transition_dur": 0.35,
+  "gap": 0.16,
+  "end_hold": 1.4,
+  "total_duration": 47.584,
+  "voice": {
+    "name": "Liam",
+    "id": "TX3LPaxmHKxFdv7VOQHJ",
+    "model": "eleven_multilingual_v2"
+  },
+  "bgm": "assets/bgm/factory_groove.mp3",
+  "scenes": {
+    "scene1-islas": {
+      "start": 0.0,
+      "duration": 11.3,
+      "end": 11.3,
+      "vo_id": "vo-1",
+      "vo_start": 0.08,
+      "vo_duration": 10.96,
+      "vo_end": 11.04
+    },
+    "scene2-abismo": {
+      "start": 10.95,
+      "duration": 9.844,
+      "end": 20.794,
+      "vo_id": "vo-2",
+      "vo_start": 11.2,
+      "vo_duration": 9.334,
+      "vo_end": 20.534
+    },
+    "scene3-tuberia": {
+      "start": 20.444,
+      "duration": 9.659,
+      "end": 30.103,
+      "vo_id": "vo-3",
+      "vo_start": 20.694,
+      "vo_duration": 9.149,
+      "vo_end": 29.843
+    },
+    "scene4-flujo": {
+      "start": 29.753,
+      "duration": 9.101,
+      "end": 38.854,
+      "vo_id": "vo-4",
+      "vo_start": 30.003,
+      "vo_duration": 8.591,
+      "vo_end": 38.594
+    },
+    "scene5-cta": {
+      "start": 38.504,
+      "duration": 9.08,
+      "end": 47.584,
+      "vo_id": "vo-5",
+      "vo_start": 38.754,
+      "vo_duration": 7.43,
+      "vo_end": 46.184
+    }
+  }
+}

@@ -1,0 +1,244 @@
+<!doctype html>
+<html
+  lang="es"
+  data-resolution="portrait"
+  data-composition-variables='[
+    {"id":"ctaText","type":"string","label":"CTA Button Text","default":"Solicita una demo"},
+    {"id":"colorGround","type":"color","label":"Clinical White","default":"#F8FAFC"},
+    {"id":"colorNavy","type":"color","label":"Deep Navy","default":"#0F172A"},
+    {"id":"colorTurquoise","type":"color","label":"Turquoise","default":"#06B6D4"},
+    {"id":"colorMint","type":"color","label":"Mint Green","default":"#10B981"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <title>CliniBot · Agente IA 24/7 para Clínicas (Cartoon 2D)</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: 'Bricolage';
+        src: url('assets/fonts/bricolage-700.ttf') format('truetype');
+        font-weight: 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Figtree';
+        src: url('assets/fonts/figtree-700.woff2') format('woff2');
+        font-weight: 700;
+        font-display: swap;
+      }
+      @font-face {
+        font-family: 'Mono';
+        src: url('assets/fonts/jetbrainsmono-700.woff') format('woff');
+        font-weight: 700;
+        font-display: swap;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #F8FAFC;
+        font-family: "Figtree", "Inter", sans-serif;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      #progress-track {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 10px;
+        background: rgba(15, 23, 42, 0.25);
+        z-index: 99;
+        pointer-events: none;
+      }
+      #progress-bar {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 10px;
+        width: 0%;
+        background: linear-gradient(90deg, #06B6D4 0%, #10B981 65%, #FACC15 100%);
+        z-index: 100;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="33.31"
+      data-fps="30"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="progress-track" data-layout-ignore="true"></div>
+      <div id="progress-bar" data-layout-ignore="true"></div>
+
+      <!-- CARTOON 2D SCENES (Track 0, zero-silence overlapping transitions) -->
+      <div
+        id="scene1-caos"
+        class="clip"
+        data-composition-id="scene1-caos"
+        data-composition-src="compositions/scene1-caos.html"
+        data-start="0.000"
+        data-duration="7.464"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1"
+      ></div>
+
+      <div
+        id="scene2-activacion"
+        class="clip"
+        data-composition-id="scene2-activacion"
+        data-composition-src="compositions/scene2-activacion.html"
+        data-start="7.114"
+        data-duration="6.284"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+
+      <div
+        id="scene3-accion"
+        class="clip"
+        data-composition-id="scene3-accion"
+        data-composition-src="compositions/scene3-accion.html"
+        data-start="13.048"
+        data-duration="8.803"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3"
+      ></div>
+
+      <div
+        id="scene4-resultados"
+        class="clip"
+        data-composition-id="scene4-resultados"
+        data-composition-src="compositions/scene4-resultados.html"
+        data-start="21.501"
+        data-duration="6.307"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 4"
+      ></div>
+
+      <div
+        id="scene5-cta"
+        class="clip"
+        data-composition-id="scene5-cta"
+        data-composition-src="compositions/scene5-cta.html"
+        data-start="27.458"
+        data-duration="5.852"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5"
+      ></div>
+
+      <!-- SYNCED KARAOKE CAPTIONS (Track 1) -->
+      <div
+        id="captions"
+        class="clip"
+        data-composition-id="captions"
+        data-composition-src="compositions/captions.html"
+        data-start="0"
+        data-duration="33.31"
+        data-track-index="1"
+        data-track-kind="captions"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 20"
+      ></div>
+
+      <!-- ELEVENLABS VOICEOVER: LIAM (eleven_multilingual_v2, Track 2) -->
+      <audio id="vo-1" class="clip" src="assets/audio/vo-1.mp3" data-start="0.080" data-duration="7.184" data-volume="1.22" data-audio-group="voiceover" data-track-index="2" preload="auto"></audio>
+      <audio id="vo-2" class="clip" src="assets/audio/vo-2.mp3" data-start="7.384" data-duration="5.814" data-volume="1.22" data-audio-group="voiceover" data-track-index="2" preload="auto"></audio>
+      <audio id="vo-3" class="clip" src="assets/audio/vo-3.mp3" data-start="13.318" data-duration="8.333" data-volume="1.22" data-audio-group="voiceover" data-track-index="2" preload="auto"></audio>
+      <audio id="vo-4" class="clip" src="assets/audio/vo-4.mp3" data-start="21.771" data-duration="5.837" data-volume="1.22" data-audio-group="voiceover" data-track-index="2" preload="auto"></audio>
+      <audio id="vo-5" class="clip" src="assets/audio/vo-5.mp3" data-start="27.748" data-duration="4.665" data-volume="1.22" data-audio-group="voiceover" data-track-index="2" preload="auto"></audio>
+
+      <!-- DYNAMIC LOOPED & VOICEOVER-CARVED BGM (< -18dB under voice, Track 3) -->
+      <audio
+        id="bgm-dynamic"
+        class="clip"
+        src="assets/bgm/bgm-cartoon-dynamic.mp3"
+        data-start="0"
+        data-duration="33.31"
+        data-volume="0.52"
+        data-fade-in="0.15"
+        data-fade-out="0.65"
+        data-audio-group="music"
+        data-track-index="3"
+        data-fx-carve='{&quot;enabled&quot;:true,&quot;sources&quot;:[&quot;voiceover&quot;],&quot;strength&quot;:0.75}'
+        loop
+        preload="auto"
+      ></audio>
+
+      <!-- MILLISECOND-SYNCED CARTOON & UI SFX (Tracks 5-7) -->
+      <audio id="sfx-s1-vib" class="clip" src="assets/sfx/phone-vibrate.mp3" data-start="0.020" data-duration="1.250" data-volume="0.42" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s1-notif" class="clip" src="assets/sfx/notif-3.mp3" data-start="0.150" data-duration="1.200" data-volume="0.46" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s1-pop1" class="clip" src="assets/sfx/pop-1.mp3" data-start="0.980" data-duration="0.420" data-volume="0.48" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+      <audio id="sfx-s1-pop2" class="clip" src="assets/sfx/pop-2.mp3" data-start="1.880" data-duration="0.320" data-volume="0.48" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s1-err" class="clip" src="assets/sfx/error-stamp.mp3" data-start="2.780" data-duration="0.900" data-volume="0.42" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s1-pill" class="clip" src="assets/sfx/pop-1.mp3" data-start="3.480" data-duration="0.400" data-volume="0.42" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+      <audio id="sfx-s1-tick" class="clip" src="assets/sfx/tick-digital.mp3" data-start="4.280" data-duration="0.180" data-volume="0.46" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s2-whoosh" class="clip" src="assets/sfx/whoosh-panoramic.mp3" data-start="7.114" data-duration="1.100" data-volume="0.52" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+      <audio id="sfx-s2-land" class="clip" src="assets/sfx/scifi-land.mp3" data-start="7.254" data-duration="1.050" data-volume="0.52" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s2-suction" class="clip" src="assets/sfx/suction-zip.mp3" data-start="7.364" data-duration="0.720" data-volume="0.46" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s2-l1" class="clip" src="assets/sfx/snap-badge.mp3" data-start="8.694" data-duration="0.300" data-volume="0.48" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s2-l2" class="clip" src="assets/sfx/pop-1.mp3" data-start="9.244" data-duration="0.400" data-volume="0.45" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s2-done" class="clip" src="assets/sfx/chime-success.mp3" data-start="9.794" data-duration="1.250" data-volume="0.48" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s3-w0" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="13.048" data-duration="0.420" data-volume="0.48" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s3-q" class="clip" src="assets/sfx/pop-1.mp3" data-start="13.108" data-duration="0.400" data-volume="0.46" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s3-typ" class="clip" src="assets/sfx/typing-soft.mp3" data-start="13.428" data-duration="0.300" data-media-start="0.45" data-volume="0.48" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+      <audio id="sfx-s3-a" class="clip" src="assets/sfx/pop-2.mp3" data-start="13.648" data-duration="0.320" data-volume="0.48" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s3-3s" class="clip" src="assets/sfx/snap-badge.mp3" data-start="13.808" data-duration="0.300" data-volume="0.52" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+      <audio id="sfx-s3-w1" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="15.048" data-duration="0.420" data-volume="0.50" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s3-stamp" class="clip" src="assets/sfx/stamp.mp3" data-start="15.848" data-duration="0.580" data-volume="0.62" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s3-cal" class="clip" src="assets/sfx/chime-success.mp3" data-start="16.098" data-duration="1.250" data-volume="0.50" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s3-w2" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="17.447" data-duration="0.420" data-volume="0.50" data-audio-group="sfx" data-track-index="7" preload="auto"></audio>
+      <audio id="sfx-s3-p1" class="clip" src="assets/sfx/pop-1.mp3" data-start="17.647" data-duration="0.380" data-volume="0.44" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s3-p2" class="clip" src="assets/sfx/pop-2.mp3" data-start="18.027" data-duration="0.320" data-volume="0.44" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s3-p3" class="clip" src="assets/sfx/pop.mp3" data-start="18.407" data-duration="0.380" data-volume="0.44" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s3-night" class="clip" src="assets/sfx/sparkle.mp3" data-start="20.310" data-duration="1.150" data-volume="0.48" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s4-whoosh" class="clip" src="assets/sfx/whoosh-panoramic.mp3" data-start="21.501" data-duration="1.050" data-volume="0.50" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s4-tick" class="clip" src="assets/sfx/tick-digital.mp3" data-start="21.861" data-duration="0.180" data-volume="0.46" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s4-pop" class="clip" src="assets/sfx/snap-badge.mp3" data-start="22.621" data-duration="0.300" data-volume="0.48" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s4-chord" class="clip" src="assets/sfx/chime.mp3" data-start="25.701" data-duration="1.400" data-volume="0.42" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s5-whoosh" class="clip" src="assets/sfx/whoosh-cinematic.mp3" data-start="27.458" data-duration="1.500" data-volume="0.52" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+      <audio id="sfx-s5-pop" class="clip" src="assets/sfx/snap-badge.mp3" data-start="27.918" data-duration="0.300" data-volume="0.48" data-audio-group="sfx" data-track-index="6" preload="auto"></audio>
+      <audio id="sfx-s5-click" class="clip" src="assets/sfx/cta-click.mp3" data-start="31.198" data-duration="0.320" data-volume="0.62" data-audio-group="sfx" data-track-index="5" preload="auto"></audio>
+    </div>
+
+    <script>
+      const mainTl = gsap.timeline({ paused: true });
+      mainTl.to("#progress-bar", { width: "100%", duration: 33.31, ease: "none" }, 0.0);
+      window.__timelines["main"] = mainTl;
+    </script>
+  </body>
+</html>

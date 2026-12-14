@@ -1,0 +1,239 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Mono';
+      src: url('../assets/fonts/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0B1D26;
+      font-family: 'Figtree', sans-serif;
+    }
+    .bg-cta {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(34, 211, 238, 0.24) 0%, rgba(11, 29, 38, 0.95) 55%, #050F14 100%);
+    }
+    .bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(164, 206, 187, 0.14) 2px, transparent 2px);
+      background-size: 40px 40px;
+      opacity: 0.45;
+    }
+    .cam-stage {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 760px;
+    }
+    .constellation {
+      position: absolute;
+      left: 110px;
+      top: 210px;
+      width: 860px;
+      height: 220px;
+    }
+    .mini-node {
+      position: absolute;
+      z-index: 2;
+      background: #FFF8EE;
+      border: 4px solid #0A1820;
+      border-radius: 18px;
+      padding: 10px 20px;
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #0A1820;
+      box-shadow: 0 7px 0 #040D12;
+    }
+    .brand-stage {
+      position: absolute;
+      left: 76px;
+      top: 430px;
+      width: 928px;
+      background: #0F2936;
+      border: 5px solid #22D3EE;
+      border-radius: 36px;
+      padding: 52px 44px 56px;
+      box-shadow: 0 0 60px rgba(34, 211, 238, 0.2), 0 16px 0 #040D12;
+      text-align: center;
+    }
+    .brand-logo {
+      width: 560px;
+      height: auto;
+      margin: 0 auto 30px;
+      display: block;
+    }
+    .cta-headline {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 56px;
+      line-height: 1.08;
+      color: #FFF8EE;
+      margin-bottom: 38px;
+    }
+    .cta-headline .hl {
+      color: #22D3EE;
+    }
+    .cta-btn-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      background: linear-gradient(180deg, #22D3EE 0%, #06B6D4 100%);
+      color: #06131A;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      padding: 24px 56px;
+      border-radius: 999px;
+      border: 5px solid #FFF8EE;
+      box-shadow: 0 10px 0 #040D12, 0 0 36px rgba(34, 211, 238, 0.45);
+    }
+    .cta-ripple {
+      position: absolute;
+      inset: -12px;
+      border-radius: 999px;
+      border: 5px solid #22D3EE;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .cta-cursor {
+      position: absolute;
+      right: -24px;
+      bottom: -34px;
+      width: 72px;
+      height: 72px;
+      pointer-events: none;
+    }
+    .tito-wave {
+      position: absolute;
+      left: 410px;
+      top: 1090px;
+      width: 260px;
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene5-cta" data-width="1080" data-height="1920">
+    <div class="bg-cta"></div>
+    <div class="bg-grid"></div>
+
+    <div id="cam" class="cam-stage">
+      <!-- Connected System Constellation -->
+      <div class="constellation">
+        <svg viewBox="0 0 860 220" width="860" height="220" style="position:absolute;inset:0;overflow:visible">
+          <path id="c-line-1" d="M130 140 L340 65 L520 65 L730 140" stroke="#22D3EE" stroke-width="6" stroke-dasharray="900" stroke-dashoffset="900" fill="none" stroke-linecap="round"/>
+          <circle cx="430" cy="65" r="18" fill="#10B981" stroke="#FFF8EE" stroke-width="4"/>
+        </svg>
+        <div id="cn-1" class="mini-node" style="left:36px;top:114px;background:#A7F3D0;">WHATSAPP</div>
+        <div id="cn-2" class="mini-node" style="left:255px;top:36px;background:#BAE6FD;">CRM</div>
+        <div id="cn-3" class="mini-node" style="left:480px;top:36px;background:#FDE68A;">STOCK</div>
+        <div id="cn-4" class="mini-node" style="left:640px;top:114px;background:#DDD6FE;">FACTURAS</div>
+      </div>
+
+      <!-- Main Brand & CTA Card -->
+      <div id="s5-card" class="brand-stage">
+        <img class="brand-logo" src="../assets/brand/lockup-horizontal-white.svg" alt="Autonomek" />
+        <h1 class="cta-headline">CONECTA TUS SISTEMAS<br><span class="hl">SIN COPIAR NI PEGAR</span></h1>
+
+        <div class="cta-btn-wrap">
+          <div id="cta-ripple" class="cta-ripple"></div>
+          <div id="cta-btn" class="cta-btn">ESCRÍBENOS HOY →</div>
+          <svg id="cta-cursor" class="cta-cursor" viewBox="0 0 64 64">
+            <path d="M14 8 L52 30 L34 35 L44 54 L36 58 L26 39 L14 48 Z" fill="#FFF8EE" stroke="#0A1820" stroke-width="4.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Tito Proudly Waving -->
+      <div id="tito-s5" class="tito-wave">
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <circle cx="60" cy="60" r="52" fill="#0F2936" stroke="#22D3EE" stroke-width="4"/>
+          <rect x="36" y="64" width="48" height="38" rx="16" fill="#0D9488" stroke="#0A1820" stroke-width="4"/>
+          <circle cx="60" cy="46" r="23" fill="#F4B692" stroke="#0A1820" stroke-width="4"/>
+          <circle cx="52" cy="44" r="4.5" fill="#FFF"/><circle cx="53" cy="44" r="2.5" fill="#0A1820"/>
+          <circle cx="68" cy="44" r="4.5" fill="#FFF"/><circle cx="69" cy="44" r="2.5" fill="#0A1820"/>
+          <path d="M51 55 Q60 63 69 55" stroke="#0A1820" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+          <path d="M36 34 C36 14, 84 14, 84 34 Z" fill="#FBBF24" stroke="#0A1820" stroke-width="4"/>
+          <rect x="32" y="31" width="56" height="8" rx="4" fill="#F59E0B" stroke="#0A1820" stroke-width="3.5"/>
+          <!-- Waving hand -->
+          <g id="tito5-wave" transform="translate(88, 66)">
+            <path d="M0 0 C12 -14, 18 -24, 14 -32" stroke="#FEF3C7" stroke-width="11" stroke-linecap="round"/>
+            <path d="M0 0 C12 -14, 18 -24, 14 -32" stroke="#0A1820" stroke-width="3.5" fill="none"/>
+            <circle cx="14" cy="-34" r="8" fill="#F4B692" stroke="#0A1820" stroke-width="3"/>
+          </g>
+        </svg>
+        <div style="font-family:'Mono',monospace;font-size:20px;color:#A4CEBB;letter-spacing:0.06em;">TRABAJANDO<br>JUNTOS ✓</div>
+      </div>
+    </div>
+
+    <!-- Bottom Studio Horizon -->
+    <svg style="position:absolute;left:0;right:0;bottom:0;height:360px;pointer-events:none" viewBox="0 0 1080 360" preserveAspectRatio="none">
+      <path d="M0 110 Q270 60 540 105 T1080 95 L1080 360 L0 360 Z" fill="#071922"/>
+      <path d="M0 165 Q340 125 680 165 T1080 145 L1080 360 L0 360 Z" fill="#040D12"/>
+    </svg>
+  </div>
+
+  <script>
+    (function () {
+      const { curve, react } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+
+      // Cut-the-curve LEFT entry from Scene 4
+      tl.fromTo('#cam', { x: 260 }, { x: 0, duration: 0.36, ease: curve('kit.land') }, 0);
+      gsap.set('#cta-cursor', { x: 140, y: 120, autoAlpha: 0 });
+      gsap.set('#cta-btn', { scale: 0.92 });
+      gsap.set('#tito-s5', { y: 30, autoAlpha: 0 });
+
+      // Constellation nodes snap + line draws
+      ['#cn-1', '#cn-2', '#cn-3', '#cn-4'].forEach((id, i) => {
+        tl.fromTo(id, { y: -20, scale: 0.85 }, { y: 0, scale: 1, duration: 0.32, ease: 'back.out(1.6)' }, 0.20 + react(i));
+      });
+      tl.to('#c-line-1', { strokeDashoffset: 0, duration: 0.85, ease: curve('kit.heavy') }, 0.35);
+
+      // "En Autonomek conectamos..." @ 2.60s -> Brand Card & Logo pop
+      tl.fromTo('#s5-card', { scale: 0.94 }, { scale: 1.02, duration: 0.25, ease: curve('kit.whip') }, 2.75);
+      tl.to('#s5-card', { scale: 1, duration: 0.35, ease: curve('kit.land') }, 3.00);
+      tl.to('#tito-s5', { y: 0, autoAlpha: 1, duration: 0.42, ease: 'back.out(1.5)' }, 4.60);
+      tl.to('#tito5-wave', { rotation: -18, duration: 0.22, repeat: 5, yoyo: true, ease: 'sine.inOut' }, 4.90);
+
+      // "Escríbenos hoy" @ 6.20s -> Button pops + Cursor clicks cleanly
+      tl.to('#cta-btn', { scale: 1.06, duration: 0.24, ease: 'back.out(1.7)' }, 5.95);
+      tl.to('#cta-btn', { scale: 1, duration: 0.22, ease: curve('kit.land') }, 6.20);
+      tl.to('#cta-cursor', { x: 0, y: 0, autoAlpha: 1, duration: 0.45, ease: curve('kit.land') }, 5.90);
+      // Click compression + ripple
+      tl.to('#cta-btn', { scale: 0.94, duration: 0.10, ease: curve('kit.whip') }, 6.45);
+      tl.to('#cta-btn', { scale: 1.02, duration: 0.22, ease: 'back.out(1.7)' }, 6.55);
+      tl.fromTo('#cta-ripple', { scale: 0.95, opacity: 0.85 }, { scale: 1.18, opacity: 0, duration: 0.50, ease: curve('kit.land') }, 6.45);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene5-cta'] = tl;
+    })();
+  </script>
+</template>

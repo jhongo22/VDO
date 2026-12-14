@@ -1,0 +1,419 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F5F3FF;
+      font-family: "Inter", system-ui, sans-serif;
+    }
+    .stage-bg, .stage-fg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    .s3-header {
+      position: absolute;
+      left: 88px;
+      top: 122px;
+      width: 904px;
+      background: #1D4ED8;
+      color: #FFFFFF;
+      border: 5px solid #0F172A;
+      border-radius: 24px;
+      padding: 16px 26px;
+      text-align: center;
+      box-shadow: 0 9px 0 #0F172A;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: -0.2px;
+    }
+    .customer-q {
+      position: absolute;
+      left: 78px;
+      top: 262px;
+      width: 636px;
+      background: #FFFFFF;
+      color: #0F172A;
+      border: 5px solid #0F172A;
+      border-radius: 26px;
+      padding: 18px 24px;
+      box-shadow: 0 8px 0 #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .q-avatar {
+      width: 62px;
+      height: 62px;
+      border-radius: 999px;
+      background: #0D9488;
+      border: 4px solid #0F172A;
+      color: #FFFFFF;
+      font-size: 30px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .q-text {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      color: #0F172A;
+    }
+    .wa-reply-card {
+      position: absolute;
+      left: 84px;
+      top: 1084px;
+      width: 912px;
+      background: #FFFFFF;
+      border: 5px solid #0F172A;
+      border-radius: 28px;
+      box-shadow: 0 10px 0 #0F172A;
+      overflow: hidden;
+    }
+    .wa-head {
+      background: #047857;
+      color: #FFFFFF;
+      padding: 14px 24px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.3px;
+      border-bottom: 4px solid #0F172A;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wa-body {
+      padding: 16px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .wa-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #F5F3FF;
+      border: 3px solid #0F172A;
+      border-radius: 16px;
+      padding: 12px 20px;
+    }
+    .wa-label {
+      font-size: 28px;
+      font-weight: 800;
+      color: #334155;
+    }
+    .wa-val {
+      font-size: 34px;
+      font-weight: 900;
+      color: #047857;
+      font-variant-numeric: tabular-nums;
+    }
+    .wa-pill {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      border: 3px solid #0F172A;
+      border-radius: 14px;
+      padding: 10px 18px;
+      text-align: center;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.2px;
+    }
+    .doc-badge {
+      position: absolute;
+      left: 618px;
+      top: 462px;
+      width: 374px;
+      background: #FFFFFF;
+      border: 5px solid #0F172A;
+      border-radius: 20px;
+      padding: 14px 18px;
+      box-shadow: 0 8px 0 #0F172A;
+      text-align: center;
+    }
+    .doc-tag {
+      display: inline-block;
+      background: #047857;
+      color: #FFFFFF;
+      font-size: 28px;
+      font-weight: 900;
+      padding: 4px 14px;
+      border-radius: 10px;
+      margin-bottom: 6px;
+    }
+    .doc-name {
+      font-size: 30px;
+      font-weight: 900;
+      color: #0F172A;
+    }
+  </style>
+
+  <div id="root" data-composition-id="scene-3-solucion-autonomek" data-duration="10.2">
+    <!-- Bright Upgraded Showroom Background -->
+    <svg class="stage-bg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="s3-wall" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#DBEAFE" />
+          <stop offset="52%" stop-color="#F5F3FF" />
+          <stop offset="100%" stop-color="#E0E7FF" />
+        </linearGradient>
+        <linearGradient id="s3-beam" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#FEF08A" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#FEF08A" stop-opacity="0.0" />
+        </linearGradient>
+        <linearGradient id="s3-floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E0E7FF" />
+          <stop offset="45%" stop-color="#F8FAFC" />
+          <stop offset="100%" stop-color="#BFDBFE" />
+        </linearGradient>
+      </defs>
+      <rect x="0" y="0" width="1080" height="1060" fill="url(#s3-wall)" />
+      <!-- Spotlights -->
+      <polygon points="330,68 120,1040 560,1040" fill="url(#s3-beam)" />
+      <polygon points="810,68 580,1040 1040,1040" fill="url(#s3-beam)" />
+      <rect x="0" y="0" width="1080" height="44" fill="#1E293B" stroke="#0F172A" stroke-width="4" />
+      <g stroke="#0F172A" stroke-width="4">
+        <rect x="298" y="34" width="64" height="36" rx="10" fill="#475569" />
+        <ellipse cx="330" cy="70" rx="28" ry="9" fill="#FEF08A" />
+        <rect x="778" y="34" width="64" height="36" rx="10" fill="#475569" />
+        <ellipse cx="810" cy="70" rx="28" ry="9" fill="#FEF08A" />
+      </g>
+      <!-- Baseboard & Perspective Floor -->
+      <rect x="0" y="1038" width="1080" height="26" fill="#2563EB" stroke="#0F172A" stroke-width="4" />
+      <rect x="0" y="1064" width="1080" height="856" fill="url(#s3-floor)" />
+      <g stroke="#93C5FD" stroke-width="3" opacity="0.55">
+        <line x1="540" y1="1064" x2="540" y2="1920" />
+        <line x1="340" y1="1064" x2="60" y2="1920" />
+        <line x1="740" y1="1064" x2="1020" y2="1920" />
+        <line x1="0" y1="1180" x2="1080" y2="1180" />
+        <line x1="0" y1="1360" x2="1080" y2="1360" />
+        <line x1="0" y1="1600" x2="1080" y2="1600" />
+      </g>
+    </svg>
+
+    <div id="s3-stage" class="stage-fg">
+      <svg class="stage-fg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <!-- LEFT SHOWROOM PODIUM (For Agente IA) -->
+        <g stroke="#0F172A" stroke-width="4" stroke-linejoin="round">
+          <ellipse cx="308" cy="1080" rx="160" ry="30" fill="#2563EB" opacity="0.18" stroke="none" />
+          <rect x="172" y="1028" width="272" height="44" rx="14" fill="#BFDBFE" />
+          <rect x="200" y="882" width="216" height="152" rx="14" fill="#FFFFFF" />
+          <rect x="200" y="902" width="216" height="22" fill="#2563EB" />
+          <rect x="182" y="856" width="252" height="36" rx="12" fill="#FFFFFF" />
+        </g>
+
+        <!-- ARMORED "BÓVEDA DE CATÁLOGO OFICIAL" (Right side) -->
+        <g id="s3-vault" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Shadow -->
+          <ellipse cx="816" cy="1082" rx="185" ry="32" fill="#0F172A" opacity="0.18" stroke="none" />
+          <!-- Vault Legs -->
+          <rect x="668" y="1022" width="44" height="52" rx="10" fill="#334155" />
+          <rect x="920" y="1022" width="44" height="52" rx="10" fill="#334155" />
+          <!-- Vault Steel Body -->
+          <rect x="642" y="646" width="348" height="390" rx="28" fill="#1E293B" />
+          <!-- Heavy Hinges -->
+          <rect x="978" y="710" width="26" height="58" rx="8" fill="#64748B" />
+          <rect x="978" y="896" width="26" height="58" rx="8" fill="#64748B" />
+          <!-- Vault Door Frame -->
+          <rect x="670" y="676" width="292" height="330" rx="20" fill="#334155" />
+          <!-- Top Glowing Label Plate -->
+          <rect x="688" y="694" width="256" height="62" rx="12" fill="#047857" />
+          <text x="816" y="722" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="900" stroke="none" data-layout-ignore>LISTA DE PRECIOS</text>
+          <text x="816" y="746" text-anchor="middle" fill="#FEF08A" font-size="21" font-weight="900" stroke="none" data-layout-ignore>OFICIAL 2026</text>
+          <!-- Spinning Combination Wheel -->
+          <g id="s3-wheel">
+            <circle cx="816" cy="868" r="68" fill="#10B981" />
+            <circle cx="816" cy="868" r="44" fill="#0F172A" />
+            <line x1="816" y1="802" x2="816" y2="934" stroke="#FEF08A" stroke-width="10" />
+            <line x1="750" y1="868" x2="882" y2="868" stroke="#FEF08A" stroke-width="10" />
+            <circle cx="816" cy="868" r="20" fill="#FACC15" />
+          </g>
+          <!-- Green Data Port Socket on Left Side of Vault -->
+          <rect x="616" y="810" width="30" height="58" rx="8" fill="#10B981" />
+        </g>
+
+        <!-- GLOWING GREEN FIBER CABLE CONNECTING AGENTE IA -> VAULT -->
+        <g id="s3-cable" stroke-linecap="round">
+          <path d="M 412 762 C 500 762 515 838 616 838" fill="none" stroke="#0F172A" stroke-width="24" />
+          <path d="M 412 762 C 500 762 515 838 616 838" fill="none" stroke="#10B981" stroke-width="14" />
+          <!-- Energy Pulse Dots -->
+          <circle id="s3-pulse-1" cx="468" cy="775" r="9" fill="#FEF08A" stroke="#0F172A" stroke-width="2.5" />
+          <circle id="s3-pulse-2" cx="556" cy="824" r="9" fill="#FEF08A" stroke="#0F172A" stroke-width="2.5" />
+        </g>
+
+        <!-- LASER SCANNER CONE FROM AGENTE IA VISOR TO VAULT -->
+        <polygon id="s3-laser" points="370,614 662,530 662,820" fill="#10B981" fill-opacity="0.34" stroke="#10B981" stroke-width="4" />
+
+        <!-- BOT PINOCHO (Getting Swept Off Stage at 0.45s!) -->
+        <g id="s3-old-bot" stroke="#0F172A" stroke-width="4" stroke-linejoin="round">
+          <polyline points="274,544 260,502 282,482 262,456" fill="none" stroke="#475569" stroke-width="6" />
+          <circle cx="262" cy="452" r="10" fill="#EF4444" />
+          <rect x="228" y="688" width="160" height="164" rx="20" fill="#94A3B8" />
+          <rect x="262" y="734" width="92" height="44" rx="8" fill="#1E293B" />
+          <text x="308" y="764" text-anchor="middle" fill="#EF4444" font-size="22" font-weight="900" stroke="none" data-layout-ignore>ERR!</text>
+          <rect x="234" y="544" width="148" height="148" rx="24" fill="#94A3B8" />
+          <circle cx="282" cy="604" r="22" fill="#FFFFFF" />
+          <circle cx="290" cy="606" r="8" fill="#0F172A" />
+          <circle cx="338" cy="606" r="18" fill="#FFFFFF" />
+          <circle cx="330" cy="602" r="7" fill="#0F172A" />
+          <path d="M 326 624 L 468 628 Q 478 636 468 644 L 326 648 Z" fill="#D97706" />
+        </g>
+
+        <!-- MECHANICAL SHOWROOM BROOM SWEEPING BOT PINOCHO OUT -->
+        <g id="s3-broom" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round">
+          <line x1="-80" y1="450" x2="170" y2="750" stroke="#7C3AED" stroke-width="22" stroke-linecap="round" />
+          <line x1="-80" y1="450" x2="170" y2="750" stroke="#0F172A" stroke-width="4" />
+          <path d="M 118 756 L 240 698 L 284 824 L 136 866 Z" fill="#FACC15" />
+          <line x1="158" y1="744" x2="180" y2="848" />
+          <line x1="194" y1="726" x2="220" y2="838" />
+          <line x1="224" y1="712" x2="254" y2="828" />
+        </g>
+
+        <!-- POLISHED AGENTE IA DE AUTONOMEK (Sleek Blue & Green Robot) -->
+        <g id="s3-agente" stroke="#0F172A" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+          <!-- Hover Glow Ring above Podium -->
+          <ellipse cx="308" cy="842" rx="88" ry="18" fill="#10B981" fill-opacity="0.4" stroke="#047857" stroke-width="3" />
+          <!-- Sleek Rounded Body -->
+          <path d="M 212 690 Q 308 666 404 690 L 392 822 Q 308 844 224 822 Z" fill="#2563EB" />
+          <!-- Glossy Chest Panel with Real Autonomek Mark -->
+          <rect x="246" y="712" width="124" height="82" rx="18" fill="#0F172A" />
+          <image href="assets/brand/autonomek-mark.png" x="278" y="723" width="60" height="60" preserveAspectRatio="xMidYMid meet" />
+          <!-- Floating Sleek Arms -->
+          <rect x="164" y="706" width="38" height="92" rx="19" fill="#FFFFFF" />
+          <rect x="414" y="706" width="38" height="92" rx="19" fill="#FFFFFF" />
+          <!-- Sleek White & Blue Helmet Head -->
+          <rect x="206" y="514" width="204" height="164" rx="64" fill="#FFFFFF" />
+          <!-- Glowing Antenna Halo -->
+          <line x1="308" y1="514" x2="308" y2="478" stroke="#2563EB" stroke-width="8" />
+          <circle cx="308" cy="470" r="16" fill="#10B981" />
+          <!-- Futuristic Scanner Visor -->
+          <rect x="228" y="556" width="160" height="84" rx="34" fill="#0F172A" />
+          <!-- Friendly Glowing Emerald Scanner Eyes -->
+          <rect x="256" y="582" width="34" height="32" rx="14" fill="#10B981" stroke="none" />
+          <rect x="326" y="582" width="34" height="32" rx="14" fill="#10B981" stroke="none" />
+          <!-- Friendly Smile Line -->
+          <path d="M 288 624 Q 308 636 328 624" fill="none" stroke="#38BDF8" stroke-width="5" />
+        </g>
+      </svg>
+
+      <!-- Top Scene Title -->
+      <div id="s3-header" class="s3-header">LA SOLUCIÓN: AGENTE IA AUTONOMEK</div>
+
+      <!-- Customer Question Bubble -->
+      <div id="s3-q-bubble" class="customer-q">
+        <div class="q-avatar">?</div>
+        <div class="q-text">“¿Cuánto vale y tienen disponibilidad?”</div>
+      </div>
+
+      <!-- Extracted Official Document Badge -->
+      <div id="s3-doc" class="doc-badge">
+        <div class="doc-tag">✓ OFICIAL</div>
+        <div class="doc-name">Tarifas_2026.pdf</div>
+      </div>
+
+      <!-- Crisp Verified WhatsApp Response (ZERO Bounce on Numbers!) -->
+      <div id="s3-wa-card" class="wa-reply-card">
+        <div class="wa-head">
+          <span>✓ AGENTE IA AUTONOMEK</span>
+          <span>EN LÍNEA</span>
+        </div>
+        <div class="wa-body">
+          <div id="s3-row-1" class="wa-row">
+            <span class="wa-label">Precio oficial:</span>
+            <span class="wa-val">$2,000 USD ✓</span>
+          </div>
+          <div id="s3-row-2" class="wa-row">
+            <span class="wa-label">Stock real:</span>
+            <span class="wa-val">12 unidades ✓</span>
+          </div>
+          <div id="s3-pill" class="wa-pill">0% PRECIOS INVENTADOS · CATÁLOGO REAL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const root = document.querySelector('[data-composition-id="scene-3-solucion-autonomek"]');
+    const tl = gsap.timeline({ paused: true });
+
+    const stage = root.querySelector('#s3-stage');
+    const oldBot = root.querySelector('#s3-old-bot');
+    const broom = root.querySelector('#s3-broom');
+    const agente = root.querySelector('#s3-agente');
+    const cable = root.querySelector('#s3-cable');
+    const p1 = root.querySelector('#s3-pulse-1');
+    const p2 = root.querySelector('#s3-pulse-2');
+    const wheel = root.querySelector('#s3-wheel');
+    const qBubble = root.querySelector('#s3-q-bubble');
+    const laser = root.querySelector('#s3-laser');
+    const docBadge = root.querySelector('#s3-doc');
+    const waCard = root.querySelector('#s3-wa-card');
+    const row1 = root.querySelector('#s3-row-1');
+    const row2 = root.querySelector('#s3-row-2');
+    const pill = root.querySelector('#s3-pill');
+
+    // Initial states outside timeline (using svgOrigin for SVG pivots!)
+    gsap.set(stage, { scale: 1.22, transformOrigin: '540px 800px' });
+    gsap.set(broom, { x: -340, opacity: 0 });
+    gsap.set(agente, { y: -520, opacity: 0 });
+    gsap.set(cable, { opacity: 0, scaleX: 0.1, svgOrigin: '412 762' });
+    gsap.set(wheel, { rotation: 0, svgOrigin: '816 868' });
+    gsap.set(qBubble, { scale: 0.25, opacity: 0, transformOrigin: '10% 50%' });
+    gsap.set(laser, { opacity: 0, scaleX: 0.1, svgOrigin: '370 614' });
+    gsap.set(docBadge, { y: 120, scale: 0.5, opacity: 0 });
+    gsap.set(waCard, { y: 70, opacity: 0 });
+    gsap.set(row1, { x: -36, opacity: 0 });
+    gsap.set(row2, { x: -36, opacity: 0 });
+    gsap.set(pill, { y: 18, opacity: 0 });
+
+    // 0.0s–0.42s: Cinematic zoom settle
+    tl.to(stage, { scale: 1.0, duration: 0.42, ease: 'power3.out' }, 0);
+
+    // 0.45s: Mechanical broom sweeps Bot Pinocho out!
+    tl.to(broom, { x: 260, opacity: 1, duration: 0.42, ease: 'power2.out' }, 0.42)
+      .to(oldBot, { x: 860, y: -140, rotation: 55, svgOrigin: '308 700', opacity: 0, duration: 0.52, ease: 'power2.in' }, 0.52)
+      .to(broom, { x: -360, opacity: 0, duration: 0.35, ease: 'power2.in' }, 0.92);
+
+    // 0.90s: Agente IA de Autonomek lands smoothly on podium
+    tl.to(agente, { y: 0, opacity: 1, duration: 0.65, ease: 'back.out(1.6)' }, 0.90)
+      .to(agente, { y: -12, duration: 1.6, ease: 'sine.inOut' }, 1.65)
+      .to(agente, { y: 4, duration: 1.6, ease: 'sine.inOut' }, 3.25)
+      .to(agente, { y: -10, duration: 1.8, ease: 'sine.inOut' }, 4.85)
+      .to(agente, { y: 0, duration: 1.6, ease: 'sine.inOut' }, 6.65);
+
+    // 1.68s: Glowing green cable plugs into Official Vault + wheel turns dead-center
+    tl.to(cable, { opacity: 1, scaleX: 1, svgOrigin: '412 762', duration: 0.42, ease: 'back.out(1.5)' }, 1.68);
+    tl.to(wheel, { rotation: 180, svgOrigin: '816 868', duration: 0.75, ease: 'back.out(1.4)' }, 1.85);
+    tl.to([p1, p2], { x: 35, y: 12, duration: 0.85, ease: 'sine.inOut' }, 2.1)
+      .to([p1, p2], { x: 0, y: 0, duration: 0.85, ease: 'sine.inOut' }, 2.95)
+      .to([p1, p2], { x: 35, y: 12, duration: 0.85, ease: 'sine.inOut' }, 5.0);
+
+    // 2.75s: Customer asks question
+    tl.to(qBubble, { scale: 1, opacity: 1, duration: 0.48, ease: 'back.out(1.7)' }, 2.75);
+
+    // 4.85s: Emerald scanner laser scans the vault -> Tarifas_2026.pdf pops out!
+    tl.to(laser, { opacity: 1, scaleX: 1, svgOrigin: '370 614', duration: 0.32, ease: 'power2.out' }, 4.85)
+      .to(wheel, { rotation: 360, svgOrigin: '816 868', duration: 0.7, ease: 'power2.out' }, 5.05)
+      .to(docBadge, { y: 0, scale: 1, opacity: 1, duration: 0.55, ease: 'back.out(1.7)' }, 5.60)
+      .to(laser, { opacity: 0, duration: 0.35, ease: 'power2.in' }, 6.35);
+
+    // 6.55s: Verified WhatsApp response (FIRM power3.out — ZERO bounce on prices/numbers!)
+    tl.to(waCard, { y: 0, opacity: 1, duration: 0.38, ease: 'power3.out' }, 6.52);
+    tl.to(row1, { x: 0, opacity: 1, duration: 0.34, ease: 'power3.out' }, 6.72);
+    tl.to(row2, { x: 0, opacity: 1, duration: 0.34, ease: 'power3.out' }, 7.65);
+    tl.to(pill, { y: 0, opacity: 1, duration: 0.34, ease: 'power3.out' }, 8.42);
+
+    // 9.85s–10.2s: Clean energetic punch-in handoff
+    tl.to(stage, { scale: 1.08, duration: 0.35, ease: 'power2.in', transformOrigin: '540px 800px' }, 9.85);
+
+    tl.to({}, { duration: 0.01 }, 10.19);
+    window.__timelines["scene-3-solucion-autonomek"] = tl;
+  </script>
+</template>

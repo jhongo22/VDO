@@ -1,0 +1,724 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .svg-txt { font-family: 'Figtree', sans-serif; font-weight: 700; fill: #FFFFFF; }
+    .svg-head { font-family: 'Bricolage', sans-serif; font-weight: 700; fill: #FFFFFF; letter-spacing: -0.8px; }
+    .svg-mono { font-family: 'Mono', monospace; font-weight: 700; fill: #A4CEBB; letter-spacing: 0.8px; }
+    .svg-muted { font-family: 'Figtree', sans-serif; font-weight: 500; fill: #B8C2BD; }
+    .svg-ink { fill: #050706 !important; }
+    .svg-jade { fill: #55D099 !important; }
+    .svg-sage { fill: #A4CEBB !important; }
+    .svg-alerta { fill: #FF8585 !important; }
+    .svg-ambar { fill: #F5B971 !important; }
+    .svg-azul { fill: #7CC7FF !important; }
+    .svg-blanco { fill: #FFFFFF !important; }
+    .cond-base { fill: none; stroke: #172620; stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; }
+    .cond-borde { fill: none; stroke: rgba(164,206,187,.24); stroke-width: 28; stroke-linecap: round; stroke-linejoin: round; }
+    .cond-nucleo { fill: none; stroke: #55D099; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+    .pill-top { position: absolute; left: 50%; top: 300px; z-index: 22; transform: translateX(-50%);
+      padding: 12px 26px; border-radius: 999px; background: rgba(11,16,14,.94); border: 2px solid rgba(164,206,187,.45);
+      font-family: 'Mono', monospace; font-weight: 700; font-size: 29px; letter-spacing: 1.2px; color: #A4CEBB; white-space: nowrap; }
+    .titular-gancho { top: 296px; left: 170px; right: 170px; padding: 8px 12px; font-size: 62px; line-height: 1.08;
+      text-shadow: 0 12px 42px rgba(5,7,6,.95); }
+  </style>
+
+  <div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+    <div id="lienzo">
+      <div class="fondo-lienzo" data-layout-ignore></div>
+      <div class="rejilla" data-layout-ignore></div>
+
+      <svg id="mundo-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <defs>
+          <linearGradient id="g-chasis" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#192721" /><stop offset="55%" stop-color="#0E1713" /><stop offset="100%" stop-color="#080D0B" />
+          </linearGradient>
+          <linearGradient id="g-puerta" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#22342C" /><stop offset="50%" stop-color="#14211C" /><stop offset="100%" stop-color="#0C1411" />
+          </linearGradient>
+          <linearGradient id="g-tarjeta" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#15221C" /><stop offset="100%" stop-color="#0A100D" />
+          </linearGradient>
+          <linearGradient id="g-alerta-card" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#211113" /><stop offset="100%" stop-color="#11090B" />
+          </linearGradient>
+          <linearGradient id="g-jade-btn" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#69E0AA" /><stop offset="100%" stop-color="#48CA8E" />
+          </linearGradient>
+          <linearGradient id="g-vidrio" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".11" /><stop offset="45%" stop-color="#FFFFFF" stop-opacity=".03" /><stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+          </linearGradient>
+          <radialGradient id="g-foco-jade" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#2C7052" stop-opacity=".44" /><stop offset="60%" stop-color="#2C7052" stop-opacity=".14" /><stop offset="100%" stop-color="#050706" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="g-foco-rojo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FF5A5F" stop-opacity=".26" /><stop offset="100%" stop-color="#050706" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="g-nucleo-luz" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#55D099" stop-opacity=".46" /><stop offset="55%" stop-color="#2C7052" stop-opacity=".18" /><stop offset="100%" stop-color="#050706" stop-opacity="0" />
+          </radialGradient>
+          <clipPath id="clip-st2"><rect x="2134" y="552" width="652" height="610" rx="22" /></clipPath>
+          <clipPath id="clip-cta"><rect x="200" y="3886" width="640" height="82" rx="22" /></clipPath>
+        </defs>
+
+        <g id="cam">
+          <!-- FONDO ARQUITECTÓNICO CON PARALLAX -->
+          <g id="fondo-mundo" data-layout-ignore>
+            <rect x="-1200" y="-900" width="5600" height="6400" fill="#050706" />
+            <g id="grid-arquitectura" opacity=".55"></g>
+            <ellipse cx="540" cy="840" rx="580" ry="500" fill="url(#g-foco-rojo)" />
+            <ellipse cx="2460" cy="840" rx="640" ry="560" fill="url(#g-foco-rojo)" />
+            <ellipse cx="2460" cy="2490" rx="640" ry="560" fill="url(#g-foco-jade)" opacity=".55" />
+            <ellipse cx="860" cy="2490" rx="700" ry="600" fill="url(#g-foco-jade)" />
+            <ellipse cx="860" cy="3640" rx="760" ry="640" fill="url(#g-foco-jade)" />
+          </g>
+
+          <!-- MUNDO PRINCIPAL (fuente real para X.lupa) -->
+          <g id="contenido">
+            <!-- CONDUCTOS FÍSICOS ENTRE ESTACIONES -->
+            <g id="conductos" data-layout-ignore>
+              <path class="cond-borde" d="M 900 840 C 1360 840, 1580 840, 2090 840" />
+              <path class="cond-base" d="M 900 840 C 1360 840, 1580 840, 2090 840" />
+              <path id="c12" class="cond-nucleo" stroke="#FF6B6B" d="M 900 840 C 1360 840, 1580 840, 2090 840" />
+
+              <path class="cond-borde" d="M 2460 1205 L 2460 2095" />
+              <path class="cond-base" d="M 2460 1205 L 2460 2095" />
+              <path id="c23" class="cond-nucleo" stroke="#F5B971" d="M 2460 1205 L 2460 2095" />
+
+              <path class="cond-borde" d="M 2090 2480 C 1800 2480, 1520 2480, 1230 2480" />
+              <path class="cond-base" d="M 2090 2480 C 1800 2480, 1520 2480, 1230 2480" />
+              <path id="c34" class="cond-nucleo" d="M 2090 2480 C 1800 2480, 1520 2480, 1230 2480" />
+
+              <path class="cond-borde" d="M 860 2920 L 860 3260" />
+              <path class="cond-base" d="M 860 2920 L 860 3260" />
+              <path id="c45" class="cond-nucleo" d="M 860 2920 L 860 3260" />
+              <g id="part-conductos"></g>
+            </g>
+
+            <!-- ============================================================
+                 ESTACIÓN 1 · BUSCAN "FERRETERÍA DE PEPITO" EN GOOGLE Y CHATGPT
+                 (ancho compacto 710 px centrado en x=540 -> x:185..895)
+                 ============================================================ -->
+            <g id="st1">
+              <g id="st1-escena">
+                <rect x="185" y="458" width="710" height="748" rx="36" fill="url(#g-chasis)" stroke="rgba(164,206,187,.38)" stroke-width="3.5" filter="url(#f-sombra)" />
+                <!-- Barra de búsqueda -->
+                <rect x="209" y="482" width="662" height="90" rx="22" fill="#070C0A" stroke="rgba(164,206,187,.42)" stroke-width="2.5" />
+                <circle cx="252" cy="527" r="15" fill="none" stroke="#55D099" stroke-width="4.5" />
+                <line x1="263" y1="538" x2="274" y2="549" stroke="#55D099" stroke-width="5" stroke-linecap="round" />
+                <text id="query-txt" class="svg-head" x="288" y="537" font-size="29">Ferretería Pepito</text>
+                <g id="badge-google-1">
+                  <rect x="536" y="500" width="150" height="54" rx="14" fill="#101D26" stroke="#7CC7FF" stroke-width="2" />
+                  <text class="svg-mono svg-azul" x="611" y="538" text-anchor="middle" font-size="30">GOOGLE</text>
+                </g>
+                <g id="badge-gpt-1">
+                  <rect x="696" y="500" width="166" height="54" rx="14" fill="#10211A" stroke="#55D099" stroke-width="2" />
+                  <text class="svg-mono svg-jade" x="779" y="538" text-anchor="middle" font-size="30">CHATGPT</text>
+                </g>
+
+                <!-- RESULTADO #1 ARRIBA: TU COMPETENCIA -->
+                <g id="st1-comp">
+                  <rect x="211" y="596" width="658" height="252" rx="26" fill="url(#g-tarjeta)" stroke="#55D099" stroke-width="3" filter="url(#f-sombra-s)" />
+                  <rect x="235" y="616" width="322" height="48" rx="14" fill="#123023" stroke="#55D099" stroke-width="2" />
+                  <text class="svg-mono svg-jade" x="396" y="650" text-anchor="middle" font-size="30">#1 · RECOMENDADA</text>
+                  <rect x="634" y="616" width="212" height="48" rx="14" fill="#1A2B23" stroke="#A4CEBB" stroke-width="2" />
+                  <text class="svg-mono svg-sage" x="740" y="650" text-anchor="middle" font-size="30">★ CHATGPT</text>
+
+                  <!-- Tienda real iluminada -->
+                  <g transform="translate(238 688)">
+                    <rect x="0" y="34" width="124" height="92" rx="12" fill="#162820" stroke="#55D099" stroke-width="2.5" filter="url(#m-relieve)" />
+                    <path d="M -8 34 L 132 34 L 120 4 L 4 4 Z" fill="#2C7052" stroke="#A4CEBB" stroke-width="2" />
+                    <rect x="16" y="62" width="42" height="40" rx="6" fill="#0B1410" stroke="#A4CEBB" stroke-width="2" />
+                    <rect x="72" y="58" width="36" height="68" rx="6" fill="#55D099" />
+                  </g>
+                  <text class="svg-head" x="392" y="732" font-size="38">Tu Competencia</text>
+                  <text class="svg-muted" x="392" y="772" font-size="27" data-layout-ignore>Web rápida · Ficha clara</text>
+                  <rect x="392" y="790" width="186" height="38" rx="12" fill="#132B20" />
+                  <text class="svg-mono svg-jade" x="485" y="818" text-anchor="middle" font-size="24" data-layout-ignore>+$ VENTA</text>
+
+                  <!-- Silueta genérica de cliente comprando -->
+                  <g id="cliente-fuga" transform="translate(768 758)">
+                    <circle cx="0" cy="-32" r="21" fill="#E3ECE7" />
+                    <path d="M -26 24 C -26 -6, 26 -6, 26 24 Z" fill="#55D099" />
+                    <rect x="20" y="-12" width="32" height="26" rx="6" fill="#A4CEBB" />
+                    <text class="svg-mono svg-jade" x="0" y="54" text-anchor="middle" font-size="22" data-layout-ignore>COMPRA AQUÍ</text>
+                  </g>
+                </g>
+
+                <!-- RESULTADO PERDIDO ABAJO: FERRETERÍA DE PEPITO -->
+                <g id="st1-pepito">
+                  <rect x="211" y="928" width="658" height="248" rx="26" fill="url(#g-alerta-card)" stroke="#FF6B6B" stroke-width="3" />
+                  <g transform="translate(238 994)" opacity=".75">
+                    <rect x="0" y="34" width="124" height="92" rx="12" fill="#1C1012" stroke="#FF6B6B" stroke-width="2.5" />
+                    <path d="M -8 34 L 132 34 L 120 4 L 4 4 Z" fill="#3A1A1E" stroke="#FF6B6B" stroke-width="2" />
+                    <rect x="16" y="62" width="42" height="40" rx="6" fill="#0B0607" />
+                    <rect x="72" y="58" width="36" height="68" rx="6" fill="#2A1417" />
+                  </g>
+                  <text class="svg-head svg-blanco" x="392" y="1002" font-size="35">Ferretería de Pepito</text>
+                  <text class="svg-muted" x="392" y="1044" font-size="27" data-layout-ignore>Oculta en buscadores</text>
+
+                  <g id="sello-invisible">
+                    <rect x="392" y="1072" width="290" height="58" rx="16" fill="#301216" stroke="#FF6B6B" stroke-width="2.5" />
+                    <text class="svg-mono svg-alerta" x="537" y="1110" text-anchor="middle" font-size="29">✕ NO APARECE</text>
+                  </g>
+
+                  <g id="candado-st1" transform="translate(772 1054)">
+                    <path d="M -22 -12 L -22 -28 A 22 22 0 0 1 22 -28 L 22 -12" fill="none" stroke="#FF8585" stroke-width="9" stroke-linecap="round" />
+                    <rect x="-34" y="-12" width="68" height="54" rx="13" fill="#2E1317" stroke="#FF6B6B" stroke-width="3.5" />
+                    <circle cx="0" cy="14" r="8" fill="#FF8585" />
+                  </g>
+                </g>
+
+                <g id="flecha-fuga"></g>
+                <g id="part-fuga"></g>
+                <g id="onda-st1"></g>
+                <polygon points="185,458 500,458 290,1206 185,1206" fill="url(#g-vidrio)" pointer-events="none" />
+              </g>
+            </g>
+
+            <!-- ============================================================
+                 ESTACIÓN 2 · POR DENTRO #1: PLANTILLA PESADA (4.2 s) + BASURA
+                 (centrada en x=2460, ancho 720 -> x:2100..2820)
+                 ============================================================ -->
+            <g id="st2">
+              <g id="st2-chasis">
+                <rect x="2100" y="458" width="720" height="744" rx="36" fill="url(#g-chasis)" stroke="rgba(255,107,107,.45)" stroke-width="3.5" filter="url(#f-sombra)" />
+                <rect x="2124" y="480" width="672" height="56" rx="18" fill="#130C0D" stroke="rgba(255,107,107,.35)" stroke-width="2" />
+                <circle cx="2156" cy="508" r="8" fill="#FF6B6B" />
+                <circle cx="2182" cy="508" r="8" fill="#F5B971" />
+                <text class="svg-mono svg-alerta" x="2470" y="518" text-anchor="middle" font-size="27">POR DENTRO · WEB EN PLANTILLA</text>
+
+                <!-- INTERIOR EN SECCIÓN -->
+                <g clip-path="url(#clip-st2)">
+                  <rect x="2134" y="552" width="652" height="610" fill="#070A09" />
+
+                  <!-- Velocímetro atascado en rojo (4.2 s) -->
+                  <g id="st2-vel" transform="translate(2302 710)">
+                    <rect x="-152" y="-134" width="304" height="268" rx="22" fill="#100B0C" stroke="rgba(255,107,107,.45)" stroke-width="2.5" />
+                    <path d="M -104 20 A 104 104 0 0 1 104 20" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="16" stroke-linecap="round" />
+                    <path id="arco-lento" d="M -104 20 A 104 104 0 0 1 82 -44" fill="none" stroke="#FF6B6B" stroke-width="16" stroke-linecap="round" />
+                    <g id="aguja-lenta">
+                      <line x1="0" y1="20" x2="0" y2="-62" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+                      <circle cx="0" cy="20" r="13" fill="#FF6B6B" stroke="#050706" stroke-width="4" />
+                    </g>
+                    <text id="lento-num" class="svg-mono svg-alerta" x="0" y="82" text-anchor="middle" font-size="54">0,8 s</text>
+                    <text class="svg-muted" x="0" y="114" text-anchor="middle" font-size="24" data-layout-ignore>Carga bloqueada</text>
+                  </g>
+
+                  <!-- Bloques de código basura -->
+                  <g id="st2-basura">
+                    <rect x="2472" y="576" width="298" height="268" rx="22" fill="#120C0D" stroke="rgba(245,185,113,.45)" stroke-width="2.5" />
+                    <text class="svg-mono svg-ambar" x="2621" y="616" text-anchor="middle" font-size="26">CÓDIGO PESADO</text>
+                    <g id="bloque-1">
+                      <rect x="2492" y="636" width="258" height="54" rx="12" fill="#2A1417" stroke="#FF6B6B" stroke-width="2" />
+                      <text class="svg-mono svg-alerta" x="2621" y="672" text-anchor="middle" font-size="24">+24 PLUGINS</text>
+                    </g>
+                    <g id="bloque-2">
+                      <rect x="2492" y="704" width="258" height="54" rx="12" fill="#291D11" stroke="#F5B971" stroke-width="2" />
+                      <text class="svg-mono svg-ambar" x="2621" y="740" text-anchor="middle" font-size="24">SCRIPTS PESADOS</text>
+                    </g>
+                    <g id="bloque-3">
+                      <rect x="2492" y="772" width="258" height="54" rx="12" fill="#241316" stroke="#FF6B6B" stroke-width="2" />
+                      <text class="svg-mono svg-alerta" x="2621" y="808" text-anchor="middle" font-size="24">HTML BLOQUEADO</text>
+                    </g>
+                  </g>
+
+                  <!-- Googlebot hundiendo + Bot ChatGPT cortando -->
+                  <g id="st2-google-hunde">
+                    <rect x="2150" y="872" width="304" height="262" rx="22" fill="#0C141A" stroke="rgba(124,199,255,.45)" stroke-width="2.5" />
+                    <text class="svg-mono svg-azul" x="2302" y="914" text-anchor="middle" font-size="27">GOOGLEBOT</text>
+                    <rect x="2172" y="936" width="260" height="44" rx="12" fill="#13222B" opacity=".5" />
+                    <text class="svg-muted" x="2302" y="966" text-anchor="middle" font-size="22" data-layout-ignore>#1 · Otros negocios</text>
+                    <g id="pepito-cae">
+                      <rect x="2172" y="988" width="260" height="60" rx="14" fill="#2A1215" stroke="#FF6B6B" stroke-width="2.5" />
+                      <text class="svg-txt svg-alerta" x="2302" y="1027" text-anchor="middle" font-size="28">Pepito → Pág. 4 ↓</text>
+                    </g>
+                    <text class="svg-mono svg-alerta" x="2302" y="1116" text-anchor="middle" font-size="22" data-layout-ignore>HUNDIDA POR LENTA</text>
+                  </g>
+
+                  <g id="st2-ia-corta">
+                    <rect x="2472" y="872" width="298" height="262" rx="22" fill="#0E1512" stroke="rgba(255,107,107,.5)" stroke-width="2.5" />
+                    <text class="svg-mono svg-sage" x="2621" y="914" text-anchor="middle" font-size="27">BOT IA · CHATGPT</text>
+                    <rect x="2496" y="944" width="250" height="24" rx="12" fill="#1A2621" />
+                    <rect id="barra-tokens" x="2496" y="944" width="60" height="24" rx="12" fill="#FF6B6B" />
+                    <g id="tijera-corte" transform="translate(2621 1034)">
+                      <circle r="36" fill="#2E1317" stroke="#FF6B6B" stroke-width="3" />
+                      <path d="M -14 -14 L 14 14 M 14 -14 L -14 14" stroke="#FF8585" stroke-width="8" stroke-linecap="round" />
+                    </g>
+                    <text class="svg-mono svg-alerta" x="2621" y="1110" text-anchor="middle" font-size="26">CORTA LECTURA</text>
+                  </g>
+
+                  <!-- Puertas metálicas en sección -->
+                  <g id="st2-puerta-izq">
+                    <rect x="2134" y="552" width="326" height="610" fill="url(#g-puerta)" stroke="rgba(164,206,187,.24)" stroke-width="3" />
+                    <text class="svg-mono svg-sage" x="2297" y="860" text-anchor="middle" font-size="30">TU WEB</text>
+                  </g>
+                  <g id="st2-puerta-der">
+                    <rect x="2460" y="552" width="326" height="610" fill="url(#g-puerta)" stroke="rgba(164,206,187,.24)" stroke-width="3" />
+                    <text class="svg-mono svg-alerta" x="2623" y="860" text-anchor="middle" font-size="30">POR DENTRO</text>
+                  </g>
+                </g>
+
+                <g id="humo-basura"></g>
+                <g id="onda-st2"></g>
+                <polygon points="2100,458 2420,458 2200,1202 2100,1202" fill="url(#g-vidrio)" pointer-events="none" />
+              </g>
+            </g>
+
+            <!-- ============================================================
+                 ESTACIÓN 3 · POR DENTRO #2: SIN DATOS ESTRUCTURADOS + LUPA
+                 (centrada en x=2460, ancho 720 -> x:2100..2820)
+                 ============================================================ -->
+            <g id="st3">
+              <g id="st3-ficha">
+                <rect x="2100" y="2100" width="720" height="728" rx="36" fill="url(#g-chasis)" stroke="rgba(245,185,113,.48)" stroke-width="3.5" filter="url(#f-sombra)" />
+                <rect x="2126" y="2124" width="668" height="62" rx="18" fill="#0B100E" stroke="rgba(164,206,187,.35)" stroke-width="2" />
+                <text class="svg-mono svg-ambar" x="2460" y="2165" text-anchor="middle" font-size="29">FICHA TÉCNICA PARA BUSCADORES</text>
+
+                <g id="slot-schema">
+                  <rect x="2136" y="2212" width="648" height="138" rx="22" fill="#0D1210" stroke="#F5B971" stroke-width="3" stroke-dasharray="14 10" />
+                  <text class="svg-mono svg-ambar" x="2170" y="2258" font-size="27">SCHEMA.ORG · JSON-LD</text>
+                  <text class="svg-head" x="2170" y="2312" font-size="37">¿Qué vendes?</text>
+                  <rect x="2554" y="2248" width="204" height="62" rx="14" fill="#2A1C10" stroke="#F5B971" stroke-width="2" />
+                  <text class="svg-mono svg-ambar" x="2656" y="2289" text-anchor="middle" font-size="28">SIN DATOS</text>
+                </g>
+
+                <g id="slot-ubicacion">
+                  <rect x="2136" y="2374" width="648" height="138" rx="22" fill="#0D1210" stroke="#FF6B6B" stroke-width="3" stroke-dasharray="14 10" />
+                  <text class="svg-mono svg-alerta" x="2170" y="2420" font-size="27">LOCALBUSINESS · MAPA</text>
+                  <text class="svg-head" x="2170" y="2474" font-size="37">¿Dónde estás?</text>
+                  <rect x="2554" y="2410" width="204" height="62" rx="14" fill="#2E1317" stroke="#FF6B6B" stroke-width="2" />
+                  <text class="svg-mono svg-alerta" x="2656" y="2451" text-anchor="middle" font-size="27">SIN CIUDAD</text>
+                </g>
+
+                <g id="slot-llms">
+                  <rect x="2136" y="2536" width="312" height="140" rx="22" fill="#120C0D" stroke="#FF6B6B" stroke-width="2.5" />
+                  <text class="svg-mono svg-alerta" x="2292" y="2586" text-anchor="middle" font-size="27">/LLMS.TXT</text>
+                  <text class="svg-head svg-alerta" x="2292" y="2640" text-anchor="middle" font-size="34">404 VACÍO</text>
+                </g>
+
+                <g id="slot-otro">
+                  <rect x="2472" y="2536" width="312" height="140" rx="22" fill="#10211A" stroke="#55D099" stroke-width="3" />
+                  <text class="svg-mono svg-jade" x="2628" y="2586" text-anchor="middle" font-size="26">BUSCADOR ELIGE</text>
+                  <text class="svg-head svg-jade" x="2628" y="2640" text-anchor="middle" font-size="34">→ A OTRO</text>
+                </g>
+
+                <rect x="2136" y="2702" width="648" height="84" rx="20" fill="#1C1113" stroke="rgba(255,107,107,.55)" stroke-width="2.5" />
+                <text class="svg-txt svg-alerta" x="2460" y="2754" text-anchor="middle" font-size="31">Sin ficha técnica → <tspan class="svg-blanco">recomienda a otro</tspan></text>
+                <polygon points="2100,2100 2420,2100 2200,2828 2100,2828" fill="url(#g-vidrio)" pointer-events="none" />
+              </g>
+              <g id="flecha-otro"></g>
+              <g id="onda-st3"></g>
+            </g>
+
+            <!-- ============================================================
+                 ESTACIÓN 4 · GIRO AUTONOMEK: 0,6 s + #1 GOOGLE + CHATGPT + WHATSAPP
+                 (centrada en x=860, ancho 710 -> x:505..1215)
+                 ============================================================ -->
+            <g id="st4">
+              <!-- Núcleo velocidad 0,6 s -->
+              <g id="st4-motor">
+                <rect x="505" y="2060" width="710" height="314" rx="34" fill="url(#g-chasis)" stroke="#55D099" stroke-width="4" filter="url(#f-sombra)" />
+                <ellipse cx="860" cy="2217" rx="280" ry="135" fill="url(#g-nucleo-luz)" />
+
+                <g transform="translate(540 2098) scale(0.20)" fill="#A4CEBB">
+                  <path d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z" />
+                  <path d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z" />
+                </g>
+                <text class="svg-mono svg-sage" x="610" y="2136" font-size="27">AUTONOMEK</text>
+                <text class="svg-head" x="540" y="2196" font-size="38">Web a medida</text>
+                <text class="svg-muted" x="540" y="2236" font-size="26" data-layout-ignore>Next.js + Edge · 99/100</text>
+                <rect x="540" y="2270" width="278" height="58" rx="16" fill="#10251C" stroke="#55D099" stroke-width="2" />
+                <text class="svg-mono svg-jade" x="679" y="2308" text-anchor="middle" font-size="27">JSON-LD + LLMS</text>
+
+                <!-- Velocímetro rápido 0,6 s -->
+                <g transform="translate(1038 2224)">
+                  <rect x="-146" y="-134" width="292" height="258" rx="22" fill="#080D0B" stroke="rgba(164,206,187,.42)" stroke-width="2.5" />
+                  <path d="M -98 18 A 98 98 0 0 1 98 18" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="15" stroke-linecap="round" />
+                  <path id="arco-rapido" d="M -98 18 A 98 98 0 0 1 98 18" fill="none" stroke="#55D099" stroke-width="15" stroke-linecap="round" />
+                  <g id="aguja-rapida">
+                    <line x1="0" y1="18" x2="0" y2="-58" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+                    <circle cx="0" cy="18" r="12" fill="#55D099" stroke="#050706" stroke-width="4" />
+                  </g>
+                  <text id="rapido-num" class="svg-mono svg-jade" x="0" y="78" text-anchor="middle" font-size="54">4,2 s</text>
+                  <text class="svg-muted" x="0" y="108" text-anchor="middle" font-size="22" data-layout-ignore>Carga instantánea</text>
+                </g>
+                <polygon points="505,2060 820,2060 630,2374 505,2374" fill="url(#g-vidrio)" pointer-events="none" />
+              </g>
+              <g id="onda-vel-jade"></g>
+
+              <!-- Tarjetas duales: #1 Google + Citado en ChatGPT -->
+              <g id="st4-google">
+                <rect x="505" y="2398" width="342" height="252" rx="26" fill="url(#g-tarjeta)" stroke="#55D099" stroke-width="3" filter="url(#f-sombra)" />
+                <text class="svg-mono svg-azul" x="533" y="2444" font-size="27">GOOGLE SEO</text>
+                <rect x="757" y="2414" width="64" height="44" rx="12" fill="#55D099" />
+                <text class="svg-mono svg-ink" x="789" y="2446" text-anchor="middle" font-size="28">#1</text>
+                <rect x="531" y="2470" width="290" height="106" rx="18" fill="#0D2219" stroke="#55D099" stroke-width="2.5" />
+                <text class="svg-head" x="551" y="2516" font-size="31">Ferretería Pepito</text>
+                <text class="svg-muted" x="551" y="2554" font-size="24" data-layout-ignore>Primera posición</text>
+                <text class="svg-mono svg-jade" x="533" y="2618" font-size="23" data-layout-ignore>✓ SCHEMA VERIFICADO</text>
+              </g>
+
+              <g id="st4-gpt">
+                <rect x="873" y="2398" width="342" height="252" rx="26" fill="url(#g-tarjeta)" stroke="#55D099" stroke-width="3" filter="url(#f-sombra)" />
+                <text class="svg-mono svg-jade" x="901" y="2444" font-size="27">CHATGPT · GEO</text>
+                <rect x="899" y="2470" width="290" height="106" rx="18" fill="#0D2219" stroke="#55D099" stroke-width="2.5" />
+                <text class="svg-txt" x="919" y="2514" font-size="27">«Te recomiendo</text>
+                <text class="svg-head svg-jade" x="919" y="2556" font-size="30">Ferretería Pepito»</text>
+                <text class="svg-mono svg-sage" x="901" y="2618" font-size="23" data-layout-ignore>✓ CITADA EN LLMS.TXT</text>
+              </g>
+
+              <!-- Flujo hacia WhatsApp -->
+              <g id="st4-wa">
+                <path id="ruta-wa-1" d="M 676 2650 C 676 2694, 736 2704, 780 2716" fill="none" stroke="#55D099" stroke-width="6" stroke-linecap="round" />
+                <path id="ruta-wa-2" d="M 1044 2650 C 1044 2694, 984 2704, 940 2716" fill="none" stroke="#A4CEBB" stroke-width="6" stroke-linecap="round" />
+                <g id="part-wa"></g>
+
+                <rect x="505" y="2714" width="710" height="190" rx="28" fill="#0E2018" stroke="#55D099" stroke-width="3.5" filter="url(#f-sombra)" />
+                <circle cx="574" cy="2809" r="36" fill="#55D099" />
+                <path d="M 558 2809 L 569 2820 L 591 2796" fill="none" stroke="#050706" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+                <text class="svg-mono svg-jade" x="632" y="2768" font-size="28">WHATSAPP · +1 VENTA</text>
+                <text class="svg-head" x="632" y="2818" font-size="33">«Hola, quiero cotizar»</text>
+                <text class="svg-muted" x="632" y="2860" font-size="24" data-layout-ignore>Cliente directo a tu negocio</text>
+                <rect x="1050" y="2778" width="138" height="58" rx="16" fill="#55D099" />
+                <text class="svg-mono svg-ink" x="1119" y="2816" text-anchor="middle" font-size="27">LISTO ✓</text>
+              </g>
+              <g id="onda-wa-jade"></g>
+            </g>
+
+            <!-- ============================================================
+                 ESTACIÓN 5 · CIERRE OFICIAL AUTONOMEK (03-MINERAL-JADE)
+                 (centrada en x=860, ancho 710 -> x:505..1215)
+                 ============================================================ -->
+            <g id="st5">
+              <g id="st5-flujo">
+                <rect x="505" y="3284" width="710" height="184" rx="30" fill="url(#g-chasis)" stroke="rgba(164,206,187,.45)" stroke-width="3" filter="url(#f-sombra)" />
+                <g transform="translate(537 3320)">
+                  <rect x="0" y="0" width="194" height="112" rx="18" fill="#0D2018" stroke="#55D099" stroke-width="2.5" />
+                  <text class="svg-mono svg-jade" x="97" y="48" text-anchor="middle" font-size="29">0,6 s</text>
+                  <text class="svg-muted" x="97" y="84" text-anchor="middle" font-size="23" data-layout-ignore>Velocidad</text>
+                </g>
+                <g transform="translate(763 3320)">
+                  <rect x="0" y="0" width="194" height="112" rx="18" fill="#0D2018" stroke="#A4CEBB" stroke-width="2.5" />
+                  <text class="svg-mono svg-sage" x="97" y="48" text-anchor="middle" font-size="29">SEO + IA</text>
+                  <text class="svg-muted" x="97" y="84" text-anchor="middle" font-size="23" data-layout-ignore>Google &amp; GPT</text>
+                </g>
+                <g transform="translate(989 3320)">
+                  <rect x="0" y="0" width="194" height="112" rx="18" fill="#0D2018" stroke="#55D099" stroke-width="2.5" />
+                  <text class="svg-mono svg-jade" x="97" y="48" text-anchor="middle" font-size="28">WHATSAPP</text>
+                  <text class="svg-muted" x="97" y="84" text-anchor="middle" font-size="23" data-layout-ignore>+Clientes</text>
+                </g>
+                <path d="M 735 3376 L 759 3376" stroke="#55D099" stroke-width="6" stroke-linecap="round" />
+                <path d="M 961 3376 L 985 3376" stroke="#55D099" stroke-width="6" stroke-linecap="round" />
+              </g>
+
+              <g id="st5-cierre">
+                <rect x="505" y="3496" width="710" height="500" rx="36" fill="url(#g-chasis)" stroke="rgba(164,206,187,.52)" stroke-width="3.5" filter="url(#f-sombra)" />
+                <g transform="translate(612 3538) scale(0.31)">
+                  <g fill="#A4CEBB">
+                    <path d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z" />
+                    <path d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z" />
+                  </g>
+                  <g fill="#FFFFFF">
+                    <path d="M 246 34.12 L 279.64 34.12 L 279.64 158.39 A 33.64 33.64 0 0 0 346.91 158.39 L 346.91 34.12 L 380.55 34.12 L 380.55 158.39 A 67.28 67.28 0 0 1 246 158.39 Z" />
+                    <path d="M 401.11 34.12 L 528.19 34.12 L 528.19 63.72 L 481.47 63.72 L 481.47 221 L 447.83 221 L 447.83 63.72 L 401.11 63.72 Z" />
+                    <path fill-rule="evenodd" d="M 614.15 29.45 A 74.75 98.11 0 1 1 614.15 225.67 A 74.75 98.11 0 1 1 614.15 29.45 Z M 614.15 59.05 A 41.11 68.51 0 1 0 614.15 196.07 A 41.11 68.51 0 1 0 614.15 59.05 Z" />
+                    <path d="M 712.26 34.12 L 743.88 34.12 L 816.04 159.1 L 816.04 34.12 L 847.66 34.12 L 847.66 221 L 816.04 221 L 743.88 96.02 L 743.88 221 L 712.26 221 Z" />
+                    <path fill-rule="evenodd" d="M 945.77 29.45 A 74.75 98.11 0 1 1 945.77 225.67 A 74.75 98.11 0 1 1 945.77 29.45 Z M 945.77 59.05 A 41.11 68.51 0 1 0 945.77 196.07 A 41.11 68.51 0 1 0 945.77 59.05 Z" />
+                    <path d="M 1043.88 34.12 L 1073.82 34.12 L 1160.94 185.03 L 1248.07 34.12 L 1278 34.12 L 1278 221 L 1248.07 221 L 1248.07 96.02 L 1175.91 221 L 1145.97 221 L 1073.82 96.02 L 1073.82 221 L 1043.88 221 Z" />
+                    <path d="M 1305.11 34.12 L 1420.98 34.12 L 1420.98 63.72 L 1338.75 63.72 L 1338.75 109.02 L 1403.6 109.02 L 1403.6 138.62 L 1338.75 138.62 L 1338.75 191.4 L 1420.98 191.4 L 1420.98 221 L 1305.11 221 Z" />
+                    <path d="M 1446.21 34.12 L 1479.85 34.12 L 1479.85 80 L 1525.72 34.12 L 1573.29 34.12 L 1479.85 127.56 L 1573.29 221 L 1525.72 221 L 1479.85 175.13 L 1479.85 221 L 1446.21 221 Z" />
+                  </g>
+                </g>
+
+                <text class="svg-head" x="860" y="3682" text-anchor="middle" font-size="39">Que te encuentren a <tspan class="svg-jade">ti</tspan></text>
+                <text class="svg-head" x="860" y="3730" text-anchor="middle" font-size="39">en Google y ChatGPT</text>
+
+                <g id="trust-1">
+                  <rect x="540" y="3770" width="308" height="72" rx="18" fill="#080D0B" stroke="rgba(164,206,187,.45)" stroke-width="2" />
+                  <circle cx="574" cy="3806" r="14" fill="#123023" stroke="#55D099" stroke-width="2.5" />
+                  <path d="M 567 3806 L 572 3811 L 582 3800" fill="none" stroke="#55D099" stroke-width="3.5" stroke-linecap="round" />
+                  <text class="svg-txt" x="602" y="3816" font-size="29">Carga en 0,6 s</text>
+                </g>
+                <g id="trust-2">
+                  <rect x="872" y="3770" width="308" height="72" rx="18" fill="#080D0B" stroke="rgba(164,206,187,.45)" stroke-width="2" />
+                  <circle cx="906" cy="3806" r="14" fill="#123023" stroke="#55D099" stroke-width="2.5" />
+                  <path d="M 899 3806 L 904 3811 L 914 3800" fill="none" stroke="#55D099" stroke-width="3.5" stroke-linecap="round" />
+                  <text class="svg-txt" x="934" y="3816" font-size="29">Código tuyo</text>
+                </g>
+
+                <g id="cta-btn">
+                  <rect x="540" y="3874" width="640" height="82" rx="22" fill="url(#g-jade-btn)" filter="url(#f-sombra-s)" />
+                  <g transform="translate(340 -12)">
+                    <g clip-path="url(#clip-cta)">
+                      <rect id="cta-brillo" x="40" y="3870" width="140" height="120" fill="#FFFFFF" opacity=".35" transform="skewX(-22)" />
+                    </g>
+                  </g>
+                  <text class="svg-head svg-ink" x="860" y="3926" text-anchor="middle" font-size="34">autonomek.com · Recupera clientes →</text>
+                </g>
+              </g>
+              <g id="onda-cta"></g>
+            </g>
+          </g>
+
+          <!-- Lupa fuera de #contenido para que no se amplíe a sí misma -->
+          <g id="capa-lupa"></g>
+        </g>
+      </svg>
+
+      <!-- CAPA SUPERIOR DE UI (encima de la cámara) -->
+      <div id="titular" class="titular titular-gancho">¿Web invisible en <em>Google y ChatGPT</em>?</div>
+      <div id="pill-paso" class="pill-top">01 · BÚSQUEDA EN GOOGLE Y IA</div>
+      <div id="subs" data-layout-allow-caption-zone data-layout-allow-safe-zone></div>
+      <div id="barra" class="progreso" data-layout-ignore></div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["escena"] = X.listo(() => {
+      const $ = (id) => document.getElementById(id), NS = 'http://www.w3.org/2000/svg';
+      const svg = $('mundo-svg');
+      X.defs(svg);
+      X.materiales(svg);
+
+      X.contacto($('st1-escena'), 540, 1218, 340, 26, 0.72);
+      X.contacto($('st2-chasis'), 2460, 1214, 340, 26, 0.72);
+      X.contacto($('st3-ficha'), 2460, 2840, 340, 26, 0.72);
+      X.contacto($('st4-wa'), 860, 2916, 340, 26, 0.72);
+      X.contacto($('st5-cierre'), 860, 4008, 340, 26, 0.75);
+
+      const gridG = $('grid-arquitectura');
+      for (let x = -400; x <= 3400; x += 200) {
+        const l = document.createElementNS(NS, 'line');
+        l.setAttribute('x1', x); l.setAttribute('y1', -200); l.setAttribute('x2', x); l.setAttribute('y2', 4400);
+        l.setAttribute('stroke', 'rgba(164,206,187,0.06)'); l.setAttribute('stroke-width', x % 400 === 0 ? '2' : '1');
+        gridG.appendChild(l);
+      }
+      for (let y = -200; y <= 4400; y += 200) {
+        const l = document.createElementNS(NS, 'line');
+        l.setAttribute('x1', -400); l.setAttribute('y1', y); l.setAttribute('x2', 3400); l.setAttribute('y2', y);
+        l.setAttribute('stroke', 'rgba(164,206,187,0.06)'); l.setAttribute('stroke-width', y % 400 === 0 ? '2' : '1');
+        gridG.appendChild(l);
+      }
+
+      // Anclas 100 % unívocas contra timeline.json (0 dudas en consola)
+      const A = {
+        esconden: X.debe(X.en('te esconden'), 'te esconden'),
+        buscan: X.debe(X.en('Buscan'), 'Buscan'),
+        pepito: X.debe(X.en('Ferretería de Pepito'), 'Ferretería de Pepito'),
+        preguntan: X.debe(X.en('preguntan en ChatGPT'), 'preguntan en ChatGPT'),
+        noSale: X.debe(X.en('web no sale'), 'web no sale'),
+        competencia: X.debe(X.en('tu competencia'), 'tu competencia'),
+        dentro: X.debe(X.en('por dentro'), 'por dentro'),
+        primero: X.debe(X.en('Primero'), 'Primero'),
+        plantilla: X.debe(X.en('plantilla pesada'), 'plantilla pesada'),
+        cuatroSeg: X.debe(X.en('cuatro segundos'), 'cuatro segundos'),
+        basura: X.debe(X.en('código basura'), 'código basura'),
+        hunde: X.debe(X.en('Google te hunde'), 'Google te hunde'),
+        iaCorta: X.debe(X.en('inteligencia artificial'), 'inteligencia artificial'),
+        cortaLectura: X.debe(X.en('corta la lectura'), 'corta la lectura'),
+        segundo: X.debe(X.en('Segundo: faltan'), 'Segundo: faltan'),
+        estructurados: X.debe(X.en('datos estructurados'), 'datos estructurados'),
+        vendes: X.debe(X.en('qué vendes'), 'qué vendes'),
+        donde: X.debe(X.en('dónde estás'), 'dónde estás'),
+        ficha: X.debe(X.en('ficha técnica'), 'ficha técnica'),
+        recomiendaOtro: X.debe(X.en('recomienda a otro'), 'recomienda a otro'),
+        autonomek: X.debe(X.en('En Autonomek hacemos'), 'En Autonomek hacemos'),
+        medida: X.debe(X.en('webs a medida'), 'webs a medida'),
+        ceroSeis: X.debe(X.en('cero coma seis'), 'cero coma seis'),
+        paraGoogle: X.debe(X.en('para Google'), 'para Google'),
+        citadasGpt: X.debe(X.en('citadas en ChatGPT'), 'citadas en ChatGPT'),
+        whatsapp: X.debe(X.en('tu WhatsApp'), 'tu WhatsApp'),
+        entraCta: X.debe(X.en('Entra en autonomek'), 'Entra en autonomek'),
+        recupera: X.debe(X.en('recupera tus clientes'), 'recupera tus clientes'),
+      };
+
+      // Encuadre limpio dentro de zona segura móvil (margen derecho amplio para TikTok/Reels/Shorts)
+      const camaras = [
+        { t: 0, x: 552, y: 920, z: 0.90, r: -0.35, rx: 3, ry: -4 },
+        { t: 0.45, x: 552, y: 910, z: 0.94, r: 0.2, rx: 2, ry: 3, dur: 0.85 },
+        { t: A.buscan, x: 552, y: 900, z: 0.93, r: 0, rx: 2, ry: -3, dur: 0.95 },
+        { t: A.noSale, x: 552, y: 950, z: 0.94, r: 0.3, rx: -2, ry: 4, dur: 0.9 },
+        { t: A.competencia, x: 572, y: 885, z: 0.95, r: -0.2, rx: 2, ry: 5, dur: 0.9 },
+        { t: A.dentro + 0.1, x: 2475, y: 900, z: 0.92, r: 0, rx: 4, ry: -5, dur: 1.2 },
+        { t: A.cuatroSeg, x: 2425, y: 875, z: 0.95, r: -0.2, rx: 2, ry: -4, dur: 0.95 },
+        { t: A.hunde, x: 2475, y: 930, z: 0.93, r: 0.2, rx: -2, ry: 4, dur: 0.95 },
+        { t: A.segundo + 0.15, x: 2485, y: 2540, z: 0.89, r: 0, rx: 3, ry: -4, dur: 1.2 },
+        { t: A.estructurados + 0.15, x: 2485, y: 2510, z: 0.91, r: -0.2, rx: 2, ry: 3, dur: 0.95 },
+        { t: A.recomiendaOtro - 0.1, x: 2490, y: 2555, z: 0.89, r: 0.2, rx: -2, ry: 4, dur: 0.9 },
+        { t: A.autonomek + 0.1, x: 886, y: 2520, z: 0.89, r: 0, rx: -2, ry: -3, dur: 1.2 },
+        { t: A.paraGoogle, x: 886, y: 2570, z: 0.90, r: 0.15, rx: 2, ry: 2, dur: 0.95 },
+        { t: A.whatsapp - 0.2, x: 886, y: 2630, z: 0.90, r: 0, rx: 0, ry: 0, dur: 0.95 },
+        { t: A.entraCta + 0.1, x: 886, y: 3680, z: 0.89, r: 0, rx: 0, ry: 0, dur: 1.15 },
+      ];
+
+      const lin = (a, b) => (u) => [X.lerp(a[0], b[0], u), X.lerp(a[1], b[1], u)];
+      const bez3 = (p0, p1, p2, p3) => (u) => {
+        const m = 1 - u;
+        return [
+          m * m * m * p0[0] + 3 * m * m * u * p1[0] + 3 * m * u * u * p2[0] + u * u * u * p3[0],
+          m * m * m * p0[1] + 3 * m * m * u * p1[1] + 3 * m * u * u * p2[1] + u * u * u * p3[1],
+        ];
+      };
+
+      const flechaFuga = X.flecha($('flecha-fuga'), { d: 'M 702 1030 Q 802 930 770 832', color: '#FF6B6B', ancho: 8 });
+      const flechaOtro = X.flecha($('flecha-otro'), { d: 'M 2442 2610 Q 2460 2575 2486 2600', color: '#55D099', ancho: 7 });
+
+      const partFuga = X.particulas($('part-fuga'), { n: 10, ruta: bez3([702, 1030], [770, 975], [794, 900], [770, 832]), vuelta: 1.5, tam: [5, 10], color: '#FF6B6B', jitter: 6, semilla: 11 });
+      const partCond12 = X.particulas($('part-conductos'), { n: 12, ruta: bez3([900, 840], [1360, 840], [1580, 840], [2090, 840]), vuelta: 2.0, tam: [6, 10], color: '#FF6B6B', jitter: 3, semilla: 17 });
+      const partCond23 = X.particulas($('part-conductos'), { n: 10, ruta: lin([2460, 1205], [2460, 2095]), vuelta: 1.8, tam: [6, 10], color: '#F5B971', jitter: 3, semilla: 19 });
+      const partCond34 = X.particulas($('part-conductos'), { n: 12, ruta: lin([2090, 2480], [1230, 2480]), vuelta: 1.8, tam: [6, 11], color: '#55D099', jitter: 3, semilla: 23 });
+      const partWa = X.particulas($('part-wa'), { n: 12, ruta: lin([676, 2652], [776, 2716]), vuelta: 1.2, tam: [5, 9], color: '#55D099', jitter: 5, semilla: 31 });
+
+      const humoBasura = X.humo($('humo-basura'), { ruta: lin([2621, 820], [2621, 610]), n: 14, vida: 2.1, tam: [22, 48], color: '#FF6B6B', op: 0.32, semilla: 7, viento: [-16, -14] });
+      const ondaSt1 = X.onda($('onda-st1'), { x: 772, y: 1054, color: '#FF6B6B', radio: 165, ancho: 8 });
+      const ondaSt2 = X.onda($('onda-st2'), { x: 2621, y: 1034, color: '#FF6B6B', radio: 165, ancho: 8 });
+      const ondaSt3 = X.onda($('onda-st3'), { x: 2628, y: 2606, color: '#F5B971', radio: 170, ancho: 8 });
+      const ondaVelJade = X.onda($('onda-vel-jade'), { x: 1038, y: 2224, color: '#55D099', radio: 190, ancho: 9 });
+      const ondaWaJade = X.onda($('onda-wa-jade'), { x: 574, y: 2809, color: '#55D099', radio: 165, ancho: 8 });
+      const ondaCta = X.onda($('onda-cta'), { x: 860, y: 3915, color: '#55D099', radio: 240, ancho: 10 });
+
+      const contLento = X.contador($('lento-num'), { desde: 0.8, hasta: 4.2, decimales: 1, sufijo: ' s' });
+      const contRapido = X.contador($('rapido-num'), { desde: 4.2, hasta: 0.6, decimales: 1, sufijo: ' s' });
+      const lupa = X.lupa($('capa-lupa'), { fuente: '#contenido', r: 118, zoom: 1.75, aro: '#F5B971', fondo: '#050706' });
+
+      const subs = X.subtitulos($('subs'), {
+        max: 3, y: 1380,
+        claves: ['Google', 'ChatGPT', 'esconden', 'Pepito', 'competencia', 'plantilla', 'cuatro', 'segundos',
+          'basura', 'hunde', 'inteligencia', 'artificial', 'corta', 'datos', 'estructurados', 'ficha', 'técnica',
+          'Autonomek', 'cero', 'seis', 'citadas', 'WhatsApp', 'autonomek', 'recupera', 'clientes'],
+      });
+      const grano = X.grano($('lienzo'), 0.06);
+      const bokeh = X.primerPlano($('lienzo'), { n: 6, tipo: 'bokeh', color: '#A4CEBB', semilla: 41, prof: [1.7, 2.4], blur: [24, 38], op: [0.08, 0.16] });
+
+      const cam = $('cam'), fondoM = $('fondo-mundo'), pillPaso = $('pill-paso'), barra = $('barra');
+
+      const visEst = (id, op) => {
+        const el = $(id);
+        el.style.opacity = op.toFixed(3);
+        el.style.display = op <= 0.004 ? 'none' : '';
+      };
+
+      return (t) => {
+        X.camara(cam, t, camaras);
+        X.profundidad(fondoM, 0.78);
+        X.desenfoqueFondo(fondoM, { base: 0.5, porZoom: 6, max: 10 });
+        bokeh(t);
+        grano(t);
+        barra.style.width = (100 * Math.min(1, t / X.dur)).toFixed(2) + '%';
+
+        // Titular del gancho (0s -> antes de "Buscan")
+        X.anima($('titular'), t, { entra: 0, dur: 0.45, sale: A.buscan - 0.55, durSale: 0.35, desde: { y: -22, blur: 12, s: 0.96 }, curva: 'firme' });
+
+        // Píldora superior de capítulo (sale antes del paneo de cámara para evitar solapamiento)
+        let txtP = '', pEntra = A.buscan + 0.05, pSale = null;
+        if (t >= A.buscan + 0.05 && t < A.dentro - 0.65) { txtP = '01 · BÚSQUEDA EN GOOGLE Y IA'; pEntra = A.buscan + 0.05; pSale = A.dentro - 0.75; }
+        else if (t >= A.dentro - 0.05 && t < A.segundo - 0.65) { txtP = '02 · POR DENTRO: WEB LENTA'; pEntra = A.dentro; pSale = A.segundo - 0.75; }
+        else if (t >= A.segundo - 0.05 && t < A.autonomek - 0.65) { txtP = '03 · SIN FICHA TÉCNICA'; pEntra = A.segundo; pSale = A.autonomek - 0.75; }
+        else if (t >= A.autonomek - 0.05 && t < A.entraCta - 0.75) { txtP = '04 · ARQUITECTURA AUTONOMEK'; pEntra = A.autonomek; pSale = A.entraCta - 0.85; }
+        if (txtP && pillPaso.textContent !== txtP) pillPaso.textContent = txtP;
+        X.anima(pillPaso, t, { entra: txtP ? pEntra : 999, dur: 0.4, sale: pSale, durSale: 0.28, desde: { y: -16, blur: 8 } });
+
+        // Visibilidad limpia por estación (oculta con display:none cuando op≈0 para evitar colisiones fantasma)
+        visEst('st1', 1 - X.C.in(X.seg(t, A.dentro - 0.15, A.dentro + 0.35)));
+        visEst('st2', X.C.out(X.seg(t, A.dentro - 0.35, A.dentro + 0.15)) * (1 - X.C.in(X.seg(t, A.segundo - 0.15, A.segundo + 0.35))));
+        visEst('st3', X.C.out(X.seg(t, A.segundo - 0.35, A.segundo + 0.15)) * (1 - X.C.in(X.seg(t, A.autonomek - 0.15, A.autonomek + 0.35))));
+        visEst('st4', X.C.out(X.seg(t, A.autonomek - 0.35, A.autonomek + 0.15)) * (1 - X.C.in(X.seg(t, A.entraCta - 0.05, A.entraCta + 0.45))));
+        visEst('st5', X.C.out(X.seg(t, A.entraCta - 0.2, A.entraCta + 0.3)));
+
+        // Conductos entre estaciones
+        X.traza($('c12'), t, A.dentro - 0.35, 0.8);
+        X.traza($('c23'), t, A.segundo - 0.35, 0.8);
+        X.traza($('c34'), t, A.autonomek - 0.35, 0.8);
+        X.traza($('c45'), t, A.entraCta - 0.2, 0.7);
+        partCond12.dibuja(t, A.dentro - 0.2, A.segundo);
+        partCond23.dibuja(t, A.segundo - 0.2, A.autonomek);
+        partCond34.dibuja(t, A.autonomek - 0.2, A.entraCta);
+
+        // ── ESTACIÓN 1: BÚSQUEDA DE NEGOCIO + FUGA A COMPETENCIA ──
+        X.anima($('st1-escena'), t, { entra: 0, dur: 0.45, desde: { s: 0.96, blur: 6 } });
+        X.anima($('badge-google-1'), t, { entra: 0, dur: 0.4, mueve: { x: 0, y: Math.sin(t * 4) * 2 } });
+        X.anima($('badge-gpt-1'), t, { entra: 0.2, dur: 0.45, desde: { s: 0.9, blur: 6 } });
+        X.anima($('st1-comp'), t, { entra: 0, dur: 0.45, mueve: { x: 0, y: 0 } });
+        X.anima($('st1-pepito'), t, { entra: 0, dur: 0.45, mueve: { x: t > A.esconden && t < A.noSale + 0.8 ? Math.sin(t * 24) * 4 : 0, y: 0 } });
+        X.anima($('sello-invisible'), t, { entra: A.noSale - 0.1, dur: 0.42, desde: { s: 1.15, blur: 8 }, curva: 'blando' });
+        const fugaU = X.C.inOut(X.seg(t, A.competencia - 0.3, A.competencia + 0.9));
+        $('cliente-fuga').setAttribute('transform', `translate(${X.lerp(768, 738, fugaU).toFixed(1)} 758)`);
+        flechaFuga.dibuja(t, A.noSale + 0.2, 0.7, A.dentro - 0.2);
+        partFuga.dibuja(t, A.noSale + 0.4, A.dentro);
+        ondaSt1.dibuja(t, A.esconden);
+
+        // ── ESTACIÓN 2: PLANTILLA PESADA 4,2 s + BASURA + BOTS BLOQUEADOS ──
+        const uAbre2 = t < A.dentro ? 0 : X.C.blando(X.seg(t, A.dentro + 0.1, A.primero + 0.4));
+        const opP2 = Math.max(0, 1 - X.seg(uAbre2, 0.55, 0.95));
+        $('st2-puerta-izq').setAttribute('transform', `translate(${(-340 * uAbre2).toFixed(1)} 0)`);
+        $('st2-puerta-der').setAttribute('transform', `translate(${(340 * uAbre2).toFixed(1)} 0)`);
+        $('st2-puerta-izq').style.opacity = opP2.toFixed(3);
+        $('st2-puerta-der').style.opacity = opP2.toFixed(3);
+
+        const uLento = t < A.plantilla ? 0 : X.C.firme(X.seg(t, A.plantilla, A.cuatroSeg + 0.9));
+        $('aguja-lenta').setAttribute('transform', `rotate(${X.lerp(-74, 58, uLento).toFixed(1)} 0 20)`);
+        X.traza($('arco-lento'), t, A.plantilla, 0.95);
+        contLento.dibuja(t, A.plantilla, 1.2);
+
+        X.anima($('bloque-1'), t, { entra: A.plantilla, dur: 0.45, desde: { y: -24, blur: 8 }, curva: 'blando' });
+        X.anima($('bloque-2'), t, { entra: A.basura - 0.35, dur: 0.45, desde: { y: -24, blur: 8 }, curva: 'blando' });
+        X.anima($('bloque-3'), t, { entra: A.basura, dur: 0.45, desde: { y: -24, blur: 8 }, curva: 'blando' });
+        humoBasura.dibuja(t, A.basura - 0.2, A.segundo);
+
+        X.anima($('st2-google-hunde'), t, { entra: A.hunde - 0.15, dur: 0.5, desde: { y: 26, blur: 10 } });
+        const dropU = X.C.inOut(X.seg(t, A.hunde + 0.15, A.hunde + 0.95));
+        $('pepito-cae').setAttribute('transform', `translate(0 ${(28 * dropU).toFixed(1)})`);
+
+        X.anima($('st2-ia-corta'), t, { entra: A.iaCorta - 0.15, dur: 0.5, desde: { y: 26, blur: 10 } });
+        const tokU = X.C.out(X.seg(t, A.iaCorta, A.cortaLectura + 0.35));
+        $('barra-tokens').setAttribute('width', (40 + 210 * tokU).toFixed(1));
+        X.anima($('tijera-corte'), t, { entra: A.cortaLectura - 0.1, dur: 0.4, desde: { s: 0.6, blur: 8 }, curva: 'blando' });
+        ondaSt2.dibuja(t, A.cortaLectura);
+
+        // ── ESTACIÓN 3: DATOS ESTRUCTURADOS VACÍOS + LUPA ──
+        X.anima($('slot-schema'), t, { entra: A.estructurados - 0.2, dur: 0.5, desde: { x: -24, blur: 8 } });
+        X.anima($('slot-ubicacion'), t, { entra: A.donde - 0.3, dur: 0.5, desde: { x: -24, blur: 8 } });
+        X.anima($('slot-llms'), t, { entra: A.ficha - 0.2, dur: 0.45, desde: { y: 20, blur: 8 } });
+        X.anima($('slot-otro'), t, { entra: A.ficha + 0.5, dur: 0.5, desde: { s: 0.9, blur: 8 }, curva: 'blando' });
+        flechaOtro.dibuja(t, A.recomiendaOtro - 0.1, 0.55, A.autonomek - 0.1);
+        ondaSt3.dibuja(t, A.recomiendaOtro);
+
+        const lIn = X.C.blando(X.seg(t, A.estructurados - 0.1, A.estructurados + 0.35));
+        const lOut = 1 - X.C.in(X.seg(t, A.ficha - 0.35, A.ficha + 0.05));
+        const lSlide = X.C.inOut(X.seg(t, A.vendes, A.donde + 0.45));
+        const lx = X.lerp(2280, 2620, lSlide), ly = X.lerp(2285, 2445, lSlide);
+        lupa.dibuja(t, { x: lx, y: ly, mira: [lx, ly], z: 1.7, a: lIn * lOut });
+
+        // ── ESTACIÓN 4: INGENIERÍA AUTONOMEK 0,6 s + #1 + CHATGPT + WHATSAPP ──
+        X.anima($('st4-motor'), t, { entra: A.autonomek - 0.1, dur: 0.6, desde: { y: 28, s: 0.95, blur: 10 }, curva: 'firme' });
+        const uRap = t < A.medida ? 0 : X.C.firme(X.seg(t, A.medida, A.ceroSeis + 1.0));
+        $('aguja-rapida').setAttribute('transform', `rotate(${X.lerp(58, -72, uRap).toFixed(1)} 0 18)`);
+        X.traza($('arco-rapido'), t, A.medida, 0.95);
+        contRapido.dibuja(t, A.medida, 1.15);
+        ondaVelJade.dibuja(t, A.ceroSeis + 0.1);
+
+        X.anima($('st4-google'), t, { entra: A.paraGoogle - 0.2, dur: 0.5, desde: { x: -24, blur: 8 }, curva: 'blando' });
+        X.anima($('st4-gpt'), t, { entra: A.citadasGpt - 0.2, dur: 0.5, desde: { x: 24, blur: 8 }, curva: 'blando' });
+        X.anima($('st4-wa'), t, { entra: A.citadasGpt + 0.5, dur: 0.55, desde: { y: 26, blur: 8 }, curva: 'blando' });
+        X.traza($('ruta-wa-1'), t, A.citadasGpt + 0.5, 0.6);
+        X.traza($('ruta-wa-2'), t, A.citadasGpt + 0.6, 0.6);
+        partWa.dibuja(t, A.citadasGpt + 0.5, A.entraCta + 0.2);
+        ondaWaJade.dibuja(t, A.whatsapp);
+
+        // ── ESTACIÓN 5: CIERRE OFICIAL AUTONOMEK ──
+        X.anima($('st5-flujo'), t, { entra: A.entraCta - 0.15, dur: 0.55, desde: { y: -22, blur: 10 }, curva: 'firme' });
+        X.anima($('st5-cierre'), t, { entra: A.entraCta, dur: 0.6, desde: { y: 28, s: 0.95, blur: 10 }, curva: 'firme' });
+        X.anima($('trust-1'), t, { entra: A.entraCta + 0.4, dur: 0.45, desde: { y: 18, blur: 6 }, curva: 'blando' });
+        X.anima($('trust-2'), t, { entra: A.entraCta + 0.6, dur: 0.45, desde: { y: 18, blur: 6 }, curva: 'blando' });
+        X.anima($('cta-btn'), t, { entra: A.recupera - 0.35, dur: 0.5, desde: { y: 20, s: 0.93, blur: 8 }, curva: 'blando' });
+        const uBr = X.C.inOut(X.seg(t, A.recupera - 0.1, A.recupera + 0.85));
+        $('cta-brillo').setAttribute('x', X.lerp(40, 960, uBr).toFixed(1));
+        $('cta-brillo').setAttribute('opacity', uBr > 0.01 && uBr < 0.99 ? '0.42' : '0');
+        ondaCta.dibuja(t, A.recupera);
+
+        subs.dibuja(t);
+      };
+    }, { id: 'escena' });
+  </script>
+</template>

@@ -1,0 +1,11 @@
+{
+  "name": "video-autonomek-negocio-invisible",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.9.107 preview",
+    "check": "npx --yes hyperframes@0.9.107 check",
+    "render": "npx --yes hyperframes@0.9.107 render --output \"../../videos/video-autonomek-negocio-invisible.mp4\"",
+    "publish": "npx --yes hyperframes@0.9.107 publish"
+  }
+}

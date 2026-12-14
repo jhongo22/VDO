@@ -1,0 +1,156 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('../assets/fonts/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Figtree';
+      src: url('../assets/fonts/figtree-700.woff2') format('woff2');
+      font-weight: 700;
+      font-display: swap;
+    }
+    #s3-root {
+      position: absolute;
+      inset: 0;
+      background: #E6F4F1;
+      overflow: hidden;
+      font-family: 'Figtree', sans-serif;
+    }
+  </style>
+
+  <div id="s3-root" data-composition-id="scene3-tuberia" data-width="1080" data-height="1920">
+    <svg id="s3-svg" viewBox="0 0 1080 1920" width="1080" height="1920" data-layout-ignore="true">
+      <defs>
+        <pattern id="s3-grid" width="80" height="40" patternUnits="userSpaceOnUse">
+          <path d="M 40 0 L 80 20 L 40 40 L 0 20 Z" fill="none" stroke="#CBE5DF" stroke-width="2" />
+        </pattern>
+      </defs>
+
+      <rect width="1080" height="1920" fill="url(#s3-grid)" />
+      <path d="M 0 1320 L 1080 1320 L 1080 1920 L 0 1920 Z" fill="#C4E3DC" />
+
+      <!-- Top header -->
+      <g id="s3-header" transform="translate(540 210)">
+        <rect x="-340" y="-44" width="680" height="88" rx="22" fill="#183642" stroke="#22D3EE" stroke-width="4" />
+        <text x="0" y="13" text-anchor="middle" fill="#FFFDF8" font-family="Bricolage, sans-serif" font-size="38" font-weight="700">PUENTES ENTRE HERRAMIENTAS</text>
+      </g>
+
+      <!-- Background islands (placed compactly in y=390..1180) -->
+      <!-- WHATSAPP TOP LEFT -->
+      <g id="s3-n-wa" transform="translate(230 500)">
+        <polygon points="-130,0 0,64 0,104 -130,40" fill="#5BC8AE" stroke="#183642" stroke-width="4" />
+        <polygon points="0,64 130,0 130,40 0,104" fill="#3BA88E" stroke="#183642" stroke-width="4" />
+        <polygon points="0,-64 130,0 0,64 -130,0" fill="#A7E8D8" stroke="#183642" stroke-width="4" />
+        <rect x="-92" y="-116" width="184" height="38" rx="12" fill="#183642" />
+        <text x="0" y="-90" text-anchor="middle" fill="#A7E8D8" font-size="22" font-weight="700">WHATSAPP</text>
+      </g>
+
+      <!-- CRM TOP RIGHT -->
+      <g id="s3-n-crm" transform="translate(850 500)">
+        <polygon points="-130,0 0,64 0,104 -130,40" fill="#93C5FD" stroke="#183642" stroke-width="4" />
+        <polygon points="0,64 130,0 130,40 0,104" fill="#60A5FA" stroke="#183642" stroke-width="4" />
+        <polygon points="0,-64 130,0 0,64 -130,0" fill="#DBEAFE" stroke="#183642" stroke-width="4" />
+        <rect x="-78" y="-116" width="156" height="38" rx="12" fill="#183642" />
+        <text x="0" y="-90" text-anchor="middle" fill="#DBEAFE" font-size="22" font-weight="700">CRM</text>
+      </g>
+
+      <!-- EXCEL BOTTOM LEFT -->
+      <g id="s3-n-ex" transform="translate(230 1070)">
+        <polygon points="-130,0 0,64 0,104 -130,40" fill="#E9DEC4" stroke="#183642" stroke-width="4" />
+        <polygon points="0,64 130,0 130,40 0,104" fill="#CFC09E" stroke="#183642" stroke-width="4" />
+        <polygon points="0,-64 130,0 0,64 -130,0" fill="#FFFDF8" stroke="#183642" stroke-width="4" />
+        <rect x="-82" y="114" width="164" height="38" rx="12" fill="#183642" />
+        <text x="0" y="140" text-anchor="middle" fill="#FFFDF8" font-size="22" font-weight="700">STOCK</text>
+      </g>
+
+      <!-- FACTURA BOTTOM RIGHT -->
+      <g id="s3-n-fac" transform="translate(850 1070)">
+        <polygon points="-130,0 0,64 0,104 -130,40" fill="#B6A8FA" stroke="#183642" stroke-width="4" />
+        <polygon points="0,64 130,0 130,40 0,104" fill="#9584E8" stroke="#183642" stroke-width="4" />
+        <polygon points="0,-64 130,0 0,64 -130,0" fill="#D4CCFF" stroke="#183642" stroke-width="4" />
+        <rect x="-92" y="114" width="184" height="38" rx="12" fill="#183642" />
+        <text x="0" y="140" text-anchor="middle" fill="#D4CCFF" font-size="22" font-weight="700">FACTURAS</text>
+      </g>
+
+      <!-- Pneumatic glass pipes snapping down from above -->
+      <g id="s3-pipes">
+        <!-- Outer glass tube casing -->
+        <path d="M 540 785 L 230 500" stroke="#183642" stroke-width="34" stroke-linecap="round" />
+        <path d="M 540 785 L 230 500" stroke="#CFFAFE" stroke-width="20" stroke-linecap="round" />
+        <path d="M 540 785 L 850 500" stroke="#183642" stroke-width="34" stroke-linecap="round" />
+        <path d="M 540 785 L 850 500" stroke="#CFFAFE" stroke-width="20" stroke-linecap="round" />
+        <path d="M 540 785 L 230 1070" stroke="#183642" stroke-width="34" stroke-linecap="round" />
+        <path d="M 540 785 L 230 1070" stroke="#CFFAFE" stroke-width="20" stroke-linecap="round" />
+        <path d="M 540 785 L 850 1070" stroke="#183642" stroke-width="34" stroke-linecap="round" />
+        <path d="M 540 785 L 850 1070" stroke="#CFFAFE" stroke-width="20" stroke-linecap="round" />
+        <!-- Brass collars -->
+        <circle cx="385" cy="642" r="18" fill="#F59E0B" stroke="#183642" stroke-width="4" />
+        <circle cx="695" cy="642" r="18" fill="#F59E0B" stroke="#183642" stroke-width="4" />
+        <circle cx="385" cy="928" r="18" fill="#F59E0B" stroke="#183642" stroke-width="4" />
+        <circle cx="695" cy="928" r="18" fill="#F59E0B" stroke="#183642" stroke-width="4" />
+      </g>
+
+      <!-- Glowing cyan pulses inside pipes -->
+      <circle id="s3-p1" cx="540" cy="785" r="14" fill="#06B6D4" stroke="#FFFDF8" stroke-width="4" opacity="0" />
+      <circle id="s3-p2" cx="540" cy="785" r="14" fill="#06B6D4" stroke="#FFFDF8" stroke-width="4" opacity="0" />
+      <circle id="s3-p3" cx="540" cy="785" r="14" fill="#06B6D4" stroke="#FFFDF8" stroke-width="4" opacity="0" />
+      <circle id="s3-p4" cx="540" cy="785" r="14" fill="#06B6D4" stroke="#FFFDF8" stroke-width="4" opacity="0" />
+
+      <!-- Central Autonomek isometric core -->
+      <g id="s3-hub" transform="translate(540 785)">
+        <polygon points="-115,0 0,58 0,104 -115,46" fill="#0E7490" stroke="#183642" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="0,58 115,0 115,46 0,104" fill="#155E75" stroke="#183642" stroke-width="5" stroke-linejoin="round" />
+        <polygon points="0,-58 115,0 0,58 -115,0" fill="#22D3EE" stroke="#183642" stroke-width="5" stroke-linejoin="round" />
+        <circle cx="0" cy="-4" r="24" fill="#183642" stroke="#FFFDF8" stroke-width="4" />
+        <path d="M -9 -4 L 0 -13 L 9 -4 L 0 5 Z" fill="#22D3EE" />
+        <rect x="-120" y="-114" width="240" height="42" rx="14" fill="#0E7490" stroke="#183642" stroke-width="4" />
+        <text x="0" y="-86" text-anchor="middle" fill="#FFFDF8" font-size="22" font-weight="700">INTEGRACIÓN IA</text>
+      </g>
+
+      <!-- Sync flashes on arrival -->
+      <g id="s3-sync" opacity="0">
+        <rect x="415" y="455" width="250" height="44" rx="14" fill="#047857" stroke="#183642" stroke-width="4" />
+        <text x="540" y="485" text-anchor="middle" fill="#FFFDF8" font-size="24" font-weight="700">⚡ SYNC AL INSTANTE</text>
+      </g>
+
+      <!-- Iris portal circle at start revealing from scene2 valve -->
+      <circle id="s3-intro-iris" cx="540" cy="785" r="2000" fill="none" stroke="#112A34" stroke-width="40" opacity="0" />
+    </svg>
+  </div>
+
+  <script>
+    (() => {
+      const tl = gsap.timeline({ paused: true });
+
+      // Valve opens into diorama
+      tl.fromTo("#s3-root", { opacity: 0.35 }, { opacity: 1, duration: 0.3, ease: "power2.out" }, 0.0);
+      tl.from("#s3-header", { y: -40, opacity: 0, duration: 0.38, ease: "back.out(1.6)" }, 0.1);
+      tl.from("#s3-hub", { scale: 0.2, opacity: 0, transformOrigin: "0px 0px", duration: 0.55, ease: "back.out(1.7)" }, 0.2);
+
+      // Pneumatic pipes drop into place with spring
+      tl.from("#s3-pipes", { y: -140, opacity: 0, duration: 0.65, ease: "back.out(1.5)" }, 1.0);
+      tl.from(["#s3-n-wa", "#s3-n-crm", "#s3-n-ex", "#s3-n-fac"], { scale: 0.6, opacity: 0, stagger: 0.14, transformOrigin: "0px 0px", duration: 0.45, ease: "back.out(1.6)" }, 0.45);
+
+      // Continuous simultaneous pulses ("todas las demás se enteran al instante")
+      for (let k = 0; k < 3; k++) {
+        const t = 3.6 + k * 1.75;
+        tl.set(["#s3-p1", "#s3-p2", "#s3-p3", "#s3-p4"], { cx: 540, cy: 785, opacity: 1 }, t);
+        tl.to("#s3-p1", { cx: 230, cy: 500, duration: 0.85, ease: "power2.inOut" }, t);
+        tl.to("#s3-p2", { cx: 850, cy: 500, duration: 0.85, ease: "power2.inOut" }, t);
+        tl.to("#s3-p3", { cx: 230, cy: 1070, duration: 0.85, ease: "power2.inOut" }, t);
+        tl.to("#s3-p4", { cx: 850, cy: 1070, duration: 0.85, ease: "power2.inOut" }, t);
+        tl.to(["#s3-p1", "#s3-p2", "#s3-p3", "#s3-p4"], { opacity: 0, duration: 0.2 }, t + 0.88);
+      }
+
+      tl.fromTo("#s3-sync", { scale: 0.7, opacity: 0, transformOrigin: "540px 477px" }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, 4.5);
+
+      // Vertical scroll transition out into scene4-flujo
+      tl.to("#s3-svg", { y: 120, opacity: 0.2, duration: 0.35, ease: "power2.in" }, 9.3);
+
+      window.__timelines["scene3-tuberia"] = tl;
+    })();
+  </script>
+</template>

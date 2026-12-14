@@ -1,0 +1,408 @@
+<template>
+  <style>
+    #p1-root {
+      position: absolute;
+      inset: 0;
+      background: #EAEFEA;
+      overflow: hidden;
+      font-family: 'Inter', 'Figtree', sans-serif;
+      color: #111815;
+    }
+    .p1-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(17, 24, 21, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 21, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+    }
+    .p1-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(234, 239, 234, 0) 52%, rgba(17, 24, 21, 0.09) 100%);
+      pointer-events: none;
+    }
+    #p1-stage, #p1-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 540px 840px;
+    }
+
+    /* Editorial Headline (Top Safe Area >= 300px) */
+    .p1-head-area {
+      position: absolute;
+      top: 300px;
+      left: 74px;
+      width: 932px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      z-index: 4;
+    }
+    .p1-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 23px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #52605A;
+      text-transform: uppercase;
+    }
+    .p1-line-mask {
+      overflow: hidden;
+      padding: 4px 10px;
+    }
+    .p1-h1 {
+      font-family: 'Inter Tight', 'Bricolage', sans-serif;
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: #111815;
+    }
+    .p1-h1-accent {
+      color: #C93B2B;
+    }
+
+    /* Tactile Hardware Dialpad Unit [ 1 ] (y=685..1235) */
+    #p1-key-wrap {
+      position: absolute;
+      top: 685px;
+      left: 210px;
+      width: 660px;
+      height: 550px;
+      border-radius: 44px;
+      background: #DCE4DF;
+      border: 3px solid #111815;
+      padding: 36px;
+      box-shadow: 0 28px 56px rgba(17, 24, 21, 0.16);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 3;
+      transform-origin: center center;
+    }
+    .p1-hero-key-slot {
+      position: relative;
+      width: 320px;
+      height: 320px;
+    }
+    .p1-key-base {
+      position: absolute;
+      inset: 0;
+      border-radius: 42px;
+      background: #C9D3CE;
+      border: 3px solid #111815;
+      box-shadow: 0 22px 44px rgba(17, 24, 21, 0.16);
+    }
+    #p1-key-cap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 320px;
+      height: 294px;
+      border-radius: 42px;
+      background: #FAFBF9;
+      border: 3px solid #111815;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .p1-key-num {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 148px;
+      font-weight: 800;
+      line-height: 0.95;
+      color: #111815;
+      letter-spacing: -0.04em;
+    }
+    .p1-key-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #C93B2B;
+    }
+    .p1-subkeys-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .p1-subkey-pill {
+      flex: 1;
+      text-align: center;
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: #C9D3CE;
+      border: 2px solid rgba(17, 24, 21, 0.28);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #52605A;
+      letter-spacing: 0.04em;
+    }
+
+    /* Maze Header (Beats 2-3) */
+    #p1-maze-head {
+      position: absolute;
+      top: 295px;
+      left: 90px;
+      width: 900px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 2px solid rgba(17, 24, 21, 0.14);
+      z-index: 4;
+      opacity: 0;
+    }
+    .p1-maze-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #52605A;
+      text-transform: uppercase;
+    }
+    .p1-maze-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 17px;
+      font-weight: 700;
+      color: #C93B2B;
+      background: rgba(201, 59, 43, 0.10);
+      border: 1.5px solid rgba(201, 59, 43, 0.32);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* Customer Message Card (Beat 2) */
+    #p1-client-card {
+      position: absolute;
+      top: 715px;
+      left: 74px;
+      width: 932px;
+      background: #FFFFFF;
+      border: 2.5px solid #111815;
+      border-radius: 28px;
+      padding: 36px 40px;
+      box-shadow: 0 18px 40px rgba(17, 24, 21, 0.12);
+      z-index: 5;
+      opacity: 0;
+    }
+    .p1-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .p1-client-id {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .p1-avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #111815;
+      color: #EAEFEA;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .p1-client-name {
+      font-size: 28px;
+      font-weight: 700;
+      color: #111815;
+    }
+    .p1-client-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      color: #52605A;
+    }
+    .p1-wait-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: #D97706;
+      background: rgba(217, 119, 6, 0.12);
+      border: 1.5px solid rgba(217, 119, 6, 0.35);
+      padding: 8px 16px;
+      border-radius: 999px;
+    }
+    .p1-client-msg {
+      font-size: 40px;
+      font-weight: 600;
+      line-height: 1.26;
+      color: #111815;
+      letter-spacing: -0.015em;
+    }
+
+    /* Bureaucratic IVR Menu Slabs (Beat 3 - boxing the customer in) */
+    .p1-ivr-slab {
+      position: absolute;
+      width: 888px;
+      left: 96px;
+      background: #141B18;
+      color: #F4F7F5;
+      border: 2.5px solid #C93B2B;
+      border-radius: 20px;
+      padding: 26px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 14px 28px rgba(17, 24, 21, 0.22);
+      z-index: 6;
+      opacity: 0;
+    }
+    .p1-ivr-left {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .p1-ivr-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 700;
+      color: #FAFBF9;
+      background: #C93B2B;
+      padding: 7px 16px;
+      border-radius: 10px;
+    }
+    .p1-ivr-label {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 33px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .p1-ivr-arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 23px;
+      color: #9CA3AF;
+    }
+    #p1-ivr-1 { top: 415px; }
+    #p1-ivr-2 { top: 545px; }
+    #p1-ivr-3 { top: 1050px; }
+    #p1-ivr-4 { top: 1180px; }
+  </style>
+
+  <div id="p1-root" data-composition-id="scene1-laberinto" data-width="1080" data-height="1920">
+    <div id="p1-stage">
+      <div class="p1-grid"></div>
+      <div id="p1-cam">
+        <div class="p1-head-area">
+          <div class="p1-eyebrow" id="p1-eyebrow">ATENCIÓN AUTOMATIZADA · V1</div>
+          <div class="p1-line-mask"><div class="p1-h1" id="p1-h1-a">Nadie aguanta</div></div>
+          <div class="p1-line-mask"><div class="p1-h1" id="p1-h1-b">otro bot de</div></div>
+          <div class="p1-line-mask"><div class="p1-h1 p1-h1-accent" id="p1-h1-c">«MARQUE 1»</div></div>
+        </div>
+
+        <div id="p1-key-wrap">
+          <div class="p1-hero-key-slot">
+            <div class="p1-key-base"></div>
+            <div id="p1-key-cap">
+              <div class="p1-key-num">1</div>
+              <div class="p1-key-sub">MARQUE UNO</div>
+            </div>
+          </div>
+          <div class="p1-subkeys-row">
+            <div class="p1-subkey-pill">[ 2 ] HORARIOS</div>
+            <div class="p1-subkey-pill">[ 3 ] SOPORTE</div>
+            <div class="p1-subkey-pill">[ 9 ] REPETIR</div>
+          </div>
+        </div>
+
+        <div id="p1-maze-head">
+          <div class="p1-maze-title">ATENCIÓN AUTOMATIZADA · COLA DE MENÚS</div>
+          <div class="p1-maze-pill">FLUJO RÍGIDO</div>
+        </div>
+
+        <div id="p1-client-card">
+          <div class="p1-card-top">
+            <div class="p1-client-id">
+              <div class="p1-avatar">SM</div>
+              <div>
+                <div class="p1-client-name">Sofía Morales</div>
+                <div class="p1-client-meta">WhatsApp · 21:42</div>
+              </div>
+            </div>
+            <div class="p1-wait-badge" id="p1-wait-badge">ESPERANDO RESPUESTA</div>
+          </div>
+          <div class="p1-client-msg">
+            “Hola, ¿tienen cupo para 3 equipos este jueves a las 4 pm?”
+          </div>
+        </div>
+
+        <div class="p1-ivr-slab" id="p1-ivr-1">
+          <div class="p1-ivr-left"><span class="p1-ivr-code">[ 1 ]</span><span class="p1-ivr-label">MENÚ PRINCIPAL · VENTAS</span></div>
+          <span class="p1-ivr-arrow">SUBMENÚ →</span>
+        </div>
+        <div class="p1-ivr-slab" id="p1-ivr-2">
+          <div class="p1-ivr-left"><span class="p1-ivr-code">[ 1.2 ]</span><span class="p1-ivr-label">HORARIOS Y SUCURSALES</span></div>
+          <span class="p1-ivr-arrow">SUBMENÚ →</span>
+        </div>
+        <div class="p1-ivr-slab" id="p1-ivr-3">
+          <div class="p1-ivr-left"><span class="p1-ivr-code">[ 1.2.4 ]</span><span class="p1-ivr-label">COTIZACIONES GENERALES</span></div>
+          <span class="p1-ivr-arrow">ESPERA →</span>
+        </div>
+        <div class="p1-ivr-slab" id="p1-ivr-4">
+          <div class="p1-ivr-left"><span class="p1-ivr-code">[ 9 ]</span><span class="p1-ivr-label">VOLVER A EMPEZAR</span></div>
+          <span class="p1-ivr-arrow">BUCLE ↺</span>
+        </div>
+      </div>
+      <div class="p1-vignette"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const MK = window.MotionKit;
+      const tl = gsap.timeline({ paused: true });
+
+      // Frame 0: Eyebrow, first line, and dialpad key are immediately composed (zero fade-in from blank)
+      tl.set("#p1-h1-b", { yPercent: 112 }, 0);
+      tl.set("#p1-h1-c", { yPercent: 112 }, 0);
+
+      // VO: "otro bot de" (0.97s) -> "marque uno." (1.55s .. 2.33s)
+      tl.fromTo("#p1-h1-b", { yPercent: 112 }, { yPercent: 0, duration: 0.34, ease: MK.curve('kit.reveal') }, 0.92);
+      tl.fromTo("#p1-h1-c", { yPercent: 112 }, { yPercent: 0, duration: 0.38, ease: MK.curve('kit.reveal') }, 1.48);
+
+      // Physical hardware key press right on "uno." (1.88s)
+      tl.fromTo("#p1-key-cap", { y: 0 }, { y: 14, duration: 0.11, ease: MK.curve('kit.whip') }, 1.88);
+      tl.to("#p1-key-cap", { y: 0, duration: 0.24, ease: MK.curve('kit.land') }, 2.02);
+
+      // Beat 2 (3.08s): "Tu cliente solo quiere una respuesta rápida"
+      // Dialpad key & headline clear cleanly out of the stage while customer message card lands
+      tl.to("#p1-key-wrap", { y: -155, scale: 0.62, opacity: 0, duration: 0.45, ease: MK.curve('kit.leave') }, 3.00);
+      tl.to(".p1-head-area", { y: -28, opacity: 0, duration: 0.36, ease: MK.curve('kit.leave') }, 3.00);
+      tl.fromTo("#p1-maze-head", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.40, ease: MK.curve('kit.land') }, 3.12);
+      tl.fromTo("#p1-client-card", { x: -110, opacity: 0 }, { x: 0, opacity: 1, duration: 0.56, ease: MK.curve('kit.land') }, 3.12);
+
+      // Beat 3 (5.88s): "y lo encierras en un laberinto eterno de menús"
+      // Four IVR slabs cage the customer card with uneven MotionKit.react offsets + deliberate camera push
+      const slabs = ["#p1-ivr-1", "#p1-ivr-3", "#p1-ivr-2", "#p1-ivr-4"];
+      const dirs = [-130, 130, 140, -140];
+      slabs.forEach((sel, i) => {
+        tl.fromTo(sel, { x: dirs[i], opacity: 0 }, { x: 0, opacity: 1, duration: 0.44, ease: MK.curve('kit.land') }, 5.92 + MK.react(i, 1.3));
+      });
+      tl.to("#p1-client-card", { borderColor: "#C93B2B", duration: 0.30, ease: MK.curve('kit.whip') }, 6.35);
+      tl.to("#p1-cam", { scale: 1.05, duration: 2.35, ease: MK.curve('kit.heavy') }, 5.92);
+
+      // Seam 1->2: cut-the-curve LEFT (8.27s .. 8.533s)
+      tl.to("#p1-stage", { x: -180, duration: 0.263, ease: "power4.in" }, 8.270);
+      tl.to("#p1-stage", { opacity: 0.25, duration: 0.18, ease: "none" }, 8.353);
+
+      window.__timelines["scene1-laberinto"] = tl;
+    })();
+  </script>
+</template>

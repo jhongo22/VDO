@@ -1,0 +1,38 @@
+{
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "style": "vox-explainer-v4",
+  "motion": "motion-kit-and-fx",
+  "seams": [
+    {
+      "id": "seam-1-2",
+      "cut": 8.9,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-scene1", "axis": "x", "dir": -1, "dur": 0.34 },
+      "entry": { "selector": "#wrap-scene2", "axis": "x", "dir": -1, "dur": 0.42, "travel": 10 }
+    },
+    {
+      "id": "seam-2-3",
+      "cut": 19.8,
+      "technique": "zoom-through",
+      "blur": 10,
+      "exit": { "selector": "#wrap-scene2", "axis": "z", "dir": 1, "dur": 0.21 },
+      "entry": { "selector": "#wrap-scene3", "axis": "z", "dir": 1, "dur": 0.48, "scanRoot": "#wrap-scene3" }
+    },
+    {
+      "id": "seam-3-4",
+      "cut": 29.2,
+      "technique": "cut-the-curve UP",
+      "exit": { "selector": "#wrap-scene3", "axis": "y", "dir": -1, "dur": 0.34 },
+      "entry": { "selector": "#wrap-scene4", "axis": "y", "dir": -1, "dur": 0.42, "travel": 10 }
+    },
+    {
+      "id": "seam-4-5",
+      "cut": 38.8,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-scene4", "axis": "x", "dir": -1, "dur": 0.34 },
+      "entry": { "selector": "#wrap-scene5", "axis": "x", "dir": -1, "dur": 0.42, "travel": 10 }
+    }
+  ]
+}

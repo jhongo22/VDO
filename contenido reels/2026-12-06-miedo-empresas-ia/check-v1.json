@@ -1,0 +1,274 @@
+﻿{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 1,
+    "findings": [
+      {
+        "selector": "#captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-composition-id": "captions",
+          "data-start": "0",
+          "data-track-index": "5",
+          "data-track-kind": "captions",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-hf-authored-duration": "42.24"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 199.27,
+          "y": 1135.36,
+          "width": 609,
+          "height": 79.18
+        },
+        "time": 35.2,
+        "rect": {
+          "left": 199.27,
+          "top": 1135.36,
+          "right": 808.27,
+          "bottom": 1214.54,
+          "width": 609,
+          "height": 79.18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "La inteligencia artificial",
+        "message": "<div> \"La inteligencia artificial\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 35.2,
+        "lastSeen": 35.2,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.2
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 26.665,
+        "selector": "#s3-badge",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 193.13,
+          "top": 297,
+          "right": 642.3,
+          "bottom": 389,
+          "width": 449.17,
+          "height": 92
+        },
+        "containerSelector": "div.s4-placard-num",
+        "text": "2 · PROCESOS SUELTOS",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-caos.html",
+        "bbox": {
+          "x": 193.13,
+          "y": 297,
+          "width": 449.17,
+          "height": 92
+        },
+        "firstSeen": 26.665,
+        "lastSeen": 26.665,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.665
+        ]
+      }
+    ],
+    "duration": 42.24,
+    "samples": [
+      2.347,
+      7.04,
+      11.733,
+      16.427,
+      21.12,
+      25.813,
+      30.507,
+      35.2,
+      39.893
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.55:1; WCAG AA requires 3:1.",
+        "text": "CONFIANZA",
+        "fg": "rgb(255,246,232)",
+        "bg": "rgb(184,150,122)",
+        "ratio": 2.55,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(81,78,74)",
+        "large": true,
+        "selector": "div > div:nth-of-type(2) > div > svg > g:nth-of-type(1) > g:nth-of-type(2) > g > text",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-rasgado.html",
+        "bbox": {
+          "x": 571.359375,
+          "y": 904,
+          "width": 157.28125,
+          "height": 57
+        },
+        "time": 11.733,
+        "times": [
+          11.733
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.347,
+      11.733,
+      21.12,
+      30.507,
+      39.893
+    ],
+    "checked": 24,
+    "passed": 23
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 336
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 3,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "audio_clip_silent",
+        "severity": "warning",
+        "message": "assets/sfx/click.mp3 is silent for the whole part this clip plays (0-0.45 s of the file).",
+        "selector": "#sfx-padlock-click",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 1.37,
+        "timeRange": [
+          1.37,
+          1.82
+        ],
+        "fixHint": "Check the file has sound there, or move data-media-start to where it does."
+      },
+      {
+        "code": "audio_clip_silent",
+        "severity": "warning",
+        "message": "assets/sfx/click.mp3 is silent for the whole part this clip plays (0-0.45 s of the file).",
+        "selector": "#sfx-brake-click",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 5.89,
+        "timeRange": [
+          5.89,
+          6.34
+        ],
+        "fixHint": "Check the file has sound there, or move data-media-start to where it does."
+      },
+      {
+        "code": "audio_clip_silent",
+        "severity": "warning",
+        "message": "assets/sfx/click.mp3 is silent for the whole part this clip plays (0-0.45 s of the file).",
+        "selector": "#sfx-shutters-click",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 30.58,
+        "timeRange": [
+          30.58,
+          31.029999999999998
+        ],
+        "fixHint": "Check the file has sound there, or move data-media-start to where it does."
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "0345318a-3280-495b-b973-076260c289ee",
+    "revision": "d667a294-1534-4db6-b36a-1cb1c4062b64",
+    "report": "c:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\Autonomek\\contenido reels\\2026-12-06-miedo-empresas-ia\\.hyperframes\\artifacts\\checks\\0345318a-3280-495b-b973-076260c289ee.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.15",
+    "updateAvailable": false
+  }
+}
