@@ -1,0 +1,387 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #EBE7DE;
+      font-family: 'Figtree', sans-serif;
+      color: #0F172A;
+    }
+
+    .s4-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(880px 760px at 50% 40%, #F7F4ED 0%, #E6E0D2 70%, #D9D1C0 100%);
+    }
+
+    .s4-grid {
+      position: absolute;
+      inset: -100px;
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    #s4-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 45%;
+    }
+
+    /* Modal Real de Facturación SaaS */
+    #s4-modal {
+      position: absolute;
+      left: 130px;
+      top: 265px;
+      width: 820px;
+      border-radius: 28px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 38px 80px rgba(15, 23, 42, 0.16);
+      padding: 34px 36px;
+    }
+
+    .s4-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 22px;
+      border-bottom: 1.5px solid #E2E8F0;
+      margin-bottom: 24px;
+    }
+
+    .s4-plan-name {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      color: #0F172A;
+      line-height: 1.1;
+    }
+
+    .s4-plan-sub {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #B91C1C;
+      margin-top: 6px;
+    }
+
+    .s4-rate-badge {
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: #FFF1F2;
+      border: 1.5px solid #FCA5A5;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #B91C1C;
+    }
+
+    /* Fila de asientos + botón + Agregar usuario */
+    .s4-seats-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 24px;
+      border-radius: 20px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+      margin-bottom: 22px;
+    }
+
+    .s4-seats-label {
+      font-size: 28px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    #s4-seats-val {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      color: #0F172A;
+      line-height: 1.05;
+    }
+
+    #s4-add-btn {
+      padding: 18px 28px;
+      border-radius: 16px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      box-shadow: 0 12px 24px rgba(15, 23, 42, 0.22);
+      transform-origin: 50% 50%;
+    }
+
+    /* Odómetro total mensual y anual */
+    .s4-totals-box {
+      border-radius: 22px;
+      background: #FFF5F5;
+      border: 2px solid #F87171;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+    }
+
+    .s4-total-lbl {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #991B1B;
+    }
+
+    #s4-monthly-total {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1;
+      color: #B91C1C;
+      letter-spacing: -0.03em;
+      margin-top: 6px;
+    }
+
+    .s4-yearly-pill {
+      padding: 12px 20px;
+      border-radius: 14px;
+      background: #D93829;
+      color: #FFFFFF;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      text-align: right;
+    }
+
+    /* Etiquetas recurrentes apiladas */
+    .s4-charges-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 24px;
+      min-height: 48px;
+    }
+
+    .s4-charge-chip {
+      padding: 8px 16px;
+      border-radius: 12px;
+      background: #FEE2E2;
+      border: 1.5px solid #FCA5A5;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #991B1B;
+    }
+
+    /* Barra de compresión de margen */
+    .s4-margin-card {
+      border-radius: 20px;
+      background: #0F172A;
+      color: #FFFFFF;
+      padding: 22px 26px;
+    }
+
+    .s4-margin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .s4-margin-title {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #CBD5E1;
+    }
+
+    #s4-margin-pct {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      color: #F87171;
+    }
+
+    .s4-margin-track {
+      position: relative;
+      height: 26px;
+      border-radius: 999px;
+      background: #1E293B;
+      overflow: hidden;
+      display: flex;
+    }
+
+    #s4-margin-keep {
+      height: 100%;
+      width: 100%;
+      background: #22C55E;
+      transform-origin: 0% 50%;
+    }
+
+    #s4-margin-eat {
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      background: linear-gradient(90deg, #EF4444, #B91C1C);
+      transform-origin: 100% 50%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-saas" data-width="1080" data-height="1920">
+    <div class="s4-bg" data-layout-ignore data-layout-allow-occlusion></div>
+    <div id="s4-grid" class="s4-grid" data-layout-ignore></div>
+
+    <div id="s4-cam">
+      <div id="s4-modal" data-ui="true">
+        <div class="s4-hdr">
+          <div>
+            <div class="s4-plan-name">Plan Empresarial</div>
+            <div class="s4-plan-sub">COBRO POR ASIENTO</div>
+          </div>
+          <div class="s4-rate-badge">$80 / usuario</div>
+        </div>
+
+        <div class="s4-seats-row" data-ui="true">
+          <div>
+            <div class="s4-seats-label">Asientos activos</div>
+            <div id="s4-seats-val">5 usuarios</div>
+          </div>
+          <div id="s4-add-btn">+ Agregar usuario</div>
+        </div>
+
+        <div class="s4-totals-box" data-ui="true">
+          <div>
+            <div class="s4-total-lbl">COBRO MENSUAL</div>
+            <div id="s4-monthly-total">$400 / mes</div>
+          </div>
+          <div id="s4-yearly-pill" class="s4-yearly-pill">$4,800 / año</div>
+        </div>
+
+        <div class="s4-charges-row">
+          <div id="s4-c1" class="s4-charge-chip">RECURRENTE</div>
+          <div id="s4-c2" class="s4-charge-chip">+LICENCIA</div>
+          <div id="s4-c3" class="s4-charge-chip">SIN TOPE</div>
+        </div>
+
+        <div id="s4-margin-card" class="s4-margin-card" data-ui="true">
+          <div class="s4-margin-top">
+            <span class="s4-margin-title">MARGEN NETO REAL</span>
+            <span id="s4-margin-pct">38%</span>
+          </div>
+          <div class="s4-margin-track">
+            <div id="s4-margin-keep"></div>
+            <div id="s4-margin-eat"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="s4-cursor-wrap" data-layout-ignore></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/vdo-helpers.js"></script>
+  <script>
+    (function () {
+      var S = 16.85;
+      var tl = gsap.timeline({ paused: true });
+      var fxSvg = FX.ensureLayer('#root', 'fx-s4', 1080, 1920);
+      var at = function (w, fb) { return VDO.at(S, w, fb); };
+
+      var tPagas = at('pagas', 0.97);
+      var tOchenta = at('ochenta', 1.60);
+      var tDolares = at('dólares', 2.11);
+      var tLicencia = at('licencia', 3.55);
+      var tVendes = at('Vendes', 4.85);
+      var tMargen = at('margen', 6.76);
+      var tEncoge = at('encoge', 7.23);
+
+      document.getElementById('s4-cursor-wrap').innerHTML = VDO.cursorMarkup('s4-cursor', '#0F172A', '#FFFFFF');
+      var cursor = document.getElementById('s4-cursor');
+
+      tl.fromTo('#s4-grid', { x: 0 }, { x: -70, duration: 8.2, ease: 'none' }, 0);
+      tl.fromTo('#s4-modal', { y: 16 }, { y: 0, duration: 1.4, ease: MotionKit.curve('kit.land') }, 0);
+
+      // Estado inicial
+      tl.set(['#s4-c1', '#s4-c2', '#s4-c3'], { opacity: 0, scale: 0.7 }, 0);
+      tl.set('#s4-margin-keep', { scaleX: 0.72 }, 0);
+      tl.set('#s4-margin-eat', { scaleX: 0.28 }, 0);
+
+      // Cursor llega al botón + Agregar usuario
+      tl.fromTo(
+        cursor,
+        { x: 900, y: 1020, scale: 1.5, opacity: 0 },
+        { x: 745, y: 525, scale: 1.1, opacity: 1, duration: 0.42, ease: MotionKit.curve('kit.land') },
+        0.35
+      );
+
+      // Odómetro único seek-safe para 5 -> 10 -> 15 -> 25 usuarios (evita pisar el estado t=0)
+      var seatsEl = document.getElementById('s4-seats-val');
+      var monthlyEl = document.getElementById('s4-monthly-total');
+      var yearlyEl = document.getElementById('s4-yearly-pill');
+      var meter = { users: 5 };
+      function syncMeter() {
+        var u = Math.round(meter.users);
+        var m = Math.round(meter.users * 80);
+        seatsEl.textContent = u + ' usuarios';
+        monthlyEl.textContent = '$' + m.toLocaleString('en-US') + ' / mes';
+        yearlyEl.textContent = '$' + (m * 12).toLocaleString('en-US') + ' / año';
+      }
+      syncMeter();
+
+      function doClick(tClk, seatsTo, chipSel, seed) {
+        tl.to(cursor, { scale: 0.84, y: 533, duration: 0.06 }, tClk - 0.04);
+        tl.to(cursor, { scale: 1.1, y: 525, duration: 0.14, ease: MotionKit.curve('kit.whip') }, tClk + 0.03);
+        FX.squashImpact(tl, '#s4-add-btn', tClk - 0.02, { dropY: 0, scaleX: 0.92, scaleY: 0.88, duration: 0.22 });
+        FX.burst(tl, fxSvg, 745, 525, tClk, { count: 10, radius: 130, colors: ['#D93829', '#0F172A', '#F59E0B'], duration: 0.36, seed: seed });
+
+        tl.to(meter, {
+          users: seatsTo,
+          duration: 0.44,
+          ease: MotionKit.curve('kit.whip'),
+          onUpdate: syncMeter
+        }, tClk);
+        tl.to(chipSel, { opacity: 1, scale: 1, duration: 0.24, ease: MotionKit.curve('kit.whip') }, tClk + 0.04);
+      }
+
+      // 3 clics sincronizados con la locución
+      doClick(tPagas, 10, '#s4-c1', 71);
+      doClick(tDolares, 15, '#s4-c2', 72);
+      doClick(tLicencia, 25, '#s4-c3', 73);
+
+      FX.cameraPunch(tl, '#s4-cam', tLicencia, { scale: 1.06, returnScale: 1.0, intensity: 10, shakes: 4, duration: 0.32, seed: 74 });
+      FX.shockwave(tl, fxSvg, 360, 650, tLicencia + 0.04, { rings: 2, toR: 210, color: '#D93829', strokeWidth: 5, duration: 0.45 });
+
+      // Cursor sale antes de la compresión de margen
+      tl.to(cursor, { x: 980, y: 840, opacity: 0, duration: 0.3, ease: MotionKit.curve('kit.leave') }, tVendes - 0.15);
+
+      // "Vendes más... pero tu margen se encoge" -> compresión visible de margen
+      tl.to('#s4-cam', { scale: 1.06, y: -60, duration: 1.2, ease: MotionKit.curve('kit.heavy') }, tVendes);
+
+      var tSqueeze = Math.max(tVendes + 0.8, tMargen - 0.15);
+      tl.to('#s4-margin-eat', { scaleX: 0.84, duration: 0.9, ease: MotionKit.curve('kit.heavy') }, tSqueeze);
+      tl.to('#s4-margin-keep', { scaleX: 0.24, duration: 0.9, ease: MotionKit.curve('kit.heavy') }, tSqueeze);
+      FX.counterRoll(tl, '#s4-margin-pct', 38, 14, tSqueeze, {
+        duration: 0.9,
+        formatter: function (v) { return Math.round(v) + '%'; }
+      });
+      FX.cameraPunch(tl, '#s4-cam', tEncoge, { scale: 1.09, returnScale: 1.05, intensity: 10, shakes: 3, duration: 0.28, seed: 75 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s4-saas'] = tl;
+    })();
+  </script>
+</template>

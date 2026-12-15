@@ -1,0 +1,56 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "s1→s2",
+      "cut": 3.6,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#el-s1", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#el-s2", "axis": "x", "dir": -1, "dur": 0.38, "travel": 10 }
+    },
+    {
+      "id": "s2→s3",
+      "cut": 9.8,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#el-s2", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#el-s3", "axis": "x", "dir": -1, "dur": 0.38, "travel": 10 }
+    },
+    {
+      "id": "s3→s4",
+      "cut": 16.85,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#el-s3", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#el-s4", "axis": "x", "dir": -1, "dur": 0.38, "travel": 10 }
+    },
+    {
+      "id": "s4→s5",
+      "cut": 25.05,
+      "technique": "zoom-through (light→dark portal)",
+      "blur": 16,
+      "exit": { "selector": "#el-s4", "axis": "z", "dir": 1, "dur": 0.22 },
+      "entry": { "selector": "#el-s5", "axis": "z", "dir": 1, "dur": 0.45, "scanRoot": "#el-s5" }
+    },
+    {
+      "id": "s5→s6",
+      "cut": 35.15,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#el-s5", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#el-s6", "axis": "x", "dir": -1, "dur": 0.38, "travel": 10 }
+    },
+    {
+      "id": "s6→s7",
+      "cut": 42.3,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#el-s6", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#el-s7", "axis": "x", "dir": -1, "dur": 0.38, "travel": 10 }
+    },
+    {
+      "id": "s7→s8",
+      "cut": 46.15,
+      "technique": "inverse zoom-through (payoff arrival)",
+      "blur": 16,
+      "exit": { "selector": "#el-s7", "axis": "z", "dir": -1, "dur": 0.22 },
+      "entry": { "selector": "#el-s8", "axis": "z", "dir": -1, "dur": 0.48, "scanRoot": "#el-s8" }
+    }
+  ]
+}

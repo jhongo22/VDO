@@ -1,0 +1,187 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #050706;
+      font-family: 'Figtree', sans-serif;
+      color: #FFFFFF;
+    }
+
+    .s8-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 760px at 50% 36%, rgba(44, 112, 82, 0.38) 0%, rgba(11, 16, 14, 0.92) 58%, #050706 100%);
+    }
+
+    .s8-grid {
+      position: absolute;
+      inset: -100px;
+      background-image:
+        linear-gradient(rgba(164, 206, 187, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(164, 206, 187, 0.08) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(75% 65% at 50% 42%, #000 30%, transparent 90%);
+      mask-image: radial-gradient(75% 65% at 50% 42%, #000 30%, transparent 90%);
+    }
+
+    #s8-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 44%;
+    }
+
+    #s8-card {
+      position: relative;
+      margin: 270px auto 0;
+      width: 820px;
+      padding: 58px 48px 54px;
+      border-radius: 34px;
+      background: rgba(18, 27, 23, 0.92);
+      border: 2px solid rgba(164, 206, 187, 0.38);
+      box-shadow: 0 34px 90px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      text-align: center;
+    }
+
+    .s8-logo {
+      width: 500px;
+      height: auto;
+      display: block;
+      margin: 0 auto 32px;
+    }
+
+    .s8-headline {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 54px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      margin-bottom: 38px;
+    }
+
+    .s8-btn-wrap {
+      position: relative;
+      display: inline-block;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 34px;
+      box-shadow: 0 18px 46px rgba(85, 208, 153, 0.38);
+    }
+
+    #s8-btn {
+      padding: 24px 52px;
+      border-radius: 999px;
+      background: #55D099;
+      color: #050706;
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      letter-spacing: -0.01em;
+    }
+
+    #s8-sheen {
+      position: absolute;
+      top: -20px;
+      bottom: -20px;
+      width: 110px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      transform: skewX(-22deg);
+      pointer-events: none;
+    }
+
+    .s8-contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .s8-contact-pill {
+      padding: 12px 28px;
+      border-radius: 14px;
+      background: #0B100E;
+      border: 1.5px solid rgba(164, 206, 187, 0.25);
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 32px;
+      color: #FFFFFF;
+    }
+
+    .s8-contact-pill span {
+      color: #A4CEBB;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s8-cierre" data-width="1080" data-height="1920">
+    <div class="s8-bg" data-layout-ignore data-layout-allow-occlusion></div>
+    <div id="s8-grid" class="s8-grid" data-layout-ignore></div>
+
+    <div id="s8-cam">
+      <div id="s8-card" data-ui="true">
+        <img class="s8-logo" src="assets/marca/horizontal-oscuro.png" alt="Autonomek" />
+        <div class="s8-headline">Escala tu operación<br/>sin inflar tu nómina</div>
+
+        <div id="s8-btn-wrap" class="s8-btn-wrap">
+          <div id="s8-btn">DIAGNÓSTICO GRATIS</div>
+          <div id="s8-sheen" data-layout-ignore></div>
+        </div>
+
+        <div class="s8-contacts">
+          <div id="s8-web" class="s8-contact-pill"><span>web: </span>autonomek.com</div>
+          <div id="s8-wa" class="s8-contact-pill"><span>WhatsApp: </span>+57 301 014 7443</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/vdo-helpers.js"></script>
+  <script>
+    (function () {
+      var S = 46.15;
+      var tl = gsap.timeline({ paused: true });
+      var fxSvg = FX.ensureLayer('#root', 'fx-s8', 1080, 1920);
+      var at = function (w, fb) { return VDO.at(S, w, fb); };
+
+      var tDiag = at('diagnóstico', 0.52);
+      var tGratis = at('gratis', 1.32);
+      var tWeb = at('autonomek', 2.04);
+      var tWa = at('WhatsApp', 4.32);
+
+      // En seam Z -1 (inverse zoom), la tarjeta entra compuesta y sin crecer en [0..0.5s]
+      tl.fromTo('#s8-grid', { x: 0, y: 0 }, { x: -72, y: -24, duration: 7.18, ease: 'none' }, 0);
+      tl.fromTo('#s8-sheen', { x: -160 }, { x: 640, duration: 1.15, repeat: 5, repeatDelay: 0.25, ease: MotionKit.curve('kit.whip') }, 0.3);
+
+      // Pulso en "gratis"
+      tl.to('#s8-btn-wrap', { scale: 1.07, duration: 0.24, ease: MotionKit.curve('kit.whip') }, tGratis);
+      tl.to('#s8-btn-wrap', { scale: 1.0, duration: 0.34, ease: MotionKit.curve('kit.land') }, tGratis + 0.24);
+      FX.burst(tl, fxSvg, 540, 745, tGratis + 0.04, { count: 14, radius: 200, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], duration: 0.48, seed: 111 });
+      FX.shockwave(tl, fxSvg, 540, 745, tGratis + 0.04, { rings: 2, toR: 280, color: '#55D099', strokeWidth: 5, duration: 0.55 });
+
+      // Resalte en autonomek.com y WhatsApp cuando los nombra la voz
+      tl.to('#s8-web', { borderColor: '#55D099', scale: 1.04, duration: 0.28, ease: MotionKit.curve('kit.whip') }, tWeb);
+      tl.to('#s8-web', { scale: 1.0, duration: 0.3, ease: MotionKit.curve('kit.land') }, tWeb + 0.35);
+
+      tl.to('#s8-wa', { borderColor: '#55D099', scale: 1.04, duration: 0.28, ease: MotionKit.curve('kit.whip') }, tWa);
+      tl.to('#s8-wa', { scale: 1.0, duration: 0.3, ease: MotionKit.curve('kit.land') }, tWa + 0.35);
+      FX.burst(tl, fxSvg, 540, 960, tWa + 0.05, { count: 10, radius: 160, colors: ['#55D099', '#A4CEBB'], duration: 0.44, seed: 112 });
+
+      // Respiración sutil continua hasta el último frame (evita end-hold muerto en Gate G3)
+      tl.to('#s8-card', { scale: 1.016, duration: 2.8, ease: 'none' }, 4.35);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s8-cierre'] = tl;
+    })();
+  </script>
+</template>

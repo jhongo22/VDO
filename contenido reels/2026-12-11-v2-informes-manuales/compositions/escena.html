@@ -1,44 +1,41 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; background: #050706; }
-    .tag { font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 46px; fill: var(--linea); letter-spacing: -1px; }
-    .tag.ac { fill: var(--acento); }
-    .tagp { font-family: 'Mono', monospace; font-weight: 700; font-size: 28px; fill: var(--tenue); letter-spacing: 2px; }
-    .fill-dark { fill: #050706; }
-    .fill-red { fill: #FF6B6B; }
+    .fill-white { fill: #FFFFFF; }
     .fill-jade { fill: #55D099; }
     .fill-sage { fill: #A4CEBB; }
-    .fill-white { fill: #FFFFFF; }
-    .pill {
-      position: absolute; left: 50%; top: 220px; z-index: 22; transform: translateX(-50%);
-      padding: 14px 32px; border-radius: 999px; font-family: 'Mono', monospace; font-weight: 700;
-      font-size: 32px; letter-spacing: 2px; white-space: nowrap;
-      background: rgba(18, 27, 23, 0.94); border: 2px solid var(--borde-marca); color: var(--primario);
-    }
-    .pill.red { border-color: #FF6B6B; color: #FF6B6B; }
-    .pill.jade { border-color: #55D099; color: #55D099; }
+    .fill-red { fill: #FF6B6B; }
 
-    /* Subtítulos palabra a palabra (y=1380) */
-    #subs { position: absolute; left: 95px; right: 95px; top: 1380px; z-index: 32; text-align: center; }
-    .subs { font-family: 'Figtree', sans-serif; font-weight: 700; font-size: 72px; line-height: 1.14; color: #FFFFFF; text-shadow: 0 6px 24px rgba(0,0,0,0.85), 0 0 4px rgba(0,0,0,0.95); }
-    .subs span { display: inline-block; margin: 0 10px; }
+    /* Subtítulos palabra a palabra (zona segura inferior) */
+    #subs { position: absolute; left: 96px; right: 96px; top: 1400px; z-index: 32; text-align: center; }
+    .subs { font-family: 'Figtree', sans-serif; font-weight: 700; font-size: 66px; line-height: 1.1; color: #FFFFFF; text-shadow: 0 6px 26px rgba(0,0,0,0.92), 0 0 5px rgba(0,0,0,0.95); }
+    .subs span { display: inline-block; margin: 0 8px; }
     .subs .clave { font-family: 'Bricolage', sans-serif; font-size: 1.16em; color: #55D099; }
+
+    /* Vignette inferior para legibilidad de subtítulos */
+    #scrim { position: absolute; left: 0; right: 0; bottom: 0; height: 560px; z-index: 20; pointer-events: none;
+      background: linear-gradient(to bottom, rgba(5,7,6,0) 0%, rgba(5,7,6,0.14) 45%, rgba(5,7,6,0.55) 100%); }
+    .subs-page { display: inline-block; padding: 10px 24px; border-radius: 18px; background: rgba(5,7,6,0.64); box-shadow: 0 10px 40px rgba(0,0,0,0.45); }
+
+    /* Barrido luminoso de transición */
+    #sweep { position: absolute; left: -240px; top: 720px; width: 1600px; height: 250px; z-index: 15; pointer-events: none;
+      background: linear-gradient(90deg, rgba(164,206,187,0) 0%, rgba(255,255,255,0.10) 30%, rgba(255,255,255,0.92) 48%, rgba(85,208,153,0.95) 55%, rgba(85,208,153,0.0) 100%);
+      filter: blur(7px); opacity: 0; transform-origin: center; }
 
     /* Tarjeta de cierre oficial 03-mineral-jade */
     #cta-overlay {
       position: absolute; inset: 0; z-index: 28; background: #050706;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
-      padding-top: 320px; opacity: 0;
+      padding-top: 300px; opacity: 0;
     }
-    .cta-halo {
-      position: absolute; inset: 0; pointer-events: none;
-      background: radial-gradient(860px 680px at 50% 35%, rgba(44,112,82,0.34) 0%, rgba(11,16,14,0.9) 60%, #050706 100%);
-    }
-    .cta-card {
-      position: relative; z-index: 2; width: 820px; padding: 56px 52px; border-radius: 34px;
+    .cta-halo { position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(880px 700px at 50% 36%, rgba(44,112,82,0.36) 0%, rgba(11,16,14,0.9) 60%, #050706 100%); }
+    .cta-sheen { position: absolute; top: -10%; left: 0; width: 70%; height: 120%; z-index: 1; pointer-events: none;
+      background: linear-gradient(100deg, rgba(85,208,153,0) 0%, rgba(85,208,153,0.10) 40%, rgba(164,206,187,0.18) 50%, rgba(85,208,153,0.10) 60%, rgba(85,208,153,0) 100%);
+      filter: blur(22px); transform: translateX(-70%); }
+    .cta-card { position: relative; z-index: 2; width: 830px; padding: 58px 54px; border-radius: 34px;
       background: #121B17; border: 2px solid rgba(164, 206, 187, 0.38);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72); text-align: center;
-    }
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75); text-align: center; }
     .cta-logo { width: 520px; height: auto; display: block; margin: 0 auto 34px; }
     .cta-kicker { font-family: 'Mono', monospace; font-weight: 700; font-size: 28px; letter-spacing: 3px; color: #A4CEBB; margin-bottom: 18px; }
     .cta-headline { font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 54px; line-height: 1.08; color: #FFFFFF; margin-bottom: 34px; }
@@ -53,132 +50,23 @@
       <div id="capa-rejilla" class="rejilla" data-layout-ignore data-layout-allow-occlusion></div>
 
       <svg id="mundo-svg" viewBox="0 0 1080 1920" data-layout-allow-overflow>
+        <defs id="custom-defs"></defs>
         <g id="cam">
-          <g id="contenido">
-            <!-- PARTE 1: CAOS EXCEL MANUAL (0s -> dentro) -->
-            <g id="fase-manual">
-              <!-- Monitor metálico con hoja rota -->
-              <g id="monitor-excel" transform="translate(540, 680)">
-                <rect x="-390" y="-210" width="780" height="440" rx="28" fill="#18221D" filter="url(#m-metal)" stroke="#475569" stroke-width="4"/>
-                <rect x="-360" y="-180" width="720" height="350" rx="16" fill="#0B100E" stroke="#334155" stroke-width="3"/>
-                <!-- Barra de archivo viejo -->
-                <rect x="-360" y="-180" width="720" height="58" rx="12" fill="#121B17"/>
-                <text x="-335" y="-142" class="tagp fill-sage" font-size="22">Reporte_v7_FINAL.xlsx</text>
-                <rect x="135" y="-168" width="210" height="36" rx="10" fill="#FF6B6B"/>
-                <text x="240" y="-143" text-anchor="middle" class="tagp fill-dark" font-size="19" letter-spacing="1">HACE 4 DÍAS</text>
-                <!-- Celdas rotas #REF! -->
-                <g transform="translate(-325, -90)">
-                  <rect x="0" y="0" width="205" height="62" rx="8" fill="#121B17" stroke="#2C7052" stroke-width="2"/>
-                  <rect x="220" y="0" width="205" height="62" rx="8" fill="#3B1518" stroke="#FF6B6B" stroke-width="3"/>
-                  <text x="322" y="40" text-anchor="middle" class="tagp fill-red">#REF!</text>
-                  <rect x="440" y="0" width="210" height="62" rx="8" fill="#121B17" stroke="#2C7052" stroke-width="2"/>
-
-                  <rect x="0" y="82" width="205" height="62" rx="8" fill="#3B1518" stroke="#FF6B6B" stroke-width="3"/>
-                  <text x="102" y="122" text-anchor="middle" class="tagp fill-red">#VALUE!</text>
-                  <rect x="220" y="82" width="205" height="62" rx="8" fill="#121B17" stroke="#2C7052" stroke-width="2"/>
-                  <rect x="440" y="82" width="210" height="62" rx="8" fill="#3B1518" stroke="#FF6B6B" stroke-width="3"/>
-                  <text x="545" y="122" text-anchor="middle" class="tagp fill-red">ERROR</text>
-                </g>
-                <!-- Reloj / Contador 20h -->
-                <g id="panel-20h" transform="translate(0, 120)">
-                  <rect x="-235" y="-44" width="470" height="88" rx="20" fill="#121B17" stroke="#FF6B6B" stroke-width="4"/>
-                  <text id="cnt-horas" x="0" y="14" text-anchor="middle" class="tag fill-red" font-size="46">20 h / SEMANA</text>
-                </g>
-              </g>
-
-              <!-- Sello DESACTUALIZADO -->
-              <g id="sello-tarde" transform="translate(540, 995) rotate(-5)" opacity="0">
-                <rect x="-245" y="-48" width="490" height="96" rx="16" fill="#3B1518" stroke="#FF6B6B" stroke-width="6"/>
-                <text x="0" y="16" text-anchor="middle" class="tag fill-red" font-size="46">DESACTUALIZADO</text>
-              </g>
-              <g id="onda-tarde"></g>
-              <g id="flechas-caos"></g>
-            </g>
-
-            <!-- PARTE 2: CORTE EN SECCIÓN SISTEMA AUTOMÁTICO (dentro -> diagnóstico) -->
-            <g id="fase-sistema" opacity="0">
-              <!-- Chasis sección transversal compacto por encima de subtítulos -->
-              <rect x="90" y="320" width="900" height="680" rx="34" fill="#0B100E" stroke="#A4CEBB" stroke-width="5" filter="url(#m-oclusion)"/>
-
-              <!-- 3 Conductos de entrada arriba (VENTAS, CRM, CONTABLE) -->
-              <g transform="translate(260, 390)">
-                <rect x="-95" y="-34" width="190" height="68" rx="14" fill="#121B17" stroke="#58B8FF" stroke-width="4"/>
-                <text x="0" y="10" text-anchor="middle" class="tagp fill-white">VENTAS</text>
-              </g>
-              <g transform="translate(540, 390)">
-                <rect x="-95" y="-34" width="190" height="68" rx="14" fill="#121B17" stroke="#A4CEBB" stroke-width="4"/>
-                <text x="0" y="10" text-anchor="middle" class="tagp fill-white">CRM</text>
-              </g>
-              <g transform="translate(820, 390)">
-                <rect x="-110" y="-34" width="220" height="68" rx="14" fill="#121B17" stroke="#F5B971" stroke-width="4"/>
-                <text x="0" y="10" text-anchor="middle" class="tagp fill-white">CONTABLE</text>
-              </g>
-
-              <!-- Tuberías metálicas trazables -->
-              <path id="tubo-1" d="M260 424 L260 520 L465 585" fill="none" stroke="#58B8FF" stroke-width="10" stroke-linecap="round"/>
-              <path id="tubo-2" d="M540 424 L540 535" fill="none" stroke="#A4CEBB" stroke-width="10" stroke-linecap="round"/>
-              <path id="tubo-3" d="M820 424 L820 520 L615 585" fill="none" stroke="#F5B971" stroke-width="10" stroke-linecap="round"/>
-              <path id="tubo-4" d="M540 685 L540 760" fill="none" stroke="#55D099" stroke-width="12" stroke-linecap="round"/>
-              <path id="tubo-5" d="M405 825 L605 825" fill="none" stroke="#55D099" stroke-width="10" stroke-linecap="round"/>
-              <g id="particulas-motor"></g>
-
-              <!-- Cámara de filtrado central con isotipo Keystone A oficial -->
-              <g transform="translate(540, 610)">
-                <circle cx="0" cy="0" r="84" fill="#121B17" stroke="#55D099" stroke-width="6" filter="url(#m-metal)"/>
-                <g transform="translate(-42, -44) scale(0.33)" fill="#A4CEBB">
-                  <path d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z"/>
-                  <path d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z"/>
-                </g>
-              </g>
-
-              <!-- Bóveda PostgreSQL Base Propia (izquierda abajo) -->
-              <g id="boveda-db" transform="translate(275, 825)">
-                <rect x="-135" y="-88" width="270" height="176" rx="22" fill="#121B17" stroke="#55D099" stroke-width="4" filter="url(#m-cristal)"/>
-                <ellipse cx="0" cy="-46" rx="70" ry="16" fill="#2C7052" stroke="#A4CEBB" stroke-width="3"/>
-                <path d="M-70 -46 L-70 18 A70 16 0 0 0 70 18 L70 -46" fill="none" stroke="#A4CEBB" stroke-width="3"/>
-                <text x="0" y="74" text-anchor="middle" class="tagp fill-jade" font-size="24">BASE PROPIA</text>
-              </g>
-
-              <!-- Tablero Tiempo Real + Botón PDF 1 Clic (derecha abajo) -->
-              <g id="tablero-vivo" transform="translate(775, 825)">
-                <rect x="-175" y="-92" width="350" height="184" rx="22" fill="#121B17" stroke="#A4CEBB" stroke-width="4"/>
-                <text x="0" y="-50" text-anchor="middle" class="tagp fill-sage" font-size="22">TABLERO EN VIVO</text>
-                <!-- Barras vivas -->
-                <rect x="-135" y="-15" width="38" height="45" rx="6" fill="#2C7052"/>
-                <rect x="-82" y="-32" width="38" height="62" rx="6" fill="#55D099"/>
-                <rect x="-29" y="-22" width="38" height="52" rx="6" fill="#A4CEBB"/>
-                <rect x="24" y="-42" width="38" height="72" rx="6" fill="#55D099"/>
-                <!-- Botón PDF -->
-                <g id="btn-pdf" transform="translate(106, -5)">
-                  <rect x="-56" y="-36" width="112" height="72" rx="14" fill="#55D099"/>
-                  <text x="0" y="-2" text-anchor="middle" class="tag fill-dark" font-size="28">PDF</text>
-                  <text x="0" y="24" text-anchor="middle" class="tagp fill-dark" font-size="14" letter-spacing="1">1 CLIC</text>
-                </g>
-                <!-- Chip estado -->
-                <text id="txt-pdf-ok" x="0" y="72" text-anchor="middle" class="tagp fill-jade" font-size="22">REPORTE LISTO ✓</text>
-              </g>
-              <g id="onda-pdf"></g>
-
-              <!-- Puertas metálicas del corte transversal (se abren en 'dentro') -->
-              <g id="puertas-corte">
-                <rect id="puerta-izq" x="90" y="320" width="450" height="680" rx="20" fill="#121B17" stroke="#A4CEBB" stroke-width="4" filter="url(#m-metal)"/>
-                <rect id="puerta-der" x="540" y="320" width="450" height="680" rx="20" fill="#121B17" stroke="#A4CEBB" stroke-width="4" filter="url(#m-metal)"/>
-              </g>
+          <g id="shake">
+            <g id="contenido">
+              <g id="fase-excel"></g>
+              <g id="fase-sistema" opacity="0"></g>
             </g>
           </g>
-          <!-- Lupa real fuera de #contenido -->
-          <g id="capa-lupa"></g>
         </g>
       </svg>
 
-      <!-- Titular gancho (0s) y píldoras de estado -->
-      <div id="titular" class="titular" style="top:245px">DECIDES CON <em>DATOS VIEJOS</em></div>
-      <div id="pill-manual" class="pill red" style="opacity:0">EXCEL MANUAL = 20 h/SEMANA</div>
-      <div id="pill-auto" class="pill jade" style="opacity:0">SISTEMA AUTOMÁTICO EN VIVO</div>
+      <div id="scrim" data-layout-ignore data-layout-allow-occlusion></div>
+      <div id="sweep" data-layout-ignore data-layout-allow-occlusion></div>
 
-      <!-- Tarjeta de cierre oficial 03-mineral-jade -->
       <div id="cta-overlay" data-layout-ignore data-layout-allow-occlusion>
-        <div class="cta-halo" data-layout-ignore data-layout-allow-occlusion></div>
+        <div class="cta-halo" id="cta-halo" data-layout-ignore data-layout-allow-occlusion></div>
+        <div id="cta-sheen" class="cta-sheen" data-layout-ignore data-layout-allow-occlusion></div>
         <div id="cta-card" class="cta-card">
           <img class="cta-logo" src="assets/marca/horizontal-oscuro.png" alt="Autonomek" />
           <div class="cta-kicker">PLATAFORMAS Y REPORTES EN VIVO</div>
@@ -199,56 +87,518 @@
   <script>
     window.__timelines = window.__timelines || {};
     window.__timelines["escena"] = X.listo(() => {
+      const NS = 'http://www.w3.org/2000/svg';
       const $ = (id) => document.getElementById(id);
+      const E = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+      const T = (parent, x, y, str, o) => { o = o || {}; const t = E('text', { x: x, y: y, fill: o.fill || '#1F2937', 'font-family': o.ff || 'Figtree', 'font-weight': o.fw || 500, 'font-size': o.fs || 22, 'text-anchor': o.ta || 'start', 'letter-spacing': o.ls || 0 }, parent); if (o.opacity != null) t.setAttribute('opacity', o.opacity); t.textContent = str; return t; };
+      const setOp = (el, v) => el.setAttribute('opacity', (Math.max(0, Math.min(1, v))).toFixed(3));
+
       X.defs($('mundo-svg'));
       X.materiales($('mundo-svg'));
 
+      // ---------- Defs propias ----------
+      $('custom-defs').innerHTML = `
+        <linearGradient id="xl-title" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A8A57"/><stop offset="1" stop-color="#1B5E3A"/></linearGradient>
+        <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16221C" stop-opacity="0.94"/><stop offset="1" stop-color="#0A100D" stop-opacity="0.94"/></linearGradient>
+        <linearGradient id="glass-hi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A4CEBB" stop-opacity="0.16"/><stop offset="1" stop-color="#A4CEBB" stop-opacity="0"/></linearGradient>
+        <linearGradient id="jade-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#55D099" stop-opacity="0.05"/><stop offset="0.5" stop-color="#55D099" stop-opacity="0.95"/><stop offset="1" stop-color="#55D099" stop-opacity="0.05"/></linearGradient>
+        <radialGradient id="jade-glow"><stop offset="0" stop-color="#55D099" stop-opacity="0.5"/><stop offset="1" stop-color="#55D099" stop-opacity="0"/></radialGradient>
+        <radialGradient id="red-glow"><stop offset="0" stop-color="#FF5A5F" stop-opacity="0.55"/><stop offset="1" stop-color="#FF5A5F" stop-opacity="0"/></radialGradient>
+        <filter id="sh-lg" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="26" stdDeviation="26" flood-color="#000" flood-opacity="0.55"/></filter>
+        <filter id="sh-sm" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000" flood-opacity="0.5"/></filter>
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="glow-s" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="noise" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>
+      `;
+
+      // ---------- Layout Excel ----------
+      const XLX = 70, XLY = 150, XLW = 940, XLH = 1400;
+      const TITLE_H = 62, TABS_H = 52, RIBBON_H = 76, FORM_H = 46, COLH_H = 32, STATUS_H = 38;
+      const GRID_Y = TITLE_H + TABS_H + RIBBON_H + FORM_H + COLH_H; // 268
+      const GRID_H = XLH - GRID_Y - STATUS_H; // 1094
+      const ROWH = GRID_H / 12;
+      const ROWHEAD_W = 52;
+      const COLS = [
+        { k: 'A', w: 150 }, { k: 'B', w: 250 }, { k: 'C', w: 140 },
+        { k: 'D', w: 140 }, { k: 'E', w: 138 }, { k: 'F', w: 70 }
+      ];
+      const colX = []; { let acc = ROWHEAD_W; COLS.forEach(c => { colX.push(acc); acc += c.w; }); }
+
+      const HEADER = ['Fecha', 'Cliente', 'Monto', 'Estado', 'Vendedor', ''];
+      const DATA = [
+        ['04/03/2026', 'Distribuidora Andina', '12.450.000', 'Pagado', 'M. Ríos', ''],
+        ['04/03/2026', 'Ferretería El Tornillo', '3.980.000', 'Pendiente', 'J. Gómez', ''],
+        ['05/03/2026', 'Textiles del Sur', '8.720.500', 'Pagado', 'A. Ruiz', ''],
+        ['06/03/2026', 'Alimentos La Cosecha', '15.300.000', 'Pagado', 'M. Ríos', ''],
+        ['07/03/2026', 'Constructora Delta', '22.150.000', 'Vencido', 'C. Pardo', ''],
+        ['08/03/2026', 'Papelería Central', '1.245.000', 'Pagado', 'J. Gómez', ''],
+        ['09/03/2026', 'Importadora Pacífico', '9.870.000', 'Pendiente', 'A. Ruiz', ''],
+        ['10/03/2026', 'Servicios Integrales SAS', '5.640.000', 'Pagado', 'M. Ríos', ''],
+        ['11/03/2026', 'Maderas del Norte', '7.320.000', 'Vencido', 'C. Pardo', ''],
+        ['12/03/2026', 'Agroindustrias Verde', '18.900.000', 'Pagado', 'A. Ruiz', ''],
+        ['13/03/2026', 'Farmacia San Rafael', '4.115.000', 'Pendiente', 'J. Gómez', ''],
+        ['14/03/2026', 'Transportes Rápidos', '11.780.000', 'Pagado', 'M. Ríos', ''],
+        ['15/03/2026', 'Boutique Aurora', '2.860.000', 'Pagado', 'A. Ruiz', '']
+      ];
+      const ROWS = [HEADER].concat(DATA);
+
+      // ---------- Construcción Excel ----------
+      const faseExcel = $('fase-excel');
+      const xl = E('g', { id: 'xl', transform: `translate(${XLX},${XLY})`, 'data-layout-allow-safe-zone': '' }, faseExcel);
+      E('rect', { x: -8, y: 16, width: XLW + 16, height: XLH + 6, rx: 30, fill: '#000', opacity: '0.55', filter: 'url(#sh-lg)' }, xl);
+      E('rect', { x: 0, y: 0, width: XLW, height: XLH, rx: 22, fill: '#FFFFFF' }, xl);
+      const xlDefs = E('defs', {}, xl);
+      xlDefs.innerHTML = `<clipPath id="xlclip"><rect x="0" y="0" width="${XLW}" height="${XLH}" rx="22"/></clipPath>`;
+      const inner = E('g', { 'clip-path': 'url(#xlclip)' }, xl);
+
+      // Barra de título verde
+      E('rect', { x: 0, y: 0, width: XLW, height: TITLE_H, fill: 'url(#xl-title)' }, inner);
+      E('rect', { x: 16, y: 13, width: 36, height: 36, rx: 8, fill: '#185C37', stroke: '#0E4429', 'stroke-width': 1.5 }, inner);
+      E('path', { d: 'M25 22 L43 40 M43 22 L25 40', stroke: '#FFFFFF', 'stroke-width': 5, 'stroke-linecap': 'round' }, inner);
+      T(inner, 64, 40, 'Reporte_v7_FINAL_REAL.xlsx', { fill: '#FFFFFF', fw: 700, fs: 23 });
+      E('rect', { x: 838, y: 30, width: 15, height: 2, rx: 1, fill: '#FFFFFF', opacity: '0.92' }, inner);
+      E('rect', { x: 866, y: 22, width: 14, height: 14, rx: 2, fill: 'none', stroke: '#FFFFFF', 'stroke-width': 2, opacity: '0.92' }, inner);
+      E('path', { d: 'M896 22 L910 36 M910 22 L896 36', stroke: '#FFFFFF', 'stroke-width': 2, 'stroke-linecap': 'round', opacity: '0.92' }, inner);
+
+      // Pestañas
+      E('rect', { x: 0, y: TITLE_H, width: XLW, height: TABS_H, fill: '#F3F3F3' }, inner);
+      E('rect', { x: 0, y: TITLE_H + TABS_H - 1, width: XLW, height: 1, fill: '#D7DDE2' }, inner);
+      const tabs = [['Archivo', 18], ['Inicio', 108], ['Insertar', 188], ['Fórmulas', 282], ['Datos', 388], ['Vista', 466]];
+      tabs.forEach(([name, x]) => {
+        const active = name === 'Inicio';
+        T(inner, x, TITLE_H + 33, name, { fill: active ? '#217346' : '#4B5563', fw: active ? 700 : 500, fs: 19 });
+      });
+      E('rect', { x: 104, y: TITLE_H + TABS_H - 4, width: 60, height: 4, rx: 2, fill: '#217346' }, inner);
+
+      // Cinta (ribbon) decorativa
+      const RB = TITLE_H + TABS_H;
+      E('rect', { x: 0, y: RB, width: XLW, height: RIBBON_H, fill: '#FFFFFF' }, inner);
+      E('rect', { x: 0, y: RB + RIBBON_H - 1, width: XLW, height: 1, fill: '#E2E8F0' }, inner);
+      const ribbon = [['Fuente', 26], ['Alineación', 198], ['Número', 356], ['Estilos', 500], ['Celdas', 660]];
+      ribbon.forEach(([name, x], gi) => {
+        for (let k = 0; k < 3; k++) E('rect', { x: x + k * 30, y: RB + 12, width: 24, height: 22, rx: 4, fill: '#EEF2F5', stroke: '#D7DDE2', 'stroke-width': 1 }, inner);
+        T(inner, x, RB + 58, name, { fill: '#6B7280', fw: 500, fs: 14 });
+        if (gi < ribbon.length - 1) E('rect', { x: x + 148, y: RB + 10, width: 1, height: RIBBON_H - 20, fill: '#E2E8F0' }, inner);
+      });
+
+      // Barra de fórmulas
+      const FB = RB + RIBBON_H;
+      E('rect', { x: 0, y: FB, width: XLW, height: FORM_H, fill: '#FFFFFF' }, inner);
+      E('rect', { x: 0, y: FB + FORM_H - 1, width: XLW, height: 1, fill: '#E2E8F0' }, inner);
+      E('rect', { x: 8, y: FB + 6, width: 104, height: FORM_H - 12, rx: 4, fill: '#FFFFFF', stroke: '#C9D2D9', 'stroke-width': 1 }, inner);
+      T(inner, 60, FB + 30, 'B6', { fill: '#374151', fw: 700, fs: 18, ta: 'middle' });
+      const fxTxt = T(inner, 128, FB + 31, 'fx', { fill: '#6B7280', fw: 700, fs: 20, ff: 'Mono' });
+      fxTxt.setAttribute('font-style', 'italic');
+      const formulaTxt = T(inner, 170, FB + 31, '=SUMAR.SI(Ventas_Marzo!B2:B99; ...)', { fill: '#374151', fw: 700, fs: 18, ff: 'Mono' });
+
+      // Encabezados de columnas
+      const CY = GRID_Y;
+      E('rect', { x: 0, y: CY - COLH_H, width: ROWHEAD_W, height: COLH_H, fill: '#F3F3F3', stroke: '#D7DDE2', 'stroke-width': 1 }, inner);
+      COLS.forEach((col, ci) => {
+        const x = colX[ci];
+        E('rect', { x: x, y: CY - COLH_H, width: col.w, height: COLH_H, fill: '#F3F3F3', stroke: '#D7DDE2', 'stroke-width': 1 }, inner);
+        T(inner, x + col.w / 2, CY - COLH_H + 21, col.k, { fill: '#4B5563', fw: 700, fs: 17, ta: 'middle' });
+      });
+
+      // Celdas
+      const cells = {};
+      for (let r = 1; r <= 12; r++) {
+        const ry = GRID_Y + (r - 1) * ROWH;
+        E('rect', { x: 0, y: ry, width: ROWHEAD_W, height: ROWH, fill: '#F3F3F3', stroke: '#D7DDE2', 'stroke-width': 1 }, inner);
+        T(inner, ROWHEAD_W / 2, ry + ROWH / 2 + 6, String(r), { fill: '#4B5563', fw: 500, fs: 16, ta: 'middle' });
+        for (let ci = 0; ci < COLS.length; ci++) {
+          const col = COLS[ci];
+          const x = colX[ci];
+          const val = (ROWS[r - 1] && ROWS[r - 1][ci]) || '';
+          const isHead = r === 1;
+          const fill = isHead ? '#F1F5F9' : '#FFFFFF';
+          const rect = E('rect', { x: x, y: ry, width: col.w, height: ROWH, fill: fill }, inner);
+          E('rect', { x: x, y: ry, width: col.w, height: ROWH, fill: 'none', stroke: '#E2E8F0', 'stroke-width': 1 }, inner);
+          let color = '#1F2937';
+          if (isHead) color = '#334155';
+          else if (ci === 3) { if (val === 'Pagado') color = '#15803D'; else if (val === 'Pendiente') color = '#B45309'; else if (val === 'Vencido') color = '#B91C1C'; }
+          const numCol = col.k === 'C';
+          const taNorm = isHead ? 'middle' : (numCol ? 'end' : 'start');
+          const xNorm = isHead ? x + col.w / 2 : (numCol ? x + col.w - 10 : x + 10);
+          const tx = T(inner, xNorm, ry + ROWH / 2 + 7, val, { fill: color, fw: isHead ? 700 : 500, fs: isHead ? 17 : 19, ta: taNorm });
+          const tri = E('polygon', { points: `${x},${ry} ${x + 18},${ry} ${x},${ry + 18}`, fill: '#E81123', opacity: '0' }, inner);
+          cells[r + '_' + ci] = { rect: rect, text: tx, tri: tri, normal: val, color: color, fill: fill, isHead: isHead, taNorm: taNorm, xNorm: xNorm, xErr: x + col.w - 10 };
+        }
+      }
+
+      // Overlay de atenuación durante la cascada
+      const dim = E('rect', { x: 0, y: 0, width: XLW, height: XLH, fill: '#0B100E', opacity: '0' }, inner);
+
+      // Barra de estado inferior
+      E('rect', { x: 0, y: XLH - STATUS_H, width: XLW, height: STATUS_H, fill: '#217346' }, inner);
+      T(inner, 14, XLH - 14, 'Listo', { fill: '#EAF3EE', fw: 500, fs: 16 });
+      T(inner, XLW - 16, XLH - 14, 'Promedio: #¡DIV/0!   ·   Recuento: 11', { fill: '#D7EFE2', fw: 500, fs: 16, ta: 'end' });
+
+      // Selección
+      const sel = E('rect', { x: 0, y: 0, width: 0, height: 0, fill: 'rgba(33,115,70,0.10)', stroke: '#217346', 'stroke-width': 2.5, opacity: '0' }, inner);
+      const selHandle = E('rect', { x: 0, y: 0, width: 10, height: 10, fill: '#217346', opacity: '0' }, inner);
+
+      // Celda obsoleta (B6)
+      const staleRow = 6, staleCol = 1;
+      const staleX = colX[staleCol], staleY = GRID_Y + (staleRow - 1) * ROWH, staleW = COLS[staleCol].w, staleH = ROWH;
+      const stale = E('rect', { x: staleX, y: staleY, width: staleW, height: staleH, fill: 'rgba(232,17,35,0.10)', stroke: '#E81123', 'stroke-width': 3, opacity: '0' }, inner);
+
+      // Etiqueta flotante HACE 4 DÍAS
+      const staleLabel = E('g', { opacity: '0' }, inner);
+      E('rect', { x: -128, y: -34, width: 256, height: 68, rx: 14, fill: '#E81123', filter: 'url(#glow-s)' }, staleLabel);
+      T(staleLabel, 0, 8, 'HACE 4 DÍAS', { fill: '#FFFFFF', fw: 700, fs: 27, ta: 'middle' });
+      E('polygon', { points: '-18,34 18,34 0,54', fill: '#E81123' }, staleLabel);
+
+      // ---------- Ventanas en cascada ----------
+      const minis = [];
+      function buildMini(name, t0, sx, sy, ex, ey, sr, er, ph) {
+        const g = E('g', { opacity: '0', 'data-layout-ignore': '' }, faseExcel);
+        const w = 380, h = 250;
+        E('rect', { x: -w / 2 + 6, y: -h / 2 + 12, width: w, height: h, rx: 16, fill: '#000', opacity: '0.45', filter: 'url(#sh-sm)' }, g);
+        E('rect', { x: -w / 2, y: -h / 2, width: w, height: h, rx: 16, fill: '#FFFFFF' }, g);
+        E('rect', { x: -w / 2, y: -h / 2, width: w, height: 40, rx: 16, fill: 'url(#xl-title)' }, g);
+        E('rect', { x: -w / 2, y: -h / 2 + 22, width: w, height: 18, fill: '#1B5E3A' }, g);
+        T(g, -w / 2 + 16, -h / 2 + 27, name, { fill: '#FFFFFF', fw: 700, fs: 22 });
+        const gx = -w / 2 + 12, gy = -h / 2 + 52, gw = w - 24, gh = h - 64;
+        const cc = 4, rr = 5, cw = gw / cc, rh = gh / rr;
+        for (let j = 0; j < rr; j++) {
+          for (let i = 0; i < cc; i++) {
+            const bad = (j === 2 && i === 2) || (j === 3 && i === 1);
+            E('rect', { x: gx + i * cw, y: gy + j * rh, width: cw, height: rh, fill: bad ? '#FDE7E9' : (j === 0 ? '#F1F5F9' : '#FFFFFF'), stroke: '#E2E8F0', 'stroke-width': 1 }, g);
+            if (bad) { E('polygon', { points: `${gx + i * cw},${gy + j * rh} ${gx + i * cw + 10},${gy + j * rh} ${gx + i * cw},${gy + j * rh + 10}`, fill: '#E81123' }, g); }
+          }
+        }
+        minis.push({ g: g, t0: t0, sx: sx, sy: sy, ex: ex, ey: ey, sr: sr, er: er, ph: ph });
+      }
+      buildMini('Ventas_Export.csv', 5.55, 1320, 140, 760, 410, 12, 5, 0.0);
+      buildMini('CRM_Abril.xlsx', 5.85, 1380, 860, 300, 650, -14, -4, 1.7);
+      buildMini('Contable_v3.xlsx', 6.15, 1420, 1380, 730, 840, 10, 3, 3.1);
+
+      // Tarjeta de progreso trabada
+      const progress = E('g', { opacity: '0' }, faseExcel);
+      E('rect', { x: 200, y: 250, width: 680, height: 104, rx: 18, fill: '#0B100E', opacity: '0.92', filter: 'url(#sh-sm)' }, progress);
+      E('rect', { x: 200, y: 250, width: 680, height: 104, rx: 18, fill: 'none', stroke: '#2C7052', 'stroke-width': 2 }, progress);
+      T(progress, 228, 288, 'Descargando Ventas_Export.csv…', { fill: '#EAF3EE', fw: 700, fs: 26 });
+      const progPct = T(progress, 852, 288, '68 %', { fill: '#F5B971', fw: 700, fs: 26, ta: 'end', ff: 'Mono' });
+      E('rect', { x: 228, y: 306, width: 624, height: 14, rx: 7, fill: 'rgba(255,255,255,0.12)' }, progress);
+      const progBarW = 624;
+      const progBar = E('rect', { x: 228, y: 306, width: 100, height: 14, rx: 7, fill: '#F5B971' }, progress);
+      const progShim = E('rect', { x: 228, y: 306, width: 40, height: 14, rx: 7, fill: '#FFFFFF', opacity: '0.35' }, progress);
+
+      // ---------- Contador 20 h ----------
+      const hud = E('g', { opacity: '0' }, faseExcel);
+      E('rect', { x: 120, y: 350, width: 840, height: 472, rx: 30, fill: 'rgba(8,12,10,0.94)', stroke: 'rgba(255,107,107,0.36)', 'stroke-width': 2, filter: 'url(#sh-lg)' }, hud);
+      E('ellipse', { cx: 540, cy: 560, rx: 420, ry: 230, fill: 'url(#red-glow)', opacity: '0.35' }, hud);
+      T(hud, 540, 448, 'ARMAR INFORMES A MANO', { fill: '#FFB4B4', fw: 700, fs: 26, ta: 'middle', ff: 'Mono', ls: 3 });
+      const hudNum = T(hud, 540, 620, '2', { fill: '#FFFFFF', fw: 700, fs: 200, ta: 'middle', ff: 'Bricolage' });
+      T(hud, 540, 700, 'h / SEMANA', { fill: '#FF6B6B', fw: 700, fs: 42, ta: 'middle', ff: 'Bricolage' });
+      E('rect', { x: 260, y: 760, width: 560, height: 16, rx: 8, fill: 'rgba(255,255,255,0.12)' }, hud);
+      const hudBar = E('rect', { x: 260, y: 760, width: 40, height: 16, rx: 8, fill: '#FF6B6B' }, hud);
+
+      // ---------- Reloj ----------
+      const clock = E('g', { opacity: '0', transform: 'translate(820,470)' }, faseExcel);
+      E('circle', { r: 82, fill: '#0B100E', stroke: '#2C7052', 'stroke-width': 4, filter: 'url(#sh-sm)' }, clock);
+      const clockRing = E('circle', { r: 70, fill: 'none', stroke: '#55D099', 'stroke-width': 7, 'stroke-dasharray': '18 12', 'stroke-linecap': 'round' }, clock);
+      const clockHand = E('g', {}, clock);
+      E('line', { x1: 0, y1: 0, x2: 0, y2: -46, stroke: '#55D099', 'stroke-width': 6, 'stroke-linecap': 'round' }, clockHand);
+      E('line', { x1: 0, y1: 0, x2: 30, y2: 0, stroke: '#A4CEBB', 'stroke-width': 5, 'stroke-linecap': 'round' }, clockHand);
+      E('circle', { r: 6, fill: '#55D099' }, clockHand);
+      const clockTxt = T(clock, 0, 116, 'PROCESANDO', { fill: '#A4CEBB', fw: 700, fs: 26, ta: 'middle', ff: 'Mono', ls: 1 });
+
+      // ---------- Sello DESACTUALIZADO ----------
+      const stamp = E('g', { opacity: '0', transform: 'translate(540,880)' }, faseExcel);
+      E('rect', { x: -278, y: -66, width: 556, height: 132, rx: 16, fill: 'rgba(190,26,38,0.84)', stroke: '#FF5A5F', 'stroke-width': 6 }, stamp);
+      E('rect', { x: -258, y: -46, width: 516, height: 92, rx: 8, fill: 'none', stroke: '#FFD5D7', 'stroke-width': 3, 'stroke-dasharray': '14 8', opacity: '0.75' }, stamp);
+      const stampNoise = E('rect', { x: -278, y: -66, width: 556, height: 132, rx: 16, fill: '#FFFFFF', filter: 'url(#noise)', opacity: '0.18' }, stamp);
+      T(stamp, 0, 20, 'DESACTUALIZADO', { fill: '#FFE9EA', fw: 700, fs: 60, ta: 'middle', ff: 'Bricolage', ls: 1 });
+
+      const ondaStamp = X.onda(faseExcel, { x: 540, y: 880, color: '#FF5A5F', radio: 340, ancho: 12 });
+      const stampBurst = (function () {
+        const r = X.azar(77), ps = [];
+        for (let i = 0; i < 18; i++) { const c = E('circle', { r: 3 + r() * 5, fill: '#FF7B80', opacity: '0' }, faseExcel); ps.push({ c: c, ang: r() * Math.PI * 2, sp: 90 + r() * 280 }); }
+        return { draw: function (t, t0, x, y) {
+          const dt = t - t0;
+          ps.forEach(p => { if (dt < 0 || dt > 0.7) { p.c.setAttribute('opacity', '0'); return; } const d = p.sp * (1 - Math.exp(-dt * 3)) * 0.6; p.c.setAttribute('cx', (x + Math.cos(p.ang) * d).toFixed(1)); p.c.setAttribute('cy', (y + Math.sin(p.ang) * d - 50 * dt).toFixed(1)); p.c.setAttribute('opacity', (0.85 * (1 - dt / 0.7)).toFixed(3)); });
+        } };
+      })();
+
+      // ---------- Cursor real ----------
+      const cursor = E('g', { opacity: '0' }, faseExcel);
+      const clickRing = E('circle', { r: 0, fill: 'none', stroke: '#55D099', 'stroke-width': 4, opacity: '0' }, cursor);
+      E('path', { d: 'M0 0 L0 30 L7.6 23 L13 36 L18.6 33.5 L13 21 L22 21 Z', fill: '#FFFFFF', stroke: '#111111', 'stroke-width': 2.4, 'stroke-linejoin': 'round', filter: 'url(#sh-sm)' }, cursor);
+
+      // ---------- DASHBOARD SAAS ----------
+      const faseSistema = $('fase-sistema');
+      const dash = E('g', { id: 'dash', 'data-layout-allow-safe-zone': '' }, faseSistema);
+      const dashBg = E('g', { opacity: '0' }, dash);
+      for (let gy = 200; gy <= 1720; gy += 152) E('line', { x1: 30, y1: gy, x2: 1050, y2: gy, stroke: '#2C7052', 'stroke-width': 1, opacity: '0.22' }, dashBg);
+      for (let gx = 90; gx <= 990; gx += 150) E('line', { x1: gx, y1: 150, x2: gx, y2: 1740, stroke: '#2C7052', 'stroke-width': 1, opacity: '0.14' }, dashBg);
+      const scan = E('rect', { x: 0, y: 150, width: 1080, height: 3, fill: '#55D099', opacity: '0' }, dash);
+      const bootRing = E('circle', { cx: 540, cy: 880, r: 40, fill: 'none', stroke: '#55D099', 'stroke-width': 3, opacity: '0' }, dash);
+      E('ellipse', { cx: 540, cy: 880, rx: 560, ry: 560, fill: 'url(#jade-glow)', opacity: '0.42' }, dash);
+
+      function glass(parent, x, y, w, h, r, stroke) {
+        E('rect', { x: x, y: y, width: w, height: h, rx: r, fill: 'url(#glass)', stroke: stroke || 'rgba(164,206,187,0.30)', 'stroke-width': 2 }, parent);
+        E('rect', { x: x + 2, y: y + 2, width: w - 4, height: h * 0.42, rx: Math.max(2, r - 2), fill: 'url(#glass-hi)' }, parent);
+      }
+
+      // Barra superior
+      const dashTop = E('g', { opacity: '0' }, dash);
+      glass(dashTop, 70, 150, 940, 112, 26, 'rgba(164,206,187,0.32)');
+      const kLogo = E('g', { transform: 'translate(150,206) scale(0.44) translate(-128,-128)' }, dashTop);
+      E('path', { d: 'M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z', fill: '#A4CEBB' }, kLogo);
+      E('path', { d: 'M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z', fill: '#A4CEBB' }, kLogo);
+      T(dashTop, 206, 196, 'AUTONOMEK', { fill: '#FFFFFF', fw: 700, fs: 40, ff: 'Bricolage', ls: -1 });
+      T(dashTop, 206, 232, 'Panel de control en vivo', { fill: '#A4CEBB', fw: 500, fs: 28 });
+      E('circle', { cx: 902, cy: 206, r: 8, fill: '#55D099', filter: 'url(#glow-s)' }, dashTop);
+      T(dashTop, 922, 213, 'EN VIVO', { fill: '#55D099', fw: 700, fs: 26, ff: 'Mono', ls: 1 });
+
+      // Nodos fuente
+      const dashNodes = [];
+      function iconVentas(ic, accent) {
+        E('rect', { x: -13, y: 2, width: 8, height: 14, rx: 2, fill: accent }, ic);
+        E('rect', { x: -3, y: -6, width: 8, height: 22, rx: 2, fill: accent }, ic);
+        E('rect', { x: 7, y: -15, width: 8, height: 31, rx: 2, fill: accent }, ic);
+      }
+      function iconCRM(ic, accent) {
+        E('circle', { cx: -7, cy: -6, r: 8, fill: 'none', stroke: accent, 'stroke-width': 3 }, ic);
+        E('circle', { cx: 10, cy: -3, r: 6, fill: 'none', stroke: accent, 'stroke-width': 3 }, ic);
+        E('path', { d: 'M-19 16 Q-19 4 -7 4 Q5 4 5 16', fill: 'none', stroke: accent, 'stroke-width': 3, 'stroke-linecap': 'round' }, ic);
+        E('path', { d: 'M8 14 Q9 6 16 6 Q23 6 23 14', fill: 'none', stroke: accent, 'stroke-width': 3, 'stroke-linecap': 'round' }, ic);
+      }
+      function iconContable(ic, accent) {
+        E('rect', { x: -13, y: -15, width: 26, height: 30, rx: 4, fill: 'none', stroke: accent, 'stroke-width': 3 }, ic);
+        E('rect', { x: -7, y: -9, width: 14, height: 6, rx: 1, fill: accent }, ic);
+        for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) E('rect', { x: -8 + i * 9, y: 2 + j * 7, width: 5, height: 5, rx: 1, fill: accent, opacity: '0.8' }, ic);
+      }
+      function sourceNode(cx, cy, accent, title, sub, iconFn, wordT) {
+        const g = E('g', { transform: `translate(${cx},${cy}) scale(0.82)`, opacity: '0' }, dash);
+        const w = 280, h = 150;
+        const glow = E('rect', { x: -w / 2 - 8, y: -h / 2 - 8, width: w + 16, height: h + 16, rx: 28, fill: 'none', stroke: accent, 'stroke-width': 3, opacity: '0', filter: 'url(#glow)' }, g);
+        glass(g, -w / 2, -h / 2, w, h, 22, accent + '66');
+        E('rect', { x: -w / 2, y: -h / 2, width: w, height: 6, rx: 3, fill: accent }, g);
+        const ic = E('g', { transform: `translate(${-w / 2 + 54}, 4)` }, g);
+        E('circle', { r: 30, fill: accent + '22', stroke: accent, 'stroke-width': 2 }, ic);
+        iconFn(ic, accent);
+        T(g, -w / 2 + 98, -6, title, { fill: '#FFFFFF', fw: 700, fs: 30, ff: 'Bricolage' });
+        T(g, -w / 2 + 98, 30, sub, { fill: accent, fw: 500, fs: 26 });
+        dashNodes.push({ g: g, glow: glow, cx: cx, cy: cy, wordT: wordT });
+        return g;
+      }
+      sourceNode(240, 380, '#58B8FF', 'Ventas', 'captura en vivo', iconVentas, 0);
+      sourceNode(540, 380, '#A4CEBB', 'CRM', 'sincronizado', iconCRM, 0);
+      sourceNode(840, 380, '#F5B971', 'Contable', 'conciliado', iconContable, 0);
+
+      // Logo central
+      const logoNode = E('g', { transform: 'translate(540,610) scale(0.8)', opacity: '0' }, dash);
+      E('circle', { r: 118, fill: 'url(#jade-glow)', opacity: '0.6' }, logoNode);
+      E('circle', { r: 88, fill: '#0B100E', stroke: '#55D099', 'stroke-width': 3, filter: 'url(#glow-s)' }, logoNode);
+      const logoRing = E('circle', { r: 104, fill: 'none', stroke: '#55D099', 'stroke-width': 3, 'stroke-dasharray': '8 16', opacity: '0.7' }, logoNode);
+      const kLogo2 = E('g', { transform: 'scale(0.44) translate(-128,-128)' }, logoNode);
+      E('path', { d: 'M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z', fill: '#A4CEBB' }, kLogo2);
+      E('path', { d: 'M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z', fill: '#A4CEBB' }, kLogo2);
+
+      // Líneas de flujo
+      const flowLayer = E('g', {}, dash);
+      const lineDefs = [
+        { d: 'M240 455 C240 530 400 520 490 562', t0: 0 },
+        { d: 'M540 455 L540 522', t0: 0.1 },
+        { d: 'M840 455 C840 530 680 520 590 562', t0: 0.2 },
+        { d: 'M540 698 L540 748', t0: 0 },
+        { d: 'M540 872 L540 932', t0: 0.15 }
+      ];
+      const flowLines = lineDefs.map(l => {
+        const p = E('path', { d: l.d, fill: 'none', stroke: 'url(#jade-line)', 'stroke-width': 6, 'stroke-linecap': 'round' }, flowLayer);
+        return { el: p, t0: l.t0 };
+      });
+
+      // Nodo Base propia
+      const baseNode = E('g', { transform: 'translate(540,810) scale(0.8)', opacity: '0' }, dash);
+      glass(baseNode, -190, -64, 380, 128, 22, 'rgba(85,208,153,0.42)');
+      E('ellipse', { cx: -120, cy: -18, rx: 34, ry: 9, fill: '#2C7052', stroke: '#A4CEBB', 'stroke-width': 2 }, baseNode);
+      E('path', { d: 'M-154 -18 L-154 30 A34 9 0 0 0 -86 30 L-86 -18', fill: 'none', stroke: '#A4CEBB', 'stroke-width': 2 }, baseNode);
+      E('path', { d: 'M-154 6 A34 9 0 0 0 -86 6', fill: 'none', stroke: '#A4CEBB', 'stroke-width': 2 }, baseNode);
+      T(baseNode, -60, -8, 'BASE PROPIA', { fill: '#55D099', fw: 700, fs: 28, ff: 'Bricolage' });
+      T(baseNode, -60, 26, 'Limpia y consolidada', { fill: '#A4CEBB', fw: 500, fs: 26 });
+
+      // Tablero en vivo
+      const board = E('g', { opacity: '0' }, dash);
+      glass(board, 60, 930, 960, 430, 28, 'rgba(164,206,187,0.30)');
+      T(board, 100, 988, 'Tablero en vivo', { fill: '#FFFFFF', fw: 700, fs: 34, ff: 'Bricolage' });
+      E('circle', { cx: 360, cy: 976, r: 8, fill: '#55D099', filter: 'url(#glow-s)' }, board);
+      T(board, 378, 983, 'tiempo real', { fill: '#55D099', fw: 700, fs: 26, ff: 'Mono' });
+      E('line', { x1: 110, y1: 1240, x2: 560, y2: 1240, stroke: '#2C3A34', 'stroke-width': 2 }, board);
+      const barTargets = [0.55, 0.72, 0.48, 0.85, 0.66, 0.95];
+      const dashBars = barTargets.map((tg, i) => {
+        const x = 132 + i * 72, w = 48;
+        const r = E('rect', { x: x, y: 1240, width: w, height: 0, rx: 6, fill: i % 2 ? '#55D099' : '#2C7052' }, board);
+        return { r: r, x: x, target: tg, t0: 0 };
+      });
+      // KPIs
+      glass(board, 600, 1006, 380, 100, 18, 'rgba(164,206,187,0.22)');
+      glass(board, 600, 1120, 380, 100, 18, 'rgba(164,206,187,0.22)');
+      T(board, 620, 1044, 'VENTAS DEL MES', { fill: '#A4CEBB', fw: 700, fs: 26, ff: 'Mono', ls: 1 });
+      const kpiVentas = T(board, 620, 1090, '$ 0,0 M', { fill: '#FFFFFF', fw: 700, fs: 40, ff: 'Bricolage' });
+      T(board, 620, 1158, 'CONVERSIÓN', { fill: '#A4CEBB', fw: 700, fs: 26, ff: 'Mono', ls: 1 });
+      const kpiConv = T(board, 620, 1204, '0 %', { fill: '#FFFFFF', fw: 700, fs: 40, ff: 'Bricolage' });
+
+      // Botón Exportar PDF
+      const btn = E('g', { transform: 'translate(540,1310) scale(0.8)', opacity: '0' }, board);
+      const btnBody = E('rect', { x: -260, y: -42, width: 520, height: 84, rx: 42, fill: '#55D099', filter: 'url(#glow-s)' }, btn);
+      E('path', { d: 'M-196 -8 L-196 14 M-206 4 L-196 14 L-186 4', stroke: '#050706', 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, btn);
+      E('line', { x1: -212, y1: 22, x2: -180, y2: 22, stroke: '#050706', 'stroke-width': 4, 'stroke-linecap': 'round' }, btn);
+      T(btn, -6, 10, 'Exportar PDF (1 clic)', { fill: '#050706', fw: 700, fs: 30, ta: 'middle', ff: 'Bricolage' });
+      const btnCheck = E('g', { opacity: '0' }, btn);
+      E('circle', { cx: 216, cy: 0, r: 30, fill: '#050706' }, btnCheck);
+      E('path', { d: 'M204 -2 L213 8 L230 -12', stroke: '#55D099', 'stroke-width': 6, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, btnCheck);
+      const pdfBurst = (function () {
+        const r = X.azar(31), ps = [];
+        for (let i = 0; i < 14; i++) { const c = E('circle', { r: 3 + r() * 4, fill: '#55D099', opacity: '0' }, board); ps.push({ c: c, ang: r() * Math.PI * 2, sp: 70 + r() * 220 }); }
+        return { draw: function (t, t0, x, y) {
+          const dt = t - t0;
+          ps.forEach(p => { if (dt < 0 || dt > 0.7) { p.c.setAttribute('opacity', '0'); return; } const d = p.sp * (1 - Math.exp(-dt * 3)) * 0.6; p.c.setAttribute('cx', (x + Math.cos(p.ang) * d).toFixed(1)); p.c.setAttribute('cy', (y + Math.sin(p.ang) * d - 30 * dt).toFixed(1)); p.c.setAttribute('opacity', (0.85 * (1 - dt / 0.7)).toFixed(3)); });
+        } };
+      })();
+      const ondaPdf = X.onda(board, { x: 540, y: 1310, color: '#55D099', radio: 300, ancho: 10 });
+
+      // Partículas de flujo
+      const partV = X.particulas(flowLayer, { n: 7, ruta: u => [X.lerp(240, 490, u), X.lerp(455, 562, u) - 34 * Math.sin(Math.PI * u)], vuelta: 1.7, tam: [5, 9], color: '#58B8FF', op: 0.95, semilla: 21 });
+      const partC = X.particulas(flowLayer, { n: 6, ruta: u => [540, X.lerp(455, 522, u)], vuelta: 1.5, tam: [5, 9], color: '#A4CEBB', op: 0.95, semilla: 22 });
+      const partK = X.particulas(flowLayer, { n: 7, ruta: u => [X.lerp(840, 590, u), X.lerp(455, 562, u) - 34 * Math.sin(Math.PI * u)], vuelta: 1.7, tam: [5, 9], color: '#F5B971', op: 0.95, semilla: 23 });
+      const partB = X.particulas(flowLayer, { n: 8, ruta: u => u < 0.5 ? [540, X.lerp(698, 748, u / 0.5)] : [540, X.lerp(872, 932, (u - 0.5) / 0.5)], vuelta: 1.4, tam: [5, 9], color: '#55D099', op: 0.95, semilla: 24 });
+
+      // ---------- Anclas de voz ----------
       const A = {
         viejos: X.debe(X.en('viejos'), 'viejos'),
+        dias: X.debe(X.en('días'), 'días'),
+        cada: X.debe(X.en('Cada'), 'Cada'),
+        igual: X.debe(X.en('igual'), 'igual'),
         descargas: X.debe(X.en('Descargas'), 'Descargas'),
+        cruzas: X.debe(X.en('cruzas'), 'cruzas'),
         excel: X.debe(X.en('Excel'), 'Excel'),
-        veinte: X.debe(X.en('veinte'), 'veinte'),
+        rezas: X.debe(X.en('Rezas'), 'Rezas'),
+        formula: X.debe(X.en('fórmula'), 'fórmula'),
+        rompa: X.debe(X.en('rompa'), 'rompa'),
+        cuando: X.debe(X.en('cuando'), 'cuando'),
+        listo: X.debe(X.en('listo'), 'listo'),
         tarde: X.debe(X.en('tarde'), 'tarde'),
+        corregir: X.debe(X.en('corregir'), 'corregir'),
+        ahora: X.debe(X.en('Ahora'), 'Ahora'),
         dentro: X.debe(X.en('dentro'), 'dentro'),
         primero: X.debe(X.en('Primero'), 'Primero'),
+        ventas: X.debe(X.en('ventas'), 'ventas'),
+        crm: X.debe(X.en('CRM'), 'CRM'),
+        contabilidad: X.debe(X.en('contabilidad'), 'contabilidad'),
         segundo: X.debe(X.en('Segundo'), 'Segundo'),
+        limpia: X.debe(X.en('limpia'), 'limpia'),
+        propia: X.debe(X.en('propia'), 'propia'),
         tercero: X.debe(X.en('Tercero'), 'Tercero'),
+        tablero: X.debe(X.en('tablero'), 'tablero'),
+        tiempo: X.debe(X.en('tiempo'), 'tiempo'),
         pdf: X.debe(X.en('PDF'), 'PDF'),
         clic: X.debe(X.en('clic'), 'clic'),
+        dejas: X.debe(X.en('Dejas'), 'Dejas'),
         certeza: X.debe(X.en('certeza'), 'certeza'),
-        diagnostico: X.debe(X.en('diagnóstico'), 'diagnóstico'),
+        diagnostico: X.debe(X.en('diagnóstico'), 'diagnóstico')
       };
 
+      // ---------- Cámara ----------
       const camaras = [
-        { t: 0, x: 540, y: 740, z: 0.98 },
-        { t: A.descargas, x: 540, y: 715, z: 1.04, ry: -4, dur: 1.0 },
-        { t: A.veinte, x: 540, y: 760, z: 1.04, ry: 4, dur: 0.9 },
-        { t: A.dentro, x: 540, y: 690, z: 0.96, ry: 0, dur: 0.9 },
-        { t: A.primero, x: 540, y: 650, z: 1.04, rx: 4, dur: 0.9 },
-        { t: A.segundo, x: 495, y: 725, z: 1.08, ry: 4, rx: 0, dur: 1.0 },
-        { t: A.tercero, x: 615, y: 745, z: 1.08, ry: -4, dur: 0.9 },
-        { t: A.certeza, x: 540, y: 690, z: 0.96, ry: 0, dur: 0.9 },
+        { t: 0.0, x: 540, y: 800, z: 0.92, rx: 0, ry: 0, dur: 1.2 },
+        { t: 1.0, x: 470, y: 830, z: 1.02, rx: 2, ry: -3, dur: 1.3 },
+        { t: 2.8, x: 540, y: 780, z: 0.94, rx: 0, ry: 3, dur: 1.3 },
+        { t: 5.3, x: 540, y: 820, z: 0.98, rx: 0, ry: 0, dur: 1.2 },
+        { t: 6.4, x: 500, y: 780, z: 1.02, rx: 1, ry: 3, dur: 1.2 },
+        { t: 8.0, x: 560, y: 720, z: 1.04, rx: 0, ry: -2, dur: 1.2 },
+        { t: 9.3, x: 540, y: 560, z: 1.12, rx: 0, ry: 0, dur: 1.2 },
+        { t: 11.0, x: 540, y: 780, z: 1.04, rx: 1, ry: -2, dur: 1.1 },
+        { t: 12.2, x: 540, y: 760, z: 0.98, rx: 0, ry: 0, dur: 1.2 },
+        { t: 13.4, x: 540, y: 620, z: 1.08, rx: 0, ry: 0, dur: 1.1 },
+        { t: 14.35, x: 540, y: 590, z: 1.12, rx: 0, ry: 0, dur: 0.8 },
+        { t: 16.6, x: 650, y: 540, z: 1.06, rx: 0, ry: 2, dur: 1.1 },
+        { t: 18.0, x: 620, y: 560, z: 1.04, rx: 0, ry: 0, dur: 1.1 },
+        { t: 19.3, x: 540, y: 820, z: 1.06, rx: 0, ry: -2, dur: 0.8 },
+        { t: 20.6, x: 540, y: 840, z: 1.0, rx: 0, ry: 0, dur: 1.0 },
+        { t: 21.4, x: 540, y: 860, z: 0.96, rx: 0, ry: 0, dur: 1.0 },
+        { t: 22.6, x: 540, y: 880, z: 1.16, rx: 0, ry: 0, dur: 1.1 },
+        { t: 23.8, x: 540, y: 900, z: 0.96, rx: 0, ry: 0, dur: 1.2 },
+        { t: 24.8, x: 540, y: 820, z: 0.94, rx: 2, ry: 0, dur: 1.2 },
+        { t: 25.4, x: 540, y: 430, z: 1.02, rx: 0, ry: 0, dur: 1.2 },
+        { t: 27.4, x: 250, y: 440, z: 1.14, rx: 0, ry: 3, dur: 1.0 },
+        { t: 28.2, x: 540, y: 440, z: 1.14, rx: 0, ry: 0, dur: 0.9 },
+        { t: 29.3, x: 830, y: 440, z: 1.14, rx: 0, ry: -3, dur: 0.9 },
+        { t: 30.8, x: 540, y: 640, z: 1.06, rx: 0, ry: 0, dur: 1.1 },
+        { t: 32.1, x: 540, y: 740, z: 1.12, rx: 0, ry: 0, dur: 1.0 },
+        { t: 34.5, x: 540, y: 820, z: 1.16, rx: 0, ry: 2, dur: 1.0 },
+        { t: 36.1, x: 540, y: 1080, z: 1.04, rx: 0, ry: 0, dur: 1.1 },
+        { t: 38.2, x: 380, y: 1100, z: 1.14, rx: 0, ry: 3, dur: 1.0 },
+        { t: 40.3, x: 720, y: 1080, z: 1.12, rx: 0, ry: -3, dur: 1.0 },
+        { t: 42.4, x: 540, y: 1300, z: 1.12, rx: 0, ry: 0, dur: 1.0 },
+        { t: 44.05, x: 540, y: 1310, z: 1.18, rx: 0, ry: 0, dur: 0.7 },
+        { t: 45.3, x: 540, y: 900, z: 0.94, rx: 0, ry: 0, dur: 1.2 },
+        { t: 48.3, x: 540, y: 840, z: 0.96, rx: 0, ry: 0, dur: 1.2 },
+        { t: 49.6, x: 540, y: 880, z: 0.94, rx: 0, ry: 0, dur: 1.2 },
+        { t: 52.0, x: 540, y: 900, z: 0.97, rx: 0, ry: 0, dur: 1.5 }
       ];
 
-      // Recursos Viegas: contador, lupa, flechas, ondas, partículas, bokeh, grano, destello
-      const cntHoras = X.contador($('cnt-horas'), { desde: 2, hasta: 20, sufijo: ' h / SEMANA' });
-      const ondaTarde = X.onda($('onda-tarde'), { x: 540, y: 995, color: '#FF6B6B', radio: 280, ancho: 10 });
-      const ondaPdf = X.onda($('onda-pdf'), { x: 880, y: 820, color: '#55D099', radio: 220, ancho: 10 });
-      const flechaCaos = X.flecha($('flechas-caos'), { d: 'M240 435 Q540 365 830 435', color: '#FF6B6B', ancho: 8 });
+      // ---------- Cursor: trayectoria ----------
+      const CURSOR = [
+        { t: 0.0, x: 980, y: 1320 }, { t: 0.7, x: 470, y: 930 }, { t: 1.0, x: 405, y: 862 },
+        { t: 2.6, x: 560, y: 900 }, { t: 3.1, x: 212, y: 820 }, { t: 4.4, x: 212, y: 1200 },
+        { t: 5.2, x: 640, y: 1040 }, { t: 6.0, x: 820, y: 520 }, { t: 7.0, x: 520, y: 700 },
+        { t: 8.2, x: 640, y: 410 }, { t: 9.4, x: 600, y: 400 }, { t: 10.45, x: 592, y: 500 },
+        { t: 11.65, x: 592, y: 1140 }, { t: 12.4, x: 800, y: 1200 }, { t: 14.0, x: 760, y: 1150 },
+        { t: 16.0, x: 820, y: 1050 }, { t: 18.0, x: 700, y: 1000 }, { t: 19.4, x: 600, y: 980 },
+        { t: 20.2, x: 600, y: 980 }
+      ];
+      const CLICKS = [1.0, 3.1, 6.9, 10.45, 11.2];
+      function cursorAt(t) {
+        if (t <= CURSOR[0].t) return { x: CURSOR[0].x, y: CURSOR[0].y };
+        for (let i = 0; i < CURSOR.length - 1; i++) {
+          const a = CURSOR[i], b = CURSOR[i + 1];
+          if (t >= a.t && t <= b.t) {
+            const u = (t - a.t) / ((b.t - a.t) || 1);
+            const e = X.C.inOut(u);
+            return { x: X.lerp(a.x, b.x, e), y: X.lerp(a.y, b.y, e) };
+          }
+        }
+        return { x: CURSOR[CURSOR.length - 1].x, y: CURSOR[CURSOR.length - 1].y };
+      }
 
-      const pRaw1 = X.particulas($('particulas-motor'), { n: 10, ruta: (u) => [260 + 205 * Math.max(0, (u - 0.5) * 2), 424 + 161 * u], vuelta: 1.6, tam: [7, 11], color: '#58B8FF', semilla: 11 });
-      const pRaw2 = X.particulas($('particulas-motor'), { n: 10, ruta: (u) => [540, 424 + 111 * u], vuelta: 1.4, tam: [7, 11], color: '#A4CEBB', semilla: 12 });
-      const pRaw3 = X.particulas($('particulas-motor'), { n: 10, ruta: (u) => [820 - 205 * Math.max(0, (u - 0.5) * 2), 424 + 161 * u], vuelta: 1.6, tam: [7, 11], color: '#F5B971', semilla: 13 });
-      const pClean = X.particulas($('particulas-motor'), { n: 14, ruta: (u) => u < 0.45 ? [540, 685 + 140 * (u / 0.45)] : [405 + 200 * ((u - 0.45) / 0.55), 825], vuelta: 1.5, tam: [8, 12], color: '#55D099', semilla: 14 });
+      // ---------- Shake ----------
+      const IMPACTS = [
+        { t: 11.55, a: 9, d: 0.5 }, { t: 14.35, a: 7, d: 0.35 }, { t: 19.45, a: 17, d: 0.6 },
+        { t: 22.4, a: 10, d: 0.5 }, { t: 44.05, a: 6, d: 0.35 }
+      ];
+      function shakeAt(t) {
+        let x = 0, y = 0;
+        for (const im of IMPACTS) {
+          const dt = t - im.t;
+          if (dt >= 0 && dt < im.d) {
+            const env = im.a * Math.exp(-dt * 7);
+            x += env * Math.sin(dt * 80 + im.t * 3);
+            y += env * Math.cos(dt * 70 + im.t * 5);
+          }
+        }
+        return { x: x, y: y };
+      }
 
-      const lupa = X.lupa($('capa-lupa'), { fuente: '#contenido', r: 102, zoom: 1.55, aro: '#55D099', fondo: '#050706' });
+      // ---------- Errores en cascada ----------
+      const ERRORS = [
+        { r: 3, c: 2, t: 10.55, txt: '#¡REF!' }, { r: 4, c: 3, t: 10.70, txt: '#¡VALOR!' },
+        { r: 5, c: 2, t: 10.85, txt: '#¡REF!' }, { r: 6, c: 3, t: 11.00, txt: '#¡VALOR!' },
+        { r: 7, c: 2, t: 11.15, txt: '#¡REF!' }, { r: 8, c: 3, t: 11.30, txt: '#¡VALOR!' },
+        { r: 9, c: 2, t: 11.45, txt: '#¡REF!' }, { r: 10, c: 3, t: 11.60, txt: '#¡VALOR!' },
+        { r: 11, c: 2, t: 11.75, txt: '#¡REF!' }, { r: 12, c: 3, t: 11.90, txt: '#¡VALOR!' }
+      ];
+
+      // ---------- Grano y progreso ----------
+      const grano = X.grano($('lienzo'), 0.06);
       const destello = X.destello($('cta-card'));
-      const primerPlano = X.primerPlano($('lienzo'), { n: 6, tipo: 'bokeh', color: '#55D099', op: [0.08, 0.2], blur: [18, 32] });
-      const grano = X.grano($('lienzo'), 0.07);
 
-      // Subtítulos con Caption Animation (sin palabras sueltas de 1-2 letras)
+      // ---------- Subtítulos ----------
       const pal = (window.TIMELINE && window.TIMELINE.palabras) || [];
-      const K = new Set(['viejos', 'excel', 'veinte', 'tarde', 'automatico', 'vivo', 'propia', 'tiempo', 'pdf', 'clic', 'certeza', 'autonomek']);
+      const K = new Set(['viejos', 'excel', 'veinte', 'tarde', 'automatico', 'vivo', 'propia', 'tiempo', 'pdf', 'clic', 'certeza', 'autonomek', 'manuales', 'informes']);
       const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
       const pages = [];
       let cur = [];
@@ -258,33 +608,30 @@
         const endPunct = /[.,;:!?…]$/.test(w.w);
         const cleanLen = w.w.replace(/[.,;:!?…]+$/, '').length;
         const hold = cur.length === 1 && cleanLen <= 2 && !endPunct && nxt;
-        if (!hold && (endPunct || !nxt || (nxt.s - w.e > 0.35) || cur.length >= 3)) {
-          pages.push(cur);
-          cur = [];
-        }
+        if (!hold && (endPunct || !nxt || (nxt.s - w.e > 0.35) || cur.length >= 3)) { pages.push(cur); cur = []; }
       });
       if (cur.length) pages.push(cur);
       const subBox = document.createElement('div');
-      subBox.className = 'subs';
+      subBox.className = 'subs subs-page';
+      subBox.style.display = 'none';
       $('subs').appendChild(subBox);
       let lastP = -1;
-
       function renderCaptions(t) {
         const pIdx = pages.findIndex((pg, j) => {
           const s = pg[0].s - 0.05;
-          const e = pages[j + 1] ? pages[j + 1][0].s - 0.05 : pg[pg.length - 1].e + 0.5;
+          const e = pages[j + 1] ? pages[j + 1][0].s - 0.05 : pg[pg.length - 1].e + 2.0;
           return t >= s && t < e;
         });
         if (pIdx !== lastP) {
           lastP = pIdx;
           subBox.innerHTML = '';
+          subBox.style.display = pIdx >= 0 ? 'inline-block' : 'none';
           if (pIdx >= 0) {
             pages[pIdx].forEach((w, idx) => {
               if (idx > 0) subBox.appendChild(document.createTextNode(' '));
               const sp = document.createElement('span');
               sp.textContent = w.w.replace(/[.,;:!?…]+$/, '');
-              sp.dataset.s = w.s;
-              sp.dataset.e = w.e;
+              sp.dataset.s = w.s; sp.dataset.e = w.e;
               if (K.has(norm(w.w))) sp.className = 'clave';
               subBox.appendChild(sp);
             });
@@ -300,65 +647,262 @@
         });
       }
 
+      // ---------- Dibujo Excel ----------
+      function drawExcel(t) {
+        // Celda obsoleta
+        const staleOn = (t >= 0.55 && t < 5.15) ? (0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 7.5))) : 0;
+        setOp(stale, staleOn);
+        const labU = X.C.blando(X.seg(t, 1.15, 1.6)) * (1 - X.C.inOut(X.seg(t, 4.9, 5.3)));
+        setOp(staleLabel, labU);
+        staleLabel.setAttribute('transform', `translate(330 ${600 + 6 * Math.sin(t * 2)}) scale(${(0.88 + 0.12 * labU).toFixed(3)})`);
+
+        // Atenuación cascada
+        const dimU = 0.20 * X.seg(t, 5.5, 6.0) * (1 - X.C.inOut(X.seg(t, 8.8, 9.4)));
+        setOp(dim, dimU);
+
+        // Mini ventanas
+        minis.forEach(m => {
+          const app = X.C.out(X.seg(t, m.t0, m.t0 + 0.75));
+          const leave = X.C.in(X.seg(t, 8.75, 9.25));
+          const k = app * (1 - leave);
+          setOp(m.g, k);
+          const x = X.lerp(m.sx, m.ex, app) + 6 * Math.sin(t * 0.8 + m.ph);
+          const y = X.lerp(m.sy, m.ey, app) + 4 * Math.cos(t * 0.7 + m.ph);
+          const s = X.lerp(0.72, 0.92, app);
+          const r = X.lerp(m.sr, m.er, app);
+          m.g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${r.toFixed(1)}) scale(${s.toFixed(3)})`);
+        });
+
+        // Progreso trabado
+        const prOn = X.seg(t, 5.5, 5.9) * (1 - X.C.inOut(X.seg(t, 8.9, 9.4)));
+        setOp(progress, prOn);
+        const pv = 0.12 + 0.56 * X.C.out(X.seg(t, 5.6, 6.8));
+        progBar.setAttribute('width', (pv * progBarW).toFixed(1));
+        progShim.setAttribute('x', (228 + ((t * 90) % (pv * progBarW - 40))).toFixed(1));
+        progPct.textContent = Math.round(pv * 100) + ' %';
+
+        // Selección
+        let selRect = null;
+        if (t >= 3.0 && t < 5.3) {
+          const d = X.C.out(X.seg(t, 3.1, 4.4));
+          const r1 = 2 + 8 * d;
+          selRect = { c: 0, r0: 2, r1: r1 };
+        } else if (t >= 10.35 && t < 12.2) {
+          const d = X.C.out(X.seg(t, 10.45, 11.65));
+          const r1 = 2 + 8 * d;
+          selRect = { c: 2, r0: 2, r1: r1 };
+        }
+        if (selRect) {
+          const x = colX[selRect.c], w = COLS[selRect.c].w;
+          const y = GRID_Y + (selRect.r0 - 1) * ROWH;
+          const h = (selRect.r1 - selRect.r0 + 1) * ROWH;
+          sel.setAttribute('x', x.toFixed(1)); sel.setAttribute('y', y.toFixed(1));
+          sel.setAttribute('width', w.toFixed(1)); sel.setAttribute('height', h.toFixed(1));
+          setOp(sel, 1);
+          selHandle.setAttribute('x', (x + w - 6).toFixed(1)); selHandle.setAttribute('y', (y + h - 6).toFixed(1));
+          setOp(selHandle, 1);
+        } else { setOp(sel, 0); setOp(selHandle, 0); }
+
+        // Errores en cascada
+        ERRORS.forEach(e => {
+          const c = cells[e.r + '_' + e.c]; if (!c) return;
+          const on = t >= e.t;
+          if (on) {
+            c.rect.setAttribute('fill', '#FDE7E9');
+            c.text.textContent = e.txt;
+            c.text.setAttribute('fill', '#C00000');
+            c.text.setAttribute('font-weight', 700);
+            c.text.setAttribute('text-anchor', 'end');
+            c.text.setAttribute('x', c.xErr.toFixed(1));
+            setOp(c.tri, 1);
+          } else {
+            c.rect.setAttribute('fill', c.fill);
+            c.text.textContent = c.normal;
+            c.text.setAttribute('fill', c.color);
+            c.text.setAttribute('font-weight', c.isHead ? 700 : 500);
+            c.text.setAttribute('text-anchor', c.taNorm);
+            c.text.setAttribute('x', c.xNorm.toFixed(1));
+            setOp(c.tri, 0);
+          }
+        });
+        // Fórmula rota
+        if (t >= 10.4) { formulaTxt.setAttribute('fill', '#C00000'); formulaTxt.textContent = '=SUMAR.SI(Ventas_Marzo!B2:B99;#¡REF!)'; }
+        else { formulaTxt.setAttribute('fill', '#374151'); formulaTxt.textContent = '=SUMAR.SI(Ventas_Marzo!B2:B99; ...)'; }
+
+        // Contador
+        const cOn = X.seg(t, 12.35, 12.9) * (1 - X.C.inOut(X.seg(t, 18.9, 19.3)));
+        setOp(hud, cOn);
+        const v = Math.round(2 + 18 * X.C.firme(X.seg(t, 13.35, 14.35)));
+        hudNum.textContent = String(v);
+        hudNum.setAttribute('fill', v >= 20 ? '#FF6B6B' : '#FFFFFF');
+        hudBar.setAttribute('width', (40 + ((v - 2) / 18) * 520).toFixed(1));
+
+        // Reloj
+        const kOn = X.seg(t, 16.6, 17.0) * (1 - X.C.inOut(X.seg(t, 18.9, 19.25)));
+        setOp(clock, kOn);
+        const spin = (Math.min(t, 19.05) - 16.6);
+        clockHand.setAttribute('transform', `rotate(${(spin * 320).toFixed(1)})`);
+        clockRing.setAttribute('transform', `rotate(${(-t * 60).toFixed(1)})`);
+        if (t >= 17.9 && t < 19.05) { clockRing.setAttribute('stroke', '#55D099'); clockTxt.textContent = 'LISTO'; clockTxt.setAttribute('fill', '#55D099'); }
+        else if (t >= 19.05) { clockRing.setAttribute('stroke', '#FF5A5F'); clockTxt.textContent = 'TARDE'; clockTxt.setAttribute('fill', '#FF5A5F'); }
+        else { clockRing.setAttribute('stroke', '#F5B971'); clockTxt.textContent = 'PROCESANDO'; clockTxt.setAttribute('fill', '#A4CEBB'); }
+
+        // Sello
+        const sIn = X.seg(t, 19.42, 20.0);
+        const sU = X.C.natural(sIn);
+        const sOut = X.C.inOut(X.seg(t, 21.4, 21.9));
+        const sOp = (t >= 19.42 ? 1 : 0) * (1 - sOut);
+        const dy = X.lerp(-760, 0, sU);
+        const wob = Math.sin((t - 19.42) * 10) * Math.exp(-(t - 19.42) * 4);
+        const sc = X.lerp(1.75, 1.0, sU) * (1 + 0.02 * wob);
+        setOp(stamp, sOp);
+        stamp.setAttribute('transform', `translate(540 ${(880 + dy).toFixed(1)}) rotate(${(-8 + 1.6 * wob).toFixed(2)}) scale(${sc.toFixed(3)})`);
+        stampNoise.setAttribute('opacity', (0.14 + 0.05 * Math.sin(t * 3)).toFixed(3));
+        ondaStamp.dibuja(t, 19.42);
+        stampBurst.draw(t, 19.42, 540, 880);
+      }
+
+      // ---------- Dibujo Dashboard ----------
+      function drawDash(t) {
+        setOp(dashBg, 0.55 * X.C.out(X.seg(t, 23.5, 24.4)));
+        const scanU = X.seg(t, 23.55, 25.3);
+        scan.setAttribute('y', (150 + 1620 * scanU).toFixed(0));
+        setOp(scan, 0.55 * Math.sin(Math.PI * scanU));
+        const brU = X.seg(t, 23.6, 25.2);
+        bootRing.setAttribute('r', (40 + 520 * brU).toFixed(0));
+        setOp(bootRing, 0.35 * (1 - brU));
+
+        const topU = X.C.out(X.seg(t, 23.6, 24.4));
+        setOp(dashTop, topU);
+        dashTop.setAttribute('transform', `translate(0 ${((1 - topU) * -24).toFixed(1)})`);
+
+        // Nodos fuente
+        const wordTs = [A.ventas, A.crm, A.contabilidad];
+        dashNodes.forEach((n, i) => {
+          const u = X.C.out(X.seg(t, A.primero + i * 0.14, A.primero + 0.75 + i * 0.14));
+          setOp(n.g, u);
+          n.g.setAttribute('transform', `translate(${n.cx} ${n.cy}) scale(${(0.82 + 0.18 * u).toFixed(3)})`);
+          const prox = Math.exp(-Math.pow((t - wordTs[i]) / 0.55, 2));
+          setOp(n.glow, 0.15 + 0.85 * prox);
+        });
+
+        // Logo
+        const lu = X.C.out(X.seg(t, A.primero + 0.05, A.primero + 0.85));
+        setOp(logoNode, lu);
+        logoNode.setAttribute('transform', `translate(540 610) scale(${(0.8 + 0.2 * lu).toFixed(3)})`);
+        logoRing.setAttribute('transform', `rotate(${(t * 22).toFixed(1)})`);
+
+        // Líneas
+        flowLines.forEach((l, i) => {
+          X.traza(l.el, t, A.primero + 0.15 + i * 0.12, 0.6);
+        });
+
+        // Partículas
+        partV.dibuja(t, A.primero + 0.4, A.diagnostico);
+        partC.dibuja(t, A.primero + 0.5, A.diagnostico);
+        partK.dibuja(t, A.primero + 0.6, A.diagnostico);
+        partB.dibuja(t, A.segundo + 0.2, A.diagnostico);
+
+        // Base propia
+        const bu = X.C.out(X.seg(t, A.segundo + 0.05, A.segundo + 0.8));
+        setOp(baseNode, bu);
+        baseNode.setAttribute('transform', `translate(540 810) scale(${(0.8 + 0.2 * bu).toFixed(3)})`);
+
+        // Tablero
+        const boU = X.C.out(X.seg(t, A.tercero + 0.0, A.tercero + 0.8));
+        setOp(board, boU);
+        board.setAttribute('transform', `translate(0 ${((1 - boU) * 26).toFixed(1)})`);
+
+        // Barras
+        dashBars.forEach((b, i) => {
+          const u = X.C.out(X.seg(t, A.tercero + 0.2 + i * 0.1, A.tercero + 1.0 + i * 0.1));
+          const h = b.target * 190 * u;
+          b.r.setAttribute('height', h.toFixed(1));
+          b.r.setAttribute('y', (1240 - h).toFixed(1));
+        });
+
+        // KPIs
+        const kv = X.C.firme(X.seg(t, A.tercero + 0.3, A.tercero + 1.7));
+        const ventasVal = 84.2 * kv;
+        kpiVentas.textContent = '$ ' + ventasVal.toFixed(1).replace('.', ',') + ' M';
+        const kc = X.C.firme(X.seg(t, A.tercero + 0.5, A.tercero + 1.9));
+        kpiConv.textContent = Math.round(61 * kc) + ' %';
+
+        // Botón PDF
+        const btnU = X.C.out(X.seg(t, A.pdf + 0.05, A.pdf + 0.6)) * (1 - X.C.inOut(X.seg(t, A.clic + 0.7, A.clic + 1.15)));
+        setOp(btn, btnU);
+        const press = X.seg(t, A.clic - 0.28, A.clic - 0.02);
+        const pressScale = 1 - 0.10 * Math.sin(Math.PI * Math.max(0, Math.min(1, press)));
+        btn.setAttribute('transform', `translate(540 1310) scale(${(0.8 + 0.2 * btnU) * pressScale.toFixed(3)})`);
+        const done = t >= A.clic;
+        setOp(btnCheck, done ? 1 : 0);
+        btnBody.setAttribute('fill', done ? '#55D099' : '#55D099');
+        if (done) { ondaPdf.dibuja(t, A.clic); pdfBurst.draw(t, A.clic, 756, 1310); }
+        else { ondaPdf.dibuja(t, -99); pdfBurst.draw(t, -99, 756, 1310); }
+      }
+
+      // ---------- Cursor ----------
+      function drawCursor(t, exOp) {
+        const cur = cursorAt(t);
+        const show = (exOp > 0.02 && t < 20.2) ? 1 : 0;
+        setOp(cursor, show);
+        if (!show) return;
+        let clickPulse = 0, clickT = -99;
+        CLICKS.forEach(ct => { if (t >= ct && t < ct + 0.4) { clickT = ct; clickPulse = 1 - (t - ct) / 0.4; } });
+        const s = 1.05 + 0.10 * clickPulse;
+        cursor.setAttribute('transform', `translate(${cur.x.toFixed(1)} ${cur.y.toFixed(1)}) scale(${s.toFixed(3)})`);
+        if (clickT > -99) {
+          const rp = X.C.out((t - clickT) / 0.4);
+          clickRing.setAttribute('r', (34 * rp).toFixed(1));
+          clickRing.setAttribute('stroke-width', (4 * (1 - rp)).toFixed(2));
+          setOp(clickRing, clickPulse);
+        } else setOp(clickRing, 0);
+      }
+
+      // ---------- Barrido ----------
+      function drawSweep(t) {
+        const sU = X.seg(t, 21.7, 22.9);
+        if (sU > 0 && sU < 1) {
+          const e = X.C.inOut(sU);
+          $('sweep').style.opacity = (Math.sin(Math.PI * sU) * 0.92).toFixed(3);
+          $('sweep').style.transform = `translate(${(-30 + 130 * e).toFixed(1)}%, ${(26 - 52 * e).toFixed(1)}%) rotate(-18deg)`;
+        } else $('sweep').style.opacity = '0';
+      }
+
+      // ---------- CTA ----------
+      function drawCTA(t) {
+        const u = X.C.out(X.seg(t, A.diagnostico - 0.05, A.diagnostico + 0.55));
+        $('cta-overlay').style.opacity = u.toFixed(3);
+        $('cta-card').style.transform = `translateY(${(36 * (1 - u)).toFixed(1)}px) scale(${(0.95 + 0.05 * u).toFixed(3)})`;
+        $('cta-halo').style.opacity = (0.78 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.6))).toFixed(3);
+        const sheenU = (t * 0.45) % 1;
+        $('cta-sheen').style.transform = `translateX(${(-70 + 300 * sheenU).toFixed(1)}%)`;
+        destello.dibuja(t, A.diagnostico + 0.35, 0.9);
+      }
+
+      // ---------- Loop ----------
       return (t) => {
-        X.camara($('cam'), t, camaras, { mano: 0.85 });
-        X.desenfoqueFondo($('capa-rejilla'), { base: 0, porZoom: 8, max: 12 });
-        primerPlano(t);
+        X.camara($('cam'), t, camaras, { mano: 0.62 });
+        const sh = shakeAt(t);
+        $('shake').setAttribute('transform', `translate(${sh.x.toFixed(2)} ${sh.y.toFixed(2)})`);
+        X.desenfoqueFondo($('capa-rejilla'), { base: 0, porZoom: 6, max: 10 });
         grano(t);
         $('barra').style.width = (100 * t / X.dur).toFixed(2) + '%';
 
-        X.anima($('titular'), t, { entra: 0, dur: 0.45, sale: A.descargas - 0.15, durSale: 0.3, desde: { y: -25, blur: 14, s: 0.96 } });
-        X.anima($('pill-manual'), t, { entra: A.descargas, dur: 0.4, sale: A.dentro - 0.2, desde: { y: -20, blur: 10 } });
-        X.anima($('pill-auto'), t, { entra: A.dentro, dur: 0.4, sale: A.diagnostico - 0.2, desde: { y: -20, blur: 10 } });
+        const exOp = 1 - X.C.inOut(X.seg(t, 21.5, 23.0));
+        const ctaU = X.C.out(X.seg(t, A.diagnostico - 0.05, A.diagnostico + 0.55));
+        const syOp = X.C.inOut(X.seg(t, 22.0, 23.6)) * (1 - ctaU);
+        setOp($('fase-excel'), exOp);
+        setOp($('fase-sistema'), syOp);
+        $('fase-excel').style.display = exOp <= 0.001 ? 'none' : '';
+        $('fase-sistema').style.display = syOp <= 0.001 ? 'none' : '';
 
-        const inManual = t < A.dentro;
-        const inSistema = t >= A.dentro && t < A.diagnostico;
+        if (exOp > 0.001) drawExcel(t);
+        if (syOp > 0.001) drawDash(t);
 
-        $('fase-manual').setAttribute('opacity', inManual ? '1' : '0');
-        $('fase-sistema').setAttribute('opacity', inSistema ? '1' : '0');
-
-        if (inManual) {
-          cntHoras.dibuja(t, A.veinte - 0.8, 1.2);
-          flechaCaos.dibuja(t, A.descargas, 0.7);
-          const selloIn = X.C.firme(X.seg(t, A.tarde - 0.1, A.tarde + 0.3));
-          $('sello-tarde').setAttribute('opacity', selloIn.toFixed(3));
-          ondaTarde.dibuja(t, A.tarde);
-        }
-
-        if (inSistema) {
-          const openU = X.C.out(X.seg(t, A.dentro, A.dentro + 0.75));
-          $('puerta-izq').setAttribute('transform', `translate(${(-openU * 480).toFixed(1)}, 0)`);
-          $('puerta-der').setAttribute('transform', `translate(${(openU * 480).toFixed(1)}, 0)`);
-          $('puertas-corte').setAttribute('opacity', (1 - openU).toFixed(3));
-
-          X.traza($('tubo-1'), t, A.primero, 0.55);
-          X.traza($('tubo-2'), t, A.primero + 0.12, 0.55);
-          X.traza($('tubo-3'), t, A.primero + 0.24, 0.55);
-          X.traza($('tubo-4'), t, A.segundo, 0.5);
-          X.traza($('tubo-5'), t, A.segundo + 0.3, 0.5);
-
-          pRaw1.dibuja(t, A.primero + 0.2, A.diagnostico);
-          pRaw2.dibuja(t, A.primero + 0.3, A.diagnostico);
-          pRaw3.dibuja(t, A.primero + 0.4, A.diagnostico);
-          pClean.dibuja(t, A.segundo + 0.2, A.diagnostico);
-
-          const lupaA = X.seg(t, A.tercero, A.tercero + 0.4) * (1 - X.seg(t, A.certeza, A.certeza + 0.4));
-          if (lupaA > 0.01) {
-            const lx = X.lerp(660, 770, X.C.inOut(X.seg(t, A.tercero, A.pdf)));
-            lupa.dibuja(t, { x: lx, y: 780, mira: [lx, 815], z: 1.55, a: lupaA });
-          } else {
-            lupa.dibuja(t, { x: 740, y: 850, a: 0 });
-          }
-          ondaPdf.dibuja(t, A.clic);
-          $('txt-pdf-ok').setAttribute('opacity', t >= A.clic ? '1' : '0.25');
-        } else {
-          lupa.dibuja(t, { x: 740, y: 850, a: 0 });
-        }
-
-        const ctaOp = X.C.out(X.seg(t, A.diagnostico - 0.15, A.diagnostico + 0.35));
-        $('cta-overlay').style.opacity = ctaOp.toFixed(3);
-        destello.dibuja(t, A.diagnostico + 0.3, 0.9);
-
+        drawCursor(t, exOp);
+        drawSweep(t);
+        drawCTA(t);
         renderCaptions(t);
       };
     }, { id: 'escena' });

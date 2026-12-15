@@ -1,0 +1,344 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #050706;
+      font-family: 'Figtree', sans-serif;
+      color: #FFFFFF;
+    }
+
+    .s5-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(940px 760px at 50% 34%, rgba(44, 112, 82, 0.34) 0%, rgba(11, 16, 14, 0.92) 56%, #050706 100%);
+    }
+
+    .s5-grid {
+      position: absolute;
+      inset: -100px;
+      background-image:
+        linear-gradient(rgba(164, 206, 187, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(164, 206, 187, 0.08) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(74% 64% at 50% 42%, #000 28%, transparent 88%);
+      mask-image: radial-gradient(74% 64% at 50% 42%, #000 28%, transparent 88%);
+    }
+
+    #s5-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 44%;
+    }
+
+    /* Beat A: Titular quirúrgico "MEJORES PROCESOS" en contenedor glassmorphic */
+    #s5-hero-stage {
+      position: absolute;
+      left: 130px;
+      top: 320px;
+      width: 820px;
+      padding: 58px 44px 68px;
+      border-radius: 30px;
+      background: rgba(18, 27, 23, 0.78);
+      border: 1.5px solid rgba(164, 206, 187, 0.34);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      text-align: center;
+      transform-origin: 50% 50%;
+    }
+
+    .s5-kicker {
+      display: inline-block;
+      padding: 8px 22px;
+      border-radius: 999px;
+      background: rgba(85, 208, 153, 0.14);
+      border: 1px solid rgba(85, 208, 153, 0.45);
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #A4CEBB;
+      margin-bottom: 28px;
+    }
+
+    .s5-title-top {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 84px;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: #FFFFFF;
+      margin-bottom: 18px;
+    }
+
+    .s5-procesos-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 12px 30px;
+    }
+
+    .s5-title-jade {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 88px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #55D099;
+    }
+
+    #s5-loop-svg {
+      position: absolute;
+      inset: -14px -22px;
+      width: calc(100% + 44px);
+      height: calc(100% + 28px);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    /* Beat B: Consola Agente IA 24/7 Glassmorphism */
+    #s5-agent-ui {
+      position: absolute;
+      left: 130px;
+      top: 265px;
+      width: 820px;
+      border-radius: 30px;
+      background: rgba(14, 21, 18, 0.92);
+      border: 1.5px solid rgba(164, 206, 187, 0.36);
+      box-shadow: 0 36px 84px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      padding: 32px 34px 36px;
+    }
+
+    .s5-ui-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 22px;
+      border-bottom: 1px solid rgba(164, 206, 187, 0.18);
+      margin-bottom: 26px;
+    }
+
+    .s5-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .s5-logo-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #050706;
+      border: 1px solid rgba(164, 206, 187, 0.35);
+      padding: 8px;
+      object-fit: contain;
+    }
+
+    .s5-ui-name {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      color: #FFFFFF;
+    }
+
+    .s5-speed-pill {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: #55D099;
+      color: #050706;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+    }
+
+    .s5-chat-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .s5-msg {
+      border-radius: 20px;
+      padding: 20px 24px;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1.25;
+      max-width: 86%;
+    }
+
+    .s5-msg-in {
+      align-self: flex-start;
+      background: #1C2722;
+      border: 1px solid rgba(164, 206, 187, 0.22);
+      color: #F1F6F3;
+    }
+
+    .s5-msg-think {
+      align-self: flex-end;
+      background: rgba(44, 112, 82, 0.26);
+      border: 1px solid rgba(85, 208, 153, 0.45);
+      color: #A4CEBB;
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+    }
+
+    .s5-msg-ai {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #2C7052 0%, #1F543D 100%);
+      border: 1.5px solid #55D099;
+      color: #FFFFFF;
+      box-shadow: 0 16px 36px rgba(44, 112, 82, 0.35);
+    }
+
+    .s5-latency-tag {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 5px 14px;
+      border-radius: 8px;
+      background: rgba(5, 7, 6, 0.45);
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+      color: #55D099;
+    }
+
+    .s5-booked-card {
+      margin-top: 8px;
+      border-radius: 18px;
+      background: #0B100E;
+      border: 2px solid #55D099;
+      padding: 20px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .s5-booked-txt {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: #55D099;
+    }
+
+    .s5-booked-time {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #FFFFFF;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-procesos" data-width="1080" data-height="1920">
+    <div class="s5-bg" data-layout-ignore data-layout-allow-occlusion></div>
+    <div id="s5-grid" class="s5-grid" data-layout-ignore></div>
+
+    <div id="s5-cam">
+      <!-- Beat A: Mejores Procesos -->
+      <div id="s5-hero-stage" data-ui="true">
+        <div id="s5-kicker" class="s5-kicker">LA SALIDA REAL</div>
+        <div id="s5-title-top" class="s5-title-top">MEJORES</div>
+        <div class="s5-procesos-wrap">
+          <div id="s5-title-jade" class="s5-title-jade">PROCESOS</div>
+          <svg id="s5-loop-svg" viewBox="0 0 640 160" data-layout-ignore>
+            <rect id="s5-glow-rect" x="8" y="8" width="624" height="144" rx="28"
+              fill="none" stroke="#55D099" stroke-width="7" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Beat B: Consola Agente IA 24/7 -->
+      <div id="s5-agent-ui" data-ui="true">
+        <div class="s5-ui-hdr">
+          <div class="s5-brand-row">
+            <img class="s5-logo-ico" src="assets/marca/isotipo-oscuro.png" alt="Autonomek" />
+            <div class="s5-ui-name">Agente IA · 24/7</div>
+          </div>
+          <div id="s5-speed-pill" class="s5-speed-pill">⚡ 1.1 s</div>
+        </div>
+
+        <div class="s5-chat-stream">
+          <div id="s5-m1" class="s5-msg s5-msg-in">¿Tienen disponibilidad para hoy?</div>
+          <div id="s5-m2" class="s5-msg s5-msg-think">Validando agenda en vivo...</div>
+          <div id="s5-m3" class="s5-msg s5-msg-ai">
+            <div>Sí, 3:00 PM libre. ¿Confirmamos?</div>
+            <div class="s5-latency-tag">Respuesta 1.1 s</div>
+          </div>
+          <div id="s5-booked" class="s5-booked-card">
+            <span class="s5-booked-txt">Cita agendada ✓</span>
+            <span class="s5-booked-time">24/7 ACTIVO</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/vdo-helpers.js"></script>
+  <script>
+    (function () {
+      var S = 25.05;
+      var tl = gsap.timeline({ paused: true });
+      var fxSvg = FX.ensureLayer('#root', 'fx-s5', 1080, 1920);
+      var at = function (w, fb) { return VDO.at(S, w, fb); };
+
+      var tMejores = at('mejores', 1.92);
+      var tProcesos = at('procesos', 2.27);
+      var tAgente = at('agente', 3.75);
+      var tSegundo = at('segundo', 7.47);
+      var tVeinti = at('veinticuatro', 8.46);
+
+      tl.fromTo('#s5-grid', { x: 0 }, { x: -85, duration: 10.1, ease: 'none' }, 0);
+
+      // En seam Z +1, Beat A llega ya compuesto en t=0 (respetando signo de escala creciente)
+      tl.set('#s5-agent-ui', { opacity: 0, scale: 0.92, y: 40 }, 0);
+      tl.set(['#s5-m1', '#s5-m2', '#s5-m3', '#s5-booked'], { opacity: 0, y: 20 }, 0);
+
+      var rect = document.getElementById('s5-glow-rect');
+      var len = rect.getTotalLength ? rect.getTotalLength() : 1480;
+      rect.style.strokeDasharray = len;
+      rect.style.strokeDashoffset = len;
+      tl.set(rect, { opacity: 0 }, 0);
+
+      // Pulso de transición luminosa inicial al entrar al mundo oscuro
+      FX.shockwave(tl, fxSvg, 540, 620, 0.08, { rings: 2, toR: 420, color: '#55D099', strokeWidth: 5, duration: 0.55 });
+
+      // Golpe en "mejores procesos" + trazo limpio rodeando "PROCESOS"
+      tl.to('#s5-title-jade', { scale: 1.05, duration: 0.25, ease: MotionKit.curve('kit.whip') }, tMejores);
+      tl.to('#s5-title-jade', { scale: 1.0, duration: 0.3, ease: MotionKit.curve('kit.land') }, tMejores + 0.25);
+
+      tl.set(rect, { opacity: 1 }, tProcesos - 0.05);
+      tl.fromTo(rect, { strokeDashoffset: len }, { strokeDashoffset: 0, duration: 0.62, ease: MotionKit.curve('kit.heavy') }, tProcesos - 0.05);
+      FX.cameraPunch(tl, '#s5-cam', tProcesos, { scale: 1.06, returnScale: 1.0, intensity: 9, shakes: 3, duration: 0.30, seed: 81 });
+      FX.shockwave(tl, fxSvg, 540, 665, tProcesos + 0.04, { rings: 2, toR: 300, color: '#55D099', strokeWidth: 5, duration: 0.55 });
+      FX.burst(tl, fxSvg, 810, 665, tProcesos + 0.22, { count: 10, radius: 145, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], duration: 0.42, seed: 82 });
+
+      // Beat B: Transición hacia Consola Agente IA 24/7 justo antes de "Un agente"
+      var tMorph = Math.max(2.95, tAgente - 0.35);
+      tl.to('#s5-hero-stage', { scale: 0.88, y: -60, opacity: 0, duration: 0.35, ease: MotionKit.curve('kit.leave') }, tMorph);
+      tl.fromTo('#s5-agent-ui', { opacity: 0, scale: 0.92, y: 40 }, { opacity: 1, scale: 1.0, y: 0, duration: 0.48, ease: MotionKit.curve('kit.land') }, tMorph + 0.14);
+
+      // Mensajes de chat sincronizados
+      tl.fromTo('#s5-m1', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: MotionKit.curve('kit.land') }, tAgente + 0.2);
+      tl.fromTo('#s5-m2', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.32, ease: MotionKit.curve('kit.reveal') }, tAgente + 1.45);
+
+      // Respuesta en < 1.1 s en "segundo"
+      tl.to('#s5-m2', { opacity: 0.35, duration: 0.2 }, tSegundo - 0.12);
+      tl.fromTo('#s5-m3', { opacity: 0, scale: 0.92, y: 18 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: MotionKit.curve('kit.whip') }, tSegundo);
+      FX.burst(tl, fxSvg, 820, 740, tSegundo + 0.04, { count: 12, radius: 155, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], duration: 0.4, seed: 83 });
+      FX.cameraPunch(tl, '#s5-cam', tSegundo, { scale: 1.05, returnScale: 1.0, intensity: 7, shakes: 3, duration: 0.26, seed: 84 });
+
+      // Cita agendada en "veinticuatro siete"
+      tl.fromTo('#s5-booked', { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.38, ease: MotionKit.curve('kit.land') }, tVeinti);
+      FX.shockwave(tl, fxSvg, 540, 960, tVeinti + 0.05, { rings: 1, toR: 220, color: '#55D099', strokeWidth: 5, duration: 0.45 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s5-procesos'] = tl;
+    })();
+  </script>
+</template>

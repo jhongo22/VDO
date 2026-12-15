@@ -1,0 +1,230 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #F1EEE6;
+      font-family: 'Figtree', sans-serif;
+      color: #0F172A;
+    }
+
+    .s1-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(900px 800px at 50% 38%, #FAF8F3 0%, #ECE7DB 68%, #DFD9CA 100%);
+    }
+
+    .s1-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.065) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.065) 1.5px, transparent 1.5px),
+        linear-gradient(rgba(15, 23, 42, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.025) 1px, transparent 1px);
+      background-size: 180px 180px, 180px 180px, 45px 45px, 45px 45px;
+      -webkit-mask-image: radial-gradient(75% 65% at 50% 42%, #000 35%, transparent 92%);
+      mask-image: radial-gradient(75% 65% at 50% 42%, #000 35%, transparent 92%);
+    }
+
+    .s1-depth-plate {
+      position: absolute;
+      left: 130px;
+      top: 320px;
+      width: 820px;
+      height: 670px;
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(244, 241, 234, 0.5) 100%);
+      border: 1.5px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 32px 80px rgba(15, 23, 42, 0.09);
+      transform: perspective(1400px) rotateX(4deg);
+    }
+
+    #s1-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 42%;
+    }
+
+    .s1-headline-wrap {
+      position: absolute;
+      left: 130px;
+      top: 395px;
+      width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .s1-line-mask {
+      overflow: hidden;
+      padding: 6px 14px;
+    }
+
+    .s1-line {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.06;
+      color: #0F172A;
+    }
+
+    #s1-l1 { font-size: 86px; }
+    #s1-l2 { font-size: 84px; color: #334155; }
+
+    .s1-roto-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 8px;
+      padding: 18px 38px;
+      border-radius: 24px;
+      background: #D93829;
+      box-shadow: 0 24px 54px rgba(217, 56, 41, 0.34);
+      transform-origin: 50% 50%;
+    }
+
+    #s1-l3 {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 92px;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: #FFFFFF;
+    }
+
+    #s1-crack-svg {
+      position: absolute;
+      inset: -18px -28px;
+      width: calc(100% + 56px);
+      height: calc(100% + 36px);
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .s1-tension-bars {
+      position: absolute;
+      left: 165px;
+      top: 905px;
+      width: 750px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .s1-meter {
+      flex: 1;
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.1);
+      overflow: hidden;
+    }
+
+    .s1-meter-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #D93829;
+      transform-origin: 0% 50%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920">
+    <div class="s1-bg" data-layout-ignore data-layout-allow-occlusion></div>
+    <div id="s1-grid" class="s1-grid" data-layout-ignore></div>
+
+    <div id="s1-cam">
+      <div id="s1-plate" class="s1-depth-plate" data-ui="true" data-layout-ignore></div>
+
+      <div class="s1-headline-wrap" data-ui="true">
+        <div class="s1-line-mask">
+          <div id="s1-l1" class="s1-line">CONTRATAR MÁS</div>
+        </div>
+        <div class="s1-line-mask">
+          <div id="s1-l2" class="s1-line">NO ARREGLA UN</div>
+        </div>
+        <div id="s1-roto-box" class="s1-roto-stage" data-ui="true">
+          <div id="s1-l3">PROCESO ROTO</div>
+          <svg id="s1-crack-svg" viewBox="0 0 820 180" data-layout-ignore>
+            <path id="s1-crack-main" d="M 380 -10 L 425 46 L 392 84 L 465 130 L 430 192"
+              fill="none" stroke="#FFF4F2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="s1-crack-b1" d="M 425 46 L 495 28"
+              fill="none" stroke="#FFF4F2" stroke-width="4" stroke-linecap="round" />
+            <path id="s1-crack-b2" d="M 392 84 L 325 112"
+              fill="none" stroke="#FFF4F2" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Barra de tensión operativa inferior -->
+      <div class="s1-tension-bars" data-layout-ignore>
+        <div class="s1-meter"><div id="s1-mf-1" class="s1-meter-fill"></div></div>
+        <div class="s1-meter"><div id="s1-mf-2" class="s1-meter-fill"></div></div>
+        <div class="s1-meter"><div id="s1-mf-3" class="s1-meter-fill"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/vdo-helpers.js"></script>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var fxSvg = FX.ensureLayer('#root', 'fx-s1', 1080, 1920);
+      var at = function (w, fb) { return VDO.at(0.0, w, fb); };
+
+      var tNo = at('no', 1.35);
+      var tProceso = at('proceso', 2.38);
+      var tRoto = at('roto', 2.91);
+
+      // Frame 0 ya compuesto y vivo: cuadrícula con parallax + titular centrado que sube al entrar línea 2
+      tl.fromTo('#s1-grid', { x: 0, y: 0 }, { x: -42, y: -28, duration: 3.6, ease: 'none' }, 0);
+      tl.fromTo('#s1-cam', { scale: 1.045 }, { scale: 1.0, duration: 1.15, ease: MotionKit.curve('kit.land') }, 0);
+      tl.fromTo('#s1-l1', { scale: 1.06 }, { scale: 1.0, duration: 0.55, ease: MotionKit.curve('kit.reveal') }, 0);
+      tl.fromTo('.s1-headline-wrap', { y: 120 }, { y: 0, duration: 0.44, ease: MotionKit.curve('kit.heavy') }, Math.max(0.25, tNo - 0.18));
+
+      // Sub-tensión inicial en barras
+      tl.fromTo('#s1-mf-1', { scaleX: 0.35 }, { scaleX: 1.0, duration: 0.7, ease: MotionKit.curve('kit.land') }, 0.05);
+      tl.fromTo('#s1-mf-2', { scaleX: 0 }, { scaleX: 0.85, duration: 0.65, ease: MotionKit.curve('kit.land') }, tNo);
+      tl.fromTo('#s1-mf-3', { scaleX: 0 }, { scaleX: 1.0, duration: 0.45, ease: MotionKit.curve('kit.whip') }, tProceso);
+
+      // Beat 2: "NO ARREGLA UN" sube desde máscara
+      tl.fromTo('#s1-l2', { yPercent: 115 }, { yPercent: 0, duration: 0.46, ease: MotionKit.curve('kit.reveal') }, Math.max(0.25, tNo - 0.1));
+
+      // Beat 3: "PROCESO ROTO" entra con peso y fractura en "roto"
+      tl.fromTo('#s1-roto-box', { scale: 0.72, y: 40, opacity: 0 }, { scale: 1.0, y: 0, opacity: 1, duration: 0.42, ease: MotionKit.curve('kit.heavy') }, Math.max(1.8, tProceso - 0.12));
+
+      // Fractura vectorial + screen shake en "roto"
+      var mainCrack = document.getElementById('s1-crack-main');
+      var b1 = document.getElementById('s1-crack-b1');
+      var b2 = document.getElementById('s1-crack-b2');
+      [mainCrack, b1, b2].forEach(function (p) {
+        var len = p.getTotalLength ? p.getTotalLength() : 260;
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
+        tl.fromTo(p, { strokeDashoffset: len, opacity: 0 }, { strokeDashoffset: 0, opacity: 1, duration: 0.18, ease: MotionKit.curve('kit.whip') }, tRoto);
+      });
+
+      tl.to('#s1-roto-box', { rotation: -1.8, duration: 0.16, ease: MotionKit.curve('kit.whip') }, tRoto);
+      FX.cameraPunch(tl, '#s1-cam', tRoto, { scale: 1.08, returnScale: 1.01, intensity: 14, shakes: 5, duration: 0.36, seed: 11 });
+      FX.burst(tl, fxSvg, 540, 740, tRoto, { count: 14, radius: 220, colors: ['#D93829', '#0F172A', '#FFFFFF'], strokeWidth: 5, duration: 0.45, seed: 21 });
+      FX.speedLines(tl, fxSvg, tRoto, { mode: 'radial', count: 16, cx: 540, cy: 740, color: '#D93829', opacity: 0.32, duration: 0.32, seed: 31 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s1-hook'] = tl;
+    })();
+  </script>
+</template>

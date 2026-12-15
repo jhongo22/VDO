@@ -3,23 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1080, height=1920" />
-  <title>Tu empleado no debería perder 3 horas copiando datos</title>
+  <title>Humanos haciendo de cables · Autonomek</title>
   <link rel="stylesheet" href="assets/motor/explica.css" />
+  <script src="assets/gsap.min.js"></script>
   <script src="assets/voz/timeline.js"></script>
-  <script src="assets/motor/explica.js"></script>
-  <script src="assets/motor/materiales.js"></script>
   <style>
-    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    html, body, #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #050706; margin: 0; padding: 0; }
   </style>
 </head>
 <body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="47.008" data-width="1080" data-height="1920" data-fps="30">
-    <div id="escena" class="clip" data-composition-id="escena" data-composition-src="compositions/escena.html" data-track-kind="graphics" data-start="0" data-duration="47.008" data-track-index="0" data-width="1080" data-height="1920"></div>
-    <audio id="audio-principal" class="clip" src="assets/voz/mezcla.wav" data-start="0" data-duration="47.008" data-volume="1" data-track-index="1"></audio>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="39.922" data-width="1080" data-height="1920" data-fps="60">
+    <div id="escena" class="clip" data-composition-id="escena" data-composition-src="compositions/escena.html" data-track-kind="graphics" data-start="0" data-duration="39.922" data-track-index="0" data-width="1080" data-height="1920"></div>
+    <div id="captions" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" data-track-kind="captions" data-start="0" data-duration="39.922" data-track-index="1" data-width="1080" data-height="1920" style="z-index: 50;"></div>
+    <audio id="audio-principal" class="clip" src="assets/voz/mezcla.wav" data-start="0" data-duration="39.922" data-volume="1" data-track-index="2"></audio>
   </div>
   <script>
-    window.__timelines = window.__timelines || {};
-    window.__timelines["main"] = X.timelineVacia(47.008);
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.to({}, { duration: 39.922 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    })();
   </script>
 </body>
 </html>

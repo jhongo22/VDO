@@ -3,23 +3,115 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=1080, height=1920" />
-  <title>Tu negocio no necesita más empleados, necesita mejores procesos</title>
-  <link rel="stylesheet" href="assets/motor/explica.css" />
-  <script src="assets/voz/timeline.js"></script>
-  <script src="assets/motor/explica.js"></script>
-  <script src="assets/motor/materiales.js"></script>
+  <title>Contratar más no arregla un proceso roto · Autonomek</title>
+  <script src="assets/gsap.min.js"></script>
   <style>
-    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050706; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #050706; }
+    #stage-ground { position: absolute; inset: 0; background: #EDE9E0; z-index: 0; pointer-events: none; }
+    .scene-wrap { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; }
   </style>
 </head>
 <body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="53.324" data-width="1080" data-height="1920" data-fps="30">
-    <div id="escena" class="clip" data-composition-id="escena" data-composition-src="compositions/escena.html" data-track-kind="graphics" data-start="0" data-duration="53.324" data-track-index="0" data-width="1080" data-height="1920"></div>
-    <audio id="audio-principal" class="clip" src="assets/voz/mezcla.wav" data-start="0" data-duration="53.324" data-volume="1" data-track-index="1"></audio>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="53.324" data-width="1080" data-height="1920" data-fps="60">
+    <div id="stage-ground" data-layout-ignore data-layout-allow-occlusion></div>
+
+    <div id="el-s1" class="scene-wrap" style="z-index:1;">
+      <div id="s1-hook" class="clip" data-composition-id="s1-hook" data-composition-src="compositions/s1-hook.html" data-track-kind="graphics" data-start="0" data-duration="3.6" data-track-index="0" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="el-s2" class="scene-wrap" style="z-index:2;">
+      <div id="s2-nomina" class="clip" data-composition-id="s2-nomina" data-composition-src="compositions/s2-nomina.html" data-track-kind="graphics" data-start="3.6" data-duration="6.2" data-track-index="1" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="el-s3" class="scene-wrap" style="z-index:3;">
+      <div id="s3-kanban" class="clip" data-composition-id="s3-kanban" data-composition-src="compositions/s3-kanban.html" data-track-kind="graphics" data-start="9.8" data-duration="7.05" data-track-index="0" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="el-s4" class="scene-wrap" style="z-index:4;">
+      <div id="s4-saas" class="clip" data-composition-id="s4-saas" data-composition-src="compositions/s4-saas.html" data-track-kind="graphics" data-start="16.85" data-duration="8.2" data-track-index="1" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="el-s5" class="scene-wrap" style="z-index:5;">
+      <div id="s5-procesos" class="clip" data-composition-id="s5-procesos" data-composition-src="compositions/s5-procesos.html" data-track-kind="graphics" data-start="25.05" data-duration="10.1" data-track-index="0" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="el-s6" class="scene-wrap" style="z-index:6;">
+      <div id="s6-flujos" class="clip" data-composition-id="s6-flujos" data-composition-src="compositions/s6-flujos.html" data-track-kind="graphics" data-start="35.15" data-duration="7.15" data-track-index="1" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="el-s7" class="scene-wrap" style="z-index:7;">
+      <div id="s7-escala" class="clip" data-composition-id="s7-escala" data-composition-src="compositions/s7-escala.html" data-track-kind="graphics" data-start="42.3" data-duration="3.85" data-track-index="0" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="el-s8" class="scene-wrap" style="z-index:8;">
+      <div id="s8-cierre" class="clip" data-composition-id="s8-cierre" data-composition-src="compositions/s8-cierre.html" data-track-kind="graphics" data-start="46.15" data-duration="7.174" data-track-index="1" data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="captions" class="clip" data-composition-id="captions" data-composition-src="compositions/captions.html" data-track-kind="captions" data-start="0" data-duration="53.324" data-track-index="2" data-width="1080" data-height="1920" style="z-index:50;"></div>
+
+    <audio id="audio-principal" class="clip" src="assets/voz/mezcla.wav" data-start="0" data-duration="53.324" data-volume="1" data-track-index="3"></audio>
   </div>
   <script>
-    window.__timelines = window.__timelines || {};
-    window.__timelines["main"] = X.timelineVacia(53.324);
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+
+      // Cambio permanente de escenario claro -> oscuro al cruzar al portal de solución
+      tl.set("#stage-ground", { backgroundColor: "#EDE9E0" }, 0);
+      tl.to("#stage-ground", { backgroundColor: "#050706", duration: 0.22, ease: "power2.in" }, 24.83);
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#el-s1", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#el-s2","#el-s3","#el-s4","#el-s6","#el-s7"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#el-s5", { autoAlpha: 0, scale: 0.78, filter: "blur(16px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      gsap.set("#el-s8", { autoAlpha: 0, scale: 1.25, filter: "blur(16px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — s1→s2 : cut-the-curve LEFT (cut @3.6)
+      tl.to("#el-s1", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 3.3);
+      tl.set("#el-s1", { autoAlpha: 0 }, 3.6);
+      tl.fromTo("#el-s2", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 3.6);
+      
+      // SEAM — s2→s3 : cut-the-curve LEFT (cut @9.8)
+      tl.to("#el-s2", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 9.5);
+      tl.set("#el-s2", { autoAlpha: 0 }, 9.8);
+      tl.fromTo("#el-s3", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 9.8);
+      
+      // SEAM — s3→s4 : cut-the-curve LEFT (cut @16.85)
+      tl.to("#el-s3", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 16.55);
+      tl.set("#el-s3", { autoAlpha: 0 }, 16.85);
+      tl.fromTo("#el-s4", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 16.85);
+      
+      // SEAM — s4→s5 : zoom-through (light→dark portal) (cut @25.05)
+      tl.to("#el-s4", { scale: 1.18, filter: "blur(16px)", duration: 0.22, ease: "power3.in" }, 24.83);
+      tl.to("#el-s4", { autoAlpha: 0, duration: 0.22, ease: "none" }, 24.83);
+      tl.set("#el-s4", { autoAlpha: 0 }, 25.05);
+      tl.fromTo("#el-s5", { autoAlpha: 0.15, scale: 0.78, filter: "blur(16px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.45, ease: "expo.out", immediateRender: false }, 25.05);
+      
+      // SEAM — s5→s6 : cut-the-curve LEFT (cut @35.15)
+      tl.to("#el-s5", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 34.85);
+      tl.set("#el-s5", { autoAlpha: 0 }, 35.15);
+      tl.fromTo("#el-s6", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 35.15);
+      
+      // SEAM — s6→s7 : cut-the-curve LEFT (cut @42.3)
+      tl.to("#el-s6", { xPercent: -12, autoAlpha: 0, duration: 0.3, ease: "power3.in" }, 42);
+      tl.set("#el-s6", { autoAlpha: 0 }, 42.3);
+      tl.fromTo("#el-s7", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 42.3);
+      
+      // SEAM — s7→s8 : inverse zoom-through (payoff arrival) (cut @46.15)
+      tl.to("#el-s7", { scale: 0.8, filter: "blur(16px)", duration: 0.22, ease: "power3.in" }, 45.93);
+      tl.to("#el-s7", { autoAlpha: 0, duration: 0.22, ease: "none" }, 45.93);
+      tl.set("#el-s7", { autoAlpha: 0 }, 46.15);
+      tl.fromTo("#el-s8", { autoAlpha: 0.15, scale: 1.25, filter: "blur(16px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.48, ease: "expo.out", immediateRender: false }, 46.15);
+      
+      // </seams:auto>
+
+      // Duración maestra exacta
+      tl.to({}, { duration: 0.01 }, 53.314);
+    })();
   </script>
 </body>
 </html>

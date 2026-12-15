@@ -1,0 +1,274 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #050706;
+      font-family: 'Figtree', sans-serif;
+      color: #FFFFFF;
+    }
+
+    .s7-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(940px 760px at 50% 34%, rgba(44, 112, 82, 0.32) 0%, rgba(11, 16, 14, 0.92) 56%, #050706 100%);
+    }
+
+    .s7-grid {
+      position: absolute;
+      inset: -100px;
+      background-image:
+        linear-gradient(rgba(164, 206, 187, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(164, 206, 187, 0.07) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    #s7-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 44%;
+    }
+
+    #s7-chart-card {
+      position: absolute;
+      left: 130px;
+      top: 265px;
+      width: 820px;
+      border-radius: 30px;
+      background: rgba(14, 21, 18, 0.92);
+      border: 1.5px solid rgba(164, 206, 187, 0.36);
+      box-shadow: 0 36px 84px rgba(0, 0, 0, 0.7);
+      padding: 34px 36px 38px;
+    }
+
+    .s7-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .s7-title {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      color: #FFFFFF;
+    }
+
+    .s7-pill {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(85, 208, 153, 0.16);
+      border: 1px solid #55D099;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #55D099;
+    }
+
+    .s7-svg-box {
+      position: relative;
+      width: 100%;
+      height: 580px;
+      border-radius: 20px;
+      background: #0B100E;
+      border: 1px solid rgba(164, 206, 187, 0.18);
+      overflow: hidden;
+    }
+
+    #s7-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .s7-tooltip {
+      position: absolute;
+      left: 0;
+      top: 0;
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #55D099;
+      color: #050706;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      box-shadow: 0 10px 26px rgba(85, 208, 153, 0.35);
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    .s7-legend {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .s7-leg-box {
+      flex: 1;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: #121B17;
+      border: 1px solid rgba(164, 206, 187, 0.24);
+    }
+
+    .s7-leg-lbl {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #B8C2BD;
+    }
+
+    .s7-leg-val {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      margin-top: 4px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s7-escala" data-width="1080" data-height="1920">
+    <div class="s7-bg" data-layout-ignore data-layout-allow-occlusion></div>
+    <div id="s7-grid" class="s7-grid" data-layout-ignore></div>
+
+    <div id="s7-cam">
+      <div id="s7-chart-card" data-ui="true">
+        <div class="s7-hdr">
+          <div class="s7-title">Escala sin carga manual</div>
+          <div class="s7-pill">EN VIVO</div>
+        </div>
+
+        <div class="s7-svg-box">
+          <svg id="s7-svg" viewBox="0 0 788 580" data-layout-ignore>
+            <defs>
+              <linearGradient id="s7-area-grad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#55D099" stop-opacity="0.42" />
+                <stop offset="100%" stop-color="#55D099" stop-opacity="0.02" />
+              </linearGradient>
+              <clipPath id="s7-area-clip">
+                <rect id="s7-clip-rect" x="50" y="0" width="0" height="580" />
+              </clipPath>
+            </defs>
+
+            <!-- Grilla horizontal -->
+            <line x1="56" y1="120" x2="740" y2="120" stroke="rgba(164,206,187,0.14)" stroke-width="2" stroke-dasharray="8 8" />
+            <line x1="56" y1="250" x2="740" y2="250" stroke="rgba(164,206,187,0.14)" stroke-width="2" stroke-dasharray="8 8" />
+            <line x1="56" y1="380" x2="740" y2="380" stroke="rgba(164,206,187,0.14)" stroke-width="2" stroke-dasharray="8 8" />
+            <line x1="56" y1="490" x2="740" y2="490" stroke="rgba(164,206,187,0.35)" stroke-width="3" />
+
+            <!-- Área degradada debajo de VENTAS 2x -->
+            <path d="M 56 470 C 220 440, 440 240, 725 105 L 725 490 L 56 490 Z"
+              fill="url(#s7-area-grad)" clip-path="url(#s7-area-clip)" />
+
+            <!-- Curva brillante VENTAS 2x -->
+            <path id="s7-sales-line" d="M 56 470 C 220 440, 440 240, 725 105"
+              fill="none" stroke="#55D099" stroke-width="10" stroke-linecap="round" />
+
+            <!-- Tramo inicial rojo CARGA MANUAL que se frena -->
+            <path id="s7-manual-red" d="M 56 472 C 145 452, 210 420, 275 396"
+              fill="none" stroke="#FF6B6B" stroke-width="8" stroke-linecap="round" />
+
+            <!-- Tramo aplanado verde MISMO EQUIPO -->
+            <path id="s7-team-flat" d="M 275 396 L 725 392"
+              fill="none" stroke="#A4CEBB" stroke-width="9" stroke-dasharray="14 10" stroke-linecap="round" />
+
+            <!-- Etiquetas en gráfica -->
+            <circle id="s7-tip-dot" cx="56" cy="470" r="12" fill="#FFFFFF" stroke="#55D099" stroke-width="6" />
+            <circle id="s7-pivot-dot" cx="275" cy="396" r="11" fill="#55D099" />
+
+            <text id="s7-lbl-team" x="495" y="362" text-anchor="middle" fill="#A4CEBB" font-family="Mono" font-weight="700" font-size="28">MISMO EQUIPO ✓</text>
+          </svg>
+
+          <div id="s7-tooltip" class="s7-tooltip">VENTAS 2×</div>
+        </div>
+
+        <div class="s7-legend">
+          <div class="s7-leg-box" data-ui="true">
+            <div class="s7-leg-lbl">INGRESOS</div>
+            <div class="s7-leg-val" style="color:#55D099">VENTAS 2×</div>
+          </div>
+          <div class="s7-leg-box" data-ui="true">
+            <div class="s7-leg-lbl">CARGA MANUAL</div>
+            <div id="s7-load-val" class="s7-leg-val" style="color:#FF6B6B">DETENIDA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/vdo-helpers.js"></script>
+  <script>
+    (function () {
+      var S = 42.30;
+      var tl = gsap.timeline({ paused: true });
+      var fxSvg = FX.ensureLayer('#root', 'fx-s7', 1080, 1920);
+      var at = function (w, fb) { return VDO.at(S, w, fb); };
+
+      var tCreces = at('creces', 0.31);
+      var tMult = at('multiplicar', 1.21);
+      var tCarga = at('carga', 2.27);
+
+      var salesPath = document.getElementById('s7-sales-line');
+      var redPath = document.getElementById('s7-manual-red');
+      var flatPath = document.getElementById('s7-team-flat');
+      var sLen = salesPath.getTotalLength ? salesPath.getTotalLength() : 780;
+      var rLen = redPath.getTotalLength ? redPath.getTotalLength() : 240;
+      var fLen = flatPath.getTotalLength ? flatPath.getTotalLength() : 460;
+
+      [ [salesPath, sLen], [redPath, rLen], [flatPath, fLen] ].forEach(function (pair) {
+        pair[0].style.strokeDasharray = pair[1];
+        pair[0].style.strokeDashoffset = pair[1];
+      });
+      gsap.set('#s7-lbl-team', { opacity: 0 });
+      gsap.set('#s7-pivot-dot', { scale: 0, transformOrigin: '50% 50%' });
+
+      tl.fromTo('#s7-grid', { x: 0 }, { x: -65, duration: 3.85, ease: 'none' }, 0);
+
+      // Curva VENTAS 2x sube con área y tooltip siguiendo la punta en tiempo real
+      var tipDot = document.getElementById('s7-tip-dot');
+      var tipBox = document.getElementById('s7-tooltip');
+      var clipRect = document.getElementById('s7-clip-rect');
+      var prog = { u: 0 };
+
+      function syncTip() {
+        var pt = salesPath.getPointAtLength ? salesPath.getPointAtLength(prog.u * sLen) : { x: 56 + prog.u * 669, y: 470 - prog.u * 365 };
+        tipDot.setAttribute('cx', pt.x.toFixed(1));
+        tipDot.setAttribute('cy', pt.y.toFixed(1));
+        clipRect.setAttribute('width', Math.max(0, pt.x - 50).toFixed(1));
+        var tx = Math.min(485, Math.max(40, pt.x - 165));
+        var ty = Math.max(24, pt.y - 78);
+        gsap.set(tipBox, { x: tx, y: ty });
+      }
+      syncTip();
+
+      tl.to(salesPath, { strokeDashoffset: 0, duration: 1.85, ease: MotionKit.curve('kit.heavy') }, 0.15);
+      tl.to(prog, { u: 1, duration: 1.85, ease: MotionKit.curve('kit.heavy'), onUpdate: syncTip }, 0.15);
+
+      // Línea roja sube y se frena en "sin multiplicar", aplanándose en verde MISMO EQUIPO
+      tl.to(redPath, { strokeDashoffset: 0, duration: 0.72, ease: MotionKit.curve('kit.land') }, 0.35);
+      tl.to('#s7-pivot-dot', { scale: 1.2, duration: 0.22, ease: MotionKit.curve('kit.whip') }, tMult);
+      tl.to('#s7-pivot-dot', { scale: 1.0, duration: 0.2, ease: MotionKit.curve('kit.land') }, tMult + 0.22);
+      FX.burst(tl, fxSvg, 427, 757, tMult, { count: 10, radius: 130, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], duration: 0.4, seed: 101 });
+
+      tl.to(flatPath, { strokeDashoffset: 0, duration: 1.1, ease: MotionKit.curve('kit.land') }, tMult + 0.08);
+      tl.fromTo('#s7-lbl-team', { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.36, ease: MotionKit.curve('kit.reveal') }, tCarga - 0.2);
+      tl.set('#s7-load-val', { textContent: 'APLANADA ✓', color: '#55D099' }, tCarga);
+      FX.cameraPunch(tl, '#s7-cam', tCarga, { scale: 1.05, returnScale: 1.0, intensity: 7, shakes: 3, duration: 0.28, seed: 102 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s7-escala'] = tl;
+    })();
+  </script>
+</template>

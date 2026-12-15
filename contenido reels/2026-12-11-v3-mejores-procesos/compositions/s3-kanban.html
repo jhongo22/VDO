@@ -1,0 +1,309 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #ECE8DF;
+      font-family: 'Figtree', sans-serif;
+      color: #0F172A;
+    }
+
+    .s3-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(900px 780px at 52% 38%, #F8F6F0 0%, #E7E1D3 72%, #DAD2C0 100%);
+    }
+
+    .s3-grid {
+      position: absolute;
+      inset: -100px;
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    #s3-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 42%;
+    }
+
+    /* Tablero Kanban 3D real */
+    #s3-board {
+      position: absolute;
+      left: 130px;
+      top: 265px;
+      width: 820px;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: 1.5px solid rgba(15, 23, 42, 0.14);
+      box-shadow: 0 36px 76px rgba(15, 23, 42, 0.15);
+      padding: 28px 28px 32px;
+      transform-style: preserve-3d;
+    }
+
+    .s3-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 1.5px solid #E2E8F0;
+    }
+
+    .s3-title {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 32px;
+      color: #0F172A;
+    }
+
+    .s3-queue-badge {
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      border: 1.5px solid #FCA5A5;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #B91C1C;
+    }
+
+    .s3-cols {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 0.9fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .s3-col {
+      background: #F1F5F9;
+      border: 1.5px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 16px 14px;
+      min-height: 700px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .s3-col-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px 8px;
+      border-bottom: 1px solid #CBD5E1;
+    }
+
+    .s3-col-name {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      color: #1E293B;
+    }
+
+    .s3-card {
+      position: relative;
+      border-radius: 14px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      padding: 14px 16px;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.06);
+    }
+
+    .s3-card.alerted {
+      background: #FFF1F2;
+      border-color: #EF4444;
+      box-shadow: 0 8px 18px rgba(217, 56, 41, 0.18);
+    }
+
+    .s3-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .s3-order-id {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #0F172A;
+    }
+
+    .s3-tag {
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    .s3-tag.red {
+      background: #D93829;
+      color: #FFFFFF;
+    }
+
+    .s3-ghost-slot {
+      border: 2px dashed #94A3B8;
+      border-radius: 14px;
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #64748B;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-kanban" data-width="1080" data-height="1920">
+    <div class="s3-bg" data-layout-ignore data-layout-allow-occlusion></div>
+    <div id="s3-grid" class="s3-grid" data-layout-ignore></div>
+
+    <div id="s3-cam">
+      <div id="s3-board" data-ui="true">
+        <div class="s3-head">
+          <div class="s3-title">Tablero Kanban · Pedidos</div>
+          <div id="s3-backlog-cnt" class="s3-queue-badge">CUELLO DE BOTELLA</div>
+        </div>
+
+        <div class="s3-cols">
+          <div class="s3-col" id="s3-col-todo">
+            <div class="s3-col-hdr">
+              <span class="s3-col-name">Por procesar</span>
+            </div>
+            <div id="s3-cards-todo"></div>
+          </div>
+
+          <div class="s3-col" id="s3-col-doing">
+            <div class="s3-col-hdr">
+              <span class="s3-col-name">En curso</span>
+            </div>
+            <div id="s3-slot-doing" class="s3-ghost-slot">MANUAL</div>
+          </div>
+
+          <div class="s3-col" id="s3-col-done">
+            <div class="s3-col-hdr">
+              <span class="s3-col-name">Facturado</span>
+            </div>
+            <div class="s3-ghost-slot">0 hoy</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cursor real fuera del #cam para escala consistente -->
+    <div id="s3-cursor-wrap" data-layout-ignore></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/vdo-helpers.js"></script>
+  <script>
+    (function () {
+      var S = 9.8;
+      var tl = gsap.timeline({ paused: true });
+      var fxSvg = FX.ensureLayer('#root', 'fx-s3', 1080, 1920);
+      var at = function (w, fb) { return VDO.at(S, w, fb); };
+
+      var tCaos = at('caos', 2.19);
+      var tClientes = at('clientes', 3.46);
+      var tRepetidas = at('repetidas', 5.11);
+      var tErrores = at('errores', 6.22);
+
+      // Crear tarjetas de pedidos reales (#101..#106)
+      var todoBox = document.getElementById('s3-cards-todo');
+      var alerts = ['RETRASO', 'REPETIDO', 'CUELGUE', 'RETRASO', 'ERROR', 'REPETIDO'];
+      var cards = [];
+      for (var i = 0; i < 6; i++) {
+        var c = document.createElement('div');
+        c.className = 's3-card';
+        c.id = 's3-c-' + i;
+        c.style.marginBottom = '10px';
+        c.innerHTML =
+          '<div class="s3-card-top">' +
+          '<span class="s3-order-id">#' + (101 + i) + '</span>' +
+          '<span class="s3-tag" id="s3-tag-' + i + '">NUEVO</span>' +
+          '</div>';
+        todoBox.appendChild(c);
+        cards.push(c);
+      }
+
+      document.getElementById('s3-cursor-wrap').innerHTML = VDO.cursorMarkup('s3-cursor', '#0F172A', '#FFFFFF');
+      var cursor = document.getElementById('s3-cursor');
+
+      // Perspectiva 3D + deriva viva
+      tl.fromTo('#s3-grid', { x: 0 }, { x: -75, duration: 7.05, ease: 'none' }, 0);
+      tl.fromTo(
+        '#s3-board',
+        { transformPerspective: 1500, rotateX: 7, rotateY: 6 },
+        { transformPerspective: 1500, rotateX: 4, rotateY: -2, duration: 7.0, ease: MotionKit.curve('kit.drift') },
+        0
+      );
+
+      // 1. Primeras 4 tarjetas caen y se apilan rápido (y solo en FX.squashImpact para evitar colisión de colas)
+      for (var j = 0; j < 4; j++) {
+        var tDrop = 0.08 + j * 0.22;
+        tl.fromTo(cards[j], { opacity: 0 }, { opacity: 1, duration: 0.14, ease: 'none' }, tDrop);
+        FX.squashImpact(tl, cards[j], tDrop, { dropY: -28, scaleX: 1.12, scaleY: 0.88, duration: 0.24 });
+      }
+      // Ocultar #105 y #106 hasta "Más clientes"
+      gsap.set([cards[4], cards[5]], { opacity: 0, y: -35 });
+
+      // 2. Cursor intenta arrastrar Pedido #102 hacia "En curso" y se traba en "caos"
+      var cGrabT = 0.95;
+      var cDragT = 1.35;
+      var cStuckT = Math.max(1.85, tCaos - 0.12);
+
+      tl.fromTo(cursor, { x: 890, y: 1080, scale: 1.5, opacity: 0 }, { x: 285, y: 555, scale: 1.15, opacity: 1, duration: 0.36, ease: MotionKit.curve('kit.land') }, cGrabT);
+      // Presión de agarre
+      tl.to(cursor, { scale: 0.92, duration: 0.08 }, cDragT);
+      tl.to(cursor, { x: 475, y: 535, duration: 0.45, ease: MotionKit.curve('kit.wind') }, cDragT + 0.08);
+      tl.to(cards[1], { x: 215, y: -15, rotation: -3.5, duration: 0.45, ease: MotionKit.curve('kit.wind') }, cDragT + 0.08);
+
+      // Se traba y rebota atrás en "caos"
+      tl.to(cards[1], { x: 0, y: 0, rotation: 0, duration: 0.28, ease: MotionKit.curve('kit.whip') }, cStuckT);
+      tl.to(cursor, { x: 325, y: 580, scale: 1.25, duration: 0.24, ease: MotionKit.curve('kit.whip') }, cStuckT);
+      FX.cameraPunch(tl, '#s3-cam', cStuckT, { scale: 1.07, returnScale: 1.0, intensity: 12, shakes: 4, duration: 0.34, seed: 51 });
+      FX.burst(tl, fxSvg, 475, 555, cStuckT, { count: 10, radius: 140, colors: ['#D93829', '#F59E0B'], duration: 0.38, seed: 52 });
+
+      // 3. "Más clientes" -> caen #105 y #106 encima (sin colisión de tweens en y)
+      tl.to(cards[4], { opacity: 1, duration: 0.16 }, tClientes);
+      FX.squashImpact(tl, cards[4], tClientes, { dropY: -30, scaleX: 1.12, scaleY: 0.88, duration: 0.26 });
+      tl.to(cards[5], { opacity: 1, duration: 0.16 }, tClientes + 0.24);
+      FX.squashImpact(tl, cards[5], tClientes + 0.24, { dropY: -30, scaleX: 1.12, scaleY: 0.88, duration: 0.26 });
+
+      // Cursor sale acelerando
+      tl.to(cursor, { x: 960, y: 980, opacity: 0, duration: 0.28, ease: MotionKit.curve('kit.leave') }, tClientes + 0.3);
+
+      // 4. Cascada roja: RETRASO, REPETIDO, CUELGUE, ERROR
+      cards.forEach(function (card, idx) {
+        var tag = document.getElementById('s3-tag-' + idx);
+        var tAlert = idx === 1 ? cStuckT : (tRepetidas - 0.65) + MotionKit.react(idx, 1.3);
+        tl.to(card, { backgroundColor: '#FFF1F2', borderColor: '#EF4444', duration: 0.12 }, tAlert);
+        tl.set(tag, { textContent: alerts[idx], backgroundColor: '#D93829', color: '#FFFFFF' }, tAlert);
+        tl.fromTo(tag, { scale: 1.24 }, { scale: 1.0, duration: 0.22, ease: MotionKit.curve('kit.whip') }, tAlert);
+      });
+
+      FX.cameraPunch(tl, '#s3-cam', tRepetidas, { scale: 1.055, returnScale: 1.02, intensity: 10, shakes: 4, duration: 0.30, seed: 61 });
+      FX.cameraPunch(tl, '#s3-cam', tErrores, { scale: 1.07, returnScale: 1.0, intensity: 13, shakes: 5, duration: 0.34, seed: 62 });
+      FX.burst(tl, fxSvg, 330, 680, tErrores, { count: 12, radius: 175, colors: ['#D93829', '#0F172A'], duration: 0.40, seed: 63 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s3-kanban'] = tl;
+    })();
+  </script>
+</template>

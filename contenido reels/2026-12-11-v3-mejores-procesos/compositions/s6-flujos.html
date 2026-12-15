@@ -1,0 +1,502 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      background: #050706;
+      font-family: 'Figtree', sans-serif;
+      color: #FFFFFF;
+    }
+
+    .s6-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(960px 760px at 50% 34%, rgba(44, 112, 82, 0.3) 0%, rgba(11, 16, 14, 0.92) 56%, #050706 100%);
+    }
+
+    .s6-grid {
+      position: absolute;
+      inset: -120px;
+      background-image:
+        radial-gradient(circle at 2px 2px, rgba(164, 206, 187, 0.16) 1.5px, transparent 0);
+      background-size: 40px 40px;
+    }
+
+    #s6-cam {
+      position: absolute;
+      inset: 0;
+      transform-origin: 50% 44%;
+    }
+
+    /* Mundo horizontal conectado: Vista 1 (Flujo) -> Vista 2 (Plataforma propia) */
+    #s6-world {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2160px;
+      height: 1920px;
+    }
+
+    /* VISTA 1: Orquestador de Flujos */
+    #s6-view-flow {
+      position: absolute;
+      left: 130px;
+      top: 265px;
+      width: 820px;
+      height: 940px;
+      border-radius: 30px;
+      background: rgba(14, 21, 18, 0.9);
+      border: 1.5px solid rgba(164, 206, 187, 0.35);
+      box-shadow: 0 36px 84px rgba(0, 0, 0, 0.7);
+      padding: 30px 32px;
+    }
+
+    .s6-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(164, 206, 187, 0.18);
+      margin-bottom: 20px;
+    }
+
+    .s6-hdr-title {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 34px;
+      color: #FFFFFF;
+    }
+
+    .s6-live-badge {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(85, 208, 153, 0.16);
+      border: 1px solid #55D099;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #55D099;
+    }
+
+    .s6-canvas {
+      position: relative;
+      width: 100%;
+      height: 660px;
+    }
+
+    #s6-wires-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .s6-node {
+      position: absolute;
+      width: 304px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: #121B17;
+      border: 1.5px solid rgba(164, 206, 187, 0.35);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .s6-node.active {
+      border-color: #55D099;
+      box-shadow: 0 0 28px rgba(85, 208, 153, 0.28);
+    }
+
+    .s6-node-ico {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: #1F4E3A;
+      border: 1px solid #55D099;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .s6-node-lbl {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .s6-node-sub {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      color: #A4CEBB;
+      margin-top: 2px;
+    }
+
+    #s6-saved-badge {
+      position: absolute;
+      left: 32px;
+      right: 32px;
+      bottom: 30px;
+      padding: 20px 28px;
+      border-radius: 18px;
+      background: #55D099;
+      color: #050706;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .s6-saved-big {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+    }
+
+    .s6-saved-sub {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+    }
+
+    /* VISTA 2: Plataforma Propia Autonomek */
+    #s6-view-own {
+      position: absolute;
+      left: 1210px;
+      top: 265px;
+      width: 820px;
+      border-radius: 30px;
+      background: rgba(14, 21, 18, 0.94);
+      border: 1.5px solid rgba(164, 206, 187, 0.38);
+      box-shadow: 0 36px 84px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+    }
+
+    .s6-browser-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 30px;
+      background: #0B100E;
+      border-bottom: 1px solid rgba(164, 206, 187, 0.22);
+    }
+
+    .s6-url-pill {
+      padding: 8px 20px;
+      border-radius: 12px;
+      background: #121B17;
+      border: 1px solid rgba(164, 206, 187, 0.25);
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #A4CEBB;
+    }
+
+    .s6-own-badge {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #2C7052;
+      color: #FFFFFF;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+    }
+
+    .s6-own-body {
+      padding: 34px 36px 40px;
+    }
+
+    .s6-users-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 26px;
+      border-radius: 20px;
+      background: #121B17;
+      border: 1px solid rgba(164, 206, 187, 0.24);
+      margin-bottom: 24px;
+    }
+
+    .s6-users-lbl {
+      font-size: 32px;
+      font-weight: 700;
+      color: #B8C2BD;
+    }
+
+    .s6-users-val {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      color: #55D099;
+    }
+
+    .s6-zero-card {
+      border-radius: 24px;
+      background: linear-gradient(155deg, rgba(44, 112, 82, 0.32) 0%, rgba(18, 27, 23, 0.92) 100%);
+      border: 2px solid #55D099;
+      padding: 36px 32px;
+      text-align: center;
+      box-shadow: 0 22px 52px rgba(85, 208, 153, 0.16);
+    }
+
+    .s6-zero-kicker {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #A4CEBB;
+      margin-bottom: 10px;
+    }
+
+    #s6-zero-num {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 112px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #55D099;
+      margin-bottom: 12px;
+    }
+
+    .s6-zero-sub {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      color: #FFFFFF;
+    }
+
+    .s6-own-footer {
+      margin-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: #0B100E;
+      border: 1px solid rgba(164, 206, 187, 0.22);
+    }
+
+    .s6-own-ft-txt {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      color: #A4CEBB;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6-flujos" data-width="1080" data-height="1920">
+    <div class="s6-bg" data-layout-ignore data-layout-allow-occlusion></div>
+    <div id="s6-grid" class="s6-grid" data-layout-ignore></div>
+
+    <div id="s6-cam">
+      <div id="s6-world" data-layout-allow-overflow>
+        <!-- VISTA 1: Flujo Automatizado Real -->
+        <div id="s6-view-flow" data-ui="true">
+          <div class="s6-hdr">
+            <div class="s6-hdr-title">Flujo Automatizado</div>
+            <div class="s6-live-badge">EN LÍNEA</div>
+          </div>
+
+          <div class="s6-canvas">
+            <svg id="s6-wires-svg" viewBox="0 0 756 660" data-layout-ignore>
+              <path id="w12" d="M 310 92 C 390 92, 360 250, 440 250" fill="none" stroke="#2C7052" stroke-width="6" stroke-linecap="round" />
+              <path id="w23" d="M 440 250 C 350 250, 400 420, 310 420" fill="none" stroke="#2C7052" stroke-width="6" stroke-linecap="round" />
+              <path id="w34" d="M 310 420 C 395 420, 360 578, 440 578" fill="none" stroke="#2C7052" stroke-width="6" stroke-linecap="round" />
+              <!-- Cables luminosos activos -->
+              <path id="w12-glow" d="M 310 92 C 390 92, 360 250, 440 250" fill="none" stroke="#55D099" stroke-width="6" stroke-linecap="round" />
+              <path id="w23-glow" d="M 440 250 C 350 250, 400 420, 310 420" fill="none" stroke="#55D099" stroke-width="6" stroke-linecap="round" />
+              <path id="w34-glow" d="M 310 420 C 395 420, 360 578, 440 578" fill="none" stroke="#55D099" stroke-width="6" stroke-linecap="round" />
+              <!-- Cable puente hacia Vista 2 -->
+              <path id="w-bridge" d="M 740 578 C 875 578, 920 480, 1048 480" fill="none" stroke="#55D099" stroke-width="6" stroke-dasharray="12 10" stroke-linecap="round" />
+              <!-- Partículas de luz viajando en tiempo real -->
+              <circle id="p-dot-1" cx="310" cy="92" r="11" fill="#55D099" />
+              <circle id="p-dot-2" cx="440" cy="250" r="11" fill="#A4CEBB" />
+              <circle id="p-dot-3" cx="310" cy="420" r="11" fill="#55D099" />
+            </svg>
+
+            <div id="n-venta" class="s6-node active" style="left: 12px; top: 38px;">
+              <div class="s6-node-ico">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#55D099" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11h11l2-8H6"/></svg>
+              </div>
+              <div>
+                <div class="s6-node-lbl">Venta</div>
+                <div class="s6-node-sub">Webhook</div>
+              </div>
+            </div>
+
+            <div id="n-ia" class="s6-node" style="left: 440px; top: 195px;">
+              <div class="s6-node-ico">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#55D099" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/></svg>
+              </div>
+              <div>
+                <div class="s6-node-lbl">Validación IA</div>
+                <div class="s6-node-sub">Automática</div>
+              </div>
+            </div>
+
+            <div id="n-fac" class="s6-node" style="left: 12px; top: 365px;">
+              <div class="s6-node-ico">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#55D099" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              </div>
+              <div>
+                <div class="s6-node-lbl">Factura PDF</div>
+                <div class="s6-node-sub">Emitida ✓</div>
+              </div>
+            </div>
+
+            <div id="n-crm" class="s6-node" style="left: 440px; top: 522px;">
+              <div class="s6-node-ico">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#55D099" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+              </div>
+              <div>
+                <div class="s6-node-lbl">CRM</div>
+                <div class="s6-node-sub">Sincronizado</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="s6-saved-badge">
+            <span class="s6-saved-big">+25 h / sem ahorradas</span>
+            <span class="s6-saved-sub">SIN COPIAR</span>
+          </div>
+        </div>
+
+        <!-- VISTA 2: Plataforma Propia Autonomek -->
+        <div id="s6-view-own" data-ui="true" data-layout-allow-overflow>
+          <div class="s6-browser-bar">
+            <div class="s6-url-pill">app.tuempresa.com</div>
+            <div class="s6-own-badge">PLATAFORMA PROPIA</div>
+          </div>
+
+          <div class="s6-own-body">
+            <div class="s6-users-row" data-ui="true">
+              <span class="s6-users-lbl">Usuarios</span>
+              <span class="s6-users-val">Ilimitados ∞</span>
+            </div>
+
+            <div class="s6-zero-card" data-ui="true">
+              <div class="s6-zero-kicker">COSTO POR ASIENTO</div>
+              <div id="s6-zero-num">$2,000</div>
+              <div class="s6-zero-sub">$0 / USUARIO · 100% TUYA</div>
+            </div>
+
+            <div class="s6-own-footer" data-ui="true">
+              <span class="s6-own-ft-txt">CÓDIGO Y DATOS PROPIOS</span>
+              <span class="s6-own-ft-txt" style="color:#55D099">SIN RENTAS ✓</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/vdo-helpers.js"></script>
+  <script>
+    (function () {
+      var S = 35.15;
+      var tl = gsap.timeline({ paused: true });
+      var fxSvg = FX.ensureLayer('#root', 'fx-s6', 1080, 1920);
+      var at = function (w, fb) { return VDO.at(S, w, fb); };
+
+      var tFlujos = at('flujos', 0.41);
+      var tVentas = at('ventas', 1.37);
+      var tFacturacion = at('facturación', 2.20);
+      var tPlataforma = at('plataforma', 3.72);
+      var tCero = at('cero', 5.29);
+
+      // Helper para partículas viajando por Bezier cúbico determinista
+      function bezPt(p0, p1, p2, p3, u) {
+        var m = 1 - u;
+        return {
+          x: m*m*m*p0.x + 3*m*m*u*p1.x + 3*m*u*u*p2.x + u*u*u*p3.x,
+          y: m*m*m*p0.y + 3*m*m*u*p1.y + 3*m*u*u*p2.y + u*u*u*p3.y
+        };
+      }
+
+      var c12 = [{ x: 310, y: 92 }, { x: 390, y: 92 }, { x: 360, y: 250 }, { x: 440, y: 250 }];
+      var c23 = [{ x: 440, y: 250 }, { x: 350, y: 250 }, { x: 400, y: 420 }, { x: 310, y: 420 }];
+      var c34 = [{ x: 310, y: 420 }, { x: 395, y: 420 }, { x: 360, y: 578 }, { x: 440, y: 578 }];
+
+      [ 'w12-glow', 'w23-glow', 'w34-glow' ].forEach(function (id) {
+        var el = document.getElementById(id);
+        var l = el.getTotalLength ? el.getTotalLength() : 320;
+        el.style.strokeDasharray = l;
+        el.style.strokeDashoffset = l;
+        tl.set(el, { strokeDashoffset: l }, 0);
+      });
+
+      tl.fromTo('#s6-grid', { x: 0 }, { x: -160, duration: 7.15, ease: 'none' }, 0);
+
+      // Nodos y cables activándose en secuencia al hablar de flujos -> ventas -> facturación
+      tl.to('#w12-glow', { strokeDashoffset: 0, duration: 0.55, ease: MotionKit.curve('kit.whip') }, tFlujos);
+      tl.to('#n-ia', { borderColor: '#55D099', scale: 1.03, duration: 0.25 }, tFlujos + 0.45);
+      tl.to('#n-ia', { scale: 1.0, duration: 0.25 }, tFlujos + 0.70);
+
+      tl.to('#w23-glow', { strokeDashoffset: 0, duration: 0.55, ease: MotionKit.curve('kit.whip') }, tVentas - 0.15);
+      tl.to('#n-fac', { borderColor: '#55D099', scale: 1.04, duration: 0.25 }, tFacturacion - 0.1);
+      tl.to('#n-fac', { scale: 1.0, duration: 0.25 }, tFacturacion + 0.15);
+
+      tl.to('#w34-glow', { strokeDashoffset: 0, duration: 0.52, ease: MotionKit.curve('kit.whip') }, tFacturacion);
+      tl.to('#n-crm', { borderColor: '#55D099', scale: 1.04, duration: 0.25 }, tFacturacion + 0.42);
+      tl.to('#n-crm', { scale: 1.0, duration: 0.25 }, tFacturacion + 0.67);
+
+      // Partículas de luz viajando en loop continuo por los 3 cables
+      function animDot(dotId, curvePts, startT, period) {
+        var dot = document.getElementById(dotId);
+        var proxy = { u: 0 };
+        tl.fromTo(proxy, { u: 0 }, {
+          u: 1,
+          duration: period,
+          repeat: 5,
+          ease: 'none',
+          onUpdate: function () {
+            var pt = bezPt(curvePts[0], curvePts[1], curvePts[2], curvePts[3], proxy.u);
+            dot.setAttribute('cx', pt.x.toFixed(1));
+            dot.setAttribute('cy', pt.y.toFixed(1));
+          }
+        }, startT);
+      }
+      animDot('p-dot-1', c12, 0.05, 0.85);
+      animDot('p-dot-2', c23, 0.35, 0.85);
+      animDot('p-dot-3', c34, 0.65, 0.85);
+
+      // Pulso en badge +25 h / sem ahorradas
+      FX.squashImpact(tl, '#s6-saved-badge', tFacturacion, { dropY: -12, scaleX: 1.05, scaleY: 0.94, duration: 0.32 });
+      FX.burst(tl, fxSvg, 540, 1100, tFacturacion + 0.05, { count: 10, radius: 140, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], duration: 0.42, seed: 91 });
+
+      // Paneo lateral suave hacia Vista 2 (Plataforma Propia) aterrizando justo en "plataforma"
+      var tPan = Math.max(2.9, tPlataforma - 0.72);
+      tl.fromTo('#s6-world', { x: 0 }, { x: -1080, duration: 0.76, ease: MotionKit.curve('kit.heavy') }, tPan);
+
+      // Contador cae de $2,000 -> $0 en "cero"
+      FX.counterRoll(tl, '#s6-zero-num', 2000, 0, Math.max(tPan + 0.5, tCero - 0.45), {
+        duration: 0.72,
+        ease: 'power3.out',
+        formatter: function (v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+      });
+
+      FX.cameraPunch(tl, '#s6-cam', tCero, { scale: 1.06, returnScale: 1.0, intensity: 8, shakes: 3, duration: 0.30, seed: 92 });
+      FX.burst(tl, fxSvg, 540, 740, tCero + 0.05, { count: 14, radius: 190, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], duration: 0.46, seed: 93 });
+      FX.shockwave(tl, fxSvg, 540, 740, tCero + 0.05, { rings: 2, toR: 260, color: '#55D099', strokeWidth: 5, duration: 0.52 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s6-flujos'] = tl;
+    })();
+  </script>
+</template>

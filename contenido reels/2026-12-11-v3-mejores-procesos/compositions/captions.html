@@ -1,0 +1,136 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+
+    #root {
+      position: absolute;
+      inset: 0;
+      background: transparent;
+      pointer-events: none;
+    }
+
+    /* Zona segura 9:16 universal: y=1305..1500, x=90..950 (despeja bottom 320px y right 120px) */
+    .cap-stage {
+      position: absolute;
+      left: 130px;
+      right: 130px;
+      top: 1295px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .cap-page {
+      position: absolute;
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 16px;
+      padding: 16px 32px;
+      border-radius: 22px;
+      background: rgba(11, 16, 14, 0.90);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+      opacity: 0;
+    }
+
+    .cap-word {
+      display: inline-block;
+      font-family: 'Bricolage', 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      transform-origin: 50% 65%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-stage" class="cap-stage" data-layout-allow-caption-zone data-layout-allow-safe-zone></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      var stage = document.getElementById('cap-stage');
+      var tl = gsap.timeline({ paused: true });
+
+      var raw = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      var tokens = raw.map(function (w) {
+        return {
+          text: String(w.w || '').replace(/[.,;:!?…]+$/, ''),
+          rawText: String(w.w || ''),
+          start: Number(w.s || 0),
+          end: Number(w.e || 0)
+        };
+      }).filter(function (w) { return w.text.trim().length > 0; });
+
+      var pages = [];
+      var cur = [];
+      for (var i = 0; i < tokens.length; i++) {
+        var tok = tokens[i];
+        cur.push(tok);
+        var nxt = tokens[i + 1];
+        var endPunct = /[.,;:!?…]$/.test(tok.rawText);
+        var hold = cur.length === 1 && tok.text.length <= 2 && !endPunct && nxt;
+        if (!hold && (endPunct || !nxt || (nxt.start - tok.end > 0.35) || cur.length >= 3)) {
+          pages.push(cur);
+          cur = [];
+        }
+      }
+      if (cur.length) pages.push(cur);
+
+      var TURN_DARK_T = 25.05;
+      var BASE = '#FFFFFF';
+
+      pages.forEach(function (page, pIdx) {
+        var pageStart = page[0].start;
+        var nextPage = pages[pIdx + 1];
+        var lastEnd = page[page.length - 1].end;
+        var pageEnd = nextPage
+          ? Math.min(nextPage[0].start - 0.02, lastEnd + 0.24)
+          : lastEnd + 0.28;
+
+        var pageEl = document.createElement('div');
+        pageEl.className = 'cap-page';
+        stage.appendChild(pageEl);
+
+        if (pageStart > 0) tl.set(pageEl, { opacity: 0 }, 0);
+        tl.set(pageEl, { opacity: 1 }, pageStart);
+        tl.set(pageEl, { opacity: 0 }, Math.max(pageStart + 0.08, pageEnd));
+
+        page.forEach(function (w) {
+          var span = document.createElement('span');
+          span.className = 'cap-word';
+          span.textContent = w.text;
+          pageEl.appendChild(span);
+
+          var accent = w.start >= TURN_DARK_T ? '#55D099' : '#FBBF24';
+          var wDur = Math.max(0.10, w.end - w.start);
+
+          // Todas las palabras del bloque visibles suavemente al abrir la página (cero cajas vacías)
+          gsap.set(span, { color: '#94A3B8', scale: 1.0, opacity: 0.72 });
+          tl.fromTo(
+            span,
+            { scale: 0.96, color: '#94A3B8', opacity: 0.78 },
+            { scale: 1.08, color: accent, opacity: 1.0, duration: 0.10, ease: 'back.out(1.6)' },
+            w.start
+          );
+          tl.to(
+            span,
+            { scale: 1.0, color: BASE, opacity: 1.0, duration: 0.14, ease: 'power2.out' },
+            w.start + wDur
+          );
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

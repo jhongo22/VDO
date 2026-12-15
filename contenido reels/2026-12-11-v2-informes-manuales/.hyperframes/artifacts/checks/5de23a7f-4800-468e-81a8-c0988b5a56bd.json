@@ -1,0 +1,280 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 867 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\VDO\\contenido reels\\2026-12-11-v2-informes-manuales\\compositions\\escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 2,
+    "findings": [
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 15.599,
+        "selector": "#fase-excel > g:nth-of-type(6) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 379.25,
+          "top": 760.2,
+          "right": 702.41,
+          "bottom": 1066.77,
+          "width": 323.16,
+          "height": 306.57
+        },
+        "containerSelector": "#xl > g:nth-of-type(1) > rect:nth-of-type(47)",
+        "text": "20",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 696.63,
+          "top": 739.77,
+          "right": 875.59,
+          "bottom": 856.5,
+          "width": 178.96,
+          "height": 116.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 379.25,
+          "y": 760.2,
+          "width": 323.16,
+          "height": 306.57
+        },
+        "firstSeen": 15.599,
+        "lastSeen": 15.599,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.599
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 15.599,
+        "selector": "#fase-excel > g:nth-of-type(6) > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 384.37,
+          "top": 1050.13,
+          "right": 697.32,
+          "bottom": 1114.02,
+          "width": 312.95,
+          "height": 63.89
+        },
+        "containerSelector": "#xl > g:nth-of-type(1) > rect:nth-of-type(71)",
+        "text": "h / SEMANA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 517.88,
+          "top": 972.68,
+          "right": 696.84,
+          "bottom": 1089.4,
+          "width": 178.96,
+          "height": 116.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 384.37,
+          "y": 1050.13,
+          "width": 312.95,
+          "height": 63.89
+        },
+        "firstSeen": 15.599,
+        "lastSeen": 15.599,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.599
+        ]
+      }
+    ],
+    "duration": 56.156,
+    "samples": [
+      3.12,
+      9.359,
+      15.599,
+      21.838,
+      28.078,
+      34.318,
+      40.557,
+      46.797,
+      53.036,
+      56.123
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      3.12,
+      15.599,
+      28.078,
+      40.557,
+      53.036
+    ],
+    "checked": 32,
+    "passed": 32
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Decides hoy con\" (3 words) is on screen 1.72 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Decides hoy con",
+        "selector": "#subs",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 413.14,
+          "y": 1403.18,
+          "width": 253.71000000000004,
+          "height": 85.59999999999991
+        },
+        "time": 54.44,
+        "words": 3,
+        "seconds": 1.72,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 54.159,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 54.284,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 54.409,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 54.534,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 54.659,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 54.783,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 54.908,
+            "opacity": 1,
+            "heightPx": 86
+          },
+          {
+            "time": 55.657,
+            "opacity": 1,
+            "heightPx": 80
+          },
+          {
+            "time": 55.782,
+            "opacity": 1,
+            "heightPx": 80
+          },
+          {
+            "time": 55.906,
+            "opacity": 1,
+            "heightPx": 80
+          },
+          {
+            "time": 56.031,
+            "opacity": 1,
+            "heightPx": 80
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 399
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

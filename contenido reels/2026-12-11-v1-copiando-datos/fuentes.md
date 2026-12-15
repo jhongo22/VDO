@@ -4,7 +4,7 @@
   - https://autonomek.com/servicios/automatizacion-de-procesos
   - https://autonomek.com/blog/como-eliminar-copiar-pegar-automatizacion-whatsapp-crm-facturacion
   - `public/llms-full.txt` (Sección 2.3 y 3.5)
-- **Integraciones nativas (WhatsApp Cloud API, n8n, webhooks, APIs REST, CRM, Alegra, Siigo, DIAN/SAT):**
+- **Integraciones nativas (WhatsApp Cloud API, Motor de Integración, webhooks, APIs REST, CRM, Alegra, Siigo, DIAN/SAT):**
   - https://autonomek.com/servicios/automatizacion-de-procesos
   - `.agents/skills/videos-explicativos-claude/referencias/contexto-autonomek.md` (Pilar 3)
 - **Despliegue típico en 1 a 3 semanas para automatización de procesos:**
