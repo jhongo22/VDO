@@ -1,0 +1,589 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #10201a 0%, #070d0b 58%, #050706 100%);
+      font-family: 'Figtree', sans-serif;
+    }
+    .dot-canvas {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(164, 206, 187, 0.24) 2px, transparent 2px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(ellipse at 50% 46%, black 45%, transparent 94%);
+      pointer-events: none;
+    }
+    .aura-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 18% 24%, rgba(85, 208, 153, 0.14) 0%, transparent 44%),
+        radial-gradient(circle at 82% 58%, rgba(56, 189, 248, 0.14) 0%, transparent 48%);
+      pointer-events: none;
+    }
+
+    /* Kinetic Opening Headline (Hook 2) */
+    .hero-hook {
+      position: absolute;
+      left: 70px;
+      width: 940px;
+      top: 520px;
+      text-align: center;
+      z-index: 25;
+    }
+    .hk-kicker {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.16em;
+      color: #a4cebb;
+      margin-bottom: 18px;
+    }
+    .hk-title {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 86px;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
+      color: #ffffff;
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.65);
+    }
+    .hk-title em {
+      font-style: normal;
+      color: #55d099;
+      text-shadow: 0 0 38px rgba(85, 208, 153, 0.55);
+    }
+
+    /* Pinned Header Badge outside #cam-s2 */
+    .top-badge {
+      position: absolute;
+      left: 140px;
+      top: 118px;
+      width: 800px;
+      z-index: 20;
+      padding: 13px 24px;
+      box-sizing: border-box;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(18, 27, 23, 0.94), rgba(11, 16, 14, 0.96));
+      border: 2px solid rgba(85, 208, 153, 0.68);
+      box-shadow: 0 12px 32px rgba(85, 208, 153, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .tb-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #55d099;
+      box-shadow: 0 0 16px #55d099;
+    }
+    .tb-txt {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+    .tb-txt em {
+      font-style: normal;
+      color: #55d099;
+    }
+
+    /* Horizontal Left-to-Right Flow Camera */
+    #cam-s2 {
+      position: relative;
+      width: 2100px;
+      height: 1920px;
+      perspective: 1600px;
+      transform-style: preserve-3d;
+    }
+    .flow-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2100px;
+      height: 1920px;
+      pointer-events: none;
+    }
+
+    /* Square Automation Nodes (Left -> Right Flow) */
+    .sq-node {
+      position: absolute;
+      width: 176px;
+      height: 176px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(20, 32, 27, 0.96), rgba(10, 16, 14, 0.98));
+      border: 2.5px solid rgba(164, 206, 187, 0.42);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    .sq-node.trigger {
+      border-radius: 62px 26px 26px 62px;
+      border-color: rgba(37, 211, 102, 0.68);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.62), 0 0 34px rgba(37, 211, 102, 0.16);
+    }
+    .sq-node.core {
+      width: 188px;
+      height: 188px;
+      border-radius: 28px;
+      border-color: rgba(85, 208, 153, 0.72);
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.68), 0 0 38px rgba(85, 208, 153, 0.22);
+    }
+
+    /* Ports: Left Rectangular Input, Right Circular Output */
+    .port-in {
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      width: 12px;
+      height: 36px;
+      margin-top: -18px;
+      border-radius: 4px;
+      background: #94a3b8;
+      border: 2px solid #0b100e;
+    }
+    .port-out {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      margin-top: -11px;
+      border-radius: 50%;
+      background: #55d099;
+      border: 3px solid #0b100e;
+      box-shadow: 0 0 12px rgba(85, 208, 153, 0.7);
+    }
+    .plus-stem {
+      position: absolute;
+      right: -66px;
+      top: 50%;
+      width: 54px;
+      height: 3px;
+      margin-top: -1.5px;
+      background: rgba(164, 206, 187, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .plus-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: rgba(18, 27, 23, 0.96);
+      border: 2px solid rgba(164, 206, 187, 0.55);
+      color: #a4cebb;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: -34px;
+    }
+
+    .trig-bolt {
+      position: absolute;
+      left: -44px;
+      top: 50%;
+      margin-top: -18px;
+      filter: drop-shadow(0 0 12px rgba(255, 90, 95, 0.75));
+    }
+
+    .ico-tile {
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      background: rgba(5, 7, 6, 0.65);
+      border: 1.5px solid rgba(164, 206, 187, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ico-tile.wa {
+      background: #25D366;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.36);
+    }
+    .ico-tile img {
+      width: 58px;
+      height: auto;
+      display: block;
+    }
+
+    .node-check {
+      position: absolute;
+      right: -10px;
+      top: -10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #55d099;
+      border: 3px solid #050706;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(85, 208, 153, 0.65);
+      opacity: 0;
+    }
+
+    /* Clean Centered Label Under Each Square Node */
+    .node-label {
+      position: absolute;
+      width: 260px;
+      text-align: center;
+    }
+    .nl-title {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 27px;
+      color: #ffffff;
+      line-height: 1.12;
+    }
+    .nl-sub {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      color: #a4cebb;
+      margin-top: 4px;
+    }
+
+    /* Node Coordinates (Col 1 -> Col 2 -> Col 3 -> Col 4) */
+    .n-col1 { left: 95px;  top: 630px; }
+    .l-col1 { left: 53px;  top: 822px; }
+
+    .n-col2 { left: 490px; top: 624px; }
+    .l-col2 { left: 454px; top: 828px; }
+
+    .n-aud  { left: 1000px; top: 325px; }
+    .l-aud  { left: 958px;  top: 513px; }
+
+    .n-img  { left: 1000px; top: 630px; }
+    .l-img  { left: 958px;  top: 818px; }
+
+    .n-txt  { left: 1000px; top: 935px; }
+    .l-txt  { left: 958px;  top: 1123px; }
+
+    .n-col4 { left: 1510px; top: 630px; }
+    .l-col4 { left: 1468px; top: 822px; }
+
+    .intent-pill {
+      position: absolute;
+      left: 1365px;
+      top: 930px;
+      width: 470px;
+      padding: 16px 22px;
+      box-sizing: border-box;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(16, 48, 34, 0.96), rgba(9, 24, 18, 0.98));
+      border: 2px solid #55d099;
+      box-shadow: 0 18px 44px rgba(85, 208, 153, 0.28);
+      text-align: center;
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 27px;
+      color: #ffffff;
+    }
+    .intent-pill em {
+      font-style: normal;
+      color: #55d099;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div class="dot-canvas" data-layout-ignore="true"></div>
+    <div class="aura-bg" data-layout-ignore="true"></div>
+
+    <!-- Hook 2 Opening Kinetic Headline -->
+    <div id="hero-hook" class="hero-hook" data-ui="captured">
+      <div class="hk-kicker">ATENCIÓN 24/7 EN CLÍNICAS</div>
+      <div class="hk-title">PERO CON UN<br/><em>AGENTE DE IA...</em></div>
+    </div>
+
+    <!-- Pinned Header Badge -->
+    <div id="top-badge" class="top-badge" data-ui="captured">
+      <div class="tb-dot" data-layout-ignore="true"></div>
+      <div class="tb-txt">FLUJO AUTOMATIZADO · <em>DETECCIÓN MULTIMODAL</em></div>
+    </div>
+
+    <div id="cam-s2">
+      <svg class="flow-svg" viewBox="0 0 2100 1920" fill="none" data-layout-ignore="true">
+        <defs>
+          <marker id="arr-jade" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#55d099"/>
+          </marker>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+          </marker>
+        </defs>
+
+        <!-- Dim Base Guide Connectors (Left -> Right) -->
+        <path d="M271 718 L480 718" stroke="rgba(164,206,187,0.28)" stroke-width="4" stroke-dasharray="7 7"/>
+        <path d="M678 718 C830 718, 840 413, 990 413" stroke="rgba(164,206,187,0.25)" stroke-width="4" stroke-dasharray="7 7"/>
+        <path d="M678 718 L990 718" stroke="rgba(164,206,187,0.25)" stroke-width="4" stroke-dasharray="7 7"/>
+        <path d="M678 718 C830 718, 840 1023, 990 1023" stroke="rgba(164,206,187,0.25)" stroke-width="4" stroke-dasharray="7 7"/>
+        <path d="M1176 413 C1340 413, 1340 718, 1500 718" stroke="rgba(164,206,187,0.25)" stroke-width="4" stroke-dasharray="7 7"/>
+        <path d="M1176 718 L1500 718" stroke="rgba(164,206,187,0.25)" stroke-width="4" stroke-dasharray="7 7"/>
+        <path d="M1176 1023 C1340 1023, 1340 718, 1500 718" stroke="rgba(164,206,187,0.25)" stroke-width="4" stroke-dasharray="7 7"/>
+
+        <!-- Animated Active Glow Cables -->
+        <path id="c-12" d="M271 718 L480 718" stroke="#55d099" stroke-width="5" marker-end="url(#arr-jade)"/>
+        <path id="c-aud" d="M678 718 C830 718, 840 413, 990 413" stroke="#38bdf8" stroke-width="5" marker-end="url(#arr-blue)"/>
+        <path id="c-img" d="M678 718 L990 718" stroke="#55d099" stroke-width="5" marker-end="url(#arr-jade)"/>
+        <path id="c-txt" d="M678 718 C830 718, 840 1023, 990 1023" stroke="#38bdf8" stroke-width="5" marker-end="url(#arr-blue)"/>
+
+        <path id="c-out-1" d="M1176 413 C1340 413, 1340 718, 1500 718" stroke="#55d099" stroke-width="5" marker-end="url(#arr-jade)"/>
+        <path id="c-out-2" d="M1176 718 L1500 718" stroke="#55d099" stroke-width="5" marker-end="url(#arr-jade)"/>
+        <path id="c-out-3" d="M1176 1023 C1340 1023, 1340 718, 1500 718" stroke="#55d099" stroke-width="5" marker-end="url(#arr-jade)"/>
+
+        <!-- Traveling Photon Dots -->
+        <circle id="p-12" cx="271" cy="718" r="10" fill="#55d099"/>
+        <circle id="p-aud" cx="678" cy="718" r="9" fill="#38bdf8"/>
+        <circle id="p-img" cx="678" cy="718" r="9" fill="#55d099"/>
+        <circle id="p-txt" cx="678" cy="718" r="9" fill="#38bdf8"/>
+        <circle id="p-fin" cx="1176" cy="718" r="10" fill="#55d099"/>
+      </svg>
+
+      <!-- COL 1: TRIGGER D-SHAPE NODE -->
+      <div id="sq-trig" class="sq-node trigger n-col1" data-ui="captured">
+        <svg class="trig-bolt" width="32" height="36" viewBox="0 0 24 28" fill="none" data-layout-ignore="true">
+          <path d="M14 2L3 16h8l-1 10 11-14h-8l1-10Z" fill="#ff5a5f"/>
+        </svg>
+        <div class="ico-tile wa" data-layout-ignore="true">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="#ffffff"/>
+            <path d="M9.3 8.2c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2.1-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2Z" fill="#25D366"/>
+          </svg>
+        </div>
+        <div class="port-out" data-layout-ignore="true"></div>
+      </div>
+      <div class="node-label l-col1" data-ui="captured">
+        <div class="nl-title">WhatsApp 12:00 AM</div>
+        <div class="nl-sub">Mensaje entrante</div>
+      </div>
+
+      <!-- COL 2: AI AGENT CLASSIFIER SQUARE NODE -->
+      <div id="sq-core" class="sq-node core n-col2" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile" data-layout-ignore="true">
+          <img src="assets/marca/isotipo-oscuro.png" alt="Autonomek"/>
+        </div>
+        <div class="port-out" data-layout-ignore="true"></div>
+      </div>
+      <div class="node-label l-col2" data-ui="captured">
+        <div class="nl-title">Agente IA</div>
+        <div class="nl-sub">Clasificador central</div>
+      </div>
+
+      <!-- COL 3A: AUDIO SQUARE NODE -->
+      <div id="sq-aud" class="sq-node n-aud" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile" data-layout-ignore="true">
+          <svg width="52" height="52" viewBox="0 0 32 32" fill="none">
+            <rect id="aw1" x="4" y="12" width="4" height="8" rx="2" fill="#38bdf8"/>
+            <rect id="aw2" x="11" y="6" width="4" height="20" rx="2" fill="#55d099"/>
+            <rect id="aw3" x="18" y="9" width="4" height="14" rx="2" fill="#38bdf8"/>
+            <rect id="aw4" x="25" y="11" width="4" height="10" rx="2" fill="#55d099"/>
+          </svg>
+        </div>
+        <div class="port-out" data-layout-ignore="true"></div>
+        <div id="chk-aud" class="node-check" data-layout-ignore="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050706" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+      <div class="node-label l-aud" data-ui="captured">
+        <div class="nl-title">Audio</div>
+        <div class="nl-sub">Nota de voz · 0:14</div>
+      </div>
+
+      <!-- COL 3B: IMAGEN SQUARE NODE -->
+      <div id="sq-img" class="sq-node n-img" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile" data-layout-ignore="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#55d099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="16" rx="3"/>
+            <circle cx="9" cy="10" r="1.8" fill="#55d099"/>
+            <path d="M4 17l5-5 4 4 3-3 4 4"/>
+          </svg>
+        </div>
+        <div class="port-out" data-layout-ignore="true"></div>
+        <div id="chk-img" class="node-check" data-layout-ignore="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050706" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+      <div class="node-label l-img" data-ui="captured">
+        <div class="nl-title">Imagen</div>
+        <div class="nl-sub">Foto dental</div>
+      </div>
+
+      <!-- COL 3C: TEXTO SQUARE NODE -->
+      <div id="sq-txt" class="sq-node n-txt" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile" data-layout-ignore="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/>
+            <line x1="8" y1="9" x2="16" y2="9"/>
+            <line x1="8" y1="13" x2="13" y2="13"/>
+          </svg>
+        </div>
+        <div class="port-out" data-layout-ignore="true"></div>
+        <div id="chk-txt" class="node-check" data-layout-ignore="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050706" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+      <div class="node-label l-txt" data-ui="captured">
+        <div class="nl-title">Texto</div>
+        <div class="nl-sub">Chat directo</div>
+      </div>
+
+      <!-- COL 4: INTENT UNDERSTOOD SQUARE NODE -->
+      <div id="sq-col4" class="sq-node n-col4" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile" data-layout-ignore="true">
+          <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#55d099" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M8.5 12.5l2.5 2.5 4.8-5.2"/>
+          </svg>
+        </div>
+        <div class="plus-stem" data-layout-ignore="true"><div class="plus-box">+</div></div>
+        <div id="chk-col4" class="node-check" data-layout-ignore="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050706" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+      <div class="node-label l-col4" data-ui="captured">
+        <div class="nl-title">Intención Lista</div>
+        <div class="nl-sub">Contexto clínico</div>
+      </div>
+
+      <div id="intent-pill" class="intent-pill" data-ui="captured">
+        Detectado: <em>Precio + Cita ✓</em>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const rootEl = document.querySelector('[data-composition-id="s2"]');
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s2', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s2');
+      const heroHook = rootEl.querySelector('#hero-hook');
+      const topBadge = rootEl.querySelector('#top-badge');
+      const sqTrig = rootEl.querySelector('#sq-trig');
+      const sqCore = rootEl.querySelector('#sq-core');
+      const sqAud = rootEl.querySelector('#sq-aud');
+      const sqImg = rootEl.querySelector('#sq-img');
+      const sqTxt = rootEl.querySelector('#sq-txt');
+      const sqCol4 = rootEl.querySelector('#sq-col4');
+      const intentPill = rootEl.querySelector('#intent-pill');
+
+      const S2_START = 6.7;
+      const palabras = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function tWord(q, fallback) {
+        const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+        const k = clean(q);
+        const found = palabras.find((p) => clean(p.w).startsWith(k) && p.s >= S2_START - 0.05 && p.s < 16.55);
+        return found ? Math.max(0.05, found.s - S2_START) : fallback;
+      }
+
+      const tSegundos = tWord('segundos', 2.86);
+      const tAudio = tWord('audio', 5.67);
+      const tImagen = tWord('imagen', 6.32);
+      const tTexto = tWord('texto', 7.14);
+      const tTrat = tWord('tratamiento', 8.88);
+
+      ['#c-12', '#c-aud', '#c-img', '#c-txt', '#c-out-1', '#c-out-2', '#c-out-3'].forEach((sel) => {
+        const p = rootEl.querySelector(sel);
+        const len = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+      });
+
+      gsap.set(camEl, { x: 0, autoAlpha: 0 });
+      gsap.set(heroHook, { opacity: 1, scale: 0.88, y: 20 });
+      gsap.set(topBadge, { autoAlpha: 0, y: -18 });
+      gsap.set([sqAud, sqImg, sqTxt, sqCol4], { opacity: 0.72, scale: 0.96 });
+      gsap.set(intentPill, { autoAlpha: 0, y: 18, scale: 0.92 });
+      gsap.set(['#p-12', '#p-aud', '#p-img', '#p-txt', '#p-fin'], { opacity: 0 });
+
+      // t = 0.0: Hook 2 explosive kinetic pop + speedLines
+      tl.to(heroHook, { scale: 1.0, y: 0, duration: 0.36, ease: 'back.out(1.6)' }, 0.02);
+      FX.speedLines(tl, fxSvg, 540, 620, 0.04, { count: 16, innerR: 160, outerR: 620, color: '#55d099', duration: 0.45 });
+
+      // Reveal horizontal flow canvas ("En segundos")
+      const tRev = Math.max(2.2, tSegundos - 0.25);
+      tl.to(heroHook, { autoAlpha: 0, scale: 0.76, y: -260, duration: 0.32, ease: 'power3.in' }, tRev);
+      tl.to(topBadge, { autoAlpha: 1, y: 0, duration: 0.32, ease: 'power3.out' }, tRev + 0.14);
+      tl.to(camEl, { autoAlpha: 1, duration: 0.34, ease: 'power2.out' }, tRev + 0.12);
+
+      // Signal travels Trigger -> Agente IA (Left -> Right)
+      const t12 = tRev + 0.38;
+      tl.to('#c-12', { strokeDashoffset: 0, duration: 0.42, ease: 'power2.out' }, t12);
+      tl.set('#p-12', { opacity: 1 }, t12);
+      tl.to('#p-12', { attr: { cx: 480 }, duration: 0.42, ease: 'power2.out' }, t12);
+      tl.set('#p-12', { opacity: 0 }, t12 + 0.42);
+      tl.to(sqCore, { scale: 1.06, duration: 0.2, yoyo: true, repeat: 1, ease: 'back.out(1.5)' }, t12 + 0.4);
+      FX.shockwave(tl, fxSvg, 584, 718, t12 + 0.42, { rings: 1, fromR: 35, toR: 190, color: '#55d099', duration: 0.36 });
+
+      // Audio wave continuous pulse
+      tl.to('#aw1', { attr: { height: 18, y: 7 }, duration: 0.24, yoyo: true, repeat: 18, ease: 'sine.inOut' }, tRev + 0.5);
+      tl.to('#aw2', { attr: { height: 10, y: 11 }, duration: 0.2, yoyo: true, repeat: 22, ease: 'sine.inOut' }, tRev + 0.5);
+      tl.to('#aw3', { attr: { height: 22, y: 5 }, duration: 0.26, yoyo: true, repeat: 16, ease: 'sine.inOut' }, tRev + 0.5);
+
+      // Smooth Horizontal Pan Left -> Right to reveal Col 2 + Col 3 (x: 0 -> -440)
+      const tPan1 = Math.max(t12 + 0.7, tAudio - 1.15);
+      tl.to(camEl, { x: -440, duration: 0.9, ease: 'power2.inOut' }, tPan1);
+
+      function fireBranch(cableSel, dotSel, nodeEl, chkSel, tAt, dotEnd, fxY) {
+        const s = Math.max(tPan1 + 0.35, tAt - 0.36);
+        tl.to(cableSel, { strokeDashoffset: 0, duration: 0.36, ease: 'power2.out' }, s);
+        tl.set(dotSel, { opacity: 1 }, s);
+        tl.to(dotSel, { attr: { cx: dotEnd.x, cy: dotEnd.y }, duration: 0.36, ease: 'power2.out' }, s);
+        tl.set(dotSel, { opacity: 0 }, s + 0.36);
+        tl.to(nodeEl, { opacity: 1, scale: 1.05, borderColor: '#55d099', boxShadow: '0 18px 42px rgba(0,0,0,0.62), 0 0 32px rgba(85,208,153,0.34)', duration: 0.22, ease: 'back.out(1.6)' }, tAt - 0.04);
+        tl.to(nodeEl, { scale: 1.0, duration: 0.2 }, tAt + 0.18);
+        tl.to(chkSel, { opacity: 1, duration: 0.2 }, tAt);
+        FX.shockwave(tl, fxSvg, 648, fxY, tAt, { rings: 1, fromR: 25, toR: 165, color: '#55d099', duration: 0.34 });
+      }
+
+      fireBranch('#c-aud', '#p-aud', sqAud, '#chk-aud', tAudio, { x: 990, y: 413 }, 413);
+      fireBranch('#c-img', '#p-img', sqImg, '#chk-img', tImagen, { x: 990, y: 718 }, 718);
+      fireBranch('#c-txt', '#p-txt', sqTxt, '#chk-txt', tTexto, { x: 990, y: 1023 }, 1023);
+
+      // Smooth Horizontal Pan further Right (x: -440 -> -830) and converge into Col 4
+      const tPan2 = Math.max(tTexto + 0.25, tTrat - 0.95);
+      tl.to(camEl, { x: -830, duration: 0.85, ease: 'power2.inOut' }, tPan2);
+
+      const tConv = Math.max(tPan2 + 0.35, tTrat - 0.32);
+      tl.to(['#c-out-1', '#c-out-2', '#c-out-3'], { strokeDashoffset: 0, duration: 0.34, stagger: 0.06, ease: 'power2.out' }, tConv);
+      tl.set('#p-fin', { opacity: 1 }, tConv + 0.05);
+      tl.to('#p-fin', { attr: { cx: 1500 }, duration: 0.34, ease: 'power2.out' }, tConv + 0.05);
+      tl.set('#p-fin', { opacity: 0 }, tConv + 0.39);
+
+      tl.to(sqCol4, { opacity: 1, scale: 1.06, borderColor: '#55d099', boxShadow: '0 18px 42px rgba(0,0,0,0.62), 0 0 38px rgba(85,208,153,0.4)', duration: 0.26, ease: 'back.out(1.6)' }, tConv + 0.32);
+      tl.to('#chk-col4', { opacity: 1, duration: 0.2 }, tConv + 0.34);
+      tl.to(intentPill, { autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: 'back.out(1.5)' }, tConv + 0.38);
+      FX.burst(tl, fxSvg, 768, 718, tConv + 0.36, { count: 12, radius: 145, colors: ['#55d099', '#38bdf8', '#ffffff'], duration: 0.38 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s2'] = tl;
+    })();
+  </script>
+</template>

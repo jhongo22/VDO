@@ -1,0 +1,336 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 34%, #260a0e 0%, #0d0607 52%, #050706 100%);
+      font-family: 'Figtree', sans-serif;
+    }
+    .vignette {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 180px rgba(255, 50, 60, 0.25);
+      pointer-events: none;
+    }
+    #cam-s3 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1400px;
+      transform-origin: 50% 45%;
+    }
+    .hero-type {
+      position: absolute;
+      left: 90px;
+      right: 120px;
+      top: 175px;
+      text-align: center;
+    }
+    .t-line1 {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 74px;
+      line-height: 1.02;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .t-line2 {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 98px;
+      line-height: 1.02;
+      color: #ff5a5f;
+      letter-spacing: -0.025em;
+      margin-top: 8px;
+      text-shadow: 0 10px 36px rgba(255, 90, 95, 0.42);
+    }
+
+    /* Alert 1: Client chat "Visto · Ya compré en otro lado" */
+    .chat-card-3d {
+      position: absolute;
+      left: 105px;
+      top: 495px;
+      width: 825px;
+      padding: 26px 28px;
+      box-sizing: border-box;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #161d1a, #0b0f0d);
+      border: 2px solid rgba(255, 90, 95, 0.72);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.75);
+      transform: rotateX(5deg) rotateY(-6deg);
+    }
+    .chat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 18px;
+    }
+    .chat-user {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 27px;
+    }
+    .chat-av {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #2c7052;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 24px;
+    }
+    .chat-lost-tag {
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 90, 95, 0.2);
+      color: #ff8589;
+      border: 1px solid #ff5a5f;
+    }
+    .bubble-old {
+      background: #1f2b25;
+      color: #b8c2bd;
+      padding: 14px 20px;
+      border-radius: 18px 18px 18px 4px;
+      font-size: 24px;
+      width: fit-content;
+      margin-bottom: 14px;
+    }
+    .bubble-visto {
+      background: linear-gradient(135deg, #521318, #2b0b0e);
+      border: 2px solid #ff5a5f;
+      color: #ffffff;
+      padding: 18px 24px;
+      border-radius: 20px;
+      font-size: 31px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .checks-blue {
+      color: #38bdf8;
+      font-family: 'Mono', monospace;
+      font-size: 24px;
+    }
+
+    /* Alert 2: Descuadre + Escaping winged money bill */
+    .balance-card-3d {
+      position: absolute;
+      left: 115px;
+      top: 895px;
+      width: 815px;
+      padding: 26px 28px;
+      box-sizing: border-box;
+      border-radius: 28px;
+      background: linear-gradient(145deg, #1b1113, #0c0809);
+      border: 2px solid rgba(255, 90, 95, 0.65);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.72);
+      transform: rotateX(4deg) rotateY(5deg);
+    }
+    .bal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .bal-title {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 30px;
+      color: #ffffff;
+    }
+    .bal-err {
+      font-family: 'Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #dc2626;
+      padding: 7px 16px;
+      border-radius: 10px;
+    }
+    .bal-rows {
+      display: flex;
+      gap: 18px;
+    }
+    .bal-box {
+      flex: 1;
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 90, 95, 0.3);
+    }
+    .bal-lbl {
+      font-size: 20px;
+      color: #b8c2bd;
+      margin-bottom: 6px;
+    }
+    .bal-val {
+      font-family: 'Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #ff6b6b;
+    }
+
+    #flying-bill {
+      position: absolute;
+      left: 440px;
+      top: 1030px;
+      width: 240px;
+      height: 130px;
+      pointer-events: none;
+      filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.7));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div class="vignette" data-layout-ignore="true"></div>
+    <div id="cam-s3">
+      <div class="hero-type">
+        <div id="h-l1" class="t-line1">¿Y SABES QUÉ ES</div>
+        <div id="h-l2" class="t-line2">PEOR QUE ESO?</div>
+      </div>
+
+      <div id="chat-card" class="chat-card-3d" data-ui="captured">
+        <div class="chat-top">
+          <div class="chat-user">
+            <div class="chat-av">C</div>
+            <span>Cliente · Ref. 402</span>
+          </div>
+          <span class="chat-lost-tag">VENTA PERDIDA</span>
+        </div>
+        <div class="bubble-old">“Hola, ¿tienes stock de la 402 para hoy?” · 09:42</div>
+        <div id="bubble-visto" class="bubble-visto">
+          <span>Visto · “Ya compré en otro lado”</span>
+          <span class="checks-blue">✓✓</span>
+        </div>
+      </div>
+
+      <div id="balance-card" class="balance-card-3d" data-ui="captured">
+        <div class="bal-head">
+          <span class="bal-title">Caja vs. Facturación</span>
+          <span class="bal-err">SIN CUADRAR</span>
+        </div>
+        <div class="bal-rows">
+          <div class="bal-box">
+            <div class="bal-lbl">Excel / Cuaderno</div>
+            <div class="bal-val">$3,120</div>
+          </div>
+          <div class="bal-box">
+            <div class="bal-lbl">Banco Real</div>
+            <div class="bal-val">$2,490 (-$630)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Winged SVG banknote escaping -->
+      <svg id="flying-bill" viewBox="0 0 240 130" data-layout-ignore="true">
+        <!-- Left wing -->
+        <path d="M55 58 C25 24, 6 26, 12 46 C18 62, 38 68, 56 68 Z" fill="#f1f6f3" opacity="0.92"/>
+        <path d="M55 68 C22 52, 8 64, 20 78 C30 88, 46 82, 58 76 Z" fill="#a4cebb" opacity="0.88"/>
+        <!-- Right wing -->
+        <path d="M185 58 C215 24, 234 26, 228 46 C222 62, 202 68, 184 68 Z" fill="#f1f6f3" opacity="0.92"/>
+        <path d="M185 68 C218 52, 232 64, 220 78 C210 88, 194 82, 182 76 Z" fill="#a4cebb" opacity="0.88"/>
+        <!-- Banknote body -->
+        <rect x="48" y="34" width="144" height="72" rx="10" fill="#2c7052" stroke="#55d099" stroke-width="4"/>
+        <rect x="58" y="44" width="124" height="52" rx="6" fill="none" stroke="#a4cebb" stroke-width="2" stroke-dasharray="6 4"/>
+        <circle cx="120" cy="70" r="20" fill="#121b17" stroke="#55d099" stroke-width="3"/>
+        <text x="120" y="79" text-anchor="middle" font-family="Bricolage, sans-serif" font-weight="700" font-size="28" fill="#55d099">$</text>
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve, arc } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const rootEl = document.querySelector('[data-composition-id="s3"]');
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s3', 1080, 1920);
+      const dur = 6.867;
+      const S0 = 14.1;
+
+      const palabras = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function tWord(q, fallback) {
+        const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+        const k = clean(q);
+        const found = palabras.find((p) => clean(p.w).startsWith(k) && p.s >= 14.0 && p.s < 21.1);
+        return found ? Math.max(0, found.s - S0) : fallback;
+      }
+
+      const tPeor = tWord('peor', 0.78);
+      const tCompro = tWord('compró', 4.10);
+      const tCompetencia = tWord('competencia', 4.57);
+      const tCuadrar = tWord('cuadrar', 6.34);
+
+      const camEl = rootEl.querySelector('#cam-s3');
+      const hl1 = rootEl.querySelector('#h-l1');
+      const hl2 = rootEl.querySelector('#h-l2');
+      const chatCard = rootEl.querySelector('#chat-card');
+      const bubbleVisto = rootEl.querySelector('#bubble-visto');
+      const balanceCard = rootEl.querySelector('#balance-card');
+      const flyingBill = rootEl.querySelector('#flying-bill');
+
+      // IMPORTANT z-sign-scan: scene enters Z+1 (growing), so NO internal elements may shrink in first 0.45s!
+      gsap.set(hl1, { opacity: 1, y: 0, scale: 0.96 });
+      gsap.set(hl2, { opacity: 1, y: 0, scale: 0.94 });
+      gsap.set(chatCard, { opacity: 0, y: 30, scale: 0.92 });
+      gsap.set(bubbleVisto, { opacity: 0, scale: 0.88 });
+      gsap.set(balanceCard, { opacity: 0, y: 36, scale: 0.92 });
+      gsap.set(flyingBill, { opacity: 0, scale: 0.85 });
+
+      // t = 0..0.45: Grow-in speedlines + title surge (matches Z+1 sign!)
+      FX.speedLines(tl, fxSvg, 0.02, { mode: 'radial', count: 22, color: '#ff5a5f', opacity: 0.38, duration: 0.34, cx: 540, cy: 360 });
+      tl.to(hl1, { scale: 1.0, duration: 0.4, ease: curve('kit.reveal') }, 0.0);
+      tl.to(hl2, { scale: 1.06, duration: 0.45, ease: curve('kit.heavy') }, 0.05);
+
+      // Underline on "PEOR QUE ESO?"
+      FX.accentUnderline(tl, fxSvg, 165, 398, 915, 398, Math.max(0.5, tPeor), { color: '#ff5a5f', strokeWidth: 10, curve: 12, duration: 0.34 });
+      FX.cameraPunch(tl, camEl, Math.max(0.5, tPeor), { scale: 1.05, returnScale: 1.0, intensity: 8, duration: 0.28 });
+
+      // Alert 1: Chat card slides in early at 0.55s + "Visto" alert slams on "compró"
+      tl.to(chatCard, { opacity: 1, y: 0, scale: 1.0, duration: 0.38, ease: curve('kit.land') }, 0.55);
+      tl.to(bubbleVisto, { opacity: 1, scale: 1.0, duration: 0.26, ease: curve('kit.land') }, tCompro - 0.1);
+      FX.shockwave(tl, fxSvg, 520, 740, tCompro, { rings: 2, fromR: 20, toR: 220, color: '#ff5a5f', duration: 0.42 });
+      FX.cameraPunch(tl, camEl, tCompro, { scale: 1.045, returnScale: 1.0, intensity: 8, duration: 0.26 });
+
+      // Alert 2: Balance card + winged banknote flying on "competencia" / "cuadrar"
+      tl.to(balanceCard, { opacity: 1, y: 0, scale: 1.0, duration: 0.38, ease: curve('kit.land') }, tCompro + 0.15);
+      tl.to(flyingBill, { opacity: 1, scale: 1.08, duration: 0.24, ease: curve('kit.reveal') }, tCompro + 0.22);
+      arc(tl, flyingBill, { x: 0, y: 0 }, { x: 420, y: -300 }, tCompetencia, { duration: 1.6, weight: 0.9 });
+      tl.to(flyingBill, { rotation: -22, opacity: 0, duration: 1.5, ease: curve('kit.leave') }, tCompetencia + 0.25);
+      FX.sparkTrail(tl, fxSvg, [{ x: 560, y: 1080 }, { x: 760, y: 920 }, { x: 980, y: 780 }], tCompetencia, {
+        count: 18, color: '#55d099', size: 10, spread: 34, duration: 1.0
+      });
+
+      // Shake balance card on "cuadrar"
+      tl.to(balanceCard, { x: -12, duration: 0.06, yoyo: true, repeat: 4, ease: 'power1.inOut' }, tCuadrar - 0.3);
+      FX.burst(tl, fxSvg, 520, 990, tCuadrar - 0.2, { count: 10, radius: 140, color: '#ff5a5f', duration: 0.35 });
+
+      // Continuous subtle camera zoom-in matching Z+1 exit seam
+      tl.to(camEl, { scale: 1.07, duration: dur, ease: 'none' }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s3'] = tl;
+    })();
+  </script>
+</template>

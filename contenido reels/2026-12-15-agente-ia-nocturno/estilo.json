@@ -1,0 +1,39 @@
+{
+  "musica": "deeptech-1",
+  "musica_db": -25.5,
+  "duracion_s": 43.2,
+  "sonidos": [
+    { "t": 0.08, "archivo": "notificacion/notif-suave.wav", "ganancia_db": -16.5, "max_dur": 0.35 },
+    { "en": "cerrada", "archivo": "feedback/error-1.wav", "ganancia_db": -17.5, "max_dur": 0.34, "offset": 0.02 },
+    { "en": "pierde", "archivo": "swoosh/swish-abajo.wav", "ganancia_db": -18.0, "max_dur": 0.24 },
+
+    { "t": 6.58, "archivo": "whoosh/whoosh-corto-2.wav", "ganancia_db": -17.5, "max_dur": 0.32 },
+
+    { "en": "Agente", "n": 1, "archivo": "swoosh/swoosh-texto-3.wav", "ganancia_db": -17.5, "max_dur": 0.28 },
+    { "en": "audio", "archivo": "pop/pop-1.wav", "ganancia_db": -15.5, "max_dur": 0.16 },
+    { "en": "imagen", "archivo": "pop/pop-2.wav", "ganancia_db": -15.5, "max_dur": 0.16 },
+    { "en": "texto", "archivo": "pop/pop-3.wav", "ganancia_db": -15.5, "max_dur": 0.16 },
+    { "en": "tratamiento", "archivo": "feedback/correcto-1.wav", "ganancia_db": -17.0, "max_dur": 0.32 },
+
+    { "t": 16.41, "archivo": "whoosh/whoosh-corto-1.wav", "ganancia_db": -17.5, "max_dur": 0.30 },
+
+    { "en": "catálogo", "archivo": "click/click-1.wav", "ganancia_db": -15.0, "max_dur": 0.10 },
+    { "en": "instante", "archivo": "feedback/check-suave.wav", "ganancia_db": -16.0, "max_dur": 0.32 },
+    { "en": "cita", "archivo": "swoosh/swoosh-texto-2.wav", "ganancia_db": -17.5, "max_dur": 0.26 },
+    { "en": "agenda", "archivo": "click/toggle.wav", "ganancia_db": -15.5, "max_dur": 0.16 },
+    { "en": "espacios", "archivo": "notificacion/mensaje-burbuja.wav", "ganancia_db": -16.5, "max_dur": 0.32 },
+    { "en": "confirmada", "archivo": "feedback/correcto-2.wav", "ganancia_db": -16.5, "max_dur": 0.35 },
+
+    { "t": 27.75, "archivo": "whoosh/whoosh-corto-3.wav", "ganancia_db": -17.5, "max_dur": 0.28 },
+
+    { "en": "siete", "archivo": "notificacion/ding-doble.wav", "ganancia_db": -18.0, "max_dur": 0.42 },
+    { "en": "resumen", "archivo": "pop/pop-4.wav", "ganancia_db": -15.5, "max_dur": 0.16 },
+    { "en": "automático", "archivo": "feedback/check-suave.wav", "ganancia_db": -16.5, "max_dur": 0.32 },
+
+    { "t": 36.41, "archivo": "whoosh/whoosh-corto-2.wav", "ganancia_db": -17.5, "max_dur": 0.30 },
+
+    { "en": "AGENTE", "n": 1, "archivo": "teclado/teclado-rafaga-corta.wav", "ganancia_db": -18.5, "max_dur": 0.70 },
+    { "en": "flujo", "archivo": "click/click-mecanico.wav", "ganancia_db": -15.5, "max_dur": 0.13 },
+    { "en": "gratis", "archivo": "notificacion/ding-triple.wav", "ganancia_db": -18.0, "max_dur": 0.50 }
+  ]
+}

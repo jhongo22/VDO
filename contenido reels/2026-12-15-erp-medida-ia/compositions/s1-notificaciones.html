@@ -1,0 +1,509 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 52% 40%, #15211c 0%, #090e0c 56%, #050706 100%);
+      font-family: 'Figtree', sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(164, 206, 187, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(164, 206, 187, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 50% 45%, black 35%, transparent 85%);
+    }
+    #cam-s1 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1500px;
+      transform-origin: 50% 46%;
+    }
+    .alert-pill {
+      position: absolute;
+      left: 110px;
+      top: 128px;
+      width: 820px;
+      padding: 13px 22px;
+      box-sizing: border-box;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(56, 15, 20, 0.94), rgba(28, 9, 13, 0.96));
+      border: 2px solid rgba(255, 90, 95, 0.72);
+      box-shadow: 0 14px 34px rgba(255, 90, 95, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .alert-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #ff5a5f;
+      box-shadow: 0 0 16px #ff5a5f;
+      flex-shrink: 0;
+    }
+    .alert-txt {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 28px;
+      letter-spacing: 0.015em;
+      color: #ffffff;
+    }
+    .alert-txt em {
+      font-style: normal;
+      color: #ff6b6b;
+    }
+
+    /* REALISTIC IPHONE 9:19.5 PROPORTION (530 x 1090) */
+    .phone-stage {
+      position: absolute;
+      left: 275px;
+      top: 225px;
+      width: 530px;
+      height: 1090px;
+      transform-style: preserve-3d;
+      transform: rotateX(5deg) rotateY(-8deg);
+    }
+    /* Physical Titanium Side Buttons */
+    .hw-btn {
+      position: absolute;
+      width: 6px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #e2e8f0, #64748b 50%, #cbd5e1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    .btn-action { left: -6px; top: 175px; height: 34px; }
+    .btn-vol-up { left: -6px; top: 235px; height: 68px; }
+    .btn-vol-dn { left: -6px; top: 320px; height: 68px; }
+    .btn-power  { right: -6px; top: 265px; height: 98px; }
+
+    /* Outer Titanium Metallic Frame */
+    .iphone-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 64px;
+      padding: 6px;
+      box-sizing: border-box;
+      background: linear-gradient(145deg, #dfe3e8 0%, #8b929c 22%, #f1f5f9 48%, #6c737d 76%, #cfd4dc 100%);
+      box-shadow:
+        -24px 36px 76px rgba(0, 0, 0, 0.84),
+        0 0 0 1px rgba(255, 255, 255, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85);
+    }
+    /* Inner Thin Black Glass Bezel */
+    .iphone-bezel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 58px;
+      padding: 10px;
+      box-sizing: border-box;
+      background: #07080a;
+      box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.14);
+    }
+    /* Luminous Real iOS Lock Screen Wallpaper */
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 48px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 18% 16%, rgba(186, 230, 253, 0.95) 0%, transparent 52%),
+        radial-gradient(circle at 86% 24%, rgba(221, 214, 254, 0.92) 0%, transparent 55%),
+        radial-gradient(circle at 30% 78%, rgba(147, 197, 253, 0.88) 0%, transparent 58%),
+        radial-gradient(circle at 80% 82%, rgba(196, 181, 253, 0.9) 0%, transparent 55%),
+        linear-gradient(165deg, #93c5fd 0%, #c4b5fd 46%, #e2e8f0 100%);
+      padding: 18px 20px 24px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+    .wp-wave {
+      position: absolute;
+      left: -80px;
+      right: -80px;
+      top: 260px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.42), rgba(147, 197, 253, 0.18) 58%, transparent 76%);
+      filter: blur(22px);
+      pointer-events: none;
+    }
+
+    /* Status Bar + Dynamic Island */
+    .ios-statusbar {
+      position: relative;
+      z-index: 2;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      margin-bottom: 18px;
+    }
+    .ios-carrier {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+      width: 72px;
+    }
+    .dynamic-island {
+      width: 136px;
+      height: 32px;
+      border-radius: 20px;
+      background: #050506;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 10px;
+      box-sizing: border-box;
+      box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.16);
+    }
+    .di-lens {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #38bdf8 0%, #0f172a 70%);
+    }
+    .ios-icons {
+      width: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    /* Lock Screen Clock */
+    .lock-clock-wrap {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 4px;
+      margin-bottom: 24px;
+    }
+    .lock-date {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(15, 23, 42, 0.28);
+      margin-bottom: 2px;
+    }
+    .lock-time {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 96px;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 6px 22px rgba(15, 23, 42, 0.26);
+    }
+
+    /* Authentic iOS White Translucent WhatsApp Notifications */
+    .ios-notif-stack {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+    .ios-banner {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 15px 18px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transform-origin: 50% 40%;
+    }
+    .wa-app-ico {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.32);
+    }
+    .ios-banner-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .ios-banner-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .ios-sender {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #0f172a;
+    }
+    .ios-time {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 500;
+      font-size: 17px;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+    .ios-text {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.24;
+      color: #1e293b;
+    }
+
+    /* Bottom Lock Screen Controls + Home Indicator */
+    .lock-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      margin-top: auto;
+    }
+    .lock-quick-row {
+      width: 100%;
+      padding: 0 22px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .quick-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.28);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .home-indicator {
+      width: 168px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.88);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div class="grid-bg" data-layout-ignore="true"></div>
+    <div id="cam-s1">
+      <div id="alert-pill" class="alert-pill" data-ui="captured">
+        <div class="alert-dot" data-layout-ignore="true"></div>
+        <div class="alert-txt">3 PREGUNTAS · <em>0 RESPUESTAS AL INSTANTE</em></div>
+      </div>
+
+      <div id="phone-stage" class="phone-stage">
+        <div class="hw-btn btn-action" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-vol-up" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-vol-dn" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-power" data-layout-ignore="true"></div>
+
+        <div class="iphone-frame" data-ui="captured">
+          <div class="iphone-bezel">
+            <div class="iphone-screen">
+              <div class="wp-wave" data-layout-ignore="true"></div>
+
+              <div class="ios-statusbar">
+                <div class="ios-carrier">5G</div>
+                <div class="dynamic-island"><div class="di-lens"></div></div>
+                <div class="ios-icons">
+                  <!-- Signal Bars -->
+                  <svg width="18" height="13" viewBox="0 0 18 13" fill="#ffffff">
+                    <rect x="0" y="9" width="3" height="4" rx="1"/>
+                    <rect x="4.5" y="6.5" width="3" height="6.5" rx="1"/>
+                    <rect x="9" y="3.5" width="3" height="9.5" rx="1"/>
+                    <rect x="13.5" y="0" width="3" height="13" rx="1"/>
+                  </svg>
+                  <!-- Wi-Fi -->
+                  <svg width="17" height="13" viewBox="0 0 20 15" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round">
+                    <path d="M2 5.2C6.8 1 13.2 1 18 5.2"/>
+                    <path d="M5.2 8.6C8.1 6 11.9 6 14.8 8.6"/>
+                    <circle cx="10" cy="12.5" r="1.4" fill="#ffffff" stroke="none"/>
+                  </svg>
+                  <!-- Battery -->
+                  <svg width="26" height="13" viewBox="0 0 26 13" fill="none">
+                    <rect x="1" y="1.5" width="21" height="10" rx="2.6" stroke="#ffffff" stroke-width="1.6"/>
+                    <rect x="3" y="3.5" width="14.5" height="6" rx="1.2" fill="#ffffff"/>
+                    <path d="M23.5 4.5V8.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="lock-clock-wrap">
+                <div class="lock-date">Martes, 15 de diciembre</div>
+                <div class="lock-time">09:42</div>
+              </div>
+
+              <div class="ios-notif-stack">
+                <div id="n1" class="ios-banner">
+                  <div class="wa-app-ico">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="#ffffff"/>
+                      <path d="M9.3 8.2c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2.1-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2Z" fill="#25D366"/>
+                    </svg>
+                  </div>
+                  <div class="ios-banner-body">
+                    <div class="ios-banner-top">
+                      <span class="ios-sender">Cliente</span>
+                      <span class="ios-time">ahora</span>
+                    </div>
+                    <div class="ios-text">¿Tienes stock de la referencia 402?</div>
+                  </div>
+                </div>
+
+                <div id="n2" class="ios-banner">
+                  <div class="wa-app-ico">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="#ffffff"/>
+                      <path d="M9.3 8.2c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2.1-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2Z" fill="#25D366"/>
+                    </svg>
+                  </div>
+                  <div class="ios-banner-body">
+                    <div class="ios-banner-top">
+                      <span class="ios-sender">Contador</span>
+                      <span class="ios-time">ahora</span>
+                    </div>
+                    <div class="ios-text">¿Me pasas la factura de ayer?</div>
+                  </div>
+                </div>
+
+                <div id="n3" class="ios-banner">
+                  <div class="wa-app-ico">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="#ffffff"/>
+                      <path d="M9.3 8.2c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2.1-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2Z" fill="#25D366"/>
+                    </svg>
+                  </div>
+                  <div class="ios-banner-body">
+                    <div class="ios-banner-top">
+                      <span class="ios-sender">Socio</span>
+                      <span class="ios-time">ahora</span>
+                    </div>
+                    <div class="ios-text">¿Cuántas personas compraron ayer?</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lock-bottom">
+                <div class="lock-quick-row">
+                  <div class="quick-btn" data-layout-ignore="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+                      <path d="M9 2h6l1 6-2 2v12h-4V10L8 8l1-6Z"/>
+                    </svg>
+                  </div>
+                  <div class="quick-btn" data-layout-ignore="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                      <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="home-indicator" data-layout-ignore="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve, spring } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const rootEl = document.querySelector('[data-composition-id="s1"]');
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s1', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s1');
+      const phoneStage = rootEl.querySelector('#phone-stage');
+      const n1 = rootEl.querySelector('#n1');
+      const n2 = rootEl.querySelector('#n2');
+      const n3 = rootEl.querySelector('#n3');
+      const dur = 8.133;
+
+      const palabras = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function tWord(q, fallback) {
+        const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+        const k = clean(q);
+        const found = palabras.find((p) => clean(p.w).startsWith(k) && p.s < 8.2);
+        return found ? found.s : fallback;
+      }
+
+      const tStock = tWord('stock', 1.64);
+      const tContador = tWord('contador', 2.80);
+      const tPreguntan = tWord('preguntan', 5.60);
+
+      // Frame 0: iPhone visible in 3D perspective, n1 visible & bouncing in; n2/n3 cascade in on voice
+      gsap.set(n1, { opacity: 1, y: 0, scale: 0.94 });
+      gsap.set(n2, { opacity: 0, y: -26, scale: 0.88 });
+      gsap.set(n3, { opacity: 0, y: -26, scale: 0.88 });
+      gsap.set(camEl, { scale: 0.96, y: 0 });
+      gsap.set(phoneStage, { rotationX: 5, rotationY: -8, rotationZ: 0, x: 0 });
+
+      const sp = spring({ response: 0.34, damping: 0.72 });
+
+      // t = 0.0: Notification 1 elastic pop + phone physical vibration
+      tl.to(n1, { scale: 1.0, duration: sp.duration, ease: sp.ease }, 0.0);
+      tl.to(phoneStage, { x: 7, rotationZ: 2.0, duration: 0.055, yoyo: true, repeat: 3, ease: 'power1.inOut' }, 0.02);
+      FX.shockwave(tl, fxSvg, 540, 620, 0.04, { rings: 2, fromR: 30, toR: 250, color: '#55d099', duration: 0.42 });
+      FX.burst(tl, fxSvg, 780, 620, tStock, { count: 8, radius: 95, colors: ['#25D366', '#ffffff'], duration: 0.32 });
+
+      // Notification 2 ("Contador") drops with elastic spring + physical vibration
+      const tN2 = Math.max(2.15, tContador - 0.14);
+      tl.to(n2, { opacity: 1, duration: 0.14, ease: 'power2.out' }, tN2);
+      tl.to(n2, { y: 0, scale: 1.0, duration: sp.duration, ease: sp.ease }, tN2);
+      tl.to(phoneStage, { x: -8, rotationZ: -2.4, duration: 0.055, yoyo: true, repeat: 5, ease: 'power1.inOut' }, tN2 + 0.02);
+      FX.shockwave(tl, fxSvg, 540, 745, tN2 + 0.03, { rings: 2, fromR: 20, toR: 210, color: '#a4cebb', duration: 0.38 });
+
+      // Notification 3 ("Socio") drops with elastic spring + stronger double physical vibration
+      const tN3 = Math.max(4.90, tPreguntan - 0.14);
+      tl.to(n3, { opacity: 1, duration: 0.14, ease: 'power2.out' }, tN3);
+      tl.to(n3, { y: 0, scale: 1.0, duration: sp.duration, ease: sp.ease }, tN3);
+      tl.to(phoneStage, { x: 9, rotationZ: 2.8, duration: 0.05, yoyo: true, repeat: 7, ease: 'power1.inOut' }, tN3 + 0.02);
+      FX.burst(tl, fxSvg, 540, 880, tN3 + 0.03, { count: 10, radius: 145, colors: ['#ff5a5f', '#25D366', '#ffffff'], duration: 0.38 });
+
+      // Progressive zoom-in + subtle straightening across scene so notifications grow large & crisp without overlapping captions
+      tl.to(camEl, { scale: 1.18, y: -95, duration: dur, ease: curve('kit.drift') }, 0);
+      tl.to(phoneStage, { rotationY: 1, rotationX: 1, duration: dur, ease: curve('kit.drift') }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s1'] = tl;
+    })();
+  </script>
+</template>

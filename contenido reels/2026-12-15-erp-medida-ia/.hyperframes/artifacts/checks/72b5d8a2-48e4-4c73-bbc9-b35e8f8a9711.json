@@ -1,0 +1,3201 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 6,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_animates_clip_element",
+        "severity": "error",
+        "message": "GSAP animation sets autoAlpha on a clip element. Selector \"#el-s1\" resolves to element <div id=\"el-s1\" class=\"clip\">. The framework manages clip visibility, and autoAlpha writes visibility as well as opacity. Do not animate these properties on clip elements.",
+        "selector": "#el-s1",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-15-erp-medida-ia\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove the visibility/display/autoAlpha tween, or move the content into a child <div> and target that instead."
+      },
+      {
+        "code": "gsap_animates_clip_element",
+        "severity": "error",
+        "message": "GSAP animation sets autoAlpha on a clip element. Selector \"#el-s3\" resolves to element <div id=\"el-s3\" class=\"clip\">. The framework manages clip visibility, and autoAlpha writes visibility as well as opacity. Do not animate these properties on clip elements.",
+        "selector": "#el-s3",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-15-erp-medida-ia\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove the visibility/display/autoAlpha tween, or move the content into a child <div> and target that instead."
+      },
+      {
+        "code": "gsap_animates_clip_element",
+        "severity": "error",
+        "message": "GSAP animation sets autoAlpha on a clip element. Selector \"#el-s4\" resolves to element <div id=\"el-s4\" class=\"clip\">. The framework manages clip visibility, and autoAlpha writes visibility as well as opacity. Do not animate these properties on clip elements.",
+        "selector": "#el-s4",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-15-erp-medida-ia\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove the visibility/display/autoAlpha tween, or move the content into a child <div> and target that instead."
+      },
+      {
+        "code": "gsap_animates_clip_element",
+        "severity": "error",
+        "message": "GSAP animation sets autoAlpha on a clip element. Selector \"#el-s6\" resolves to element <div id=\"el-s6\" class=\"clip\">. The framework manages clip visibility, and autoAlpha writes visibility as well as opacity. Do not animate these properties on clip elements.",
+        "selector": "#el-s6",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-15-erp-medida-ia\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove the visibility/display/autoAlpha tween, or move the content into a child <div> and target that instead."
+      },
+      {
+        "code": "gsap_animates_clip_element",
+        "severity": "error",
+        "message": "GSAP animation sets autoAlpha on a clip element. Selector \"#el-s2\" resolves to element <div id=\"el-s2\" class=\"clip\">. The framework manages clip visibility, and autoAlpha writes visibility as well as opacity. Do not animate these properties on clip elements.",
+        "selector": "#el-s2",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-15-erp-medida-ia\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove the visibility/display/autoAlpha tween, or move the content into a child <div> and target that instead."
+      },
+      {
+        "code": "gsap_animates_clip_element",
+        "severity": "error",
+        "message": "GSAP animation sets autoAlpha on a clip element. Selector \"#el-s5\" resolves to element <div id=\"el-s5\" class=\"clip\">. The framework manages clip visibility, and autoAlpha writes visibility as well as opacity. Do not animate these properties on clip elements.",
+        "selector": "#el-s5",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-15-erp-medida-ia\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove the visibility/display/autoAlpha tween, or move the content into a child <div> and target that instead."
+      }
+    ],
+    "filesScanned": 8
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"s5\", a tween on y of #msg-a ends at 5.404 s, 0.122 s after a later tween on y ends at 5.282 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 5.204 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "44.6",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 5.2824
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"s5\", a tween on y of #msg-a ends at 5.404 s, 0.060 s after a later tween on y ends at 5.344 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 5.282 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "44.6",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 5.344
+      }
+    ]
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 37,
+    "infoCount": 22,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 2.478,
+        "selector": "#n1 > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 219.21,
+          "top": 544.92,
+          "right": 722.78,
+          "bottom": 624.28,
+          "width": 503.57,
+          "height": 79.36
+        },
+        "containerSelector": "#n1 > div:nth-of-type(3) > span:nth-of-type(2)",
+        "text": "“¿Tienes stock de la referencia 402?”",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-notificaciones.html",
+        "bbox": {
+          "x": 219.21,
+          "y": 544.92,
+          "width": 503.57,
+          "height": 79.36
+        },
+        "firstSeen": 0,
+        "lastSeen": 7.973,
+        "occurrences": 35,
+        "heldMs": 7973,
+        "times": [
+          0,
+          0.249,
+          0.498,
+          0.747,
+          0.997,
+          1.246,
+          1.495,
+          1.744,
+          1.993,
+          2.242,
+          2.478,
+          2.492,
+          2.741,
+          2.99,
+          3.239,
+          3.488,
+          3.737,
+          3.987,
+          4.236,
+          4.485,
+          4.734,
+          4.983,
+          5.232,
+          5.482,
+          5.731,
+          5.98,
+          6.229,
+          6.478,
+          6.727,
+          6.977,
+          7.226,
+          7.433,
+          7.475,
+          7.724,
+          7.973
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 44.567,
+        "selector": "#el-s6 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -16.04,
+          "top": -25.66,
+          "right": 1096.04,
+          "bottom": 1951.36,
+          "width": 1112.08,
+          "height": 1977.02
+        },
+        "containerSelector": "#el-s6 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 16.04,
+          "right": 16.04,
+          "top": 25.66,
+          "bottom": 31.36
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s6-cta-sistema.html",
+        "bbox": {
+          "x": -16.04,
+          "y": -25.66,
+          "width": 1112.08,
+          "height": 1977.02
+        },
+        "firstSeen": 42.122,
+        "lastSeen": 44.567,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          42.122,
+          44.567
+        ]
+      },
+      {
+        "selector": "div.alert-txt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-notificaciones.html",
+        "bbox": {
+          "x": 227.16,
+          "y": 164.37,
+          "width": 674.09,
+          "height": 36.49
+        },
+        "time": 2.478,
+        "rect": {
+          "left": 227.16,
+          "top": 164.37,
+          "right": 901.25,
+          "bottom": 200.86,
+          "width": 674.09,
+          "height": 36.49
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PREGUNTAS · 3 0 RESPUESTAS AL INSTANTE",
+        "message": "<div> \"PREGUNTAS · 3 0 RESPUESTAS AL INSTANTE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.478,
+        "lastSeen": 7.433,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.478,
+          7.433
+        ]
+      },
+      {
+        "selector": "#n3 > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-notificaciones.html",
+        "bbox": {
+          "x": 737.25,
+          "y": 915.27,
+          "width": 97.24,
+          "height": 30.21
+        },
+        "time": 2.478,
+        "rect": {
+          "left": 737.25,
+          "top": 915.27,
+          "right": 834.49,
+          "bottom": 945.48,
+          "width": 97.24,
+          "height": 30.21
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "hace 8 s",
+        "message": "<span> \"hace 8 s\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.478,
+        "lastSeen": 7.433,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.478,
+          7.433
+        ]
+      },
+      {
+        "selector": "#n3 > div:nth-of-type(3) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-notificaciones.html",
+        "bbox": {
+          "x": 741.96,
+          "y": 1009.81,
+          "width": 98.4,
+          "height": 29.91
+        },
+        "time": 2.478,
+        "rect": {
+          "left": 741.96,
+          "top": 1009.81,
+          "right": 840.36,
+          "bottom": 1039.72,
+          "width": 98.4,
+          "height": 29.91
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SIN DATO",
+        "message": "<span> \"SIN DATO\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.478,
+        "lastSeen": 7.433,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.478,
+          7.433
+        ]
+      },
+      {
+        "selector": "div.excel-titlebar > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 83.93,
+          "y": 117.74,
+          "width": 357.17,
+          "height": 58.04
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 83.93,
+          "top": 117.74,
+          "right": 441.1,
+          "bottom": 175.78,
+          "width": 357.17,
+          "height": 58.04
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Inventario_2026_FINAL_v4.xlsx",
+        "message": "<span> \"Inventario_2026_FINAL_v4.xlsx\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "span.excel-badge",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 777.27,
+          "y": 180.58,
+          "width": 110.27,
+          "height": 30.12
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 777.27,
+          "top": 180.58,
+          "right": 887.54,
+          "bottom": 210.7,
+          "width": 110.27,
+          "height": 30.12
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "NO RESPONDE",
+        "message": "<span> \"NO RESPONDE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "span.fx-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 78.23,
+          "y": 169.53,
+          "width": 26.33,
+          "height": 27.31
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 78.23,
+          "top": 169.53,
+          "right": 104.56,
+          "bottom": 196.84,
+          "width": 26.33,
+          "height": 27.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "fx",
+        "message": "<span> \"fx\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "div.excel-fxbar > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 133.65,
+          "y": 174.07,
+          "width": 439.47,
+          "height": 60.16
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 133.65,
+          "top": 174.07,
+          "right": 573.12,
+          "bottom": 234.23,
+          "width": 439.47,
+          "height": 60.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "=BUSCARV(\"Ref 402\"; Hoja3!A:F; 4; 0)",
+        "message": "<span> \"=BUSCARV(\"Ref 402\"; Hoja3!A:F; 4; 0)\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "table.excel-grid > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 157.06,
+          "y": 221.5,
+          "width": 93.07,
+          "height": 33.22
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 157.06,
+          "top": 221.5,
+          "right": 250.13,
+          "bottom": 254.72,
+          "width": 93.07,
+          "height": 33.22
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "A · REF",
+        "message": "<th> \"A · REF\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "table.excel-grid > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 316.63,
+          "y": 233.88,
+          "width": 153.24,
+          "height": 37.42
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 316.63,
+          "top": 233.88,
+          "right": 469.87,
+          "bottom": 271.3,
+          "width": 153.24,
+          "height": 37.42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "B · PRODUCTO",
+        "message": "<th> \"B · PRODUCTO\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "table.excel-grid > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 560.44,
+          "y": 252.83,
+          "width": 110.32,
+          "height": 33.61
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 560.44,
+          "top": 252.83,
+          "right": 670.76,
+          "bottom": 286.44,
+          "width": 110.32,
+          "height": 33.61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "C · STOCK",
+        "message": "<th> \"C · STOCK\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "table.excel-grid > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 758.39,
+          "y": 268.22,
+          "width": 129.79,
+          "height": 34.6
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 758.39,
+          "top": 268.22,
+          "right": 888.18,
+          "bottom": 302.82,
+          "width": 129.79,
+          "height": 34.6
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "D · FACTURA",
+        "message": "<th> \"D · FACTURA\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 77.04,
+          "y": 262.43,
+          "width": 27.84,
+          "height": 28.53
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 77.04,
+          "top": 262.43,
+          "right": 104.88,
+          "bottom": 290.96,
+          "width": 27.84,
+          "height": 28.53
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "14",
+        "message": "<th> \"14\" is outside the safe area: TikTok (left edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 139.96,
+          "y": 267.04,
+          "width": 93.71,
+          "height": 33.08
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 139.96,
+          "top": 267.04,
+          "right": 233.67,
+          "bottom": 300.12,
+          "width": 93.71,
+          "height": 33.08
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ref 401",
+        "message": "<td> \"Ref 401\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 294.8,
+          "y": 278.39,
+          "width": 90.76,
+          "height": 32.53
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 294.8,
+          "top": 278.39,
+          "right": 385.56,
+          "bottom": 310.92,
+          "width": 90.76,
+          "height": 32.53
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Kit Pro",
+        "message": "<td> \"Kit Pro\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(2) > th:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 75.6,
+          "y": 311.78,
+          "width": 27.95,
+          "height": 28.61
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 75.6,
+          "top": 311.78,
+          "right": 103.55,
+          "bottom": 340.39,
+          "width": 27.95,
+          "height": 28.61
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "15",
+        "message": "<th> \"15\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(3) > th:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 74.15,
+          "y": 361.5,
+          "width": 28.06,
+          "height": 28.7
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 74.15,
+          "top": 361.5,
+          "right": 102.21,
+          "bottom": 390.2,
+          "width": 28.06,
+          "height": 28.7
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "16",
+        "message": "<th> \"16\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(4) > th:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 72.69,
+          "y": 411.6,
+          "width": 28.18,
+          "height": 28.77
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 72.69,
+          "top": 411.6,
+          "right": 100.87,
+          "bottom": 440.37,
+          "width": 28.18,
+          "height": 28.77
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "17",
+        "message": "<th> \"17\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "#clk-num",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 826.72,
+          "y": 583.54,
+          "width": 118.85,
+          "height": 52.13
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 826.72,
+          "top": 583.54,
+          "right": 945.57,
+          "bottom": 635.67,
+          "width": 118.85,
+          "height": 52.13
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "00:37",
+        "message": "<div> \"00:37\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "div.clock-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 826.72,
+          "y": 635.67,
+          "width": 150.13,
+          "height": 27.11
+        },
+        "time": 12.389,
+        "rect": {
+          "left": 826.72,
+          "top": 635.67,
+          "right": 976.85,
+          "bottom": 662.78,
+          "width": 150.13,
+          "height": 27.11
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MIN PERDIDOS",
+        "message": "<div> \"MIN PERDIDOS\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "selector": "#h-l1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-gancho2.html",
+        "bbox": {
+          "x": 216.78,
+          "y": 145.03,
+          "width": 615.45,
+          "height": 91.94
+        },
+        "time": 17.344,
+        "rect": {
+          "left": 216.78,
+          "top": 145.03,
+          "right": 832.23,
+          "bottom": 236.97,
+          "width": 615.45,
+          "height": 91.94
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿Y SABES QUÉ ES",
+        "message": "<div> \"¿Y SABES QUÉ ES\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.344,
+        "lastSeen": 17.344,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.344
+        ]
+      },
+      {
+        "selector": "#h-l2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-gancho2.html",
+        "bbox": {
+          "x": 134.54,
+          "y": 225.53,
+          "width": 779.91,
+          "height": 128.12
+        },
+        "time": 17.344,
+        "rect": {
+          "left": 134.54,
+          "top": 225.53,
+          "right": 914.45,
+          "bottom": 353.65,
+          "width": 779.91,
+          "height": 128.12
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PEOR QUE ESO?",
+        "message": "<div> \"PEOR QUE ESO?\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.344,
+        "lastSeen": 17.344,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.344
+        ]
+      },
+      {
+        "selector": "span.chat-lost-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-gancho2.html",
+        "bbox": {
+          "x": 735.86,
+          "y": 510.6,
+          "width": 166.6,
+          "height": 33.11
+        },
+        "time": 17.344,
+        "rect": {
+          "left": 735.86,
+          "top": 510.6,
+          "right": 902.46,
+          "bottom": 543.71,
+          "width": 166.6,
+          "height": 33.11
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "VENTA PERDIDA",
+        "message": "<span> \"VENTA PERDIDA\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.344,
+        "lastSeen": 17.344,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.344
+        ]
+      },
+      {
+        "selector": "#m-ventas > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-erp-autonomek.html",
+        "bbox": {
+          "x": 185.52,
+          "y": 206.78,
+          "width": 108.17,
+          "height": 44.95
+        },
+        "time": 27.256,
+        "rect": {
+          "left": 185.52,
+          "top": 206.78,
+          "right": 293.69,
+          "bottom": 251.73,
+          "width": 108.17,
+          "height": 44.95
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ventas",
+        "message": "<div> \"Ventas\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.256,
+        "lastSeen": 27.256,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.256
+        ]
+      },
+      {
+        "selector": "#m-ventas > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-erp-autonomek.html",
+        "bbox": {
+          "x": 184.63,
+          "y": 243.5,
+          "width": 163.87,
+          "height": 35.04
+        },
+        "time": 27.256,
+        "rect": {
+          "left": 184.63,
+          "top": 243.5,
+          "right": 348.5,
+          "bottom": 278.54,
+          "width": 163.87,
+          "height": 35.04
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "En tiempo real",
+        "message": "<div> \"En tiempo real\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.256,
+        "lastSeen": 27.256,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.256
+        ]
+      },
+      {
+        "selector": "#m-inv > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-erp-autonomek.html",
+        "bbox": {
+          "x": 678.62,
+          "y": 253.41,
+          "width": 160.7,
+          "height": 47.89
+        },
+        "time": 27.256,
+        "rect": {
+          "left": 678.62,
+          "top": 253.41,
+          "right": 839.32,
+          "bottom": 301.3,
+          "width": 160.7,
+          "height": 47.89
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Inventario",
+        "message": "<div> \"Inventario\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.256,
+        "lastSeen": 27.256,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.256
+        ]
+      },
+      {
+        "selector": "#m-cont > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-erp-autonomek.html",
+        "bbox": {
+          "x": 677.15,
+          "y": 1015.52,
+          "width": 205.32,
+          "height": 42.14
+        },
+        "time": 27.256,
+        "rect": {
+          "left": 677.15,
+          "top": 1015.52,
+          "right": 882.47,
+          "bottom": 1057.66,
+          "width": 205.32,
+          "height": 42.14
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Contabilidad",
+        "message": "<div> \"Contabilidad\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.256,
+        "lastSeen": 27.256,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.256
+        ]
+      },
+      {
+        "selector": "#m-cont > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-erp-autonomek.html",
+        "bbox": {
+          "x": 676.68,
+          "y": 1058.42,
+          "width": 179.63,
+          "height": 28.22
+        },
+        "time": 27.256,
+        "rect": {
+          "left": 676.68,
+          "top": 1058.42,
+          "right": 856.31,
+          "bottom": 1086.64,
+          "width": 179.63,
+          "height": 28.22
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Cierre cuadrado",
+        "message": "<div> \"Cierre cuadrado\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.256,
+        "lastSeen": 27.256,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.256
+        ]
+      },
+      {
+        "selector": "div.ag-name",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 237.22,
+          "y": 205,
+          "width": 316.91,
+          "height": 55.46
+        },
+        "time": 32.211,
+        "rect": {
+          "left": 237.22,
+          "top": 205,
+          "right": 554.13,
+          "bottom": 260.46,
+          "width": 316.91,
+          "height": 55.46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Agente IA · Autonomek",
+        "message": "<div> \"Agente IA · Autonomek\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 32.211,
+        "lastSeen": 32.211,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.211
+        ]
+      },
+      {
+        "selector": "div.ag-status",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 235.9,
+          "y": 243.84,
+          "width": 254.54,
+          "height": 40.56
+        },
+        "time": 32.211,
+        "rect": {
+          "left": 235.9,
+          "top": 243.84,
+          "right": 490.44,
+          "bottom": 284.4,
+          "width": 254.54,
+          "height": 40.56
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Conectado al Inventario",
+        "message": "<div> \"Conectado al Inventario\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 32.211,
+        "lastSeen": 32.211,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.211
+        ]
+      },
+      {
+        "selector": "div.ag-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 752.98,
+          "y": 199.47,
+          "width": 142.29,
+          "height": 34.3
+        },
+        "time": 32.211,
+        "rect": {
+          "left": 752.98,
+          "top": 199.47,
+          "right": 895.27,
+          "bottom": 233.77,
+          "width": 142.29,
+          "height": 34.3
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "24/7 EN VIVO",
+        "message": "<div> \"24/7 EN VIVO\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 32.211,
+        "lastSeen": 32.211,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.211
+        ]
+      },
+      {
+        "selector": "div.erp-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 206.06,
+          "y": 185.57,
+          "width": 227.33,
+          "height": 51.89
+        },
+        "time": 37.167,
+        "rect": {
+          "left": 206.06,
+          "top": 185.57,
+          "right": 433.39,
+          "bottom": 237.46,
+          "width": 227.33,
+          "height": 51.89
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Autonomek ERP",
+        "message": "<div> \"Autonomek ERP\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "selector": "div.erp-live",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 722.79,
+          "y": 231.36,
+          "width": 128.6,
+          "height": 33.66
+        },
+        "time": 37.167,
+        "rect": {
+          "left": 722.79,
+          "top": 231.36,
+          "right": 851.39,
+          "bottom": 265.02,
+          "width": 128.6,
+          "height": 33.66
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SINCRONIZADO",
+        "message": "<div> \"SINCRONIZADO\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "selector": "div.kpi-lbl",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 169.6,
+          "y": 273.24,
+          "width": 168.81,
+          "height": 39.85
+        },
+        "time": 37.167,
+        "rect": {
+          "left": 169.6,
+          "top": 273.24,
+          "right": 338.41,
+          "bottom": 313.09,
+          "width": 168.81,
+          "height": 39.85
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "VENTAS DE HOY",
+        "message": "<div> \"VENTAS DE HOY\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "selector": "div.cmt-top > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s6-cta-sistema.html",
+        "bbox": {
+          "x": 666.82,
+          "y": 426.06,
+          "width": 246.92,
+          "height": 34.24
+        },
+        "time": 42.122,
+        "rect": {
+          "left": 666.82,
+          "top": 426.06,
+          "right": 913.74,
+          "bottom": 460.3,
+          "width": 246.92,
+          "height": 34.24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "RESPUESTA INMEDIATA",
+        "message": "<span> \"RESPUESTA INMEDIATA\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 42.122,
+        "lastSeen": 44.567,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          42.122,
+          44.567
+        ]
+      },
+      {
+        "selector": "div.cta-main",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s6-cta-sistema.html",
+        "bbox": {
+          "x": 219.17,
+          "y": 790.3,
+          "width": 601.22,
+          "height": 69.64
+        },
+        "time": 42.122,
+        "rect": {
+          "left": 219.17,
+          "top": 790.3,
+          "right": 820.39,
+          "bottom": 859.94,
+          "width": 601.22,
+          "height": 69.64
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "COMENTA “SISTEMA”",
+        "message": "<div> \"COMENTA “SISTEMA”\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 42.122,
+        "lastSeen": 44.567,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          42.122,
+          44.567
+        ]
+      },
+      {
+        "selector": "#cmt-send",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s6-cta-sistema.html",
+        "bbox": {
+          "x": 781.2,
+          "y": 488.42,
+          "width": 111.51,
+          "height": 37.5
+        },
+        "time": 44.567,
+        "rect": {
+          "left": 781.2,
+          "top": 488.42,
+          "right": 892.71,
+          "bottom": 525.92,
+          "width": 111.51,
+          "height": 37.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ENVIAR",
+        "message": "<div> \"ENVIAR\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.567,
+        "lastSeen": 44.567,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          44.567
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 7.433,
+        "selector": "#el-s1 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -16.2,
+          "top": -25.92,
+          "right": 1096.2,
+          "bottom": 1951.68,
+          "width": 1112.4,
+          "height": 1977.6
+        },
+        "containerSelector": "#el-s1 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 16.2,
+          "right": 16.2,
+          "top": 25.92,
+          "bottom": 31.68
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-notificaciones.html",
+        "bbox": {
+          "x": -16.2,
+          "y": -25.92,
+          "width": 1112.4,
+          "height": 1977.6
+        },
+        "firstSeen": 7.433,
+        "lastSeen": 7.433,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.433
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 12.389,
+        "selector": "#el-s2 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -23,
+          "top": -36.81,
+          "right": 1103,
+          "bottom": 1964.99,
+          "width": 1126.01,
+          "height": 2001.79
+        },
+        "containerSelector": "#el-s2 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 23,
+          "right": 23,
+          "top": 36.81,
+          "bottom": 44.99
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": -23,
+          "y": -36.81,
+          "width": 1126.01,
+          "height": 2001.79
+        },
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 12.389,
+        "selector": "#clk-hand",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 790.33,
+          "top": 581.13,
+          "right": 809.16,
+          "bottom": 599.15,
+          "width": 18.84,
+          "height": 18.02
+        },
+        "containerSelector": "#clock-card > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 730.8,
+          "top": 584.58,
+          "right": 807.95,
+          "bottom": 661.74,
+          "width": 77.15,
+          "height": 77.15
+        },
+        "overflow": {
+          "top": 3.45
+        },
+        "dataAttributes": {
+          "data-svg-origin": "74 49"
+        },
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 790.33,
+          "y": 581.13,
+          "width": 18.84,
+          "height": 18.02
+        },
+        "firstSeen": 12.389,
+        "lastSeen": 12.389,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.389
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 17.344,
+        "selector": "#el-s3 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -17.82,
+          "top": -28.51,
+          "right": 1097.82,
+          "bottom": 1954.85,
+          "width": 1115.64,
+          "height": 1983.36
+        },
+        "containerSelector": "#el-s3 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 17.82,
+          "right": 17.82,
+          "top": 28.51,
+          "bottom": 34.85
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-gancho2.html",
+        "bbox": {
+          "x": -17.82,
+          "y": -28.51,
+          "width": 1115.64,
+          "height": 1983.36
+        },
+        "firstSeen": 17.344,
+        "lastSeen": 17.344,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          17.344
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 22.3,
+        "selector": "#el-s4 > div:nth-of-type(1) > div:nth-of-type(4)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -3.06,
+          "top": 0,
+          "right": 1076.94,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "containerSelector": "#el-s4 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 3.06
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-erp-autonomek.html",
+        "bbox": {
+          "x": -3.06,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "firstSeen": 22.3,
+        "lastSeen": 27.256,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          22.3,
+          27.256
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 32.211,
+        "selector": "div.erp-title",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1286.06,
+          "top": 185.57,
+          "right": 1513.39,
+          "bottom": 237.46,
+          "width": 227.33,
+          "height": 51.89
+        },
+        "containerSelector": "#root",
+        "text": "Autonomek ERP",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 433.39
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 1286.06,
+          "y": 185.57,
+          "width": 227.33,
+          "height": 51.89
+        },
+        "firstSeen": 32.211,
+        "lastSeen": 32.211,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.211
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 32.211,
+        "selector": "div.erp-live",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1802.79,
+          "top": 231.36,
+          "right": 1931.39,
+          "bottom": 265.02,
+          "width": 128.6,
+          "height": 33.66
+        },
+        "containerSelector": "#root",
+        "text": "SINCRONIZADO",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 851.39
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 1802.79,
+          "y": 231.36,
+          "width": 128.6,
+          "height": 33.66
+        },
+        "firstSeen": 32.211,
+        "lastSeen": 32.211,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.211
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 32.211,
+        "selector": "div.kpi-lbl",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1249.6,
+          "top": 273.24,
+          "right": 1418.41,
+          "bottom": 313.09,
+          "width": 168.81,
+          "height": 39.85
+        },
+        "containerSelector": "#root",
+        "text": "VENTAS DE HOY",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 338.41
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 1249.6,
+          "y": 273.24,
+          "width": 168.81,
+          "height": 39.85
+        },
+        "firstSeen": 32.211,
+        "lastSeen": 32.211,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.211
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 32.211,
+        "selector": "#kpi-usd",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1249.9,
+          "top": 300.45,
+          "right": 1498.92,
+          "bottom": 398.06,
+          "width": 249.02,
+          "height": 97.61
+        },
+        "containerSelector": "#root",
+        "text": "$0 USD",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 418.92
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 1249.9,
+          "y": 300.45,
+          "width": 249.02,
+          "height": 97.61
+        },
+        "firstSeen": 32.211,
+        "lastSeen": 32.211,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.211
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 32.211,
+        "selector": "#kpi-cli",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1789.85,
+          "top": 376.9,
+          "right": 1914.93,
+          "bottom": 412.79,
+          "width": 125.08,
+          "height": 35.89
+        },
+        "containerSelector": "#root",
+        "text": "0 clientes",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 834.93
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 1789.85,
+          "y": 376.9,
+          "width": 125.08,
+          "height": 35.89
+        },
+        "firstSeen": 32.211,
+        "lastSeen": 32.211,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.211
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 32.211,
+        "selector": "div.chart-cap",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1244.45,
+          "top": 443.51,
+          "right": 1601.07,
+          "bottom": 487.77,
+          "width": 356.62,
+          "height": 44.26
+        },
+        "containerSelector": "#root",
+        "text": "INGRESOS DEL DÍA · CURVA EN VIVO",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 521.07
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 1244.45,
+          "y": 443.51,
+          "width": 356.62,
+          "height": 44.26
+        },
+        "firstSeen": 32.211,
+        "lastSeen": 32.211,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.211
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 32.211,
+        "selector": "#btn-invoice",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 1455.38,
+          "top": 772.89,
+          "right": 1814.33,
+          "bottom": 821.21,
+          "width": 358.95,
+          "height": 48.32
+        },
+        "containerSelector": "#root",
+        "text": "Factura generada en 1 clic ✓",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 734.33
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 1455.38,
+          "y": 772.89,
+          "width": 358.95,
+          "height": 48.32
+        },
+        "firstSeen": 32.211,
+        "lastSeen": 32.211,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.211
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 32.211,
+        "selector": "#el-s5 > div:nth-of-type(1) > div:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 0,
+          "top": 0,
+          "right": 2160,
+          "bottom": 1920,
+          "width": 2160,
+          "height": 1920
+        },
+        "containerSelector": "#el-s5 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 1080
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 2160,
+          "height": 1920
+        },
+        "firstSeen": 32.211,
+        "lastSeen": 37.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          32.211,
+          37.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 37.167,
+        "selector": "div.ag-name",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -842.78,
+          "top": 205,
+          "right": -525.87,
+          "bottom": 260.46,
+          "width": 316.91,
+          "height": 55.46
+        },
+        "containerSelector": "#root",
+        "text": "Agente IA · Autonomek",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 842.78
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": -842.78,
+          "y": 205,
+          "width": 316.91,
+          "height": 55.46
+        },
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 37.167,
+        "selector": "div.ag-status",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -844.1,
+          "top": 243.84,
+          "right": -589.56,
+          "bottom": 284.4,
+          "width": 254.54,
+          "height": 40.56
+        },
+        "containerSelector": "#root",
+        "text": "Conectado al Inventario",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 844.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": -844.1,
+          "y": 243.84,
+          "width": 254.54,
+          "height": 40.56
+        },
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 37.167,
+        "selector": "div.ag-tag",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -327.02,
+          "top": 199.47,
+          "right": -184.73,
+          "bottom": 233.77,
+          "width": 142.29,
+          "height": 34.3
+        },
+        "containerSelector": "#root",
+        "text": "24/7 EN VIVO",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 327.02
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": -327.02,
+          "y": 199.47,
+          "width": 142.29,
+          "height": 34.3
+        },
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 37.167,
+        "selector": "#msg-q",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -900.43,
+          "top": 315.4,
+          "right": -441.33,
+          "bottom": 376.83,
+          "width": 459.1,
+          "height": 61.43
+        },
+        "containerSelector": "#root",
+        "text": "“¿Hay stock de la referencia 402?”",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 900.43
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": -900.43,
+          "y": 315.4,
+          "width": 459.1,
+          "height": 61.43
+        },
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 37.167,
+        "selector": "div.scan-title",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -904.28,
+          "top": 413.97,
+          "right": -523.95,
+          "bottom": 458.07,
+          "width": 380.33,
+          "height": 44.1
+        },
+        "containerSelector": "#root",
+        "text": "ESCANEANDO MÓDULO DE INVENTARIO...",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 904.28
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": -904.28,
+          "y": 413.97,
+          "width": 380.33,
+          "height": 44.1
+        },
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 37.167,
+        "selector": "div.scan-row > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -906.75,
+          "top": 452.51,
+          "right": -601.76,
+          "bottom": 500.45,
+          "width": 304.99,
+          "height": 47.94
+        },
+        "containerSelector": "#root",
+        "text": "REF-402 · Módulo Base",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 906.75
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": -906.75,
+          "y": 452.51,
+          "width": 304.99,
+          "height": 47.94
+        },
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 37.167,
+        "selector": "span.scan-ok",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -474.96,
+          "top": 432.53,
+          "right": -196.64,
+          "bottom": 480.29,
+          "width": 278.32,
+          "height": 47.76
+        },
+        "containerSelector": "#root",
+        "text": "14 UDS DISPONIBLES",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 474.96
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": -474.96,
+          "y": 432.53,
+          "width": 278.32,
+          "height": 47.76
+        },
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 37.167,
+        "selector": "div.msg-a-txt",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -910.7,
+          "top": 539.82,
+          "right": -353.56,
+          "bottom": 599.23,
+          "width": 557.14,
+          "height": 59.41
+        },
+        "containerSelector": "#root",
+        "text": "“Sí, tenemos 14 unidades disponibles ✓”",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 910.7
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": -910.7,
+          "y": 539.82,
+          "width": 557.14,
+          "height": 59.41
+        },
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 37.167,
+        "selector": "div.badge-20s",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -895.51,
+          "top": 608.28,
+          "right": -489.96,
+          "bottom": 652.04,
+          "width": 405.55,
+          "height": 43.76
+        },
+        "containerSelector": "#root",
+        "text": "⚡ 20 seg · Respuesta automática",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 895.51
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": -895.51,
+          "y": 608.28,
+          "width": 405.55,
+          "height": 43.76
+        },
+        "firstSeen": 37.167,
+        "lastSeen": 37.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.167
+        ]
+      }
+    ],
+    "duration": 44.6,
+    "samples": [
+      2.478,
+      7.433,
+      12.389,
+      17.344,
+      22.3,
+      27.256,
+      32.211,
+      37.167,
+      42.122,
+      44.567
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 60,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 4.02:1; WCAG AA requires 4.5:1.",
+        "text": "NO RESPONDE",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(73,140,103)",
+        "ratio": 4.02,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(22,22,22)",
+        "large": false,
+        "selector": "div > div:nth-of-type(2) > div > div:nth-of-type(2) > div:nth-of-type(1) > div > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 777.2682495117188,
+          "y": 180.57997131347656,
+          "width": 110.27618408203125,
+          "height": 30.123184204101562
+        },
+        "time": 12.389,
+        "times": [
+          12.389
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.478,
+      12.389,
+      22.3,
+      32.211,
+      42.122
+    ],
+    "checked": 79,
+    "passed": 78
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 6,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 13 text elements stay under it for 0.5 s or more, the smallest \"hace 8 s\" at 19 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "hace 8 s",
+        "selector": "#n3 > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-notificaciones.html",
+        "bbox": {
+          "x": 736.6,
+          "y": 922.72,
+          "width": 97.39,
+          "height": 30.33
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "fontPx": 18.57,
+        "floorPx": 28,
+        "seconds": 8.121,
+        "elements": [
+          {
+            "selector": "#n3 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "hace 8 s",
+            "fontPx": 18.57,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "#n3 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "SIN DATO",
+            "fontPx": 18.57,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "#n2 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "hace 4 s",
+            "fontPx": 18.96,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "#n2 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "PENDIENTE",
+            "fontPx": 18.96,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "#n3 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Dirección",
+            "fontPx": 19.49,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "#n1 > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "ahora",
+            "fontPx": 19.75,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "#n1 > div:nth-of-type(3) > span:nth-of-type(2)",
+            "text": "ESPERANDO...",
+            "fontPx": 19.75,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "#n2 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "Cierre contable",
+            "fontPx": 19.91,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "span.role-tag.role-boss",
+            "text": "SOCIO / JEFE",
+            "fontPx": 20.42,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "#n1 > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "WhatsApp Business",
+            "fontPx": 20.74,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "span.role-tag.role-acc",
+            "text": "CONTADOR",
+            "fontPx": 20.86,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "span.role-tag.role-client",
+            "text": "CLIENTE",
+            "fontPx": 21.73,
+            "time": 0,
+            "seconds": 8.121
+          },
+          {
+            "selector": "#unread-badge",
+            "text": "1 SIN LEER",
+            "fontPx": 23.7,
+            "time": 0,
+            "seconds": 8.121
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 29 text elements stay under it for 0.5 s or more, the smallest \"NO RESPONDE\" at 18 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "NO RESPONDE",
+        "selector": "span.excel-badge",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-dolor-excel.html",
+        "bbox": {
+          "x": 800.12,
+          "y": 195.27,
+          "width": 113.14,
+          "height": 27.34
+        },
+        "time": 8.245,
+        "times": [
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245,
+          8.245
+        ],
+        "fontPx": 17.7,
+        "floorPx": 28,
+        "seconds": 5.872,
+        "elements": [
+          {
+            "selector": "span.excel-badge",
+            "text": "NO RESPONDE",
+            "fontPx": 17.7,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "span.fx-tag",
+            "text": "fx",
+            "fontPx": 19.67,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "div.excel-fxbar > span:nth-of-type(2)",
+            "text": "=BUSCARV(\"Ref 402\"; Hoja3!A:F; 4; 0)",
+            "fontPx": 19.67,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "div.clock-sub",
+            "text": "MIN PERDIDOS",
+            "fontPx": 20.02,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(2)",
+            "text": "A · REF",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(3)",
+            "text": "B · PRODUCTO",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(4)",
+            "text": "C · STOCK",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > thead:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(5)",
+            "text": "D · FACTURA",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(1) > th:nth-of-type(1)",
+            "text": "14",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(1)",
+            "text": "Ref 401",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(2)",
+            "text": "Kit Pro",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(3)",
+            "text": "12 uds",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(1) > td:nth-of-type(4)",
+            "text": "#1041",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(2) > th:nth-of-type(1)",
+            "text": "15",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "td.cell-active",
+            "text": "Ref 402",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(2)",
+            "text": "Módulo Base",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "#c-err1",
+            "text": "#¡REF! ¿3?",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(2) > td:nth-of-type(4)",
+            "text": "Pendiente",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(3) > th:nth-of-type(1)",
+            "text": "16",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(3) > td:nth-of-type(1)",
+            "text": "Ref 403",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(3) > td:nth-of-type(2)",
+            "text": "Sensor V2",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(3) > td:nth-of-type(3)",
+            "text": "Revisar hoja",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "#c-err2",
+            "text": "Sin cuadrar",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(4) > th:nth-of-type(1)",
+            "text": "17",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(4) > td:nth-of-type(1)",
+            "text": "Ventas",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(4) > td:nth-of-type(2)",
+            "text": "Ayer",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "#c-err3",
+            "text": "#N/A",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "table.excel-grid > tbody:nth-of-type(1) > tr:nth-of-type(4) > td:nth-of-type(4)",
+            "text": "¿¿28 o 31??",
+            "fontPx": 20.65,
+            "time": 8.245,
+            "seconds": 5.872
+          },
+          {
+            "selector": "div.excel-titlebar > span:nth-of-type(1)",
+            "text": "Inventario_2026_FINAL_v4.xlsx",
+            "fontPx": 23.6,
+            "time": 8.245,
+            "seconds": 5.872
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"VENTA PERDIDA\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "VENTA PERDIDA",
+        "selector": "span.chat-lost-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-gancho2.html",
+        "bbox": {
+          "x": 730.46,
+          "y": 523.06,
+          "width": 162.21,
+          "height": 32.16
+        },
+        "time": 16.116,
+        "times": [
+          16.116,
+          16.116,
+          16.116,
+          18.49,
+          18.49,
+          18.49
+        ],
+        "fontPx": 20.03,
+        "floorPx": 28,
+        "seconds": 4.872,
+        "elements": [
+          {
+            "selector": "span.chat-lost-tag",
+            "text": "VENTA PERDIDA",
+            "fontPx": 20.03,
+            "time": 16.116,
+            "seconds": 4.872
+          },
+          {
+            "selector": "div.bal-rows > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "Excel / Cuaderno",
+            "fontPx": 20.52,
+            "time": 18.49,
+            "seconds": 2.498
+          },
+          {
+            "selector": "div.bal-rows > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Banco Real",
+            "fontPx": 20.52,
+            "time": 18.49,
+            "seconds": 2.498
+          },
+          {
+            "selector": "span.bal-err",
+            "text": "SIN CUADRAR",
+            "fontPx": 22.57,
+            "time": 18.49,
+            "seconds": 2.498
+          },
+          {
+            "selector": "div.chat-av",
+            "text": "C",
+            "fontPx": 24.04,
+            "time": 16.116,
+            "seconds": 4.872
+          },
+          {
+            "selector": "div.bubble-old",
+            "text": "“Hola, ¿tienes stock de la 402 para hoy?” · 09:42",
+            "fontPx": 24.04,
+            "time": 16.116,
+            "seconds": 4.872
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"Cierre cuadrado\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Cierre cuadrado",
+        "selector": "#m-cont > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-erp-autonomek.html",
+        "bbox": {
+          "x": 680.04,
+          "y": 1058.19,
+          "width": 173.14,
+          "height": 27.19
+        },
+        "time": 27.11,
+        "times": [
+          21.113,
+          24.861,
+          25.486,
+          26.36,
+          27.11
+        ],
+        "fontPx": 19.67,
+        "floorPx": 28,
+        "seconds": 1.749,
+        "elements": [
+          {
+            "selector": "#m-cont > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Cierre cuadrado",
+            "fontPx": 19.67,
+            "time": 27.11,
+            "seconds": 1.749
+          },
+          {
+            "selector": "#m-ventas > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "En tiempo real",
+            "fontPx": 19.68,
+            "time": 24.861,
+            "seconds": 3.998
+          },
+          {
+            "selector": "#m-inv > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Stock al instante",
+            "fontPx": 19.89,
+            "time": 25.486,
+            "seconds": 3.373
+          },
+          {
+            "selector": "#m-fact > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Emisión en 1 clic",
+            "fontPx": 19.9,
+            "time": 26.36,
+            "seconds": 2.499
+          },
+          {
+            "selector": "div.hub-sub",
+            "text": "TU ERP A LA MEDIDA",
+            "fontPx": 24.22,
+            "time": 21.113,
+            "seconds": 7.746
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 10 text elements stay under it for 0.5 s or more, the smallest \"INGRESOS DEL DÍA · CURVA EN VIVO\" at 19 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "INGRESOS DEL DÍA · CURVA EN VIVO",
+        "selector": "div.chart-cap",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s5-demo-vivo.html",
+        "bbox": {
+          "x": 879.1,
+          "y": 443.51,
+          "width": 200.9,
+          "height": 44.26
+        },
+        "time": 35.605,
+        "times": [
+          28.859,
+          28.859,
+          32.482,
+          32.482,
+          32.482,
+          33.981,
+          35.605,
+          35.605,
+          35.73,
+          35.73
+        ],
+        "fontPx": 18.89,
+        "floorPx": 28,
+        "seconds": 3.498,
+        "elements": [
+          {
+            "selector": "div.chart-cap",
+            "text": "INGRESOS DEL DÍA · CURVA EN VIVO",
+            "fontPx": 18.89,
+            "time": 35.605,
+            "seconds": 3.498
+          },
+          {
+            "selector": "div.erp-live",
+            "text": "SINCRONIZADO",
+            "fontPx": 19.89,
+            "time": 35.73,
+            "seconds": 3.373
+          },
+          {
+            "selector": "div.ag-status",
+            "text": "Conectado al Inventario",
+            "fontPx": 19.91,
+            "time": 28.859,
+            "seconds": 6.871
+          },
+          {
+            "selector": "div.ag-tag",
+            "text": "24/7 EN VIVO",
+            "fontPx": 19.91,
+            "time": 28.859,
+            "seconds": 6.996
+          },
+          {
+            "selector": "div.scan-title",
+            "text": "ESCANEANDO MÓDULO DE INVENTARIO...",
+            "fontPx": 19.91,
+            "time": 32.482,
+            "seconds": 3.248
+          },
+          {
+            "selector": "div.kpi-lbl",
+            "text": "VENTAS DE HOY",
+            "fontPx": 21.88,
+            "time": 35.605,
+            "seconds": 3.498
+          },
+          {
+            "selector": "div.badge-20s",
+            "text": "⚡ 20 seg · Respuesta automática",
+            "fontPx": 22.81,
+            "time": 33.981,
+            "seconds": 1.749
+          },
+          {
+            "selector": "#kpi-cli",
+            "text": "0 clientes",
+            "fontPx": 22.87,
+            "time": 35.73,
+            "seconds": 3.373
+          },
+          {
+            "selector": "div.scan-row > span:nth-of-type(1)",
+            "text": "REF-402 · Módulo Base",
+            "fontPx": 25.88,
+            "time": 32.482,
+            "seconds": 3.248
+          },
+          {
+            "selector": "span.scan-ok",
+            "text": "14 UDS DISPONIBLES",
+            "fontPx": 25.88,
+            "time": 32.482,
+            "seconds": 3.373
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"COMENTARIOS\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "COMENTARIOS",
+        "selector": "div.cmt-top > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s6-cta-sistema.html",
+        "bbox": {
+          "x": 157.16,
+          "y": 457.63,
+          "width": 129.6,
+          "height": 28.75
+        },
+        "time": 39.353,
+        "times": [
+          39.353,
+          39.353,
+          39.353,
+          39.353,
+          40.977
+        ],
+        "fontPx": 20.25,
+        "floorPx": 28,
+        "seconds": 5.247,
+        "elements": [
+          {
+            "selector": "div.cmt-top > span:nth-of-type(1)",
+            "text": "COMENTARIOS",
+            "fontPx": 20.25,
+            "time": 39.353,
+            "seconds": 5.247
+          },
+          {
+            "selector": "div.cmt-top > span:nth-of-type(2)",
+            "text": "RESPUESTA INMEDIATA",
+            "fontPx": 20.25,
+            "time": 39.353,
+            "seconds": 5.247
+          },
+          {
+            "selector": "#cmt-posted",
+            "text": "✓ Diagnóstico enviado por DM",
+            "fontPx": 21.98,
+            "time": 40.977,
+            "seconds": 3.623
+          },
+          {
+            "selector": "div.cta-sub",
+            "text": "→ DIAGNÓSTICO GRATIS",
+            "fontPx": 24.54,
+            "time": 39.353,
+            "seconds": 5.247
+          },
+          {
+            "selector": "div.cmt-av",
+            "text": "TÚ",
+            "fontPx": 25.08,
+            "time": 39.353,
+            "seconds": 5.247
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 357
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

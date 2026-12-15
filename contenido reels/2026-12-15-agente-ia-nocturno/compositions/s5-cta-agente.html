@@ -1,0 +1,298 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #13251e 0%, #09100d 55%, #050706 100%);
+      font-family: 'Figtree', sans-serif;
+    }
+    .aura-cta {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(85, 208, 153, 0.2) 0%, transparent 48%),
+        radial-gradient(circle at 80% 62%, rgba(56, 189, 248, 0.16) 0%, transparent 48%);
+      pointer-events: none;
+    }
+    #cam-s5 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1500px;
+      transform-origin: 50% 45%;
+    }
+
+    /* Official Autonomek Brand Lockup */
+    .brand-wrap {
+      position: absolute;
+      left: 0;
+      width: 1080px;
+      top: 185px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand-logo {
+      width: 500px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 30px rgba(85, 208, 153, 0.24));
+    }
+    .brand-sub {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.12em;
+      color: #a4cebb;
+      text-align: center;
+    }
+
+    /* 3D Comment Box */
+    .comment-card {
+      position: absolute;
+      left: 105px;
+      top: 470px;
+      width: 870px;
+      padding: 30px;
+      box-sizing: border-box;
+      border-radius: 30px;
+      background: linear-gradient(150deg, rgba(18, 29, 24, 0.96), rgba(9, 14, 12, 0.98));
+      border: 2px solid rgba(164, 206, 187, 0.34);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72), 0 0 44px rgba(85, 208, 153, 0.14);
+      transform: rotateX(4deg) rotateY(-2deg);
+    }
+    .cc-label {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #a4cebb;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .cc-input-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #050706;
+      border: 2px solid rgba(85, 208, 153, 0.65);
+      border-radius: 20px;
+      padding: 18px 22px;
+    }
+    .cc-typed-wrap {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 44px;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+    .cc-caret {
+      width: 4px;
+      height: 44px;
+      background: #55d099;
+      border-radius: 2px;
+    }
+    .cc-send-btn {
+      padding: 16px 28px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #55d099, #2c7052);
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 26px;
+      color: #050706;
+      box-shadow: 0 8px 24px rgba(85, 208, 153, 0.35);
+      flex-shrink: 0;
+    }
+    .cc-sent-note {
+      margin-top: 16px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #55d099;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Bottom Glowing CTA Pill */
+    .cta-pill {
+      position: absolute;
+      left: 90px;
+      top: 900px;
+      width: 900px;
+      padding: 28px 34px;
+      box-sizing: border-box;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #55d099 0%, #2c7052 100%);
+      border: 2px solid #a4cebb;
+      box-shadow: 0 22px 58px rgba(85, 208, 153, 0.38);
+      text-align: center;
+      overflow: hidden;
+    }
+    .cta-sheen {
+      position: absolute;
+      top: -40px;
+      left: -220px;
+      width: 180px;
+      height: 240px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      pointer-events: none;
+    }
+    .cta-main {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 38px;
+      color: #050706;
+      letter-spacing: -0.01em;
+    }
+    .cta-sub {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      color: #091410;
+      margin-top: 8px;
+    }
+
+    .cursor-ptr {
+      position: absolute;
+      left: 790px;
+      top: 760px;
+      z-index: 30;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.55));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div class="aura-cta" data-layout-ignore="true"></div>
+
+    <div id="cam-s5">
+      <div id="brand-wrap" class="brand-wrap" data-ui="captured">
+        <img class="brand-logo" src="assets/marca/horizontal-oscuro.png" alt="Autonomek"/>
+        <div class="brand-sub">AGENTE DE IA 24/7 PARA CLÍNICAS</div>
+      </div>
+
+      <div id="comment-card" class="comment-card" data-ui="captured">
+        <div class="cc-label">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#55d099" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+          </svg>
+          <span>Escribe en los comentarios:</span>
+        </div>
+        <div class="cc-input-row">
+          <div class="cc-typed-wrap">
+            <span id="typed-word"></span>
+            <span id="cc-caret" class="cc-caret" data-layout-ignore="true"></span>
+          </div>
+          <div id="send-btn" class="cc-send-btn">ENVIAR</div>
+        </div>
+        <div id="sent-note" class="cc-sent-note">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#55d099" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore="true">
+            <circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.8 2.8L16.5 9"/>
+          </svg>
+          <span>Diagnóstico gratis activado para tu clínica ✓</span>
+        </div>
+      </div>
+
+      <div id="cta-pill" class="cta-pill" data-ui="captured">
+        <div id="cta-sheen" class="cta-sheen" data-layout-ignore="true"></div>
+        <div class="cta-main">COMENTA "AGENTE" → DIAGNÓSTICO GRATIS</div>
+        <div class="cta-sub">Te mostramos cómo funcionaría este flujo en tu clínica</div>
+      </div>
+
+      <svg id="cursor-ptr" class="cursor-ptr" width="52" height="52" viewBox="0 0 36 36" fill="none" data-layout-ignore="true">
+        <path d="M6 4l10 26 4-9 9-4L6 4Z" fill="#ffffff" stroke="#050706" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const rootEl = document.querySelector('[data-composition-id="s5"]');
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s5', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s5');
+      const brandWrap = rootEl.querySelector('#brand-wrap');
+      const commentCard = rootEl.querySelector('#comment-card');
+      const typedEl = rootEl.querySelector('#typed-word');
+      const caretEl = rootEl.querySelector('#cc-caret');
+      const sendBtn = rootEl.querySelector('#send-btn');
+      const sentNote = rootEl.querySelector('#sent-note');
+      const ctaPill = rootEl.querySelector('#cta-pill');
+      const ctaSheen = rootEl.querySelector('#cta-sheen');
+      const cursorPtr = rootEl.querySelector('#cursor-ptr');
+      const dur = 6.667;
+      const S5_START = 36.533;
+
+      const palabras = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function tWord(q, fallback) {
+        const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+        const k = clean(q);
+        const found = palabras.find((p) => clean(p.w).startsWith(k) && p.s >= S5_START - 0.05);
+        return found ? Math.max(0.05, found.s - S5_START) : fallback;
+      }
+
+      const tAgente = tWord('agente', 1.11);
+      const tFlujo = tWord('flujo', 3.59);
+
+      gsap.set(camEl, { scale: 0.97 });
+      gsap.set(brandWrap, { opacity: 1, y: 0 });
+      gsap.set(commentCard, { opacity: 0.92, y: 12 });
+      gsap.set(sentNote, { autoAlpha: 0, y: 10 });
+      gsap.set(ctaPill, { opacity: 0.9, scale: 0.94 });
+      gsap.set(cursorPtr, { x: 80, y: 130, opacity: 0 });
+
+      tl.to(commentCard, { opacity: 1, y: 0, rotationX: 1.5, duration: 0.5, ease: 'power3.out' }, 0.05);
+      tl.to(ctaPill, { opacity: 1, scale: 1.0, duration: 0.45, ease: 'back.out(1.4)' }, 0.15);
+
+      // Blinking caret
+      tl.to(caretEl, { opacity: 0.15, duration: 0.25, yoyo: true, repeat: 22, ease: 'steps(2)' }, 0.0);
+
+      // Live typing letter by letter "AGENTE" synced on "AGENTE"
+      const word = 'AGENTE';
+      const tType0 = Math.max(0.7, tAgente - 0.15);
+      for (let i = 1; i <= word.length; i++) {
+        const slice = word.slice(0, i);
+        tl.set(typedEl, { textContent: slice }, tType0 + (i - 1) * 0.11);
+      }
+
+      // Cursor slides in and clicks ENVIAR
+      const tClick = Math.min(dur - 1.6, Math.max(tType0 + 0.95, tFlujo - 0.3));
+      tl.to(cursorPtr, { opacity: 1, x: 45, y: -155, duration: 0.5, ease: 'power3.out' }, tClick - 0.55);
+      tl.to(sendBtn, { scale: 0.9, duration: 0.08, yoyo: true, repeat: 1, ease: 'power1.inOut' }, tClick);
+      tl.to(cursorPtr, { scale: 0.85, duration: 0.08, yoyo: true, repeat: 1 }, tClick);
+      tl.to(sentNote, { autoAlpha: 1, y: 0, duration: 0.32, ease: 'back.out(1.6)' }, tClick + 0.12);
+
+      FX.cameraPunch(tl, camEl, tClick, { scale: 1.03, duration: 0.28 });
+      FX.shockwave(tl, fxSvg, 835, 590, tClick, { rings: 2, fromR: 20, toR: 220, color: '#55d099', duration: 0.42 });
+      FX.burst(tl, fxSvg, 835, 590, tClick + 0.02, { count: 12, radius: 145, colors: ['#55d099', '#38bdf8', '#ffffff'], duration: 0.38 });
+
+      // Continuous subtle pulse + sheen sweep on CTA pill
+      tl.to(ctaPill, { scale: 1.03, duration: 0.65, yoyo: true, repeat: 5, ease: 'sine.inOut' }, tClick + 0.25);
+      tl.fromTo(ctaSheen, { x: 0 }, { x: 1320, duration: 1.25, repeat: 2, repeatDelay: 0.8, ease: 'power2.inOut' }, 1.2);
+      tl.to(camEl, { scale: 1.04, duration: dur, ease: curve('kit.drift') }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s5'] = tl;
+    })();
+  </script>
+</template>

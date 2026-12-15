@@ -1,0 +1,325 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #0d231b 0%, #071214 55%, #050706 100%);
+      font-family: 'Figtree', sans-serif;
+    }
+    .aura-emerald {
+      position: absolute;
+      left: 140px;
+      top: 320px;
+      width: 760px;
+      height: 760px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(85, 208, 153, 0.24) 0%, rgba(44, 112, 82, 0.12) 45%, transparent 72%);
+      pointer-events: none;
+    }
+    .aura-blue {
+      position: absolute;
+      right: 40px;
+      top: 160px;
+      width: 580px;
+      height: 580px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .floor-grid {
+      position: absolute;
+      left: -140px;
+      right: -140px;
+      top: 420px;
+      height: 1200px;
+      background-image:
+        linear-gradient(rgba(85, 208, 153, 0.11) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.09) 1px, transparent 1px);
+      background-size: 72px 72px;
+      transform: perspective(900px) rotateX(62deg);
+      mask-image: radial-gradient(ellipse at 50% 45%, black 25%, transparent 78%);
+      pointer-events: none;
+    }
+    #cam-s4 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1400px;
+      transform-origin: 50% 45%;
+    }
+    #wires-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+
+    /* Central Glassmorphism Hub */
+    .hub-core {
+      position: absolute;
+      left: 225px;
+      top: 530px;
+      width: 590px;
+      padding: 30px 28px;
+      box-sizing: border-box;
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(18, 27, 23, 0.88), rgba(9, 16, 14, 0.94));
+      border: 2px solid rgba(85, 208, 153, 0.65);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.78),
+        0 0 65px rgba(85, 208, 153, 0.24),
+        inset 0 1px 2px rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transform: rotateX(4deg);
+    }
+    .hub-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 12px;
+    }
+    .hub-iso {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+    }
+    .hub-brand {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+    .hub-sub {
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(85, 208, 153, 0.22), rgba(56, 189, 248, 0.22));
+      border: 1.5px solid rgba(164, 206, 187, 0.55);
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 25px;
+      letter-spacing: 0.06em;
+      color: #55d099;
+    }
+
+    /* 4 Staggered 3D Real ERP Modules (NOT flat cross cards) */
+    .erp-mod {
+      position: absolute;
+      width: 390px;
+      padding: 20px 22px;
+      box-sizing: border-box;
+      border-radius: 26px;
+      background: linear-gradient(150deg, rgba(18, 29, 25, 0.9), rgba(8, 13, 12, 0.96));
+      border: 2px solid rgba(164, 206, 187, 0.28);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .mod-emerald { border-color: rgba(85, 208, 153, 0.72); box-shadow: 0 20px 44px rgba(85, 208, 153, 0.2); }
+    .mod-blue { border-color: rgba(56, 189, 248, 0.72); box-shadow: 0 20px 44px rgba(56, 189, 248, 0.2); }
+
+    .mod-ico {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ico-em { background: rgba(85, 208, 153, 0.16); border: 1.5px solid #55d099; }
+    .ico-bl { background: rgba(56, 189, 248, 0.16); border: 1.5px solid #38bdf8; }
+
+    .mod-name {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 33px;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+    .mod-meta {
+      margin-top: 4px;
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      color: #a4cebb;
+    }
+    .mod-meta.bl { color: #7dd3fc; }
+  </style>
+
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div class="aura-emerald" data-layout-ignore="true"></div>
+    <div class="aura-blue" data-layout-ignore="true"></div>
+    <div class="floor-grid" data-layout-ignore="true"></div>
+
+    <div id="cam-s4">
+      <svg id="wires-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+        <defs>
+          <linearGradient id="g-em" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#55d099"/>
+            <stop offset="100%" stop-color="#a4cebb"/>
+          </linearGradient>
+          <linearGradient id="g-bl" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#55d099"/>
+          </linearGradient>
+        </defs>
+        <!-- Energy conduits from center hub (520, 645) to the 4 modules -->
+        <path id="w-ventas" d="M 410 535 C 380 410, 290 360, 275 305" stroke="url(#g-em)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path id="w-inv" d="M 630 535 C 670 430, 740 390, 755 345" stroke="url(#g-bl)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path id="w-fact" d="M 410 765 C 370 860, 295 900, 275 955" stroke="url(#g-em)" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path id="w-cont" d="M 630 765 C 675 875, 740 930, 755 995" stroke="url(#g-bl)" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+        <!-- Rotating orbital ring behind hub -->
+        <circle id="hub-ring" cx="520" cy="645" r="245" stroke="#55d099" stroke-opacity="0.32" stroke-width="3" stroke-dasharray="18 14" fill="none"/>
+      </svg>
+
+      <!-- Module 1: Ventas -->
+      <div id="m-ventas" class="erp-mod mod-emerald" style="left: 85px; top: 185px; transform: rotateY(-7deg) rotateX(5deg);" data-ui="captured">
+        <div class="mod-ico ico-em">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#55d099" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mod-name">Ventas</div>
+          <div class="mod-meta">En tiempo real</div>
+        </div>
+      </div>
+
+      <!-- Module 2: Inventario -->
+      <div id="m-inv" class="erp-mod mod-blue" style="right: 110px; top: 235px; transform: rotateY(7deg) rotateX(5deg);" data-ui="captured">
+        <div class="mod-ico ico-bl">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mod-name">Inventario</div>
+          <div class="mod-meta bl">Stock al instante</div>
+        </div>
+      </div>
+
+      <!-- Central Hub: AUTONOMEK -->
+      <div id="hub-core" class="hub-core" data-ui="captured">
+        <div class="hub-logo-row">
+          <img class="hub-iso" src="assets/marca/isotipo-oscuro.png" alt="Autonomek" />
+          <div class="hub-brand">AUTONOMEK</div>
+        </div>
+        <div class="hub-sub">TU ERP A LA MEDIDA</div>
+      </div>
+
+      <!-- Module 3: Facturación -->
+      <div id="m-fact" class="erp-mod mod-emerald" style="left: 85px; top: 945px; transform: rotateY(-7deg) rotateX(-4deg);" data-ui="captured">
+        <div class="mod-ico ico-em">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#55d099" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mod-name">Facturación</div>
+          <div class="mod-meta">Emisión en 1 clic</div>
+        </div>
+      </div>
+
+      <!-- Module 4: Contabilidad -->
+      <div id="m-cont" class="erp-mod mod-blue" style="right: 110px; top: 995px; transform: rotateY(7deg) rotateX(-4deg);" data-ui="captured">
+        <div class="mod-ico ico-bl">
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/>
+            <line x1="8" y1="12" x2="10" y2="12"/><line x1="14" y1="12" x2="16" y2="12"/>
+            <line x1="8" y1="16" x2="10" y2="16"/><line x1="14" y1="16" x2="16" y2="16"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mod-name">Contabilidad</div>
+          <div class="mod-meta bl">Cierre cuadrado</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const rootEl = document.querySelector('[data-composition-id="s4"]');
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s4', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s4');
+      const dur = 7.833;
+      const S0 = 20.967;
+
+      const palabras = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function tWord(q, fallback) {
+        const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+        const k = clean(q);
+        const found = palabras.find((p) => clean(p.w).startsWith(k) && p.s >= 20.8 && p.s < 28.9);
+        return found ? Math.max(0, found.s - S0) : fallback;
+      }
+
+      const tERP = tWord('erp', 2.05);
+      const tVentas = tWord('ventas', 3.88);
+      const tInv = tWord('inventario', 4.44);
+      const tFact = tWord('facturacion', 5.35);
+      const tCont = tWord('contabilidad', 6.15);
+      const tLugar = tWord('lugar', 7.34);
+
+      // Prepare wires
+      ['#w-ventas', '#w-inv', '#w-fact', '#w-cont'].forEach((sel) => {
+        const el = document.querySelector(sel);
+        const len = el.getTotalLength();
+        gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+      });
+
+      // Z+1 safety: no shrinking inside first 0.45s! Start slightly scaled down & grow in
+      gsap.set('#hub-core', { opacity: 1, scale: 0.92 });
+      gsap.set(['#m-ventas', '#m-inv', '#m-fact', '#m-cont'], { opacity: 0, scale: 0.85 });
+
+      tl.to('#hub-core', { scale: 1.0, duration: 0.55, ease: curve('kit.land') }, 0.0);
+      tl.to('#hub-ring', { rotation: 360, transformOrigin: '520px 645px', duration: dur, ease: 'none' }, 0);
+      FX.shockwave(tl, fxSvg, 520, 645, Math.max(0.55, tERP), { rings: 2, fromR: 60, toR: 320, color: '#55d099', duration: 0.55 });
+
+      // Staggered connection of each real module on exact spoken word
+      function connectMod(modSel, wireSel, ptFrom, ptTo, at, color) {
+        tl.to(wireSel, { strokeDashoffset: 0, duration: 0.36, ease: curve('kit.reveal') }, at - 0.14);
+        tl.to(modSel, { opacity: 1, scale: 1.03, duration: 0.32, ease: curve('kit.land') }, at - 0.08);
+        tl.to(modSel, { scale: 1.0, duration: 0.22, ease: curve('kit.reveal') }, at + 0.26);
+        FX.sparkTrail(tl, fxSvg, [ptFrom, ptTo], at - 0.12, { count: 14, color, size: 9, spread: 24, duration: 0.44 });
+        FX.burst(tl, fxSvg, ptTo.x, ptTo.y, at + 0.04, { count: 10, radius: 120, colors: [color, '#ffffff'], duration: 0.36 });
+      }
+
+      connectMod('#m-ventas', '#w-ventas', { x: 410, y: 535 }, { x: 275, y: 245 }, tVentas, '#55d099');
+      connectMod('#m-inv', '#w-inv', { x: 630, y: 535 }, { x: 755, y: 295 }, tInv, '#38bdf8');
+      connectMod('#m-fact', '#w-fact', { x: 410, y: 765 }, { x: 275, y: 1005 }, tFact, '#55d099');
+      connectMod('#m-cont', '#w-cont', { x: 630, y: 765 }, { x: 755, y: 1055 }, tCont, '#38bdf8');
+
+      // Unified pulse on "un solo lugar"
+      FX.cameraPunch(tl, camEl, tLugar - 0.2, { scale: 1.05, returnScale: 1.0, intensity: 8, duration: 0.32 });
+      FX.shockwave(tl, fxSvg, 520, 645, tLugar - 0.18, { rings: 2, fromR: 80, toR: 420, color: '#55d099', duration: 0.55 });
+
+      // Continuous subtle parallax drift
+      tl.to(camEl, { x: -18, duration: dur, ease: 'none' }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s4'] = tl;
+    })();
+  </script>
+</template>

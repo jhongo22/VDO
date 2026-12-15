@@ -1,0 +1,809 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #0f1f19 0%, #070d0b 58%, #050706 100%);
+      font-family: 'Figtree', sans-serif;
+    }
+    .dot-canvas {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(164, 206, 187, 0.24) 2px, transparent 2px);
+      background-size: 34px 34px;
+      mask-image: radial-gradient(ellipse at 50% 46%, black 45%, transparent 94%);
+      pointer-events: none;
+    }
+
+    /* Pinned Top Branch Pill outside #cam-s3 */
+    .branch-pill {
+      position: absolute;
+      left: 140px;
+      top: 118px;
+      width: 800px;
+      z-index: 20;
+      padding: 13px 24px;
+      box-sizing: border-box;
+      border-radius: 999px;
+      background: rgba(12, 22, 18, 0.94);
+      border: 2px solid rgba(85, 208, 153, 0.72);
+      box-shadow: 0 12px 32px rgba(85, 208, 153, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .branch-pill.blue {
+      border-color: rgba(56, 189, 248, 0.72);
+      box-shadow: 0 12px 32px rgba(56, 189, 248, 0.22);
+    }
+    .bp-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #55d099;
+      box-shadow: 0 0 14px #55d099;
+    }
+    .branch-pill.blue .bp-dot {
+      background: #38bdf8;
+      box-shadow: 0 0 14px #38bdf8;
+    }
+    .bp-txt {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 27px;
+      color: #ffffff;
+    }
+    .bp-txt em {
+      font-style: normal;
+      color: #55d099;
+    }
+    .branch-pill.blue .bp-txt em {
+      color: #38bdf8;
+    }
+
+    /* Horizontal Left-to-Right Decision Flow Canvas */
+    #cam-s3 {
+      position: relative;
+      width: 2680px;
+      height: 1920px;
+      perspective: 1600px;
+    }
+    .flow-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2680px;
+      height: 1920px;
+      pointer-events: none;
+    }
+    .edge-tag {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 20px;
+      fill: #a4cebb;
+    }
+    .edge-tag.blue {
+      fill: #7dd3fc;
+    }
+
+    /* Square Automation Nodes */
+    .sq-node {
+      position: absolute;
+      width: 168px;
+      height: 168px;
+      border-radius: 26px;
+      background: linear-gradient(155deg, rgba(20, 32, 27, 0.96), rgba(10, 16, 14, 0.98));
+      border: 2.5px solid rgba(164, 206, 187, 0.44);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+    }
+    .sq-node.router {
+      border-color: rgba(85, 208, 153, 0.72);
+    }
+    .port-in {
+      position: absolute;
+      left: -8px;
+      top: 50%;
+      width: 12px;
+      height: 34px;
+      margin-top: -17px;
+      border-radius: 4px;
+      background: #94a3b8;
+      border: 2px solid #0b100e;
+    }
+    .port-out {
+      position: absolute;
+      right: -12px;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      margin-top: -11px;
+      border-radius: 50%;
+      background: #55d099;
+      border: 3px solid #0b100e;
+      box-shadow: 0 0 12px rgba(85, 208, 153, 0.7);
+    }
+    .port-out.top { top: 34%; margin-top: 0; }
+    .port-out.bot { top: 66%; margin-top: 0; background: #38bdf8; box-shadow: 0 0 12px rgba(56, 189, 248, 0.7); }
+
+    .plus-stem {
+      position: absolute;
+      right: -62px;
+      top: 50%;
+      width: 50px;
+      height: 3px;
+      margin-top: -1.5px;
+      background: rgba(164, 206, 187, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+    .plus-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: rgba(18, 27, 23, 0.96);
+      border: 2px solid rgba(164, 206, 187, 0.55);
+      color: #a4cebb;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: -32px;
+    }
+
+    .ico-tile {
+      width: 92px;
+      height: 92px;
+      border-radius: 22px;
+      background: rgba(5, 7, 6, 0.65);
+      border: 1.5px solid rgba(164, 206, 187, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ico-tile.wa {
+      background: #25D366;
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.36);
+    }
+    .node-check {
+      position: absolute;
+      right: -10px;
+      top: -10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #55d099;
+      border: 3px solid #050706;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(85, 208, 153, 0.65);
+      opacity: 0;
+    }
+    .node-label {
+      position: absolute;
+      width: 240px;
+      text-align: center;
+    }
+    .nl-title {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 25px;
+      color: #ffffff;
+      line-height: 1.12;
+    }
+    .nl-sub {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 500;
+      font-size: 19px;
+      color: #a4cebb;
+      margin-top: 3px;
+    }
+
+    /* Square Node Positions */
+    .n-router { left: 75px;   top: 335px; }
+    .l-router { left: 39px;   top: 516px; }
+
+    .n-cat    { left: 430px;  top: 265px; }
+    .l-cat    { left: 394px;  top: 446px; }
+
+    .n-sendp  { left: 765px;  top: 265px; }
+    .l-sendp  { left: 729px;  top: 446px; }
+
+    .n-cal    { left: 1320px; top: 265px; }
+    .l-cal    { left: 1284px; top: 446px; }
+
+    .n-prop   { left: 1680px; top: 265px; }
+    .l-prop   { left: 1644px; top: 446px; }
+
+    .n-conf   { left: 2040px; top: 265px; }
+    .l-conf   { left: 2004px; top: 446px; }
+
+    /* BRANCH 1: Live Clinic Catalog Proof Card below Flow Rail */
+    .catalog-card {
+      position: absolute;
+      left: 190px;
+      top: 585px;
+      width: 780px;
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(16, 27, 23, 0.96), rgba(8, 13, 11, 0.98));
+      border: 2px solid rgba(164, 206, 187, 0.35);
+      box-shadow: -18px 30px 64px rgba(0, 0, 0, 0.75);
+      padding: 24px 26px;
+      box-sizing: border-box;
+      transform: rotateX(4deg) rotateY(-4deg);
+    }
+    .ui-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(164, 206, 187, 0.16);
+      margin-bottom: 16px;
+    }
+    .ui-title {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 29px;
+      color: #ffffff;
+    }
+    .ui-chip {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 17px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+    }
+    .cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(18, 27, 23, 0.65);
+      border: 1.5px solid rgba(164, 206, 187, 0.16);
+    }
+    .cat-row.target { border-color: rgba(85, 208, 153, 0.45); }
+    .cat-name { font-weight: 700; font-size: 23px; color: #f8fafc; }
+    .cat-desc { font-size: 18px; color: #94a3b8; margin-top: 2px; }
+    .cat-price {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 26px;
+      color: #55d099;
+      flex-shrink: 0;
+    }
+
+    .reply-card-1 {
+      position: absolute;
+      left: 205px;
+      top: 1090px;
+      width: 750px;
+      padding: 20px 26px;
+      box-sizing: border-box;
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(16, 54, 38, 0.96), rgba(9, 26, 19, 0.98));
+      border: 2px solid #55d099;
+      box-shadow: 0 22px 52px rgba(85, 208, 153, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .wa-round {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .r1-title { font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 30px; color: #ffffff; }
+    .r1-sub { font-size: 21px; color: #a4cebb; margin-top: 3px; }
+
+    /* BRANCH 2: Clinic Calendar + WhatsApp Booking below Flow Rail */
+    .cal-card {
+      position: absolute;
+      left: 1320px;
+      top: 565px;
+      width: 890px;
+      border-radius: 28px;
+      background: linear-gradient(155deg, rgba(15, 25, 32, 0.96), rgba(8, 12, 16, 0.98));
+      border: 2px solid rgba(56, 189, 248, 0.42);
+      box-shadow: 18px 30px 64px rgba(0, 0, 0, 0.78);
+      padding: 20px 24px;
+      box-sizing: border-box;
+      transform: rotateX(4deg) rotateY(4deg);
+    }
+    .cal-slots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .cal-slot {
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.75);
+      border: 1.5px solid rgba(148, 163, 184, 0.24);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .slot-time { font-family: 'Mono', monospace; font-weight: 700; font-size: 23px; color: #ffffff; }
+    .slot-state { font-weight: 700; font-size: 18px; color: #94a3b8; }
+    .cal-slot.busy { opacity: 0.55; }
+    .cal-slot.free { border-color: rgba(85, 208, 153, 0.55); background: rgba(18, 42, 32, 0.72); }
+    .cal-slot.free .slot-state { color: #55d099; }
+
+    .wa-bubble-bot {
+      position: absolute;
+      left: 1320px;
+      top: 890px;
+      width: 790px;
+      padding: 18px 22px;
+      box-sizing: border-box;
+      border-radius: 22px 22px 22px 6px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45);
+    }
+    .wb-name { font-weight: 700; font-size: 19px; color: #0f766e; margin-bottom: 5px; }
+    .wb-msg { font-weight: 500; font-size: 23px; line-height: 1.24; color: #0f172a; }
+
+    .wa-bubble-user {
+      position: absolute;
+      left: 1890px;
+      top: 1055px;
+      padding: 15px 22px;
+      border-radius: 22px 22px 6px 22px;
+      background: #dcf8c6;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
+      font-weight: 700;
+      font-size: 23px;
+      color: #0f172a;
+    }
+
+    .booked-badge {
+      position: absolute;
+      left: 1385px;
+      top: 1150px;
+      width: 760px;
+      padding: 18px 26px;
+      box-sizing: border-box;
+      border-radius: 22px;
+      background: linear-gradient(135deg, rgba(16, 58, 40, 0.98), rgba(9, 28, 20, 0.98));
+      border: 2.5px solid #55d099;
+      box-shadow: 0 20px 50px rgba(85, 208, 153, 0.34);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .booked-txt { font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 31px; color: #ffffff; }
+    .booked-txt em { font-style: normal; color: #55d099; }
+  </style>
+
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div class="dot-canvas" data-layout-ignore="true"></div>
+
+    <!-- Pinned Header Pill switching smoothly between Branch 1 & Branch 2 -->
+    <div id="pill-b1" class="branch-pill" data-ui="captured">
+      <div class="bp-dot" data-layout-ignore="true"></div>
+      <div class="bp-txt">RAMA 1 · FLUJO DE <em>PRECIOS</em></div>
+    </div>
+    <div id="pill-b2" class="branch-pill blue" data-ui="captured">
+      <div class="bp-dot" data-layout-ignore="true"></div>
+      <div class="bp-txt">RAMA 2 · FLUJO DE <em>CITAS</em></div>
+    </div>
+
+    <div id="cam-s3">
+      <svg class="flow-svg" viewBox="0 0 2680 1920" fill="none" data-layout-ignore="true">
+        <defs>
+          <marker id="arr-j" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#55d099"/>
+          </marker>
+          <marker id="arr-b" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+          </marker>
+        </defs>
+
+        <!-- Dim Base Guide Wires (Left -> Right) -->
+        <path d="M243 402 C330 402, 340 349, 420 349" stroke="rgba(164,206,187,0.28)" stroke-width="4" stroke-dasharray="7 7"/>
+        <path d="M598 349 L755 349" stroke="rgba(164,206,187,0.28)" stroke-width="4" stroke-dasharray="7 7"/>
+        <path d="M243 456 C330 545, 1140 545, 1310 349" stroke="rgba(56,189,248,0.26)" stroke-width="4" stroke-dasharray="7 7"/>
+        <path d="M1488 349 L1670 349" stroke="rgba(56,189,248,0.26)" stroke-width="4" stroke-dasharray="7 7"/>
+        <path d="M1848 349 L2030 349" stroke="rgba(85,208,153,0.26)" stroke-width="4" stroke-dasharray="7 7"/>
+
+        <!-- Branch Labels right on the Router wires -->
+        <text x="276" y="352" class="edge-tag">precios</text>
+        <text x="276" y="492" class="edge-tag blue">cita</text>
+
+        <!-- Active Illuminated Wires -->
+        <path id="w-b1-a" d="M243 402 C330 402, 340 349, 420 349" stroke="#55d099" stroke-width="5" marker-end="url(#arr-j)"/>
+        <path id="w-b1-b" d="M598 349 L755 349" stroke="#55d099" stroke-width="5" marker-end="url(#arr-j)"/>
+        <path id="w-b2-a" d="M243 456 C330 545, 1140 545, 1310 349" stroke="#38bdf8" stroke-width="5" marker-end="url(#arr-b)"/>
+        <path id="w-b2-b" d="M1488 349 L1670 349" stroke="#38bdf8" stroke-width="5" marker-end="url(#arr-b)"/>
+        <path id="w-b2-c" d="M1848 349 L2030 349" stroke="#55d099" stroke-width="5" marker-end="url(#arr-j)"/>
+
+        <!-- Traveling Photon Dots -->
+        <circle id="d-b1-a" cx="243" cy="402" r="9" fill="#55d099"/>
+        <circle id="d-b1-b" cx="598" cy="349" r="9" fill="#55d099"/>
+        <circle id="d-b2-a" cx="243" cy="456" r="10" fill="#38bdf8"/>
+        <circle id="d-b2-b" cx="1488" cy="349" r="9" fill="#38bdf8"/>
+        <circle id="d-b2-c" cx="1848" cy="349" r="9" fill="#55d099"/>
+      </svg>
+
+      <!-- COL 1: DECISION ROUTER SQUARE NODE (Signpost Icon like reference) -->
+      <div id="sq-router" class="sq-node router n-router" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile" data-layout-ignore="true">
+          <svg width="56" height="56" viewBox="0 0 32 32" fill="none">
+            <rect x="14.5" y="4" width="3" height="24" rx="1.5" fill="#a4cebb"/>
+            <path d="M16 6h10l3 3.5-3 3.5H16V6Z" fill="#55d099"/>
+            <path d="M16 14.5H6l-3 3.5 3 3.5h10v-7Z" fill="#38bdf8"/>
+          </svg>
+        </div>
+        <div class="port-out top" data-layout-ignore="true"></div>
+        <div class="port-out bot" data-layout-ignore="true"></div>
+      </div>
+      <div class="node-label l-router" data-ui="captured">
+        <div class="nl-title">¿Qué necesita?</div>
+        <div class="nl-sub">Enrutador IA</div>
+      </div>
+
+      <!-- BRANCH 1 NODES: CATALOGO -> ENVIAR PRECIO -->
+      <div id="sq-cat" class="sq-node n-cat" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile" data-layout-ignore="true">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#55d099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <path d="M14 2v6h6"/>
+            <line x1="8" y1="13" x2="16" y2="13"/>
+            <line x1="8" y1="17" x2="13" y2="17"/>
+          </svg>
+        </div>
+        <div class="port-out" data-layout-ignore="true"></div>
+        <div id="chk-cat" class="node-check" data-layout-ignore="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050706" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+      <div class="node-label l-cat" data-ui="captured">
+        <div class="nl-title">Catálogo Oficial</div>
+        <div class="nl-sub">Consulta precios</div>
+      </div>
+
+      <div id="sq-sendp" class="sq-node n-sendp" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile wa" data-layout-ignore="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="#ffffff"/>
+            <path d="M9.3 8.2c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2.1-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2Z" fill="#25D366"/>
+          </svg>
+        </div>
+        <div class="plus-stem" data-layout-ignore="true"><div class="plus-box">+</div></div>
+        <div id="chk-sendp" class="node-check" data-layout-ignore="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050706" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+      <div class="node-label l-sendp" data-ui="captured">
+        <div class="nl-title">Enviar Precio</div>
+        <div class="nl-sub">Respuesta instantánea</div>
+      </div>
+
+      <!-- BRANCH 2 NODES: AGENDA CLINICA -> PROPONER HORAS -> CITA CONFIRMADA -->
+      <div id="sq-cal" class="sq-node n-cal" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile" data-layout-ignore="true">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="17" rx="3"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8" y1="2" x2="8" y2="6"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+        </div>
+        <div class="port-out" data-layout-ignore="true"></div>
+        <div id="chk-cal" class="node-check" data-layout-ignore="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050706" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+      <div class="node-label l-cal" data-ui="captured">
+        <div class="nl-title">Agenda Clínica</div>
+        <div class="nl-sub">Lee disponibilidad</div>
+      </div>
+
+      <div id="sq-prop" class="sq-node n-prop" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile wa" data-layout-ignore="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="#ffffff"/>
+            <path d="M9.3 8.2c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2.1-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2Z" fill="#25D366"/>
+          </svg>
+        </div>
+        <div class="port-out" data-layout-ignore="true"></div>
+        <div id="chk-prop" class="node-check" data-layout-ignore="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050706" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+      <div class="node-label l-prop" data-ui="captured">
+        <div class="nl-title">Proponer Horas</div>
+        <div class="nl-sub">Ofrece 2 espacios</div>
+      </div>
+
+      <div id="sq-conf" class="sq-node n-conf" data-ui="captured">
+        <div class="port-in" data-layout-ignore="true"></div>
+        <div class="ico-tile" data-layout-ignore="true">
+          <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#55d099" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="17" rx="3"/>
+            <line x1="3" y1="10" x2="21" y2="10"/>
+            <path d="M8.5 15l2.3 2.3 4.7-4.7"/>
+          </svg>
+        </div>
+        <div class="plus-stem" data-layout-ignore="true"><div class="plus-box">+</div></div>
+        <div id="chk-conf" class="node-check" data-layout-ignore="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#050706" stroke-width="3.2" stroke-linecap="round"><path d="M5 13l4 4L19 7"/></svg>
+        </div>
+      </div>
+      <div class="node-label l-conf" data-ui="captured">
+        <div class="nl-title">Cita Confirmada</div>
+        <div class="nl-sub">Agendada sola</div>
+      </div>
+
+      <!-- LIVE PROOF 1: Treatments Catalog -->
+      <div id="catalog-card" class="catalog-card" data-ui="captured">
+        <div class="ui-header">
+          <div class="ui-title">Catálogo de Tratamientos</div>
+          <div class="ui-chip">OFICIAL · EN VIVO</div>
+        </div>
+        <div class="cat-list">
+          <div id="cat-r1" class="cat-row">
+            <div>
+              <div class="cat-name">Limpieza dental profunda</div>
+              <div class="cat-desc">Ultrasonido + profilaxis completa</div>
+            </div>
+            <div class="cat-price">$45 USD</div>
+          </div>
+          <div id="cat-r2" class="cat-row target">
+            <div>
+              <div class="cat-name">Blanqueamiento láser LED</div>
+              <div class="cat-desc">Sesión clínica 45 min · Incluye kit</div>
+            </div>
+            <div class="cat-price">$120 USD</div>
+          </div>
+          <div id="cat-r3" class="cat-row">
+            <div>
+              <div class="cat-name">Valoración + Radiografía</div>
+              <div class="cat-desc">Diagnóstico digital integral</div>
+            </div>
+            <div class="cat-price">$35 USD</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="reply-card-1" class="reply-card-1" data-ui="captured">
+        <div class="wa-round" data-layout-ignore="true">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="#ffffff"/>
+            <path d="M9.3 8.2c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2.1-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2Z" fill="#25D366"/>
+          </svg>
+        </div>
+        <div>
+          <div class="r1-title">Precio enviado al instante ✓</div>
+          <div class="r1-sub">Respuesta automática: Blanqueamiento $120 USD</div>
+        </div>
+      </div>
+
+      <!-- LIVE PROOF 2: Clinic Calendar + WhatsApp Exchange -->
+      <div id="cal-card" class="cal-card" data-ui="captured">
+        <div class="ui-header">
+          <div class="ui-title">Agenda Clínica · Mié 16</div>
+          <div class="ui-chip">DR. MORALES · EN VIVO</div>
+        </div>
+        <div class="cal-slots">
+          <div class="cal-slot busy">
+            <div class="slot-time">09:00 AM</div>
+            <div class="slot-state">Ocupado</div>
+          </div>
+          <div id="slot-2" class="cal-slot free">
+            <div class="slot-time">10:00 AM</div>
+            <div id="slot-2-st" class="slot-state">Disponible ✓</div>
+          </div>
+          <div class="cal-slot busy">
+            <div class="slot-time">01:00 PM</div>
+            <div class="slot-state">Ocupado</div>
+          </div>
+          <div id="slot-4" class="cal-slot free">
+            <div class="slot-time">03:00 PM</div>
+            <div class="slot-state">Disponible ✓</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="wa-bot" class="wa-bubble-bot" data-ui="captured">
+        <div class="wb-name">Agente Autonomek · Clínica</div>
+        <div class="wb-msg">¡Claro! Tengo dos espacios para mañana: <strong>10:00 AM</strong> y <strong>3:00 PM</strong>. ¿Cuál prefieres?</div>
+      </div>
+
+      <div id="wa-user" class="wa-bubble-user" data-ui="captured">
+        10:00 AM perfecto ✓
+      </div>
+
+      <div id="booked-badge" class="booked-badge" data-ui="captured">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#55d099" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" data-layout-ignore="true">
+          <circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.8 2.8L16.5 9"/>
+        </svg>
+        <div class="booked-txt"><em>Cita confirmada ✓</em> · Mié 10:00 AM</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const rootEl = document.querySelector('[data-composition-id="s3"]');
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s3', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s3');
+      const pillB1 = rootEl.querySelector('#pill-b1');
+      const pillB2 = rootEl.querySelector('#pill-b2');
+
+      const sqCat = rootEl.querySelector('#sq-cat');
+      const sqSendp = rootEl.querySelector('#sq-sendp');
+      const sqCal = rootEl.querySelector('#sq-cal');
+      const sqProp = rootEl.querySelector('#sq-prop');
+      const sqConf = rootEl.querySelector('#sq-conf');
+
+      const catalogCard = rootEl.querySelector('#catalog-card');
+      const catR1 = rootEl.querySelector('#cat-r1');
+      const catR2 = rootEl.querySelector('#cat-r2');
+      const catR3 = rootEl.querySelector('#cat-r3');
+      const replyCard1 = rootEl.querySelector('#reply-card-1');
+
+      const calCard = rootEl.querySelector('#cal-card');
+      const slot2 = rootEl.querySelector('#slot-2');
+      const slot2St = rootEl.querySelector('#slot-2-st');
+      const slot4 = rootEl.querySelector('#slot-4');
+      const waBot = rootEl.querySelector('#wa-bot');
+      const waUser = rootEl.querySelector('#wa-user');
+      const bookedBadge = rootEl.querySelector('#booked-badge');
+
+      const S3_START = 16.533;
+      const palabras = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function tWord(q, fallback) {
+        const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+        const k = clean(q);
+        const found = palabras.find((p) => clean(p.w).startsWith(k) && p.s >= S3_START - 0.05 && p.s < 27.9);
+        return found ? Math.max(0.05, found.s - S3_START) : fallback;
+      }
+
+      const tCatalogo = tWord('catalogo', 1.93);
+      const tInstante = tWord('instante', 3.75);
+      const tNecesita = tWord('necesita', 4.57);
+      const tAgenda = tWord('agenda', 6.15);
+      const tEspacios = tWord('espacios', 8.65);
+      const tConfirmada = tWord('confirmada', 10.35);
+
+      ['#w-b1-a', '#w-b1-b', '#w-b2-a', '#w-b2-b', '#w-b2-c'].forEach((sel) => {
+        const p = rootEl.querySelector(sel);
+        const len = p.getTotalLength();
+        gsap.set(p, { strokeDasharray: len, strokeDashoffset: len });
+      });
+
+      gsap.set(camEl, { x: 0 });
+      gsap.set(pillB2, { autoAlpha: 0, y: -10 });
+      gsap.set([sqCat, sqSendp, sqCal, sqProp, sqConf], { opacity: 0.72, scale: 0.96 });
+      gsap.set(replyCard1, { autoAlpha: 0, y: 20, scale: 0.92 });
+      gsap.set(waBot, { autoAlpha: 0, y: 18, scale: 0.94 });
+      gsap.set(waUser, { autoAlpha: 0, y: 16, scale: 0.92 });
+      gsap.set(bookedBadge, { autoAlpha: 0, y: 18, scale: 0.9 });
+      gsap.set(['#d-b1-a', '#d-b1-b', '#d-b2-a', '#d-b2-b', '#d-b2-c'], { opacity: 0 });
+
+      // BRANCH 1: Router -> Catalog -> Send Price (Left -> Right)
+      tl.to('#w-b1-a', { strokeDashoffset: 0, duration: 0.45, ease: 'power2.out' }, 0.35);
+      tl.set('#d-b1-a', { opacity: 1 }, 0.35);
+      tl.to('#d-b1-a', { attr: { cx: 420, cy: 349 }, duration: 0.45, ease: 'power2.out' }, 0.35);
+      tl.set('#d-b1-a', { opacity: 0 }, 0.8);
+      tl.to(sqCat, { opacity: 1, scale: 1.05, borderColor: '#55d099', duration: 0.24, ease: 'back.out(1.6)' }, 0.76);
+      tl.to(sqCat, { scale: 1.0, duration: 0.2 }, 1.0);
+      tl.to('#chk-cat', { opacity: 1, duration: 0.2 }, 0.8);
+
+      // Highlight target treatment row
+      tl.to(catalogCard, { rotationY: -1.5, duration: 1.4, ease: curve('kit.drift') }, 0.4);
+      tl.to([catR1, catR3], { opacity: 0.55, duration: 0.25 }, Math.max(0.8, tCatalogo - 0.35));
+      tl.to(catR2, { backgroundColor: 'rgba(22, 68, 48, 0.92)', borderColor: '#55d099', scale: 1.025, boxShadow: '0 0 32px rgba(85,208,153,0.3)', duration: 0.32, ease: 'back.out(1.4)' }, tCatalogo - 0.12);
+
+      // Signal travels Cat -> Send Price -> Reply Card
+      const tS1B = Math.max(2.3, tInstante - 0.65);
+      tl.to('#w-b1-b', { strokeDashoffset: 0, duration: 0.38, ease: 'power2.out' }, tS1B);
+      tl.set('#d-b1-b', { opacity: 1 }, tS1B);
+      tl.to('#d-b1-b', { attr: { cx: 755 }, duration: 0.38, ease: 'power2.out' }, tS1B);
+      tl.set('#d-b1-b', { opacity: 0 }, tS1B + 0.38);
+      tl.to(sqSendp, { opacity: 1, scale: 1.05, borderColor: '#25D366', duration: 0.24, ease: 'back.out(1.6)' }, tS1B + 0.34);
+      tl.to('#chk-sendp', { opacity: 1, duration: 0.2 }, tS1B + 0.36);
+
+      tl.to(replyCard1, { autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: 'back.out(1.6)' }, tInstante - 0.12);
+      FX.squashImpact(tl, replyCard1, tInstante + 0.24, { squashX: 1.05, squashY: 0.95, duration: 0.26 });
+      FX.burst(tl, fxSvg, 580, 1125, tInstante - 0.05, { count: 10, radius: 130, colors: ['#55d099', '#ffffff'], duration: 0.36 });
+
+      // PAN HORIZONTAL LEFT -> RIGHT TO BRANCH 2 (Citas)
+      const tPan = Math.max(4.15, tNecesita - 0.2);
+      tl.to(pillB1, { autoAlpha: 0, duration: 0.2 }, tPan);
+      tl.to(pillB2, { autoAlpha: 1, y: 0, duration: 0.28, ease: 'power3.out' }, tPan + 0.15);
+
+      tl.to('#w-b2-a', { strokeDashoffset: 0, duration: 0.95, ease: 'power2.inOut' }, tPan);
+      tl.set('#d-b2-a', { opacity: 1 }, tPan);
+      tl.to('#d-b2-a', { attr: { cx: 1310, cy: 349 }, duration: 0.95, ease: 'power2.inOut' }, tPan);
+      tl.set('#d-b2-a', { opacity: 0 }, tPan + 0.95);
+      tl.to(camEl, { x: -1230, duration: 1.0, ease: 'power3.inOut' }, tPan);
+
+      // Node 2B: Agenda Clínica lights up
+      const tCalHit = Math.max(tPan + 0.9, tAgenda - 0.1);
+      tl.to(sqCal, { opacity: 1, scale: 1.05, borderColor: '#38bdf8', duration: 0.24, ease: 'back.out(1.6)' }, tCalHit);
+      tl.to(sqCal, { scale: 1.0, duration: 0.2 }, tCalHit + 0.24);
+      tl.to('#chk-cal', { opacity: 1, duration: 0.2 }, tCalHit + 0.04);
+      tl.to(calCard, { rotationY: 1.5, duration: 4.5, ease: curve('kit.drift') }, tPan + 0.8);
+      tl.to([slot2, slot4], { borderColor: '#55d099', boxShadow: '0 0 26px rgba(85,208,153,0.32)', scale: 1.03, duration: 0.32, ease: 'back.out(1.5)' }, tAgenda);
+
+      // Node 3B: Proponer Horas + WhatsApp Reply ("10:00 AM y 3:00 PM")
+      const tS2B = Math.max(tCalHit + 0.65, tEspacios - 0.55);
+      tl.to('#w-b2-b', { strokeDashoffset: 0, duration: 0.38, ease: 'power2.out' }, tS2B);
+      tl.set('#d-b2-b', { opacity: 1 }, tS2B);
+      tl.to('#d-b2-b', { attr: { cx: 1670 }, duration: 0.38, ease: 'power2.out' }, tS2B);
+      tl.set('#d-b2-b', { opacity: 0 }, tS2B + 0.38);
+      tl.to(sqProp, { opacity: 1, scale: 1.05, borderColor: '#25D366', duration: 0.24, ease: 'back.out(1.6)' }, tS2B + 0.34);
+      tl.to('#chk-prop', { opacity: 1, duration: 0.2 }, tS2B + 0.36);
+
+      tl.to(waBot, { autoAlpha: 1, y: 0, scale: 1, duration: 0.32, ease: 'back.out(1.4)' }, tEspacios - 0.22);
+
+      // Patient picks 10:00 AM + Pan subtly right to center Cita Confirmada node
+      const tPick = Math.min(tConfirmada - 0.45, tEspacios + 0.98);
+      tl.to(waUser, { autoAlpha: 1, y: 0, scale: 1, duration: 0.28, ease: 'back.out(1.5)' }, tPick);
+
+      const tS2C = Math.max(tPick - 0.1, tConfirmada - 0.48);
+      tl.to('#w-b2-c', { strokeDashoffset: 0, duration: 0.36, ease: 'power2.out' }, tS2C);
+      tl.set('#d-b2-c', { opacity: 1 }, tS2C);
+      tl.to('#d-b2-c', { attr: { cx: 2030 }, duration: 0.36, ease: 'power2.out' }, tS2C);
+      tl.set('#d-b2-c', { opacity: 0 }, tS2C + 0.36);
+
+      tl.to(sqConf, { opacity: 1, scale: 1.06, borderColor: '#55d099', boxShadow: '0 18px 40px rgba(0,0,0,0.65), 0 0 36px rgba(85,208,153,0.42)', duration: 0.26, ease: 'back.out(1.6)' }, tConfirmada - 0.16);
+      tl.to('#chk-conf', { opacity: 1, duration: 0.2 }, tConfirmada - 0.14);
+
+      tl.to(slot4, { opacity: 0.48, scale: 1.0, boxShadow: 'none', duration: 0.22 }, tConfirmada - 0.22);
+      tl.to(slot2, { backgroundColor: '#166534', borderColor: '#86efac', scale: 1.05, duration: 0.28, ease: 'back.out(1.6)' }, tConfirmada - 0.18);
+      tl.set(slot2St, { textContent: 'RESERVADA ✓', color: '#ffffff' }, tConfirmada - 0.14);
+      tl.to(bookedBadge, { autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: 'back.out(1.6)' }, tConfirmada - 0.1);
+
+      FX.shockwave(tl, fxSvg, 535, 1185, tConfirmada - 0.06, { rings: 2, fromR: 30, toR: 210, color: '#55d099', duration: 0.38 });
+      FX.burst(tl, fxSvg, 535, 1185, tConfirmada - 0.03, { count: 12, radius: 145, colors: ['#55d099', '#38bdf8', '#ffffff'], duration: 0.36 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s3'] = tl;
+    })();
+  </script>
+</template>

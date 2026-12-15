@@ -1,0 +1,386 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #191410 0%, #0a0b09 60%, #050706 100%);
+      font-family: 'Figtree', sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 107, 107, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 107, 107, 0.04) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+    #cam-s2 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1400px;
+      transform-origin: 50% 45%;
+    }
+
+    /* TOP: REAL EXCEL WINDOW IN 3D PERSPECTIVE */
+    .excel-wrap {
+      position: absolute;
+      left: 92px;
+      top: 155px;
+      width: 850px;
+      transform-style: preserve-3d;
+      transform: rotateX(6deg) rotateY(5deg);
+    }
+    .excel-win {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 2px solid #217346;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.72);
+    }
+    .excel-titlebar {
+      background: #217346;
+      color: #ffffff;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+    }
+    .excel-badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 12px;
+      border-radius: 8px;
+      font-family: 'Mono', monospace;
+      font-size: 18px;
+    }
+    .excel-fxbar {
+      background: #f3f6f4;
+      border-bottom: 1px solid #cbd5cf;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      color: #1e2923;
+    }
+    .fx-tag {
+      font-style: italic;
+      font-weight: 700;
+      color: #217346;
+      padding-right: 12px;
+      border-right: 2px solid #cbd5cf;
+    }
+    .excel-grid {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'Mono', monospace;
+      font-size: 21px;
+      color: #161d19;
+    }
+    .excel-grid th {
+      background: #e6ece8;
+      color: #2c4035;
+      font-weight: 700;
+      padding: 9px 12px;
+      border: 1px solid #cfd8d3;
+      text-align: center;
+    }
+    .excel-grid td {
+      padding: 11px 14px;
+      border: 1px solid #d7e0db;
+      background: #ffffff;
+    }
+    .cell-err {
+      background: #fee2e2 !important;
+      color: #b91c1c !important;
+      font-weight: 700;
+    }
+    .cell-warn {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      font-weight: 700;
+    }
+    .cell-active {
+      outline: 4px solid #217346;
+      outline-offset: -3px;
+    }
+
+    /* BOTTOM: PHYSICAL SPIRAL NOTEBOOK */
+    .notebook-wrap {
+      position: absolute;
+      left: 88px;
+      top: 720px;
+      width: 820px;
+      transform-style: preserve-3d;
+      transform: rotateX(5deg) rotateY(-6deg) rotateZ(-1.2deg);
+    }
+    .notebook {
+      position: relative;
+      width: 100%;
+      height: 510px;
+      border-radius: 18px 26px 26px 18px;
+      background: #f9f3e3;
+      border: 2px solid #d6cbb1;
+      box-shadow: -16px 28px 58px rgba(0, 0, 0, 0.72);
+      overflow: hidden;
+      padding: 28px 34px 28px 78px;
+      box-sizing: border-box;
+    }
+    .nb-lines {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 56px,
+        rgba(56, 132, 214, 0.26) 57px,
+        rgba(56, 132, 214, 0.26) 58px
+      );
+      pointer-events: none;
+    }
+    .nb-margin {
+      position: absolute;
+      left: 62px;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: rgba(220, 68, 72, 0.55);
+    }
+    .nb-spiral {
+      position: absolute;
+      left: 10px;
+      top: 16px;
+      bottom: 16px;
+      width: 34px;
+      pointer-events: none;
+    }
+    .nb-title {
+      position: relative;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 32px;
+      color: #1f2937;
+      margin-bottom: 16px;
+    }
+    .nb-row {
+      position: relative;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      line-height: 58px;
+      color: #1e3a8a;
+    }
+    .nb-red {
+      color: #b91c1c;
+    }
+    .nb-scribble {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    /* FLOATING ACCELERATED CLOCK + MONEY LOSS BADGES */
+    .clock-card {
+      position: absolute;
+      right: 95px;
+      top: 575px;
+      padding: 18px 24px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, #2b0f13, #14080a);
+      border: 2px solid #ff5a5f;
+      box-shadow: 0 22px 46px rgba(255, 90, 95, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .clock-time {
+      font-family: 'Mono', monospace;
+      font-size: 38px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .clock-sub {
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      color: #ff8589;
+      font-weight: 700;
+    }
+    .loss-chip {
+      position: absolute;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: #ff5a5f;
+      color: #ffffff;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      box-shadow: 0 14px 30px rgba(255, 90, 95, 0.45);
+      opacity: 0;
+    }
+    #cursor-el {
+      position: absolute;
+      left: 380px;
+      top: 320px;
+      width: 48px;
+      height: 48px;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div class="grid-bg" data-layout-ignore="true"></div>
+    <div id="cam-s2">
+      <div id="excel-wrap" class="excel-wrap">
+        <div class="excel-win" data-ui="captured">
+          <div class="excel-titlebar">
+            <span>Inventario_2026_FINAL_v4.xlsx</span>
+            <span class="excel-badge">NO RESPONDE</span>
+          </div>
+          <div class="excel-fxbar">
+            <span class="fx-tag">fx</span>
+            <span>=BUSCARV("Ref 402"; Hoja3!A:F; 4; 0)</span>
+          </div>
+          <table class="excel-grid">
+            <thead>
+              <tr><th></th><th>A · REF</th><th>B · PRODUCTO</th><th>C · STOCK</th><th>D · FACTURA</th></tr>
+            </thead>
+            <tbody>
+              <tr><th>14</th><td>Ref 401</td><td>Kit Pro</td><td>12 uds</td><td>#1041</td></tr>
+              <tr><th>15</th><td class="cell-active">Ref 402</td><td>Módulo Base</td><td id="c-err1" class="cell-err">#¡REF! ¿3?</td><td class="cell-warn">Pendiente</td></tr>
+              <tr><th>16</th><td>Ref 403</td><td>Sensor V2</td><td class="cell-warn">Revisar hoja</td><td id="c-err2" class="cell-err">Sin cuadrar</td></tr>
+              <tr><th>17</th><td>Ventas</td><td>Ayer</td><td id="c-err3" class="cell-err">#N/A</td><td>¿¿28 o 31??</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="notebook-wrap" class="notebook-wrap">
+        <div class="notebook" data-ui="captured">
+          <div class="nb-lines" data-layout-ignore="true"></div>
+          <div class="nb-margin" data-layout-ignore="true"></div>
+          <svg class="nb-spiral" viewBox="0 0 34 480" data-layout-ignore="true">
+            <g stroke="#4b5563" stroke-width="5" fill="none" stroke-linecap="round">
+              <path d="M4,20 C24,10 28,36 6,38"/><path d="M4,64 C24,54 28,80 6,82"/>
+              <path d="M4,108 C24,98 28,124 6,126"/><path d="M4,152 C24,142 28,168 6,170"/>
+              <path d="M4,196 C24,186 28,212 6,214"/><path d="M4,240 C24,230 28,256 6,258"/>
+              <path d="M4,284 C24,274 28,300 6,302"/><path d="M4,328 C24,318 28,344 6,346"/>
+              <path d="M4,372 C24,362 28,388 6,390"/><path d="M4,416 C24,406 28,432 6,434"/>
+            </g>
+          </svg>
+          <div class="nb-title">CUADERNO DE CAJA · OCT / NOV</div>
+          <div class="nb-row">1. Ref 402 → quedan 8 uds (¿o 2?)</div>
+          <div class="nb-row">2. Factura de ayer → buscar carpeta</div>
+          <div class="nb-row nb-red">3. Ventas ayer: $??? NO CUADRA</div>
+          <div class="nb-row">4. Llamar a bodega urgente!!</div>
+
+          <svg class="nb-scribble" viewBox="0 0 820 510" data-layout-ignore="true">
+            <path id="tachon-1" d="M 190 132 L 540 124 L 220 142 L 580 134" stroke="#b91c1c" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path id="tachon-2" d="M 270 250 C 370 235, 480 265, 595 245" stroke="#dc2626" stroke-width="7" fill="none" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div id="clock-card" class="clock-card" data-ui="captured">
+        <svg width="74" height="74" viewBox="0 0 74 74">
+          <circle cx="37" cy="37" r="32" fill="#18080a" stroke="#ff5a5f" stroke-width="4"/>
+          <line id="clk-hand" x1="37" y1="37" x2="37" y2="12" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="37" cy="37" r="4" fill="#ff5a5f"/>
+        </svg>
+        <div>
+          <div id="clk-num" class="clock-time">00:02</div>
+          <div class="clock-sub">MIN PERDIDOS</div>
+        </div>
+      </div>
+
+      <div id="loss-1" class="loss-chip" style="left: 110px; top: 605px;">-42 MIN / DÍA</div>
+      <div id="loss-2" class="loss-chip" style="right: 120px; top: 1180px;">-$420 USD PERDIDOS</div>
+
+      <svg id="cursor-el" viewBox="0 0 40 40" data-layout-ignore="true">
+        <path d="M5 3 L33 17 L20 21 L15 34 Z" fill="#ffffff" stroke="#050706" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const rootEl = document.querySelector('[data-composition-id="s2"]');
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s2', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s2');
+      const dur = 5.967;
+      const S0 = 8.133;
+
+      const palabras = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function tWord(q, fallback) {
+        const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+        const k = clean(q);
+        const found = palabras.find((p) => clean(p.w).startsWith(k) && p.s >= 8.0 && p.s < 14.3);
+        return found ? Math.max(0, found.s - S0) : fallback;
+      }
+
+      const tExcel = tWord('excel', 1.78);
+      const tCuaderno = tWord('cuaderno', 2.79);
+      const tTiempo = tWord('tiempo', 4.24);
+      const tDinero = tWord('dinero', 4.60);
+
+      // Prepare SVG scribbles
+      ['#tachon-1', '#tachon-2'].forEach((sel) => {
+        const el = document.querySelector(sel);
+        const len = el.getTotalLength();
+        gsap.set(el, { strokeDasharray: len, strokeDashoffset: len });
+      });
+
+      // Continuous frantic cursor search across Excel cells
+      tl.to('#cursor-el', { x: 240, y: 115, duration: 0.45, ease: curve('kit.whip') }, 0.2);
+      tl.to('#cursor-el', { x: -120, y: 165, duration: 0.40, ease: curve('kit.whip') }, 0.85);
+      tl.to('#cursor-el', { x: 310, y: 195, duration: 0.38, ease: curve('kit.whip') }, 1.45);
+      FX.burst(tl, fxSvg, 620, 440, tExcel, { count: 8, radius: 90, color: '#ff5a5f', duration: 0.32 });
+
+      // Notebook focus + animated scribbles on "cuaderno"
+      tl.to('#excel-wrap', { scale: 0.96, rotationY: 8, duration: 0.5, ease: curve('kit.heavy') }, tCuaderno - 0.1);
+      tl.to('#notebook-wrap', { scale: 1.04, rotationX: 2, rotationY: -3, duration: 0.45, ease: curve('kit.land') }, tCuaderno - 0.1);
+      tl.to('#cursor-el', { x: 180, y: 580, duration: 0.42, ease: curve('kit.whip') }, tCuaderno);
+      tl.to('#tachon-1', { strokeDashoffset: 0, duration: 0.45, ease: curve('kit.reveal') }, tCuaderno + 0.08);
+      tl.to('#tachon-2', { strokeDashoffset: 0, duration: 0.45, ease: curve('kit.reveal') }, tCuaderno + 0.55);
+
+      // Clock hand spinning fast continuously
+      tl.to('#clk-hand', { rotation: 1080, transformOrigin: '37px 37px', duration: dur, ease: 'none' }, 0);
+      FX.counterRoll(tl, '#clk-num', 2, 48, 0.3, {
+        duration: dur - 0.8,
+        ease: 'none',
+        formatter: (v) => '00:' + String(Math.round(v)).padStart(2, '0')
+      });
+
+      // Loss badges pop on "tiempo" and "dinero"
+      tl.fromTo('#loss-1', { opacity: 0, scale: 0.65, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: curve('kit.land') }, tTiempo);
+      FX.cameraPunch(tl, camEl, tTiempo, { scale: 1.04, returnScale: 1.0, intensity: 7, duration: 0.25 });
+
+      tl.fromTo('#loss-2', { opacity: 0, scale: 0.65, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: curve('kit.land') }, tDinero);
+      FX.burst(tl, fxSvg, 780, 1200, tDinero, { count: 10, radius: 130, colors: ['#ff5a5f', '#f5b971', '#ffffff'], duration: 0.36 });
+      FX.cameraPunch(tl, camEl, tDinero, { scale: 1.06, returnScale: 1.03, intensity: 9, duration: 0.28 });
+
+      // Continuous camera push toward end (matches Z+1 exit seam)
+      tl.to(camEl, { scale: 1.06, duration: dur, ease: 'none' }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s2'] = tl;
+    })();
+  </script>
+</template>

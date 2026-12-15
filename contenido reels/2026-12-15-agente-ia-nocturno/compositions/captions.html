@@ -1,0 +1,128 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: transparent;
+      pointer-events: none;
+    }
+    .cap-stage {
+      position: absolute;
+      left: 90px;
+      right: 130px;
+      top: 1410px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .cap-page {
+      position: absolute;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px 24px;
+      opacity: 0;
+    }
+    .cap-word {
+      display: inline-block;
+      margin: 0 3px;
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 64px;
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+      color: #FFFFFF;
+      -webkit-text-stroke: 11px #050706;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 8px 0 rgba(5, 7, 6, 0.88));
+      transform-origin: 50% 65%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-stage" class="cap-stage" data-layout-allow-caption-zone data-layout-allow-safe-zone></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const stage = document.getElementById('cap-stage');
+      const tl = gsap.timeline({ paused: true });
+      const raw = (window.TIMELINE && window.TIMELINE.palabras) || [];
+
+      const tokens = raw.map((w) => ({
+        text: String(w.w || '').replace(/[.,;:!?…]+$/, ''),
+        rawText: String(w.w || ''),
+        start: Number(w.s),
+        end: Number(w.e)
+      })).filter((w) => w.text.trim().length > 0);
+
+      // Pivot into dark Autonomek AI Agent solution at Scene 2 (6.7s)
+      const JADE_AT = 6.7;
+
+      const pages = [];
+      let cur = [];
+      tokens.forEach((tok, idx) => {
+        cur.push(tok);
+        const nxt = tokens[idx + 1];
+        const endPunct = /[.,;:!?…]$/.test(tok.rawText);
+        const holdForNext = cur.length === 1 && tok.text.length <= 2 && !endPunct && nxt;
+        if (!holdForNext && (endPunct || !nxt || (nxt.start - tok.end > 0.25) || cur.length >= 3)) {
+          pages.push(cur);
+          cur = [];
+        }
+      });
+      if (cur.length) pages.push(cur);
+
+      const BASE = '#FFFFFF';
+      const ACCENT_PAIN = '#FFE45E';
+      const ACCENT_JADE = '#55D099';
+
+      pages.forEach((page, pIdx) => {
+        const pageStart = Math.max(0, page[0].start - 0.04);
+        const nextPage = pages[pIdx + 1];
+        const pageEnd = nextPage
+          ? Math.min(nextPage[0].start - 0.02, page[page.length - 1].end + 0.22)
+          : page[page.length - 1].end + 0.35;
+
+        const pageEl = document.createElement('div');
+        pageEl.className = 'cap-page';
+        stage.appendChild(pageEl);
+
+        if (pageStart > 0) tl.set(pageEl, { opacity: 0 }, 0);
+        tl.set(pageEl, { opacity: 1 }, pageStart);
+        tl.set(pageEl, { opacity: 0 }, Math.max(pageStart + 0.08, pageEnd));
+
+        page.forEach((w) => {
+          const span = document.createElement('span');
+          span.className = 'cap-word';
+          span.textContent = w.text;
+          pageEl.appendChild(span);
+
+          const accent = w.start >= JADE_AT ? ACCENT_JADE : ACCENT_PAIN;
+          const wDur = Math.max(0.09, w.end - w.start);
+
+          tl.fromTo(
+            span,
+            { scale: 0.78, y: 10, opacity: 0, color: BASE },
+            { scale: 1.07, y: 0, opacity: 1, color: accent, duration: 0.11, ease: 'back.out(1.6)' },
+            w.start
+          );
+          tl.to(
+            span,
+            { scale: 1.0, color: BASE, duration: 0.12, ease: 'power2.out' },
+            w.start + wDur
+          );
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,578 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #0e221a 0%, #060e0b 58%, #050706 100%);
+      font-family: 'Figtree', sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(85, 208, 153, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85, 208, 153, 0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    #cam-s5 {
+      position: relative;
+      width: 2160px;
+      height: 1920px;
+      perspective: 1500px;
+      transform-origin: 540px 800px;
+    }
+
+    /* SHARED REALISTIC IPHONE 9:19.5 CHASSIS (550 x 1120) */
+    .phone-stage-s5 {
+      position: absolute;
+      top: 175px;
+      width: 550px;
+      height: 1120px;
+      transform-style: preserve-3d;
+    }
+    .v1-pos { left: 265px; transform: rotateX(4deg) rotateY(-6deg); }
+    .v2-pos { left: 1345px; transform: rotateX(4deg) rotateY(6deg); }
+
+    .hw-btn {
+      position: absolute;
+      width: 6px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #e2e8f0, #64748b 50%, #cbd5e1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    .btn-action { left: -6px; top: 180px; height: 34px; }
+    .btn-vol-up { left: -6px; top: 240px; height: 70px; }
+    .btn-vol-dn { left: -6px; top: 325px; height: 70px; }
+    .btn-power  { right: -6px; top: 270px; height: 100px; }
+
+    .iphone-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 64px;
+      padding: 6px;
+      box-sizing: border-box;
+      background: linear-gradient(145deg, #dfe3e8 0%, #8b929c 22%, #f1f5f9 48%, #6c737d 76%, #cfd4dc 100%);
+      box-shadow:
+        -22px 34px 72px rgba(0, 0, 0, 0.82),
+        0 0 0 1px rgba(255, 255, 255, 0.35),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85);
+    }
+    .iphone-bezel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 58px;
+      padding: 10px;
+      box-sizing: border-box;
+      background: #07080a;
+    }
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 48px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #0b1612 0%, #070d0b 65%, #0c1713 100%);
+      padding: 16px 20px 18px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+    .ios-statusbar {
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      margin-bottom: 14px;
+    }
+    .ios-time-sm {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+      width: 70px;
+    }
+    .dynamic-island {
+      width: 132px;
+      height: 30px;
+      border-radius: 20px;
+      background: #030404;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 10px;
+      box-sizing: border-box;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .di-lens {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #38bdf8 0%, #0f172a 70%);
+    }
+    .ios-icons {
+      width: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    .home-indicator {
+      width: 168px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.78);
+      margin: auto auto 0;
+    }
+
+    /* VIEW 1: WHATSAPP AI AGENT CHAT */
+    .ag-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 20px;
+      background: rgba(18, 31, 26, 0.96);
+      border: 1px solid rgba(85, 208, 153, 0.32);
+      margin-bottom: 18px;
+    }
+    .ag-id {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .ag-av {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 2px solid #55d099;
+    }
+    .ag-name {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 22px;
+      color: #ffffff;
+    }
+    .ag-status {
+      font-family: 'Mono', monospace;
+      font-size: 16px;
+      color: #55d099;
+    }
+    .ag-tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid #38bdf8;
+      color: #7dd3fc;
+      font-family: 'Mono', monospace;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .msg-q {
+      background: #1d2b25;
+      color: #ffffff;
+      padding: 16px 18px;
+      border-radius: 20px 20px 20px 6px;
+      font-size: 24px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 16px;
+      border: 1px solid rgba(164, 206, 187, 0.25);
+    }
+    .scan-box {
+      position: relative;
+      overflow: hidden;
+      border-radius: 20px;
+      padding: 16px 18px;
+      background: rgba(8, 22, 17, 0.94);
+      border: 2px solid rgba(56, 189, 248, 0.55);
+      margin-bottom: 16px;
+    }
+    .scan-laser {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 5px;
+      background: linear-gradient(90deg, transparent, #55d099, #38bdf8, transparent);
+      box-shadow: 0 0 20px #55d099;
+    }
+    .scan-title {
+      font-family: 'Mono', monospace;
+      font-size: 16px;
+      color: #7dd3fc;
+      margin-bottom: 8px;
+    }
+    .scan-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffffff;
+      gap: 8px;
+    }
+    .scan-ok { color: #55d099; }
+
+    .msg-a {
+      background: linear-gradient(135deg, #164431, #0d2b1f);
+      border: 2px solid #55d099;
+      border-radius: 22px 22px 6px 22px;
+      padding: 18px 20px;
+      color: #ffffff;
+    }
+    .msg-a-txt {
+      font-size: 25px;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+    .badge-20s {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #55d099;
+      color: #050706;
+      font-family: 'Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      box-shadow: 0 8px 22px rgba(85, 208, 153, 0.42);
+    }
+
+    /* VIEW 2: MOBILE ERP APP */
+    .erp-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .erp-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .erp-tile {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+    }
+    .erp-title {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 24px;
+      color: #ffffff;
+    }
+    .erp-live {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(85, 208, 153, 0.16);
+      border: 1px solid #55d099;
+      color: #55d099;
+      font-family: 'Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+    }
+    .kpi-panel {
+      border-radius: 22px;
+      padding: 18px 20px;
+      background: linear-gradient(135deg, rgba(22, 46, 36, 0.92), rgba(11, 22, 18, 0.96));
+      border: 2px solid rgba(85, 208, 153, 0.55);
+      margin-bottom: 16px;
+    }
+    .kpi-lbl {
+      font-family: 'Mono', monospace;
+      font-size: 18px;
+      color: #a4cebb;
+      margin-bottom: 6px;
+    }
+    .kpi-usd {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 54px;
+      line-height: 1.05;
+      color: #55d099;
+      margin-bottom: 10px;
+    }
+    .kpi-clients {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid #38bdf8;
+      color: #ffffff;
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .chart-box {
+      border-radius: 20px;
+      padding: 14px 16px 8px;
+      background: rgba(11, 16, 14, 0.9);
+      border: 1.5px solid rgba(164, 206, 187, 0.22);
+      margin-bottom: 16px;
+    }
+    .chart-cap {
+      font-family: 'Mono', monospace;
+      font-size: 16px;
+      color: #a4cebb;
+      margin-bottom: 8px;
+    }
+    .btn-invoice {
+      width: 100%;
+      padding: 18px 16px;
+      box-sizing: border-box;
+      border-radius: 18px;
+      background: linear-gradient(90deg, #55d099, #38bdf8);
+      color: #050706;
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(85, 208, 153, 0.35);
+    }
+    #cursor-v2 {
+      position: absolute;
+      left: 1750px;
+      top: 1180px;
+      width: 48px;
+      height: 48px;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div class="grid-bg" data-layout-ignore="true"></div>
+    <div id="cam-s5">
+      <!-- VIEW 1: REALISTIC IPHONE - AI AGENT -->
+      <div id="v1-wrap" class="phone-stage-s5 v1-pos">
+        <div class="hw-btn btn-action" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-vol-up" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-vol-dn" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-power" data-layout-ignore="true"></div>
+
+        <div class="iphone-frame" data-ui="captured">
+          <div class="iphone-bezel">
+            <div class="iphone-screen">
+              <div class="ios-statusbar">
+                <div class="ios-time-sm">09:43</div>
+                <div class="dynamic-island"><div class="di-lens"></div></div>
+                <div class="ios-icons">
+                  <svg width="18" height="13" viewBox="0 0 18 13" fill="#ffffff">
+                    <rect x="0" y="9" width="3" height="4" rx="1"/>
+                    <rect x="4.5" y="6.5" width="3" height="6.5" rx="1"/>
+                    <rect x="9" y="3.5" width="3" height="9.5" rx="1"/>
+                    <rect x="13.5" y="0" width="3" height="13" rx="1"/>
+                  </svg>
+                  <svg width="26" height="13" viewBox="0 0 26 13" fill="none">
+                    <rect x="1" y="1.5" width="21" height="10" rx="2.6" stroke="#ffffff" stroke-width="1.6"/>
+                    <rect x="3" y="3.5" width="15" height="6" rx="1.2" fill="#55d099"/>
+                    <path d="M23.5 4.5V8.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="ag-head">
+                <div class="ag-id">
+                  <img class="ag-av" src="assets/marca/avatar-circular.png" alt="Agente IA" />
+                  <div>
+                    <div class="ag-name">Agente IA · Autonomek</div>
+                    <div class="ag-status">En línea · Inventario</div>
+                  </div>
+                </div>
+                <div class="ag-tag">24/7</div>
+              </div>
+
+              <div id="msg-q" class="msg-q">“¿Hay stock de la referencia 402?”</div>
+
+              <div id="scan-box" class="scan-box">
+                <div id="scan-laser" class="scan-laser"></div>
+                <div class="scan-title">ESCANEANDO INVENTARIO...</div>
+                <div class="scan-row">
+                  <span>REF-402</span>
+                  <span class="scan-ok">14 UDS ✓</span>
+                </div>
+              </div>
+
+              <div id="msg-a" class="msg-a">
+                <div class="msg-a-txt">“Sí, tenemos 14 unidades disponibles ✓”</div>
+                <div class="badge-20s">⚡ 20 seg · Automático</div>
+              </div>
+
+              <div class="home-indicator" data-layout-ignore="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: REALISTIC IPHONE - MOBILE ERP APP -->
+      <div id="v2-wrap" class="phone-stage-s5 v2-pos">
+        <div class="hw-btn btn-action" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-vol-up" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-vol-dn" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-power" data-layout-ignore="true"></div>
+
+        <div class="iphone-frame" data-ui="captured">
+          <div class="iphone-bezel">
+            <div class="iphone-screen">
+              <div class="ios-statusbar">
+                <div class="ios-time-sm">09:43</div>
+                <div class="dynamic-island"><div class="di-lens"></div></div>
+                <div class="ios-icons">
+                  <svg width="18" height="13" viewBox="0 0 18 13" fill="#ffffff">
+                    <rect x="0" y="9" width="3" height="4" rx="1"/>
+                    <rect x="4.5" y="6.5" width="3" height="6.5" rx="1"/>
+                    <rect x="9" y="3.5" width="3" height="9.5" rx="1"/>
+                    <rect x="13.5" y="0" width="3" height="13" rx="1"/>
+                  </svg>
+                  <svg width="26" height="13" viewBox="0 0 26 13" fill="none">
+                    <rect x="1" y="1.5" width="21" height="10" rx="2.6" stroke="#ffffff" stroke-width="1.6"/>
+                    <rect x="3" y="3.5" width="15" height="6" rx="1.2" fill="#55d099"/>
+                    <path d="M23.5 4.5V8.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="erp-topbar">
+                <div class="erp-brand">
+                  <img class="erp-tile" src="assets/marca/isotipo-tile.png" alt="Autonomek ERP" />
+                  <div class="erp-title">Autonomek ERP</div>
+                </div>
+                <div class="erp-live">EN VIVO</div>
+              </div>
+
+              <div class="kpi-panel">
+                <div class="kpi-lbl">VENTAS DE HOY</div>
+                <div id="kpi-usd" class="kpi-usd">$0 USD</div>
+                <div id="kpi-cli" class="kpi-clients">0 clientes</div>
+              </div>
+
+              <div class="chart-box">
+                <div class="chart-cap">INGRESOS DEL DÍA</div>
+                <svg width="450" height="210" viewBox="0 0 450 210">
+                  <defs>
+                    <linearGradient id="area-em" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#55d099" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#55d099" stop-opacity="0.0"/>
+                    </linearGradient>
+                  </defs>
+                  <line x1="12" y1="175" x2="438" y2="175" stroke="rgba(255,255,255,0.12)" stroke-width="2"/>
+                  <line x1="12" y1="112" x2="438" y2="112" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+                  <line x1="12" y1="48" x2="438" y2="48" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+                  <path id="chart-area" d="M 16 172 C 95 162, 145 130, 210 122 C 280 112, 340 68, 430 24 L 430 175 L 16 175 Z" fill="url(#area-em)" opacity="0"/>
+                  <path id="chart-line" d="M 16 172 C 95 162, 145 130, 210 122 C 280 112, 340 68, 430 24" stroke="#55d099" stroke-width="6" fill="none" stroke-linecap="round"/>
+                  <circle id="chart-dot" cx="430" cy="24" r="9" fill="#ffffff" stroke="#55d099" stroke-width="4" opacity="0"/>
+                </svg>
+              </div>
+
+              <div id="btn-invoice" class="btn-invoice">Factura generada en 1 clic ✓</div>
+
+              <div class="home-indicator" data-layout-ignore="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <svg id="cursor-v2" viewBox="0 0 40 40" data-layout-ignore="true">
+        <path d="M5 3 L33 17 L20 21 L15 34 Z" fill="#ffffff" stroke="#050706" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const rootEl = document.querySelector('[data-composition-id="s5"]');
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s5', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s5');
+      const dur = 10.4;
+      const S0 = 28.8;
+
+      const palabras = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function tWord(q, n, fallback) {
+        const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+        const k = clean(q);
+        let cnt = 0;
+        for (const p of palabras) {
+          if (p.s >= 28.6 && p.s < 39.3 && clean(p.w).startsWith(k)) {
+            cnt++;
+            if (cnt === n) return Math.max(0, p.s - S0);
+          }
+        }
+        return fallback;
+      }
+
+      const tStock = tWord('stock', 1, 1.83);
+      const tInv = tWord('inventario', 1, 3.79);
+      const tVeinte = tWord('veinte', 1, 5.20);
+      const tPan = tWord('quieres', 1, 6.48);
+      const tApp = tWord('app', 1, 8.78);
+      const tHoy = tWord('hoy', 1, 10.07);
+
+      const cLine = rootEl.querySelector('#chart-line');
+      const cLen = cLine.getTotalLength();
+      gsap.set(cLine, { strokeDasharray: cLen, strokeDashoffset: cLen });
+      gsap.set(rootEl.querySelector('#scan-box'), { opacity: 0, y: 16 });
+      gsap.set(rootEl.querySelector('#msg-a'), { opacity: 0, scale: 0.88, y: 18 });
+
+      // View 1: Question + Inventory laser scan + 20s AI reply
+      const tScan = Math.max(1.2, tStock - 0.15);
+      tl.fromTo(rootEl.querySelector('#msg-q'), { scale: 0.92 }, { scale: 1.0, duration: 0.35, ease: curve('kit.land') }, 0.35);
+      tl.to(rootEl.querySelector('#scan-box'), { opacity: 1, y: 0, duration: 0.32, ease: curve('kit.land') }, tScan);
+      tl.fromTo(rootEl.querySelector('#scan-laser'), { y: 0 }, { y: 100, duration: 0.72, ease: 'power1.inOut', repeat: 2, yoyo: true }, tScan + 0.05);
+      FX.sparkTrail(tl, fxSvg, [{ x: 330, y: 580 }, { x: 750, y: 580 }], tInv, { count: 14, color: '#38bdf8', spread: 18, duration: 0.55 });
+
+      tl.to(rootEl.querySelector('#msg-a'), { opacity: 1, scale: 1.0, y: 0, duration: 0.3, ease: curve('kit.land') }, tVeinte - 0.1);
+      FX.squashImpact(tl, rootEl.querySelector('#msg-a'), tVeinte + 0.22, { dropY: -12, scaleX: 1.07, scaleY: 0.92, duration: 0.28 });
+      FX.burst(tl, fxSvg, 540, 860, tVeinte, { count: 12, radius: 155, colors: ['#55d099', '#38bdf8', '#ffffff'], duration: 0.4 });
+      FX.shockwave(tl, fxSvg, 540, 860, tVeinte, { rings: 2, toR: 230, color: '#55d099', duration: 0.45 });
+
+      // Smooth camera pan to View 2 (App ERP Móvil)
+      tl.to(camEl, { x: -1080, duration: 0.72, ease: curve('kit.heavy') }, tPan);
+
+      // View 2: Live revenue counter + chart rising + 1-click invoice
+      FX.counterRoll(tl, rootEl.querySelector('#kpi-usd'), 0, 4280, tPan + 0.45, {
+        duration: 1.65,
+        ease: curve('kit.reveal'),
+        formatter: (v) => '$' + Math.round(v).toLocaleString('en-US') + ' USD'
+      });
+      FX.counterRoll(tl, rootEl.querySelector('#kpi-cli'), 0, 32, tPan + 0.5, {
+        duration: 1.5,
+        ease: curve('kit.reveal'),
+        formatter: (v) => Math.round(v) + ' clientes'
+      });
+
+      tl.to(cLine, { strokeDashoffset: 0, duration: 1.35, ease: curve('kit.reveal') }, tPan + 0.55);
+      tl.to(rootEl.querySelector('#chart-area'), { opacity: 1, duration: 0.8 }, tPan + 0.95);
+      tl.to(rootEl.querySelector('#chart-dot'), { opacity: 1, duration: 0.2 }, tPan + 1.85);
+      FX.burst(tl, fxSvg, 745, 765, tPan + 1.88, { count: 10, radius: 110, colors: ['#55d099', '#ffffff'], duration: 0.36 });
+
+      // Cursor clicks "Factura generada en 1 clic ✓"
+      tl.to(rootEl.querySelector('#cursor-v2'), { x: -120, y: -125, duration: 0.48, ease: curve('kit.whip') }, tApp);
+      FX.squashImpact(tl, rootEl.querySelector('#btn-invoice'), tHoy - 0.35, { dropY: 0, scaleX: 1.06, scaleY: 0.91, duration: 0.24 });
+      FX.burst(tl, fxSvg, 540, 1080, tHoy - 0.33, { count: 12, radius: 145, colors: ['#55d099', '#38bdf8', '#ffffff'], duration: 0.36 });
+      FX.shockwave(tl, fxSvg, 540, 1080, tHoy - 0.33, { rings: 2, toR: 210, color: '#55d099', duration: 0.42 });
+
+      // Continuous subtle zoom-in toward Z+1 exit seam
+      tl.to(rootEl.querySelector('#v2-wrap'), { scale: 1.04, duration: 2.2, ease: 'none' }, tApp);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s5'] = tl;
+    })();
+  </script>
+</template>

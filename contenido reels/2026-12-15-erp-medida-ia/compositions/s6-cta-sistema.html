@@ -1,0 +1,282 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 40%, #10281f 0%, #07110d 55%, #050706 100%);
+      font-family: 'Figtree', sans-serif;
+    }
+    .halo {
+      position: absolute;
+      left: 160px;
+      top: 180px;
+      width: 760px;
+      height: 760px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(85, 208, 153, 0.24) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    #cam-s6 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1400px;
+      transform-origin: 50% 45%;
+    }
+    .logo-lockup {
+      position: absolute;
+      left: 190px;
+      top: 215px;
+      width: 660px;
+      display: flex;
+      justify-content: center;
+    }
+    .logo-lockup img {
+      width: 600px;
+      height: auto;
+      filter: drop-shadow(0 12px 30px rgba(85, 208, 153, 0.25));
+    }
+
+    /* Animated Comment Box */
+    .comment-card {
+      position: absolute;
+      left: 105px;
+      top: 410px;
+      width: 830px;
+      padding: 28px;
+      box-sizing: border-box;
+      border-radius: 30px;
+      background: linear-gradient(155deg, rgba(18, 29, 24, 0.94), rgba(9, 14, 12, 0.98));
+      border: 2px solid rgba(164, 206, 187, 0.42);
+      box-shadow: 0 26px 58px rgba(0, 0, 0, 0.78);
+      transform: rotateX(5deg) rotateY(-4deg);
+    }
+    .cmt-top {
+      font-family: 'Mono', monospace;
+      font-size: 21px;
+      color: #a4cebb;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .cmt-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .cmt-av {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #2c7052;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .cmt-input {
+      flex: 1;
+      height: 78px;
+      border-radius: 20px;
+      background: #060a08;
+      border: 2px solid rgba(85, 208, 153, 0.55);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      color: #55d099;
+      letter-spacing: 0.04em;
+    }
+    .cmt-send {
+      padding: 0 28px;
+      height: 78px;
+      border-radius: 20px;
+      background: #55d099;
+      color: #050706;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+    }
+    .cmt-posted {
+      margin-top: 16px;
+      font-family: 'Mono', monospace;
+      font-size: 22px;
+      color: #55d099;
+      opacity: 0;
+    }
+
+    /* Pulsing CTA Badge */
+    .cta-badge {
+      position: relative;
+      overflow: hidden;
+      position: absolute;
+      left: 115px;
+      top: 760px;
+      width: 810px;
+      padding: 34px 32px;
+      box-sizing: border-box;
+      border-radius: 32px;
+      background: linear-gradient(135deg, #55d099 0%, #2c7052 100%);
+      border: 3px solid #a4cebb;
+      box-shadow: 0 24px 64px rgba(85, 208, 153, 0.42);
+      text-align: center;
+    }
+    .cta-shine {
+      position: absolute;
+      top: -40px;
+      left: -220px;
+      width: 160px;
+      height: 360px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: rotate(22deg);
+      pointer-events: none;
+    }
+    .cta-main {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1.08;
+      color: #050706;
+    }
+    .cta-sub {
+      margin-top: 12px;
+      display: inline-block;
+      padding: 10px 26px;
+      border-radius: 999px;
+      background: #050706;
+      color: #55d099;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: 0.04em;
+    }
+    #cursor-cta {
+      position: absolute;
+      left: 840px;
+      top: 660px;
+      width: 48px;
+      height: 48px;
+      pointer-events: none;
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.65));
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6" data-width="1080" data-height="1920">
+    <div class="halo" data-layout-ignore="true"></div>
+    <div id="cam-s6">
+      <div id="logo-lockup" class="logo-lockup">
+        <img src="assets/marca/horizontal-oscuro.png" alt="Autonomek" />
+      </div>
+
+      <div id="comment-card" class="comment-card" data-ui="captured">
+        <div class="cmt-top">
+          <span>COMENTARIOS</span>
+          <span>RESPUESTA INMEDIATA</span>
+        </div>
+        <div class="cmt-row">
+          <div class="cmt-av">TÚ</div>
+          <div id="cmt-input" class="cmt-input"></div>
+          <div id="cmt-send" class="cmt-send">ENVIAR</div>
+        </div>
+        <div id="cmt-posted" class="cmt-posted">✓ Diagnóstico enviado por DM</div>
+      </div>
+
+      <div id="cta-badge" class="cta-badge" data-ui="captured">
+        <div id="cta-shine" class="cta-shine" data-layout-ignore="true"></div>
+        <div class="cta-main">COMENTA “SISTEMA”</div>
+        <div class="cta-sub">→ DIAGNÓSTICO GRATIS</div>
+      </div>
+
+      <svg id="cursor-cta" viewBox="0 0 40 40" data-layout-ignore="true">
+        <path d="M5 3 L33 17 L20 21 L15 34 Z" fill="#ffffff" stroke="#050706" stroke-width="3" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const rootEl = document.querySelector('[data-composition-id="s6"]');
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s6', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s6');
+      const dur = 5.4;
+      const S0 = 39.2;
+
+      const palabras = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function tWord(q, fallback) {
+        const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+        const k = clean(q);
+        const found = palabras.find((p) => clean(p.w).startsWith(k) && p.s >= 39.0);
+        return found ? Math.max(0, found.s - S0) : fallback;
+      }
+
+      const tSistema = tWord('sistema', 1.05);
+      const tGratis = tWord('gratis', 3.12);
+
+      // Z+1 safe entry (grow in, never shrink in first 0.45s)
+      gsap.set('#logo-lockup', { scale: 0.94 });
+      gsap.set('#comment-card', { scale: 0.92 });
+      gsap.set('#cta-badge', { scale: 0.92 });
+      tl.to('#logo-lockup', { scale: 1.0, duration: 0.45, ease: curve('kit.land') }, 0.0);
+      tl.to('#comment-card', { scale: 1.0, duration: 0.48, ease: curve('kit.land') }, 0.05);
+      tl.to('#cta-badge', { scale: 1.0, duration: 0.50, ease: curve('kit.land') }, 0.10);
+
+      // Type "SISTEMA" live in comment box (seek-safe)
+      const txt = 'SISTEMA';
+      const inputEl = document.getElementById('cmt-input');
+      tl.to({}, {
+        duration: dur,
+        onUpdate: function () {
+          const t = tl.time();
+          const p = (t - (tSistema - 0.15)) / 0.55;
+          if (p <= 0) {
+            inputEl.textContent = '|';
+          } else if (p < 1) {
+            const n = Math.max(1, Math.min(txt.length, Math.ceil(p * txt.length)));
+            inputEl.textContent = txt.slice(0, n) + '|';
+          } else {
+            inputEl.textContent = txt;
+          }
+        }
+      }, 0);
+
+      // Cursor travels to ENVIAR button and clicks
+      const tClick = tSistema + 0.52;
+      tl.to('#cursor-cta', { x: -38, y: -145, duration: 0.42, ease: curve('kit.whip') }, tSistema);
+      FX.squashImpact(tl, '#cmt-send', tClick, { dropY: 0, scaleX: 1.08, scaleY: 0.88, duration: 0.24 });
+      FX.burst(tl, fxSvg, 835, 515, tClick + 0.02, { count: 14, radius: 165, colors: ['#55d099', '#a4cebb', '#ffffff'], duration: 0.42 });
+      FX.shockwave(tl, fxSvg, 835, 515, tClick + 0.02, { rings: 2, toR: 230, color: '#55d099', duration: 0.48 });
+      tl.to('#cmt-posted', { opacity: 1, duration: 0.25, ease: curve('kit.reveal') }, tClick + 0.12);
+
+      // CTA Badge punch & shine sweep all the way to end (prevents static end hold)
+      FX.cameraPunch(tl, camEl, tGratis, { scale: 1.045, returnScale: 1.0, intensity: 7, duration: 0.30 });
+      FX.shockwave(tl, fxSvg, 520, 860, tGratis, { rings: 2, toR: 300, color: '#55d099', duration: 0.55 });
+      tl.to('#cta-badge', { scale: 1.03, duration: 0.6, ease: curve('kit.drift'), yoyo: true, repeat: 3 }, 2.4);
+      tl.fromTo('#cta-shine', { x: 0 }, { x: 1200, duration: 1.35, ease: 'power1.inOut', repeat: 2, repeatDelay: 0.35 }, 1.2);
+      tl.to(camEl, { scale: 1.03, duration: dur - 1.5, ease: 'none' }, 1.5);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s6'] = tl;
+    })();
+  </script>
+</template>

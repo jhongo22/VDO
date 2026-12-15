@@ -1,0 +1,39 @@
+{
+  "musica": "tech-2",
+  "musica_db": -25.5,
+  "musica_carve_hz": [350, 1800, 3200],
+  "musica_ducking": "sidechaincompress=threshold=0.015:ratio=8:attack=12:release=180",
+  "sfx_db": -16.5,
+  "voz_fx": "natural_dominant",
+  "duracion_s": 44.6,
+  "cortes": {
+    "s1_s2": 8.133,
+    "s2_s3": 14.1,
+    "s3_s4": 20.967,
+    "s4_s5": 28.8,
+    "s5_s6": 39.2
+  },
+  "sonidos": [
+    { "t": 0.02, "archivo": "notificacion/mensaje-burbuja.wav", "ganancia_db": -16.5, "max_dur": 0.34 },
+    { "en": "contador:", "offset": -0.05, "archivo": "notificacion/ding-1.wav", "ganancia_db": -17.0, "max_dur": 0.32 },
+    { "en": "preguntan:", "offset": 0.02, "archivo": "notificacion/notif-suave.wav", "ganancia_db": -16.5, "max_dur": 0.32 },
+    { "t": 7.993, "archivo": "whoosh/whoosh-corto-3.wav", "ganancia_db": -16.5, "max_dur": 0.28 },
+    { "en": "Excel", "offset": 0.0, "archivo": "teclado/tecla-1.wav", "ganancia_db": -17.0, "max_dur": 0.08 },
+    { "en": "cuaderno...", "offset": 0.0, "archivo": "click/tick-1.wav", "ganancia_db": -17.5, "max_dur": 0.08 },
+    { "t": 13.98, "archivo": "swoosh/swish-abajo.wav", "ganancia_db": -16.5, "max_dur": 0.25 },
+    { "en": "competencia", "offset": -0.06, "archivo": "feedback/error-1.wav", "ganancia_db": -19.5, "max_dur": 0.34 },
+    { "t": 20.827, "archivo": "whoosh/whoosh-corto-1.wav", "ganancia_db": -16.0, "max_dur": 0.30 },
+    { "en": "ventas,", "n": 1, "offset": -0.02, "archivo": "pop/pop-1.wav", "ganancia_db": -17.5, "max_dur": 0.16 },
+    { "en": "inventario,", "n": 1, "offset": -0.02, "archivo": "pop/pop-2.wav", "ganancia_db": -17.5, "max_dur": 0.16 },
+    { "en": "facturación", "offset": -0.02, "archivo": "pop/pop-3.wav", "ganancia_db": -17.5, "max_dur": 0.16 },
+    { "en": "contabilidad", "offset": -0.02, "archivo": "feedback/check-suave.wav", "ganancia_db": -17.5, "max_dur": 0.32 },
+    { "t": 28.66, "archivo": "whoosh/whoosh-corto-2.wav", "ganancia_db": -16.5, "max_dur": 0.28 },
+    { "en": "veinte", "offset": -0.04, "archivo": "feedback/correcto-1.wav", "ganancia_db": -17.5, "max_dur": 0.34 },
+    { "en": "app", "offset": -0.05, "archivo": "swoosh/swoosh-texto-1.wav", "ganancia_db": -17.5, "max_dur": 0.22 },
+    { "en": "ventas", "n": 2, "offset": -0.05, "archivo": "dinero/contador-lento.wav", "ganancia_db": -19.5, "max_dur": 0.38 },
+    { "en": "hoy.", "offset": -0.18, "archivo": "click/click-suave.wav", "ganancia_db": -16.5, "max_dur": 0.06 },
+    { "t": 39.08, "archivo": "whoosh/whoosh-corto-3.wav", "ganancia_db": -16.5, "max_dur": 0.28 },
+    { "en": "SISTEMA", "offset": -0.06, "archivo": "teclado/teclado-rafaga-corta.wav", "ganancia_db": -17.5, "max_dur": 0.35 },
+    { "en": "gratis", "offset": 0.0, "archivo": "feedback/check-suave.wav", "ganancia_db": -17.0, "max_dur": 0.30 }
+  ]
+}

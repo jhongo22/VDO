@@ -1,0 +1,532 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 24%, #172554 0%, #0b1124 46%, #05070e 100%);
+      font-family: 'Figtree', sans-serif;
+    }
+    .night-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(99, 102, 241, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 35%, rgba(56, 189, 248, 0.16) 0%, transparent 48%);
+      pointer-events: none;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 64px 64px;
+      mask-image: radial-gradient(ellipse at 50% 44%, black 35%, transparent 85%);
+      pointer-events: none;
+    }
+    #cam-s1 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1500px;
+      transform-origin: 50% 46%;
+    }
+
+    /* Top Pill ("12:00 AM" -> "CLÍNICA CERRADA") pinned inside #root above zoomed phone */
+    .top-pill {
+      position: absolute;
+      left: 140px;
+      top: 118px;
+      width: 800px;
+      z-index: 20;
+      padding: 13px 24px;
+      box-sizing: border-box;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.86);
+      border: 2px solid rgba(148, 163, 184, 0.45);
+      box-shadow: 0 14px 36px rgba(2, 6, 23, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .top-pill.closed {
+      background: linear-gradient(135deg, rgba(69, 14, 21, 0.95), rgba(32, 8, 13, 0.96));
+      border-color: rgba(255, 90, 95, 0.82);
+      box-shadow: 0 14px 38px rgba(255, 90, 95, 0.28);
+    }
+    .pill-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #93c5fd;
+      box-shadow: 0 0 14px #93c5fd;
+      flex-shrink: 0;
+    }
+    .pill-dot.red {
+      background: #ff5a5f;
+      box-shadow: 0 0 18px #ff5a5f;
+    }
+    .pill-txt {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 29px;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+    }
+    .pill-txt em {
+      font-style: normal;
+      color: #ff6b72;
+    }
+
+    /* REALISTIC IPHONE 9:19.5 PROPORTION (530 x 1090) */
+    .phone-stage {
+      position: absolute;
+      left: 275px;
+      top: 232px;
+      width: 530px;
+      height: 1090px;
+      transform-style: preserve-3d;
+      transform-origin: 50% 48%;
+    }
+    .hw-btn {
+      position: absolute;
+      width: 6px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, #e2e8f0, #64748b 50%, #cbd5e1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
+    .btn-action { left: -6px; top: 175px; height: 34px; }
+    .btn-vol-up { left: -6px; top: 235px; height: 68px; }
+    .btn-vol-dn { left: -6px; top: 320px; height: 68px; }
+    .btn-power  { right: -6px; top: 265px; height: 98px; }
+
+    .iphone-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 64px;
+      padding: 6px;
+      box-sizing: border-box;
+      background: linear-gradient(145deg, #dfe3e8 0%, #8b929c 22%, #f1f5f9 48%, #6c737d 76%, #cfd4dc 100%);
+      box-shadow:
+        -24px 36px 78px rgba(0, 0, 0, 0.85),
+        0 0 0 1px rgba(255, 255, 255, 0.36),
+        inset 0 2px 4px rgba(255, 255, 255, 0.85);
+    }
+    .iphone-bezel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 58px;
+      padding: 10px;
+      box-sizing: border-box;
+      background: #07080a;
+      box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.14);
+    }
+    /* Luminous Nocturnal iOS Wallpaper (NEVER black) */
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 48px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 22% 16%, rgba(165, 180, 252, 0.96) 0%, transparent 52%),
+        radial-gradient(circle at 84% 28%, rgba(196, 181, 253, 0.92) 0%, transparent 55%),
+        radial-gradient(circle at 28% 76%, rgba(96, 165, 250, 0.9) 0%, transparent 58%),
+        radial-gradient(circle at 82% 82%, rgba(129, 140, 248, 0.92) 0%, transparent 55%),
+        linear-gradient(165deg, #6366f1 0%, #818cf8 42%, #c7d2fe 100%);
+      padding: 18px 20px 24px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+    }
+    .wp-wave {
+      position: absolute;
+      left: -80px;
+      right: -80px;
+      top: 250px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, 0.44), rgba(165, 180, 252, 0.2) 58%, transparent 76%);
+      filter: blur(22px);
+      pointer-events: none;
+    }
+
+    .ios-statusbar {
+      position: relative;
+      z-index: 2;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 8px;
+      margin-bottom: 16px;
+    }
+    .ios-carrier {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      color: #ffffff;
+      text-shadow: 0 1px 3px rgba(15, 23, 42, 0.35);
+      width: 72px;
+    }
+    .dynamic-island {
+      width: 136px;
+      height: 32px;
+      border-radius: 20px;
+      background: #050506;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 10px;
+      box-sizing: border-box;
+      box-shadow: inset 0 0 3px rgba(255, 255, 255, 0.16);
+    }
+    .di-lens {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #38bdf8 0%, #0f172a 70%);
+    }
+    .ios-icons {
+      width: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 7px;
+    }
+
+    .lock-clock-wrap {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      margin-top: 6px;
+      margin-bottom: 28px;
+    }
+    .lock-date {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 500;
+      font-size: 20px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(15, 23, 42, 0.32);
+      margin-bottom: 4px;
+    }
+    .lock-time {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 76px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      text-shadow: 0 6px 22px rgba(15, 23, 42, 0.32);
+    }
+
+    /* Authentic White Translucent iOS Notification Banner */
+    .ios-notif-stack {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+    }
+    .ios-banner {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      border-radius: 24px;
+      padding: 16px 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transform-origin: 50% 40%;
+    }
+    .wa-app-ico {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.34);
+    }
+    .ios-banner-body {
+      flex: 1;
+      min-width: 0;
+    }
+    .ios-banner-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .ios-sender {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 23px;
+      color: #0f172a;
+    }
+    .ios-time {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 500;
+      font-size: 17px;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+    .ios-text {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 500;
+      font-size: 22px;
+      line-height: 1.26;
+      color: #1e293b;
+    }
+
+    /* Dimmed Lost Patient Status inside Screen */
+    .lost-badge {
+      align-self: center;
+      background: rgba(24, 12, 22, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(255, 90, 95, 0.72);
+      border-radius: 18px;
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35);
+    }
+    .lost-x {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #ff5a5f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .lost-txt {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: #fecdd3;
+    }
+
+    .lock-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      margin-top: auto;
+    }
+    .lock-quick-row {
+      width: 100%;
+      padding: 0 22px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .quick-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: rgba(15, 23, 42, 0.3);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .home-indicator {
+      width: 168px;
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div class="night-glow" data-layout-ignore="true"></div>
+    <div class="grid-bg" data-layout-ignore="true"></div>
+
+    <div id="pill-night" class="top-pill" data-ui="captured">
+      <div class="pill-dot" data-layout-ignore="true"></div>
+      <div class="pill-txt">12:00 AM · MENSAJE NUEVO EN WHATSAPP</div>
+    </div>
+
+    <div id="pill-closed" class="top-pill closed" data-ui="captured">
+      <div class="pill-dot red" data-layout-ignore="true"></div>
+      <div class="pill-txt"><em>CLÍNICA CERRADA</em> · SIN ATENCIÓN</div>
+    </div>
+
+    <div id="cam-s1">
+      <div id="phone-stage" class="phone-stage">
+        <div class="hw-btn btn-action" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-vol-up" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-vol-dn" data-layout-ignore="true"></div>
+        <div class="hw-btn btn-power" data-layout-ignore="true"></div>
+
+        <div class="iphone-frame" data-ui="captured">
+          <div class="iphone-bezel">
+            <div class="iphone-screen">
+              <div class="wp-wave" data-layout-ignore="true"></div>
+
+              <div class="ios-statusbar">
+                <div class="ios-carrier">5G</div>
+                <div class="dynamic-island"><div class="di-lens"></div></div>
+                <div class="ios-icons">
+                  <svg width="18" height="13" viewBox="0 0 18 13" fill="#ffffff">
+                    <rect x="0" y="9" width="3" height="4" rx="1"/>
+                    <rect x="4.5" y="6.5" width="3" height="6.5" rx="1"/>
+                    <rect x="9" y="3.5" width="3" height="9.5" rx="1"/>
+                    <rect x="13.5" y="0" width="3" height="13" rx="1"/>
+                  </svg>
+                  <svg width="17" height="13" viewBox="0 0 20 15" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round">
+                    <path d="M2 5.2C6.8 1 13.2 1 18 5.2"/>
+                    <path d="M5.2 8.6C8.1 6 11.9 6 14.8 8.6"/>
+                    <circle cx="10" cy="12.5" r="1.4" fill="#ffffff" stroke="none"/>
+                  </svg>
+                  <svg width="26" height="13" viewBox="0 0 26 13" fill="none">
+                    <rect x="1" y="1.5" width="21" height="10" rx="2.6" stroke="#ffffff" stroke-width="1.6"/>
+                    <rect x="3" y="3.5" width="14.5" height="6" rx="1.2" fill="#ffffff"/>
+                    <path d="M23.5 4.5V8.5" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="lock-clock-wrap">
+                <div class="lock-date">Martes, 15 de diciembre</div>
+                <div class="lock-time">12:00 AM</div>
+              </div>
+
+              <div class="ios-notif-stack">
+                <div id="wa-banner" class="ios-banner">
+                  <div class="wa-app-ico">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="#ffffff"/>
+                      <path d="M9.3 8.2c-.2-.5-.4-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.1 3.1 1.3 3.3c.2.2 2.2 3.4 5.3 4.6 2.6 1 3.1.8 3.7.7.6-.1 1.8-.7 2.1-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4l-1.9-.9c-.3-.1-.5-.2-.7.1l-.8 1c-.2.2-.3.2-.6.1-.3-.2-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2Z" fill="#25D366"/>
+                    </svg>
+                  </div>
+                  <div class="ios-banner-body">
+                    <div class="ios-banner-top">
+                      <span class="ios-sender">Paciente Nuevo</span>
+                      <span class="ios-time">ahora</span>
+                    </div>
+                    <div class="ios-text">Hola, ¿cuánto vale el blanqueamiento y tienen cita mañana?</div>
+                  </div>
+                </div>
+
+                <div id="lost-badge" class="lost-badge">
+                  <div class="lost-x" data-layout-ignore="true">
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round">
+                      <path d="M3 3l8 8M11 3l-8 8"/>
+                    </svg>
+                  </div>
+                  <div class="lost-txt">Sin respuesta · Paciente perdido</div>
+                </div>
+              </div>
+
+              <div class="lock-bottom">
+                <div class="lock-quick-row">
+                  <div class="quick-btn" data-layout-ignore="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round">
+                      <path d="M9 2h6l1 6-2 2v12h-4V10L8 8l1-6Z"/>
+                    </svg>
+                  </div>
+                  <div class="quick-btn" data-layout-ignore="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                      <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                  </div>
+                </div>
+                <div class="home-indicator" data-layout-ignore="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve, spring } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const rootEl = document.querySelector('[data-composition-id="s1"]');
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s1', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s1');
+      const phoneStage = rootEl.querySelector('#phone-stage');
+      const banner = rootEl.querySelector('#wa-banner');
+      const pillNight = rootEl.querySelector('#pill-night');
+      const pillClosed = rootEl.querySelector('#pill-closed');
+      const lostBadge = rootEl.querySelector('#lost-badge');
+      const dur = 6.7;
+
+      const palabras = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function tWord(q, fallback) {
+        const clean = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]/g, '');
+        const k = clean(q);
+        const found = palabras.find((p) => clean(p.w).startsWith(k) && p.s < 6.7);
+        return found ? found.s : fallback;
+      }
+
+      const tCerrada = tWord('cerrada', 3.166);
+      const tPierde = tWord('pierde', 5.659);
+
+      // Frame 0: Phone visible in 3D + WhatsApp banner landing with physical buzz
+      gsap.set(camEl, { scale: 1.0, y: 0 });
+      gsap.set(phoneStage, { scale: 0.94, y: 0, rotationX: 6, rotationY: -8, rotationZ: 0, x: 0 });
+      gsap.set(banner, { scale: 0.93, opacity: 1, filter: 'saturate(1)' });
+      gsap.set(pillClosed, { autoAlpha: 0, scale: 0.9, y: -12 });
+      gsap.set(lostBadge, { autoAlpha: 0, y: 14, scale: 0.92 });
+
+      const sp = spring({ response: 0.34, damping: 0.72 });
+
+      // t = 0.0: WhatsApp notification pop + physical phone buzz
+      tl.to(banner, { scale: 1.0, duration: sp.duration, ease: sp.ease }, 0.0);
+      tl.to(phoneStage, { x: 8, rotationZ: 2.3, duration: 0.055, yoyo: true, repeat: 5, ease: 'power1.inOut' }, 0.02);
+      FX.shockwave(tl, fxSvg, 540, 620, 0.04, { rings: 2, fromR: 35, toR: 260, color: '#25D366', duration: 0.44 });
+
+      // "cerrada": Switch top pill to CLÍNICA CERRADA + camera punch + burst
+      const tC = Math.max(2.6, tCerrada - 0.1);
+      tl.to(pillNight, { autoAlpha: 0, duration: 0.16, ease: 'power2.in' }, tC);
+      tl.to(pillClosed, { autoAlpha: 1, scale: 1, y: 0, duration: 0.28, ease: 'back.out(1.6)' }, tC + 0.08);
+      FX.cameraPunch(tl, camEl, tC + 0.08, { scale: 1.03, duration: 0.26 });
+      FX.burst(tl, fxSvg, 540, 155, tC + 0.1, { count: 10, radius: 130, colors: ['#ff5a5f', '#ffffff'], duration: 0.36 });
+
+      // "pierde": Dim the WhatsApp banner gently + slide in lost patient badge
+      const tP = Math.max(4.8, tPierde - 0.18);
+      tl.to(banner, { opacity: 0.62, filter: 'saturate(0.35)', duration: 0.45, ease: 'power2.out' }, tP);
+      tl.to(lostBadge, { autoAlpha: 1, y: 0, scale: 1, duration: 0.34, ease: 'back.out(1.5)' }, tP + 0.1);
+      FX.shockwave(tl, fxSvg, 540, 770, tP + 0.12, { rings: 1, fromR: 20, toR: 180, color: '#ff5a5f', duration: 0.36 });
+
+      // Continuous progressive zoom-in & straightening of phone while keeping top pill pinned & captions unobstructed
+      tl.to(phoneStage, { scale: 1.07, y: 12, rotationY: -1, rotationX: 1.5, duration: dur, ease: curve('kit.drift') }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s1'] = tl;
+    })();
+  </script>
+</template>
