@@ -1,0 +1,352 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F8FAFC;
+      font-family: 'Figtree', sans-serif;
+    }
+
+    .studio-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 44%, rgba(236, 253, 245, 0.95) 0%, rgba(239, 246, 255, 0.72) 48%, #F8FAFC 100%);
+      pointer-events: none;
+    }
+
+    .studio-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(203, 213, 225, 0.42) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.42) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.32) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.32) 1.5px, transparent 1.5px);
+      background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
+      pointer-events: none;
+    }
+
+    #cam-s3 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 760px;
+    }
+
+    .switch-plate {
+      position: absolute;
+      left: 112px;
+      top: 224px;
+      padding: 14px 22px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 2.5px solid #CBD5E1;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .toggle-housing {
+      position: relative;
+      width: 82px;
+      height: 44px;
+      border-radius: 999px;
+      background: #FEE2E2;
+      border: 2.5px solid #EF4444;
+    }
+
+    .toggle-knob {
+      position: absolute;
+      left: 5px;
+      top: 5px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #EF4444;
+      box-shadow: 0 3px 8px rgba(239, 68, 68, 0.35);
+    }
+
+    .switch-txt {
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #DC2626;
+      letter-spacing: 0.02em;
+    }
+
+    .speed-pill {
+      position: absolute;
+      right: 132px;
+      top: 228px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: #ECFDF5;
+      border: 2.5px solid #10B981;
+      box-shadow: 0 10px 24px rgba(16, 185, 129, 0.14);
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .magnet-stage {
+      position: absolute;
+      left: 70px;
+      top: 310px;
+      width: 940px;
+      height: 1020px;
+    }
+
+    .badge-channel {
+      position: absolute;
+      padding: 16px 22px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 2.5px solid #CBD5E1;
+      box-shadow: 0 16px 34px rgba(15, 23, 42, 0.10);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      opacity: 0;
+    }
+
+    .badge-google {
+      left: 42px;
+      top: 40px;
+      border-color: #93C5FD;
+    }
+
+    .badge-gpt {
+      right: 64px;
+      top: 40px;
+      border-color: #6EE7B7;
+    }
+
+    .badge-title {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: #0F172A;
+      line-height: 1.1;
+    }
+
+    .badge-sub {
+      font-family: 'Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #475569;
+      margin-top: 2px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div class="studio-bg" data-layout-ignore="true"></div>
+    <div class="studio-grid" data-layout-ignore="true"></div>
+
+    <div id="cam-s3" data-layout-allow-overflow>
+      <div id="ads-switch" class="switch-plate">
+        <div class="toggle-housing"><div id="ads-knob" class="toggle-knob"></div></div>
+        <div class="switch-txt">ADS: APAGADOS</div>
+      </div>
+
+      <div id="web-speed" class="speed-pill">⚡ WEB 0.6s</div>
+
+      <div class="magnet-stage" data-layout-allow-overflow>
+        <svg id="magnet-svg" viewBox="0 0 940 1020" width="940" height="1020" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="mag-blue" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#3B82F6" />
+              <stop offset="100%" stop-color="#1D4ED8" />
+            </linearGradient>
+            <linearGradient id="mag-emerald" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#34D399" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+            <linearGradient id="mag-chrome" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#CBD5E1" />
+              <stop offset="50%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#94A3B8" />
+            </linearGradient>
+            <filter id="mag-shadow" x="-20%" y="-20%" width="145%" height="145%">
+              <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#0F172A" flood-opacity="0.14" />
+            </filter>
+          </defs>
+
+          <!-- Ondas magnéticas concéntricas centradas en el imán -->
+          <g id="mag-waves" data-layout-ignore="true">
+            <circle id="wave-1" cx="465" cy="495" r="190" stroke="#2563EB" stroke-width="5" stroke-dasharray="14 10" opacity="0.55" />
+            <circle id="wave-2" cx="465" cy="495" r="275" stroke="#10B981" stroke-width="4" stroke-dasharray="12 12" opacity="0.40" />
+            <circle id="wave-3" cx="465" cy="495" r="355" stroke="#2563EB" stroke-width="3" opacity="0.24" />
+          </g>
+
+          <!-- Pedestal arquitectónico sólido con etiqueta separada del borde superior -->
+          <g id="pedestal" filter="url(#mag-shadow)">
+            <ellipse cx="465" cy="942" rx="280" ry="24" fill="rgba(15,23,42,0.10)" />
+            <polygon points="245,808 685,808 720,842 220,842" fill="#E2E8F0" stroke="#64748B" stroke-width="4" stroke-linejoin="round" />
+            <rect x="220" y="842" width="500" height="84" rx="16" fill="#FFFFFF" stroke="#334155" stroke-width="4.5" />
+            <text x="470" y="896" text-anchor="middle" fill="#0F172A" font-family="Bricolage, sans-serif" font-size="34" font-weight="700" letter-spacing="1">TU WEB ORGÁNICA</text>
+          </g>
+
+          <!-- Wrapper SVG para posicionamiento fijo (evita que GSAP y/scale sobrescriban translate) -->
+          <g transform="translate(465, 535)">
+            <g id="hero-magnet" filter="url(#mag-shadow)">
+              <!-- Brazo izquierdo cobalto -->
+              <path d="M -158 -195 V 12 C -158 134 -80 218 0 218 V 128 C -36 128 -72 86 -72 12 V -195 Z" fill="url(#mag-blue)" stroke="#1E3A8A" stroke-width="5" stroke-linejoin="round" />
+              <!-- Brazo derecho esmeralda -->
+              <path d="M 158 -195 V 12 C 158 134 80 218 0 218 V 128 C 36 128 72 86 72 12 V -195 Z" fill="url(#mag-emerald)" stroke="#065F46" stroke-width="5" stroke-linejoin="round" />
+              <!-- Puntas cromadas en polos -->
+              <rect x="-158" y="-242" width="86" height="52" rx="10" fill="url(#mag-chrome)" stroke="#475569" stroke-width="4.5" />
+              <rect x="72" y="-242" width="86" height="52" rx="10" fill="url(#mag-chrome)" stroke="#475569" stroke-width="4.5" />
+              <!-- Placa opaca SEO + GEO -->
+              <rect x="-88" y="148" width="176" height="48" rx="14" fill="#0F172A" stroke="#FFFFFF" stroke-width="3" />
+              <text x="0" y="180" text-anchor="middle" fill="#FFFFFF" font-family="Mono, monospace" font-size="24" font-weight="700" data-layout-allow-occlusion>SEO + GEO</text>
+            </g>
+          </g>
+
+          <!-- Fichas de clientes atraídas magnéticamente -->
+          <g id="attracted-leads" data-layout-ignore="true">
+            <g id="lead-1" transform="translate(65, 380)" opacity="0">
+              <circle cx="0" cy="0" r="34" fill="#2563EB" stroke="#FFFFFF" stroke-width="4" />
+              <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-family="Mono, monospace" font-size="18" font-weight="700">+1</text>
+            </g>
+            <g id="lead-2" transform="translate(860, 395)" opacity="0">
+              <circle cx="0" cy="0" r="34" fill="#10B981" stroke="#FFFFFF" stroke-width="4" />
+              <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-family="Mono, monospace" font-size="18" font-weight="700">+1</text>
+            </g>
+            <g id="lead-3" transform="translate(75, 610)" opacity="0">
+              <circle cx="0" cy="0" r="34" fill="#10B981" stroke="#FFFFFF" stroke-width="4" />
+              <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-family="Mono, monospace" font-size="18" font-weight="700">+1</text>
+            </g>
+            <g id="lead-4" transform="translate(855, 620)" opacity="0">
+              <circle cx="0" cy="0" r="34" fill="#2563EB" stroke="#FFFFFF" stroke-width="4" />
+              <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-family="Mono, monospace" font-size="18" font-weight="700">+1</text>
+            </g>
+            <g id="lead-5" transform="translate(135, 250)" opacity="0">
+              <circle cx="0" cy="0" r="32" fill="#2563EB" stroke="#FFFFFF" stroke-width="4" />
+              <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-family="Mono, monospace" font-size="17" font-weight="700">+1</text>
+            </g>
+            <g id="lead-6" transform="translate(785, 255)" opacity="0">
+              <circle cx="0" cy="0" r="32" fill="#10B981" stroke="#FFFFFF" stroke-width="4" />
+              <text x="0" y="7" text-anchor="middle" fill="#FFFFFF" font-family="Mono, monospace" font-size="17" font-weight="700">+1</text>
+            </g>
+          </g>
+        </svg>
+
+        <!-- Insignias Google #1 y ChatGPT -->
+        <div id="badge-google" class="badge-channel badge-google">
+          <svg width="46" height="46" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="20" fill="#EFF6FF" stroke="#2563EB" stroke-width="3" />
+            <text x="22" y="30" text-anchor="middle" fill="#2563EB" font-family="Bricolage, sans-serif" font-size="24" font-weight="700">G</text>
+          </svg>
+          <div>
+            <div class="badge-title">#1 en Google</div>
+            <div class="badge-sub">POSICIÓN ORGÁNICA</div>
+          </div>
+        </div>
+
+        <div id="badge-gpt" class="badge-channel badge-gpt">
+          <svg width="46" height="46" viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="20" fill="#ECFDF5" stroke="#10B981" stroke-width="3" />
+            <path d="M22 11 L25.5 18.5 L33 22 L25.5 25.5 L22 33 L18.5 25.5 L11 22 L18.5 18.5 Z" fill="#10B981" />
+          </svg>
+          <div>
+            <div class="badge-title">ChatGPT</div>
+            <div class="badge-sub">RECOMENDADO IA</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rootEl = document.querySelector('[data-composition-id="s3"]');
+      const tl = gsap.timeline({ paused: true });
+      const { curve } = MotionKit;
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s3', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s3');
+      const S3_START = 14.933;
+
+      const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function wt(phrase, occ, fallback) {
+        const clean = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+        const target = clean(phrase);
+        let c = 0;
+        for (let i = 0; i < words.length; i++) {
+          if (words[i].s < S3_START - 0.1 || words[i].s > 25.5) continue;
+          if (clean(words[i].w).includes(target)) {
+            c++;
+            if (c === (occ || 1)) return Math.max(0.02, words[i].s - S3_START);
+          }
+        }
+        return fallback;
+      }
+
+      const tIman = wt('iman', 1, 2.86);
+      const tMedio = wt('medio', 1, 4.76);
+      const tGoogle = wt('google', 1, 6.63);
+      const tGpt = wt('chatgpt', 1, 7.11);
+      const tEncuentran = wt('encuentran', 1, 8.61);
+
+      tl.fromTo(camEl, { scale: 0.96, y: 12 }, { scale: 1.03, y: -10, duration: 9.8, ease: curve('kit.drift') }, 0.0);
+      tl.fromTo(rootEl.querySelector('#hero-magnet'), { scale: 0.86, y: 24 }, { scale: 1.0, y: 0, duration: 0.55, ease: curve('kit.land'), transformOrigin: '0px 0px' }, 0.0);
+
+      ['#wave-1', '#wave-2', '#wave-3'].forEach((sel, idx) => {
+        const w = rootEl.querySelector(sel);
+        tl.to(w, {
+          scale: 1.22,
+          opacity: 0.14,
+          duration: 1.5,
+          repeat: 5,
+          ease: 'none',
+          transformOrigin: '465px 495px'
+        }, idx * 0.36);
+      });
+
+      FX.shockwave(tl, fxSvg, 535, 800, tIman, { rings: 2, fromR: 35, toR: 290, color: '#2563EB', strokeWidth: 6, duration: 0.55 });
+      FX.burst(tl, fxSvg, 535, 800, tIman, { count: 12, radius: 180, colors: ['#2563EB', '#10B981'], duration: 0.45, seed: 71 });
+
+      tl.to(rootEl.querySelector('#web-speed'), { scale: 1.12, duration: 0.22, yoyo: true, repeat: 1, ease: curve('kit.whip') }, tMedio);
+      FX.burst(tl, fxSvg, 820, 260, tMedio, { count: 8, radius: 90, color: '#10B981', duration: 0.35, seed: 74 });
+
+      const bGoogle = rootEl.querySelector('#badge-google');
+      const bGpt = rootEl.querySelector('#badge-gpt');
+      tl.fromTo(bGoogle, { y: 36, scale: 0.84, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.38, ease: curve('kit.land') }, tGoogle - 0.12);
+      FX.shockwave(tl, fxSvg, 250, 395, tGoogle, { rings: 1, fromR: 15, toR: 130, color: '#2563EB', duration: 0.4 });
+
+      tl.fromTo(bGpt, { y: 36, scale: 0.84, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.38, ease: curve('kit.land') }, tGpt - 0.08);
+      FX.shockwave(tl, fxSvg, 780, 395, tGpt, { rings: 1, fromR: 15, toR: 130, color: '#10B981', duration: 0.4 });
+
+      const leads = [
+        { sel: '#lead-1', tx: 345, ty: 380, dt: 0.0 },
+        { sel: '#lead-2', tx: 585, ty: 380, dt: 0.18 },
+        { sel: '#lead-3', tx: 345, ty: 440, dt: 0.38 },
+        { sel: '#lead-4', tx: 585, ty: 440, dt: 0.56 },
+        { sel: '#lead-5', tx: 345, ty: 345, dt: 0.78 },
+        { sel: '#lead-6', tx: 585, ty: 345, dt: 0.96 }
+      ];
+      leads.forEach((ld, idx) => {
+        const el = rootEl.querySelector(ld.sel);
+        const startT = Math.max(tIman + 0.6, tEncuentran - 0.9) + ld.dt;
+        tl.to(el, { opacity: 1, duration: 0.18, ease: curve('kit.reveal') }, startT);
+        tl.to(el, { attr: { transform: `translate(${ld.tx}, ${ld.ty})` }, duration: 0.82, ease: curve('kit.heavy') }, startT + 0.05);
+        tl.to(el, { opacity: 0, duration: 0.16, ease: curve('kit.leave') }, startT + 0.84);
+        FX.burst(tl, fxSvg, 70 + ld.tx, 310 + ld.ty, startT + 0.82, {
+          count: 6, radius: 64, colors: ['#2563EB', '#10B981'], duration: 0.30, seed: 80 + idx
+        });
+      });
+
+      tl.to({}, { duration: 10.467 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s3'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,260 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F8FAFC;
+      font-family: 'Figtree', sans-serif;
+    }
+
+    .studio-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F1F5F9 65%, #E2E8F0 100%);
+      pointer-events: none;
+    }
+
+    .studio-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(203, 213, 225, 0.42) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.42) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.32) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.32) 1.5px, transparent 1.5px);
+      background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
+      pointer-events: none;
+    }
+
+    #cam-s4 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1400px;
+      transform-origin: 540px 760px;
+    }
+
+    .editorial-kicker {
+      position: absolute;
+      left: 112px;
+      right: 132px;
+      top: 215px;
+      text-align: center;
+    }
+
+    .ed-sub {
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #2563EB;
+      letter-spacing: 0.04em;
+    }
+
+    .ed-title {
+      margin: 10px 0 0 0;
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1.05;
+      color: #0F172A;
+      letter-spacing: -0.02em;
+    }
+
+    .chart-card {
+      position: absolute;
+      left: 110px;
+      top: 382px;
+      width: 810px;
+      height: 940px;
+      border-radius: 34px;
+      background: #FFFFFF;
+      border: 2.5px solid #E2E8F0;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.10), 0 6px 18px rgba(15, 23, 42, 0.05);
+      padding: 36px 38px;
+      box-sizing: border-box;
+      transform-origin: 50% 50%;
+    }
+
+    .legend-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 30px;
+      color: #0F172A;
+    }
+
+    .dot-coral { width: 16px; height: 16px; border-radius: 50%; background: #EF4444; }
+    .dot-emerald { width: 16px; height: 16px; border-radius: 50%; background: #10B981; }
+
+    .asset-stamp {
+      position: absolute;
+      right: 34px;
+      top: 136px;
+      padding: 12px 20px;
+      border-radius: 16px;
+      background: #ECFDF5;
+      border: 3px solid #10B981;
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.22);
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #059669;
+      opacity: 0;
+      transform: rotate(-2deg);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div class="studio-bg" data-layout-ignore="true"></div>
+    <div class="studio-grid" data-layout-ignore="true"></div>
+
+    <div id="cam-s4" data-layout-allow-overflow>
+      <div class="editorial-kicker">
+        <div class="ed-sub">EFECTO COMPUESTO A 12 MESES</div>
+        <h2 class="ed-title">ALQUILER vs. <span style="color:#059669;">ACTIVO PROPIO</span></h2>
+      </div>
+
+      <div id="chart-card" class="chart-card">
+        <div class="legend-row">
+          <div class="legend-items">
+            <div class="legend-item"><span class="dot-emerald"></span><span>Web Rápida 0.6s + Orgánico</span></div>
+            <div class="legend-item"><span class="dot-coral"></span><span>Solo Ads (sin presupuesto = 0)</span></div>
+          </div>
+        </div>
+
+        <div id="asset-stamp" class="asset-stamp">ACTIVO 100% TUYO</div>
+
+        <svg id="chart-svg" viewBox="0 0 734 710" width="734" height="710" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="org-fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.28" />
+              <stop offset="100%" stop-color="#10B981" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+
+          <g stroke="#E2E8F0" stroke-width="2">
+            <line x1="72" y1="120" x2="704" y2="120" />
+            <line x1="72" y1="245" x2="704" y2="245" />
+            <line x1="72" y1="370" x2="704" y2="370" />
+            <line x1="72" y1="495" x2="704" y2="495" />
+          </g>
+          <line x1="72" y1="75" x2="72" y2="610" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+          <line x1="72" y1="610" x2="704" y2="610" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+
+          <g data-layout-ignore="true">
+            <text x="58" y="616" text-anchor="end" fill="#64748B" font-family="Mono, monospace" font-size="22">0</text>
+            <text x="58" y="376" text-anchor="end" fill="#64748B" font-family="Mono, monospace" font-size="22">+</text>
+            <text x="58" y="126" text-anchor="end" fill="#059669" font-family="Mono, monospace" font-size="22" font-weight="700">10x</text>
+
+            <text x="86" y="656" fill="#64748B" font-family="Mono, monospace" font-size="22" font-weight="700">MES 1</text>
+            <text x="352" y="656" fill="#64748B" font-family="Mono, monospace" font-size="22" font-weight="700">MES 6</text>
+            <text x="610" y="656" fill="#0F172A" font-family="Mono, monospace" font-size="22" font-weight="700">MES 12</text>
+          </g>
+
+          <path id="org-area" d="M 78 592 C 190 564, 305 478, 425 344 C 535 224, 620 138, 696 96 L 696 608 L 78 608 Z" fill="url(#org-fill)" opacity="0" />
+
+          <path id="ads-line" d="M 78 562 L 138 440 L 198 496 L 265 404 L 326 454 L 382 378 L 386 606 L 696 606"
+                stroke="#EF4444" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+
+          <g id="ads-drop-tag" opacity="0">
+            <line x1="384" y1="340" x2="384" y2="606" stroke="#FCA5A5" stroke-width="3" stroke-dasharray="7 7" />
+            <circle cx="386" cy="606" r="11" fill="#EF4444" stroke="#FFFFFF" stroke-width="3" />
+            <rect x="408" y="514" width="270" height="54" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="2.5" />
+            <text x="543" y="548" text-anchor="middle" fill="#DC2626" font-family="Mono, monospace" font-size="28" font-weight="700">CAE A 0</text>
+          </g>
+
+          <path id="org-line" d="M 78 592 C 190 564, 305 478, 425 344 C 535 224, 620 138, 696 96"
+                stroke="#10B981" stroke-width="9" stroke-linecap="round" />
+
+          <g id="org-tip" opacity="0" transform="translate(696, 96)">
+            <circle cx="0" cy="0" r="16" fill="#10B981" stroke="#FFFFFF" stroke-width="5" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rootEl = document.querySelector('[data-composition-id="s4"]');
+      const tl = gsap.timeline({ paused: true });
+      const { curve } = MotionKit;
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s4', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s4');
+      const S4_START = 25.4;
+
+      const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function wt(phrase, occ, fallback) {
+        const clean = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+        const target = clean(phrase);
+        let c = 0;
+        for (let i = 0; i < words.length; i++) {
+          if (words[i].s < S4_START - 0.1 || words[i].s > 32.6) continue;
+          if (clean(words[i].w).includes(target)) {
+            c++;
+            if (c === (occ || 1)) return Math.max(0.02, words[i].s - S4_START);
+          }
+        }
+        return fallback;
+      }
+
+      const tAcelerar = wt('acelerar', 1, 1.1);
+      const tActivo = wt('activo', 1, 3.09);
+      const tPeaje = wt('peaje', 1, 6.0);
+
+      const card = rootEl.querySelector('#chart-card');
+      tl.fromTo(card, { rotateX: 8, y: 24, scale: 0.96 }, { rotateX: 0, y: 0, scale: 1.0, duration: 0.55, ease: curve('kit.land') }, 0.0);
+      tl.to(camEl, { scale: 1.02, y: -8, duration: 6.8, ease: curve('kit.drift') }, 0.2);
+
+      const adsLine = rootEl.querySelector('#ads-line');
+      const orgLine = rootEl.querySelector('#org-line');
+      const adsLen = adsLine.getTotalLength();
+      const orgLen = orgLine.getTotalLength();
+
+      gsap.set(adsLine, { strokeDasharray: adsLen, strokeDashoffset: adsLen });
+      gsap.set(orgLine, { strokeDasharray: orgLen, strokeDashoffset: orgLen });
+
+      tl.to(adsLine, { strokeDashoffset: 0, duration: 1.7, ease: curve('kit.reveal') }, Math.max(0.25, tAcelerar - 0.45));
+      const tDrop = Math.max(1.4, tAcelerar + 0.75);
+      tl.fromTo(rootEl.querySelector('#ads-drop-tag'), { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.28, ease: curve('kit.land') }, tDrop);
+      FX.cameraPunch(tl, camEl, tDrop, { scale: 1.04, returnScale: 1.01, intensity: 8, duration: 0.26, seed: 91 });
+
+      const tOrgStart = Math.max(2.1, tActivo - 0.65);
+      tl.to(orgLine, { strokeDashoffset: 0, duration: 2.35, ease: curve('kit.heavy') }, tOrgStart);
+      tl.to(rootEl.querySelector('#org-area'), { opacity: 1, duration: 1.4, ease: curve('kit.reveal') }, tOrgStart + 0.8);
+      tl.fromTo(rootEl.querySelector('#org-tip'), { scale: 0.3, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.28, ease: curve('kit.land') }, tOrgStart + 2.25);
+
+      const stamp = rootEl.querySelector('#asset-stamp');
+      const tStamp = Math.max(tOrgStart + 2.1, tPeaje - 0.65);
+      tl.fromTo(stamp, { scale: 1.32, y: -22, opacity: 0 }, { scale: 1.0, y: 0, opacity: 1, duration: 0.34, ease: curve('kit.heavy') }, tStamp);
+      FX.burst(tl, fxSvg, 740, 540, tStamp + 0.16, { count: 10, radius: 130, colors: ['#10B981', '#2563EB'], duration: 0.42, seed: 95 });
+      FX.shockwave(tl, fxSvg, 740, 540, tStamp + 0.16, { rings: 2, fromR: 18, toR: 165, color: '#10B981', duration: 0.44 });
+
+      tl.to({}, { duration: 7.133 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s4'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,263 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F8FAFC;
+      font-family: 'Figtree', sans-serif;
+    }
+
+    .studio-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 38%, rgba(236, 253, 245, 0.92) 0%, #F8FAFC 56%, #E2E8F0 100%);
+      pointer-events: none;
+    }
+
+    .studio-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(203, 213, 225, 0.42) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.42) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.32) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.32) 1.5px, transparent 1.5px);
+      background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
+      pointer-events: none;
+    }
+
+    #cam-s5 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 720px;
+    }
+
+    .stage-safe {
+      position: absolute;
+      left: 112px;
+      width: 790px;
+      top: 265px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .brand-logo-img {
+      width: 540px;
+      height: auto;
+      display: block;
+    }
+
+    .brand-tag {
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #475569;
+      letter-spacing: 0.02em;
+      text-align: center;
+    }
+
+    .comment-panel {
+      margin-top: 68px;
+      width: 100%;
+      padding: 32px;
+      border-radius: 30px;
+      background: #FFFFFF;
+      border: 2.5px solid #E2E8F0;
+      box-shadow: 0 24px 52px rgba(15, 23, 42, 0.10), 0 6px 14px rgba(15, 23, 42, 0.04);
+      position: relative;
+      box-sizing: border-box;
+    }
+
+    .comment-label {
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #64748B;
+      letter-spacing: 0.02em;
+      margin-bottom: 16px;
+    }
+
+    .comment-input-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-radius: 20px;
+      background: #F8FAFC;
+      border: 2.5px solid #CBD5E1;
+    }
+
+    .typed-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 58px;
+    }
+
+    /* Seek-safe typing via clip-path steps(8) */
+    #typed-word {
+      display: inline-block;
+      font-family: 'Bricolage', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: #0F172A;
+      letter-spacing: 0.02em;
+      clip-path: inset(0 100% 0 0);
+    }
+
+    #caret {
+      width: 5px;
+      height: 46px;
+      border-radius: 3px;
+      background: #10B981;
+    }
+
+    #send-btn {
+      padding: 14px 26px;
+      border-radius: 14px;
+      background: #2563EB;
+      color: #FFFFFF;
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+      font-weight: 700;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+    }
+
+    .cta-pill-wrap {
+      margin-top: 52px;
+      width: 100%;
+    }
+
+    #cta-btn {
+      padding: 24px 28px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #10B981, #059669);
+      box-shadow: 0 22px 44px rgba(16, 185, 129, 0.30);
+      font-family: 'Bricolage', sans-serif;
+      font-size: 32px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+      text-align: center;
+    }
+
+    #cursor-icon {
+      position: absolute;
+      left: 650px;
+      top: 170px;
+      width: 56px;
+      height: 56px;
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div class="studio-bg" data-layout-ignore="true"></div>
+    <div class="studio-grid" data-layout-ignore="true"></div>
+
+    <div id="cam-s5" data-layout-allow-overflow>
+      <div class="stage-safe">
+        <div class="brand-lockup">
+          <img id="brand-logo" class="brand-logo-img" src="assets/marca/horizontal-claro.png" alt="Autonomek" />
+          <div id="brand-tag" class="brand-tag">WEB 0.6s · GOOGLE Y CHATGPT</div>
+        </div>
+
+        <div id="comment-panel" class="comment-panel">
+          <div class="comment-label">COMENTA ESTA PALABRA</div>
+          <div class="comment-input-box">
+            <div class="typed-wrap">
+              <span id="typed-word">ORGÁNICO</span>
+              <span id="caret"></span>
+            </div>
+            <div id="send-btn">ENVIAR</div>
+          </div>
+
+          <svg id="cursor-icon" viewBox="0 0 48 48" fill="none">
+            <path d="M10 6 L36 22 L23 26 L18 39 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="cta-pill-wrap">
+          <div id="cta-btn">COMENTA "ORGÁNICO" → DIAGNÓSTICO</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rootEl = document.querySelector('[data-composition-id="s5"]');
+      const tl = gsap.timeline({ paused: true });
+      const { curve } = MotionKit;
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s5', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s5');
+      const S5_START = 32.533;
+
+      const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function wt(phrase, occ, fallback) {
+        const clean = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+        const target = clean(phrase);
+        let c = 0;
+        for (let i = 0; i < words.length; i++) {
+          if (words[i].s < S5_START - 0.1) continue;
+          if (clean(words[i].w).includes(target)) {
+            c++;
+            if (c === (occ || 1)) return Math.max(0.02, words[i].s - S5_START);
+          }
+        }
+        return fallback;
+      }
+
+      const tOrganico = wt('organico', 1, 1.1);
+      const tRevisamos = wt('revisamos', 1, 2.0);
+
+      tl.fromTo(rootEl.querySelector('#brand-logo'), { y: 26, scale: 0.92 }, { y: 0, scale: 1.0, duration: 0.44, ease: curve('kit.land') }, 0.0);
+      tl.fromTo(rootEl.querySelector('#comment-panel'), { y: 34, scale: 0.94, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.45, ease: curve('kit.land') }, 0.14);
+      tl.fromTo(rootEl.querySelector('#cta-btn'), { y: 30, scale: 0.92, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.46, ease: curve('kit.land') }, 0.28);
+
+      tl.to(rootEl.querySelector('#caret'), { opacity: 0.1, duration: 0.35, yoyo: true, repeat: 15, ease: 'none' }, 0.0);
+
+      // Escritura stepped 100% seek-safe de "ORGÁNICO" sincronizada a la voz
+      const typedEl = rootEl.querySelector('#typed-word');
+      tl.fromTo(typedEl, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.64, ease: 'steps(8)' }, Math.max(0.55, tOrganico - 0.12));
+
+      const cursor = rootEl.querySelector('#cursor-icon');
+      const tClick = Math.max(tOrganico + 0.72, tRevisamos + 0.05);
+      tl.fromTo(cursor, { x: 90, y: 90, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.42, ease: curve('kit.land') }, tClick - 0.44);
+      tl.to(cursor, { scale: 0.82, duration: 0.09, yoyo: true, repeat: 1, ease: curve('kit.whip') }, tClick);
+      tl.to(rootEl.querySelector('#send-btn'), { scale: 0.92, backgroundColor: '#10B981', duration: 0.12, yoyo: true, repeat: 1, ease: curve('kit.whip') }, tClick);
+
+      FX.burst(tl, fxSvg, 780, 695, tClick + 0.02, { count: 12, radius: 135, colors: ['#10B981', '#2563EB', '#F59E0B'], duration: 0.42, seed: 105 });
+      FX.shockwave(tl, fxSvg, 780, 695, tClick + 0.02, { rings: 2, fromR: 16, toR: 170, color: '#10B981', duration: 0.45 });
+
+      tl.to(rootEl.querySelector('#cta-btn'), { scale: 1.03, duration: 0.85, yoyo: true, repeat: 4, ease: curve('kit.drift') }, tClick + 0.25);
+      tl.to(camEl, { scale: 1.02, y: -8, duration: 5.8, ease: curve('kit.drift') }, 0.3);
+
+      tl.to({}, { duration: 6.4 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s5'] = tl;
+    })();
+  </script>
+</template>

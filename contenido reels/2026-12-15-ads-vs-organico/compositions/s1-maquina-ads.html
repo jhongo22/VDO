@@ -1,0 +1,373 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2'); font-weight: 500; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2'); font-weight: 700; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff'); font-weight: 700; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F8FAFC;
+      font-family: 'Figtree', sans-serif;
+    }
+
+    .studio-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.96) 0%, rgba(241, 245, 249, 0.7) 58%, #E2E8F0 100%);
+      pointer-events: none;
+    }
+
+    .studio-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(203, 213, 225, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(203, 213, 225, 0.45) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 163, 184, 0.35) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.35) 1.5px, transparent 1.5px);
+      background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
+      pointer-events: none;
+    }
+
+    #cam-s1 {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 780px;
+    }
+
+    .hook-header {
+      position: absolute;
+      top: 215px;
+      left: 112px;
+      right: 132px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      text-align: center;
+    }
+
+    .hook-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 2px solid #CBD5E1;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      font-family: 'Mono', monospace;
+      font-size: 28px;
+      color: #2563EB;
+      letter-spacing: 0.04em;
+    }
+
+    .hook-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #10B981;
+    }
+
+    .hook-title {
+      margin: 0;
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 54px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+    }
+
+    .hook-title .blue { color: #2563EB; }
+
+    .machine-stage {
+      position: absolute;
+      left: 90px;
+      top: 365px;
+      width: 900px;
+      height: 980px;
+    }
+
+    #machine-svg {
+      width: 900px;
+      height: 980px;
+      overflow: visible;
+    }
+
+    .seal-banner {
+      position: absolute;
+      left: 120px;
+      top: 1170px;
+      width: 780px;
+      padding: 18px 24px;
+      border-radius: 22px;
+      background: #FEF2F2;
+      border: 3px solid #EF4444;
+      box-shadow: 0 18px 40px rgba(239, 68, 68, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transform-origin: 50% 50%;
+    }
+
+    .seal-banner-text {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      letter-spacing: -0.01em;
+      color: #DC2626;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div class="studio-bg" data-layout-ignore="true"></div>
+    <div class="studio-grid" data-layout-ignore="true"></div>
+
+    <div id="cam-s1" data-layout-allow-overflow>
+      <div class="hook-header">
+        <div id="s1-kicker" class="hook-kicker">
+          <span id="s1-led" class="hook-dot"></span>
+          <span id="s1-kicker-txt">ALQUILAR ATENCIÓN · DÍA A DÍA</span>
+        </div>
+        <h1 class="hook-title">METES DINERO, <span class="blue">SALEN CLICS</span></h1>
+      </div>
+
+      <div class="machine-stage" data-layout-allow-overflow>
+        <svg id="machine-svg" viewBox="0 0 900 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="m-body-front" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF" />
+              <stop offset="100%" stop-color="#EFF6FF" />
+            </linearGradient>
+            <linearGradient id="m-body-side" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#CBD5E1" />
+              <stop offset="100%" stop-color="#94A3B8" />
+            </linearGradient>
+            <linearGradient id="m-bill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#34D399" />
+              <stop offset="100%" stop-color="#059669" />
+            </linearGradient>
+            <linearGradient id="m-tube" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#94A3B8" />
+              <stop offset="45%" stop-color="#F8FAFC" />
+              <stop offset="100%" stop-color="#64748B" />
+            </linearGradient>
+            <linearGradient id="m-gate" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#F87171" />
+              <stop offset="100%" stop-color="#DC2626" />
+            </linearGradient>
+            <filter id="soft-shadow" x="-15%" y="-15%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#0F172A" flood-opacity="0.12" />
+            </filter>
+          </defs>
+
+          <!-- Sombra suelo estudio -->
+          <ellipse cx="450" cy="800" rx="285" ry="28" fill="rgba(15,23,42,0.10)" />
+
+          <!-- Tubo de salida inferior -->
+          <g id="out-chute">
+            <rect x="378" y="590" width="144" height="140" rx="14" fill="url(#m-tube)" stroke="#475569" stroke-width="4" />
+            <ellipse cx="450" cy="730" rx="72" ry="18" fill="#1E293B" stroke="#475569" stroke-width="4" />
+            <ellipse cx="450" cy="730" rx="54" ry="11" fill="#0F172A" />
+          </g>
+
+          <!-- Fichas de clientes saliendo por el tubo -->
+          <g id="chips-out" data-layout-ignore="true">
+            <g id="chip-1" transform="translate(450, 725)">
+              <circle cx="0" cy="0" r="38" fill="#2563EB" stroke="#1D4ED8" stroke-width="4" />
+              <circle cx="0" cy="0" r="28" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+              <text x="0" y="-2" text-anchor="middle" fill="#FFFFFF" font-family="Mono, monospace" font-size="18" font-weight="700">+1</text>
+              <text x="0" y="16" text-anchor="middle" fill="#DBEAFE" font-family="Figtree, sans-serif" font-size="11" font-weight="700">CLIENTE</text>
+            </g>
+            <g id="chip-2" transform="translate(450, 725)">
+              <circle cx="0" cy="0" r="38" fill="#10B981" stroke="#059669" stroke-width="4" />
+              <circle cx="0" cy="0" r="28" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+              <text x="0" y="-2" text-anchor="middle" fill="#FFFFFF" font-family="Mono, monospace" font-size="18" font-weight="700">+1</text>
+              <text x="0" y="16" text-anchor="middle" fill="#D1FAE5" font-family="Figtree, sans-serif" font-size="11" font-weight="700">CLIENTE</text>
+            </g>
+            <g id="chip-3" transform="translate(450, 725)">
+              <circle cx="0" cy="0" r="38" fill="#2563EB" stroke="#1D4ED8" stroke-width="4" />
+              <circle cx="0" cy="0" r="28" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" />
+              <text x="0" y="-2" text-anchor="middle" fill="#FFFFFF" font-family="Mono, monospace" font-size="18" font-weight="700">+1</text>
+              <text x="0" y="16" text-anchor="middle" fill="#DBEAFE" font-family="Figtree, sans-serif" font-size="11" font-weight="700">CLIENTE</text>
+            </g>
+          </g>
+
+          <!-- Billetes verdes cayendo en la ranura superior -->
+          <g id="bills-in" data-layout-ignore="true">
+            <g id="bill-1" transform="translate(450, 100)">
+              <rect x="-78" y="-32" width="156" height="68" rx="10" fill="url(#m-bill)" stroke="#047857" stroke-width="4" />
+              <rect x="-66" y="-21" width="132" height="46" rx="6" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+              <circle cx="0" cy="2" r="18" fill="#D1FAE5" />
+              <text x="0" y="10" text-anchor="middle" fill="#047857" font-family="Bricolage, sans-serif" font-size="26" font-weight="700">$</text>
+            </g>
+            <g id="bill-2" transform="translate(450, 72)" opacity="0">
+              <rect x="-78" y="-32" width="156" height="68" rx="10" fill="url(#m-bill)" stroke="#047857" stroke-width="4" />
+              <rect x="-66" y="-21" width="132" height="46" rx="6" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+              <circle cx="0" cy="2" r="18" fill="#D1FAE5" />
+              <text x="0" y="10" text-anchor="middle" fill="#047857" font-family="Bricolage, sans-serif" font-size="26" font-weight="700">$</text>
+            </g>
+            <g id="bill-3" transform="translate(450, 44)" opacity="0">
+              <rect x="-78" y="-32" width="156" height="68" rx="10" fill="url(#m-bill)" stroke="#047857" stroke-width="4" />
+              <rect x="-66" y="-21" width="132" height="46" rx="6" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2" />
+              <circle cx="0" cy="2" r="18" fill="#D1FAE5" />
+              <text x="0" y="10" text-anchor="middle" fill="#047857" font-family="Bricolage, sans-serif" font-size="26" font-weight="700">$</text>
+            </g>
+          </g>
+
+          <!-- Cuerpo 3D principal de la máquina mecánica -->
+          <g id="machine-body" filter="url(#soft-shadow)">
+            <polygon points="665,228 712,256 712,598 665,628" fill="url(#m-body-side)" stroke="#475569" stroke-width="4" stroke-linejoin="round" />
+            <polygon points="235,228 286,194 662,194 712,256 665,228" fill="#E2E8F0" stroke="#475569" stroke-width="4" stroke-linejoin="round" />
+
+            <!-- Ranura superior -->
+            <rect x="336" y="196" width="228" height="24" rx="12" fill="#0F172A" stroke="#475569" stroke-width="4" />
+            <rect x="352" y="204" width="196" height="8" rx="4" fill="#334155" />
+
+            <!-- Cara frontal -->
+            <rect x="215" y="228" width="450" height="400" rx="34" fill="url(#m-body-front)" stroke="#334155" stroke-width="5" />
+
+            <!-- Placa etiqueta "ANUNCIOS (ADS)" -->
+            <rect x="255" y="262" width="370" height="72" rx="16" fill="#0F172A" />
+            <circle id="machine-led" cx="294" cy="298" r="11" fill="#10B981" />
+            <text x="456" y="308" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage, sans-serif" font-size="30" font-weight="700" letter-spacing="1.5">ANUNCIOS (ADS)</text>
+
+            <!-- Ventanilla mecánica con engranajes -->
+            <rect x="255" y="360" width="370" height="156" rx="22" fill="#F1F5F9" stroke="#94A3B8" stroke-width="4" />
+            <g id="gear-left" transform="translate(370, 438)">
+              <circle cx="0" cy="0" r="46" fill="#DBEAFE" stroke="#2563EB" stroke-width="5" stroke-dasharray="18 10" />
+              <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#2563EB" stroke-width="4" />
+              <circle cx="0" cy="0" r="8" fill="#2563EB" />
+            </g>
+            <g id="gear-right" transform="translate(505, 438)">
+              <circle cx="0" cy="0" r="42" fill="#D1FAE5" stroke="#10B981" stroke-width="5" stroke-dasharray="16 9" />
+              <circle cx="0" cy="0" r="20" fill="#FFFFFF" stroke="#10B981" stroke-width="4" />
+              <circle cx="0" cy="0" r="7" fill="#10B981" />
+            </g>
+
+            <!-- Barra indicadora inferior -->
+            <rect x="255" y="538" width="370" height="58" rx="14" fill="#E2E8F0" />
+            <text id="machine-status-txt" x="440" y="576" text-anchor="middle" fill="#059669" font-family="Mono, monospace" font-size="28" font-weight="700">ACTIVA · $</text>
+          </g>
+
+          <!-- Compuerta metálica roja + Candado físico -->
+          <g id="red-gate" transform="translate(0, -180)" opacity="0">
+            <rect x="348" y="622" width="204" height="114" rx="16" fill="url(#m-gate)" stroke="#991B1B" stroke-width="5" />
+            <line x1="370" y1="646" x2="530" y2="646" stroke="rgba(255,255,255,0.4)" stroke-width="5" stroke-linecap="round" />
+            <line x1="370" y1="712" x2="530" y2="712" stroke="rgba(255,255,255,0.3)" stroke-width="5" stroke-linecap="round" />
+          </g>
+
+          <g id="padlock-group" transform="translate(450, 680)" opacity="0">
+            <path d="M -26 -24 V -44 C -26 -62 26 -62 26 -44 V -24" fill="none" stroke="#E2E8F0" stroke-width="14" stroke-linecap="round" />
+            <path d="M -26 -24 V -44 C -26 -62 26 -62 26 -44 V -24" fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+            <rect x="-44" y="-26" width="88" height="72" rx="14" fill="#F59E0B" stroke="#B45309" stroke-width="5" />
+            <circle cx="0" cy="4" r="10" fill="#0F172A" />
+            <rect x="-4" y="8" width="8" height="18" rx="3" fill="#0F172A" />
+          </g>
+        </svg>
+      </div>
+
+      <div id="s1-seal" class="seal-banner">
+        <span class="seal-banner-text">PAUSAS LOS ADS = 0 CLIENTES</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const rootEl = document.querySelector('[data-composition-id="s1"]');
+      const tl = gsap.timeline({ paused: true });
+      const { curve } = MotionKit;
+      const fxSvg = FX.ensureLayer(rootEl, 'fx-s1', 1080, 1920);
+      const camEl = rootEl.querySelector('#cam-s1');
+
+      const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function wt(phrase, occ, fallback) {
+        const clean = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+        const target = clean(phrase);
+        let c = 0;
+        for (let i = 0; i < words.length; i++) {
+          if (words[i].s > 7.3) break;
+          if (clean(words[i].w).includes(target)) {
+            c++;
+            if (c === (occ || 1)) return Math.max(0.02, words[i].s);
+          }
+        }
+        return fallback;
+      }
+
+      const tMetiendo = wt('metiendo', 1, 2.35);
+      const tDias = wt('dias', 1, 3.48);
+      const tApagas = wt('apagas', 1, 4.77);
+      const tDesaparecen = wt('desaparecen', 1, 6.45);
+
+      tl.to(rootEl.querySelector('#gear-left'), { rotation: 340, duration: tApagas, ease: 'none', transformOrigin: '50% 50%' }, 0.0);
+      tl.to(rootEl.querySelector('#gear-right'), { rotation: -360, duration: tApagas, ease: 'none', transformOrigin: '50% 50%' }, 0.0);
+
+      const drops = [
+        { b: '#bill-1', c: '#chip-1', t: 0.05, startY: 100, outX: -175, outY: 75 },
+        { b: '#bill-2', c: '#chip-2', t: Math.max(1.5, tMetiendo - 0.15), startY: 72, outX: 0, outY: 105 },
+        { b: '#bill-3', c: '#chip-3', t: Math.max(3.0, tDias - 0.25), startY: 44, outX: 175, outY: 75 }
+      ];
+
+      drops.forEach((d, idx) => {
+        const billEl = rootEl.querySelector(d.b);
+        const chipEl = rootEl.querySelector(d.c);
+        gsap.set(billEl, { x: 450, y: d.startY, opacity: idx === 0 ? 1 : 0, scale: 1 });
+        gsap.set(chipEl, { x: 450, y: 725, opacity: 0, scale: 0.6 });
+
+        if (idx > 0) {
+          tl.to(billEl, { opacity: 1, duration: 0.12, ease: curve('kit.reveal') }, d.t - 0.08);
+        }
+        tl.to(billEl, { y: 205, rotation: idx % 2 === 0 ? -5 : 5, duration: 0.55, ease: curve('kit.heavy') }, d.t);
+        tl.to(billEl, { opacity: 0, scale: 0.72, duration: 0.14, ease: curve('kit.leave') }, d.t + 0.52);
+
+        tl.to(rootEl.querySelector('#machine-body'), { scaleY: 0.97, scaleX: 1.02, duration: 0.12, yoyo: true, repeat: 1, transformOrigin: '50% 100%', ease: curve('kit.whip') }, d.t + 0.54);
+
+        const tOut = d.t + 0.68;
+        tl.set(chipEl, { opacity: 1 }, tOut);
+        tl.to(chipEl, { x: 450 + d.outX, duration: 0.52, ease: curve('kit.reveal') }, tOut);
+        tl.to(chipEl, { y: 725 + d.outY, scale: 1.04, duration: 0.52, ease: curve('kit.land') }, tOut);
+        FX.burst(tl, fxSvg, 540 + d.outX, 1170 + d.outY, tOut + 0.28, {
+          count: 8, radius: 78, colors: ['#2563EB', '#10B981', '#F59E0B'], size: 10, duration: 0.36, seed: 10 + idx
+        });
+      });
+
+      tl.to(camEl, { scale: 1.03, y: -12, duration: tApagas, ease: curve('kit.drift') }, 0.0);
+
+      const statusTxt = rootEl.querySelector('#machine-status-txt');
+      tl.set(rootEl.querySelector('#machine-led'), { fill: '#EF4444' }, tApagas);
+      tl.set(rootEl.querySelector('#s1-led'), { background: '#EF4444' }, tApagas);
+      tl.call(() => { statusTxt.textContent = 'PAUSADA'; statusTxt.setAttribute('fill', '#DC2626'); }, [], tApagas);
+
+      const gate = rootEl.querySelector('#red-gate');
+      const lock = rootEl.querySelector('#padlock-group');
+      tl.set(gate, { opacity: 1 }, tApagas + 0.04);
+      tl.fromTo(gate, { y: -150 }, { y: 0, duration: 0.34, ease: curve('kit.heavy') }, tApagas + 0.04);
+
+      tl.set(lock, { opacity: 1 }, tApagas + 0.22);
+      tl.fromTo(lock, { y: 520, scale: 1.25 }, { y: 680, scale: 1.0, duration: 0.32, ease: curve('kit.heavy') }, tApagas + 0.22);
+
+      const tLockHit = tApagas + 0.54;
+      FX.cameraPunch(tl, camEl, tLockHit, { scale: 1.07, returnScale: 1.03, intensity: 10, shakes: 4, duration: 0.34, seed: 22 });
+      FX.shockwave(tl, fxSvg, 540, 1045, tLockHit, { rings: 2, fromR: 20, toR: 210, color: '#EF4444', strokeWidth: 7, duration: 0.45 });
+      FX.burst(tl, fxSvg, 540, 1045, tLockHit, { count: 12, radius: 155, colors: ['#EF4444', '#F59E0B', '#0F172A'], duration: 0.42, seed: 31 });
+
+      tl.to(rootEl.querySelectorAll('#chips-out > g'), { scale: 0.2, opacity: 0, duration: 0.22, stagger: 0.04, ease: curve('kit.leave') }, tDesaparecen - 0.18);
+
+      const seal = rootEl.querySelector('#s1-seal');
+      tl.fromTo(seal, { scale: 0.84, y: 26, opacity: 0 }, { scale: 1.0, y: 0, opacity: 1, duration: 0.34, ease: curve('kit.land') }, tDesaparecen - 0.02);
+
+      tl.to({}, { duration: 7.2 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s1'] = tl;
+    })();
+  </script>
+</template>

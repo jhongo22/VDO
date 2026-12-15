@@ -1,0 +1,35 @@
+{
+  "fps": 30,
+  "seams": [
+    {
+      "id": "s1→s2",
+      "cut": 7.2,
+      "technique": "whip-pan LEFT",
+      "exit": { "selector": "#wrap-s1", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#wrap-s2", "axis": "x", "dir": -1, "dur": 0.3, "travel": 12 }
+    },
+    {
+      "id": "s2→s3",
+      "cut": 14.933,
+      "technique": "whip-pan LEFT",
+      "exit": { "selector": "#wrap-s2", "axis": "x", "dir": -1, "dur": 0.3 },
+      "entry": { "selector": "#wrap-s3", "axis": "x", "dir": -1, "dur": 0.3, "travel": 12 }
+    },
+    {
+      "id": "s3→s4",
+      "cut": 25.4,
+      "technique": "cinematic-zoom PUSH",
+      "blur": 8,
+      "exit": { "selector": "#wrap-s3", "axis": "z", "dir": 1, "dur": 0.24 },
+      "entry": { "selector": "#wrap-s4", "axis": "z", "dir": 1, "dur": 0.3, "scanRoot": "#wrap-s4" }
+    },
+    {
+      "id": "s4→s5",
+      "cut": 32.533,
+      "technique": "cinematic-zoom PUSH",
+      "blur": 8,
+      "exit": { "selector": "#wrap-s4", "axis": "z", "dir": 1, "dur": 0.24 },
+      "entry": { "selector": "#wrap-s5", "axis": "z", "dir": 1, "dur": 0.3, "scanRoot": "#wrap-s5" }
+    }
+  ]
+}
