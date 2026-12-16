@@ -1,0 +1,175 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: swap; }
+
+    #root-cta {
+      position: relative; width: 1080px; height: 1920px; overflow: hidden;
+      background: #050706; font-family: 'Figtree', sans-serif; color: #FFFFFF;
+    }
+    #cam-cta {
+      position: relative; width: 100%; height: 100%; transform-origin: 540px 820px;
+    }
+    .webgl-stage { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; z-index: 1; }
+    .fx-layer { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; overflow: visible; z-index: 40; }
+    .overlay-hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+    .cta-card {
+      position: absolute; left: 96px; top: 300px; width: 888px;
+      background: rgba(11, 16, 14, 0.90); border: 2px solid rgba(164, 206, 187, 0.45);
+      border-radius: 36px; padding: 52px 46px; box-sizing: border-box;
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.65);
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .brand-lockup { width: 440px; height: auto; margin-bottom: 24px; }
+    .cta-sub { font-size: 35px; line-height: 1.24; color: #E2EAE6; margin-bottom: 32px; }
+    .cta-pill {
+      background: #55D099; color: #050706;
+      font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 48px;
+      padding: 24px 54px; border-radius: 999px;
+      box-shadow: 0 18px 44px rgba(85, 208, 153, 0.38);
+    }
+    .cta-checklist {
+      margin-top: 30px; display: flex; flex-direction: column; gap: 12px; width: 100%; align-items: center;
+    }
+    .cta-chk {
+      background: rgba(164, 206, 187, 0.10); border: 1px solid rgba(85, 208, 153, 0.35);
+      color: #A4CEBB; border-radius: 14px; padding: 10px 24px;
+      font-family: 'Mono', monospace; font-size: 22px; font-weight: 700;
+      opacity: 0;
+    }
+    .cta-url {
+      margin-top: 26px; font-family: 'Mono', monospace; font-size: 30px; color: #A4CEBB;
+      letter-spacing: 0.04em;
+    }
+    .cursor-cta {
+      position: absolute; left: 820px; top: 960px; width: 64px; height: 64px; z-index: 20;
+      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+    }
+  </style>
+
+  <div id="root-cta" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <div id="cam-cta">
+      <canvas class="webgl-stage" id="canvas-cta" width="1080" height="1920" data-layout-allow-overflow="true"></canvas>
+      <div class="overlay-hud">
+        <div class="cta-card" id="cta-card">
+          <img class="brand-lockup" src="assets/marca/horizontal-oscuro.png" alt="Autonomek" />
+          <div class="cta-sub" id="cta-sub">
+            <div id="cta-s1">Revisamos gratis qué procesos</div>
+            <div id="cta-s2">puedes automatizar hoy mismo</div>
+          </div>
+          <div class="cta-pill" id="cta-pill">COMENTA "CONECTAR"</div>
+
+          <div class="cta-checklist">
+            <div class="cta-chk" id="chk-1" data-layout-ignore>✓ WhatsApp + Google Calendar conectados</div>
+            <div class="cta-chk" id="chk-2" data-layout-ignore>✓ Excel + Siigo / Alegra sincronizados</div>
+            <div class="cta-chk" id="chk-3" data-layout-ignore>✓ Revisión de procesos 100% gratis</div>
+          </div>
+
+          <div class="cta-url" id="cta-url">autonomek.com</div>
+        </div>
+
+        <svg class="cursor-cta" id="cursor-cta" viewBox="0 0 32 32">
+          <path d="M6 3 L26 15 L17 18 L22 27 L18 29 L13 20 L6 25 Z" fill="#FFFFFF" stroke="#050706" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <svg class="fx-layer" id="fx-cta" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true"></svg>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/vendor/three/three.global.js"></script>
+  <script src="assets/tiltshift-engine.js"></script>
+  <script>
+    (function () {
+      const { curve, arc, react, revealWords, typeOn, exitTo } = MotionKit;
+      const fxSvg = document.querySelector('#fx-cta');
+      const canvas = document.querySelector('#canvas-cta');
+      const stage = TiltShiftKit.createTiltShiftStage(canvas, {
+        width: 1080, height: 1920, isNight: true,
+        bgColor: 0x050907, fogColor: 0x050907, fogDensity: 0.0065,
+        focusY: 0.50, bandHalf: 0.16, maxBlur: 20.0, saturation: 1.25, vignette: 0.40
+      });
+      const { THREE, scene, camera } = stage;
+
+      TiltShiftKit.buildCityGround(THREE, scene, { groundCol: 0x050806, blockCol: 0x0f1713, lineCol: 0x2c7052 });
+
+      // Red urbana nocturna con luces jade y edificios suaves de fondo (scale reveal al alejarse)
+      const rng = FX.rand(505);
+      for (let gx = -24; gx <= 24; gx += 12) {
+        for (let gz = -24; gz <= 24; gz += 12) {
+          if (Math.abs(gx) < 2 && Math.abs(gz) < 2) continue;
+          const b = TiltShiftKit.makeBuilding(THREE, {
+            w: 5.2 + rng() * 2.2, h: 3.5 + rng() * 5.0, d: 5.2 + rng() * 2.0,
+            wallColor: 0x101814, roofColor: rng() > 0.45 ? 0x2c7052 : 0x55d099,
+            roofEmissive: 0x2c7052, roofEmissiveIntensity: 0.4,
+            winColor: 0x55d099, winEmissive: 0x55d099, winEmissiveIntensity: 0.35
+          });
+          b.position.set(gx, 0.28, gz);
+          scene.add(b);
+        }
+      }
+
+      const jadeCars = [];
+      for (let i = 0; i < 16; i++) {
+        const c = TiltShiftKit.makeVehicle(THREE, i % 2 ? 0x55d099 : 0xa4cebb, true);
+        scene.add(c);
+        jadeCars.push({ mesh: c, lane: i % 4, offset: rng() * 64, speed: 10 + rng() * 8 });
+      }
+
+      function renderSceneAt(t) {
+        jadeCars.forEach((c) => {
+          const d = ((c.offset + t * c.speed) % 64) - 32;
+          if (c.lane === 0) { c.mesh.position.set(d, 0.05, -6); c.mesh.rotation.y = 0; }
+          else if (c.lane === 1) { c.mesh.position.set(-d, 0.05, 6); c.mesh.rotation.y = Math.PI; }
+          else if (c.lane === 2) { c.mesh.position.set(-6, 0.05, d); c.mesh.rotation.y = -Math.PI / 2; }
+          else { c.mesh.position.set(6, 0.05, -d); c.mesh.rotation.y = Math.PI / 2; }
+        });
+
+        // Ascenso logarítmico suave sobre el distrito nocturno vivo (scale reveal de STYLE.md)
+        camera.position.set(Math.sin(t * 0.25) * 4, 46 + t * 2.6, 56 + t * 2.2);
+        camera.lookAt(0, 0, 0);
+        camera.updateMatrixWorld();
+
+        stage.render(0.50);
+      }
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { t: 6.85, duration: 6.85, ease: 'none', onUpdate: () => renderSceneAt(state.t) }, 0);
+
+      FX.speedLines(tl, fxSvg, 0.04, { mode: 'radial', count: 20, color: '#55D099', opacity: 0.30, duration: 0.30, cx: 540, cy: 820 });
+      tl.fromTo('#cam-cta', { scale: 1.08 }, { scale: 1.0, duration: 5.9, ease: 'none' }, 0);
+      revealWords(tl, document.querySelector('#cta-s1'), 0.14, { spread: 0.8 });
+      revealWords(tl, document.querySelector('#cta-s2'), 0.28, { spread: 0.8 });
+
+      arc(tl, '#cursor-cta', { x: 0, y: 0 }, { x: -245, y: -330 }, 0.65, { weight: 0.85, xEase: curve('kit.whip'), yEase: curve('kit.land') });
+      FX.squashImpact(tl, '#cta-pill', 1.52, { dropY: 0, scaleX: 1.10, scaleY: 0.88, duration: 0.28, transformOrigin: '50% 50%' });
+      tl.to('#cursor-cta', { scale: 0.74, duration: 0.06 }, 1.54)
+        .to('#cursor-cta', { scale: 1.0, duration: 0.14, ease: curve('kit.land') }, 1.62);
+
+      FX.burst(tl, fxSvg, 540, 615, 1.56, { count: 18, radius: 240, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], spin: 25 });
+      FX.shockwave(tl, fxSvg, 540, 615, 1.56, { rings: 2, toR: 310, color: '#55D099', strokeWidth: 7 });
+      FX.cameraPunch(tl, '#cam-cta', 1.56, { scale: 1.05, returnScale: 1.0, intensity: 7, duration: 0.28 });
+      FX.accentUnderline(tl, fxSvg, 300, 685, 780, 685, 1.75, { color: '#55D099', strokeWidth: 8, curve: 8, duration: 0.30 });
+
+      ['#chk-1', '#chk-2', '#chk-3'].forEach((sel, i) => {
+        const tChk = 2.70 + react(i, 4.5);
+        tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: curve('kit.land') }, tChk);
+        FX.burst(tl, fxSvg, 210, 735 + i * 62, tChk + 0.1, { count: 6, radius: 55, shape: 'cross', color: '#55D099' });
+      });
+
+      typeOn(tl, document.querySelector('#cta-url'), 4.65, { frames: 26 });
+      tl.to('#cta-card', { borderColor: '#55D099', duration: 0.45 }, 4.75);
+      FX.shockwave(tl, fxSvg, 540, 615, 5.65, { rings: 1, toR: 250, color: '#A4CEBB', strokeWidth: 5 });
+      exitTo(tl, '#cursor-cta', { x: 180, y: 180, opacity: 0 }, 5.50, { weight: 0.65 });
+
+      renderSceneAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['cierre'] = tl;
+    })();
+  </script>
+</template>

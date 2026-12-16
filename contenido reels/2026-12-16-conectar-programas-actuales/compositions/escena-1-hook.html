@@ -1,0 +1,248 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: swap; }
+
+    #root-hook {
+      position: relative; width: 1080px; height: 1920px; overflow: hidden;
+      background: #F1F5F9;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.045) 1px, transparent 1px);
+      background-size: 54px 54px;
+      font-family: 'Figtree', sans-serif;
+    }
+    #cam-hook {
+      position: relative; width: 100%; height: 100%;
+      transform-origin: 540px 760px;
+      perspective: 1400px;
+    }
+    .hook-title {
+      position: absolute; left: 105px; right: 120px; top: 235px;
+      font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 76px; line-height: 0.98;
+      color: #0F172A; letter-spacing: -0.03em;
+    }
+    .hook-title .jade {
+      color: #059669;
+      display: inline-block;
+    }
+    .kpi-save {
+      position: absolute; right: 120px; top: 235px;
+      background: #050706; color: #55D099; border: 2px solid #2C7052;
+      border-radius: 18px; padding: 14px 22px; text-align: right;
+      box-shadow: 0 18px 36px rgba(5, 7, 6, 0.18);
+      opacity: 0;
+    }
+    .kpi-save .num { font-family: 'Bricolage', sans-serif; font-size: 40px; line-height: 1; color: #55D099; }
+    .kpi-save .lbl { font-family: 'Mono', monospace; font-size: 16px; color: #A4CEBB; margin-top: 4px; }
+
+    .stage-3d {
+      position: absolute; left: 90px; top: 410px; width: 900px; height: 800px;
+      transform-style: preserve-3d;
+    }
+    .hook-wires {
+      position: absolute; left: 0; top: 0; width: 900px; height: 800px; pointer-events: none; z-index: 1;
+    }
+    .card-excel {
+      position: absolute; left: 32px; top: 38px; width: 420px; z-index: 3;
+      background: #FFFFFF; border-radius: 22px; overflow: hidden;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.16), 0 0 0 2px #CBD5E1;
+      transform: rotateY(10deg) rotateX(6deg) rotateZ(-4deg);
+    }
+    .excel-top {
+      background: #217346; color: #FFFFFF; padding: 14px 20px;
+      font-family: 'Mono', monospace; font-size: 20px; display: flex; justify-content: space-between;
+    }
+    .excel-grid {
+      display: grid; grid-template-columns: 64px 1fr 130px; font-size: 20px; color: #334155;
+    }
+    .excel-grid div {
+      padding: 12px 14px; border-right: 1px solid #E2E8F0; border-bottom: 1px solid #E2E8F0;
+    }
+    .excel-grid .hd { background: #F8FAFC; font-weight: 700; color: #64748B; text-align: center; }
+
+    .card-wa {
+      position: absolute; right: 22px; top: 125px; width: 430px; z-index: 4;
+      background: rgba(255, 255, 255, 0.96); border-radius: 26px; padding: 22px 24px;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.18), 0 0 0 2px #E2E8F0;
+      transform: rotateY(-12deg) rotateX(5deg) rotateZ(4deg);
+      display: flex; align-items: center; gap: 18px;
+    }
+    .wa-ico {
+      width: 64px; height: 64px; border-radius: 16px; background: #25D366;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .wa-txt strong { display: block; font-size: 26px; color: #0F172A; }
+    .wa-txt span { display: block; font-size: 22px; color: #475569; margin-top: 4px; }
+
+    .card-erp {
+      position: absolute; left: 175px; top: 340px; width: 510px; z-index: 5;
+      background: #FFFFFF; border-radius: 22px; padding: 22px 26px;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.16), 0 0 0 2px #CBD5E1;
+      transform: rotateX(8deg) rotateZ(-1.5deg);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .erp-badge {
+      position: relative; overflow: hidden;
+      background: #EFF6FF; color: #1D4ED8; padding: 8px 16px; border-radius: 12px;
+      font-family: 'Mono', monospace; font-size: 20px; font-weight: 700;
+    }
+    .erp-wipe {
+      position: absolute; inset: 0; background: #55D099; transform: scaleX(0); transform-origin: 0% 50%; z-index: 1;
+    }
+    .erp-badge span { position: relative; z-index: 2; }
+
+    .trash-zone {
+      position: absolute; left: 265px; top: 535px; width: 370px; height: 165px; z-index: 2;
+      border: 4px dashed #EF4444; border-radius: 28px;
+      background: rgba(239, 68, 68, 0.08);
+      display: flex; align-items: center; justify-content: center; gap: 18px;
+      color: #DC2626; font-family: 'Bricolage', sans-serif; font-size: 32px; font-weight: 700;
+    }
+    .jade-shield {
+      position: absolute; left: 130px; top: 535px; width: 640px; height: 92px; z-index: 6;
+      background: #050706; border: 3px solid #55D099; border-radius: 999px;
+      box-shadow: 0 24px 55px rgba(44, 112, 82, 0.42);
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      color: #55D099; font-family: 'Bricolage', sans-serif; font-size: 32px; font-weight: 700;
+      opacity: 0;
+    }
+    .fx-layer {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      pointer-events: none; overflow: visible; z-index: 40;
+    }
+  </style>
+
+  <div id="root-hook" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="cam-hook">
+      <div class="hook-title" id="hook-title">
+        NO <span class="jade" id="w-botes">BOTES</span> TUS<br/>PROGRAMAS
+      </div>
+
+      <div class="kpi-save" id="kpi-save" data-layout-ignore>
+        <div class="num" id="kpi-num">0%</div>
+        <div class="lbl">DATOS EN VIVO</div>
+      </div>
+
+      <div class="stage-3d" id="stage-3d">
+        <svg class="hook-wires" viewBox="0 0 900 800" fill="none">
+          <path id="hw-1" d="M 452 135 C 500 135, 515 165, 550 185" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-dasharray="180" stroke-dashoffset="180"/>
+          <path id="hw-2" d="M 650 265 C 650 315, 560 320, 480 345" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260"/>
+          <path id="hw-3" d="M 240 240 C 240 310, 260 345, 310 375" stroke="#059669" stroke-width="6" stroke-linecap="round" stroke-dasharray="220" stroke-dashoffset="220"/>
+        </svg>
+
+        <div class="trash-zone" id="trash-zone">
+          <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4h6v2"/>
+          </svg>
+          <span>ELIMINAR TODO</span>
+        </div>
+
+        <div class="card-excel" id="c-excel">
+          <div class="excel-top"><span>Ventas_2026.xlsx</span><span>fx</span></div>
+          <div class="excel-grid">
+            <div class="hd">1</div><div class="hd">Cliente</div><div class="hd">Total</div>
+            <div class="hd">2</div><div>Distribuidora M.</div><div>$1,450</div>
+            <div class="hd">3</div><div>Clínica Norte</div><div>$2,800</div>
+          </div>
+        </div>
+
+        <div class="card-wa" id="c-wa">
+          <div class="wa-ico">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M12 2a10 10 0 0 0-8.66 15l-1.2 4.38 4.49-1.18A10 10 0 1 0 12 2Zm5.14 14.11c-.22.62-1.26 1.18-1.75 1.24-.45.06-1.03.09-1.66-.11-.39-.12-.89-.29-1.53-.57-2.69-1.16-4.44-3.88-4.58-4.06-.14-.18-1.1-1.46-1.1-2.79 0-1.33.69-1.98.94-2.25.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.22.54.76 1.85.83 1.99.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.28.36-.4.48-.14.14-.28.29-.12.56.16.27.71 1.17 1.52 1.89 1.05.93 1.93 1.22 2.2 1.36.27.14.43.11.59-.07.16-.18.67-.78.85-1.05.18-.27.36-.22.61-.13.25.09 1.58.74 1.85.88.27.14.45.2.52.31.07.11.07.65-.15 1.27Z"/>
+            </svg>
+          </div>
+          <div class="wa-txt">
+            <strong>WhatsApp Business</strong>
+            <span id="wa-sub">Nuevo pedido confirmado</span>
+          </div>
+        </div>
+
+        <div class="card-erp" id="c-erp">
+          <div>
+            <div style="font-size:26px;font-weight:700;color:#0F172A;">Siigo · Alegra · Calendar</div>
+            <div style="font-size:20px;color:#64748B;margin-top:4px;">Tu equipo ya los domina</div>
+          </div>
+          <div class="erp-badge" id="erp-badge">
+            <div class="erp-wipe" id="erp-wipe"></div>
+            <span id="erp-txt">ACTIVOS</span>
+          </div>
+        </div>
+
+        <div class="jade-shield" id="jade-shield">
+          <svg width="34" height="34" viewBox="0 0 256 256" fill="#A4CEBB">
+            <path d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z"/>
+            <path d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z"/>
+          </svg>
+          <span>NO LOS BORRES · CONÉCTALOS</span>
+        </div>
+      </div>
+    </div>
+    <svg class="fx-layer" id="fx-hook" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true"></svg>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve, arc, anticipate, react, spring, wipe, dur } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = document.querySelector('#fx-hook');
+      const bounceSpring = spring({ response: 0.48, damping: 0.72 });
+
+      // t=0.04s ("No botes"): golpe inicial + speedLines radiales + subrayado rápido
+      FX.speedLines(tl, fxSvg, 0.04, { mode: 'radial', count: 20, color: '#059669', opacity: 0.35, duration: 0.28, cx: 540, cy: 760 });
+      FX.cameraPunch(tl, '#cam-hook', 0.04, { scale: 1.07, returnScale: 1.0, intensity: 11, duration: 0.30 });
+      FX.accentUnderline(tl, fxSvg, 215, 315, 455, 315, 0.28, { color: '#059669', strokeWidth: 9, curve: 10, duration: 0.26 });
+
+      // Las 3 tarjetas tienen anticipación hacia arriba y luego caen con masa hacia la papelera roja
+      anticipate(tl, '#c-excel', 'y', 0, 130, 0.08, { amount: 0.14, windFrames: 7, duration: dur(130, 1.0), ease: curve('kit.heavy') });
+      tl.to('#c-excel', { rotation: -9, duration: 0.65, ease: curve('kit.heavy') }, 0.16);
+
+      anticipate(tl, '#c-wa', 'y', 0, 118, 0.08 + react(1), { amount: 0.14, windFrames: 7, duration: dur(118, 0.9), ease: curve('kit.heavy') });
+      tl.to('#c-wa', { rotation: 9, duration: 0.65, ease: curve('kit.heavy') }, 0.22);
+
+      anticipate(tl, '#c-erp', 'y', 0, 100, 0.08 + react(2), { amount: 0.12, windFrames: 7, duration: dur(100, 1.1), ease: curve('kit.heavy') });
+
+      // Impacto de freno jade exacto en "programas" (~0.88s) con squashImpact + shockwave + burst
+      tl.set('#jade-shield', { opacity: 1 }, 0.86);
+      FX.squashImpact(tl, '#jade-shield', 0.86, { dropY: -120, scaleX: 1.20, scaleY: 0.80, duration: 0.34 });
+      FX.shockwave(tl, fxSvg, 540, 990, 0.90, { rings: 2, toR: 280, color: '#55D099', strokeWidth: 7 });
+      FX.burst(tl, fxSvg, 540, 990, 0.90, { count: 16, radius: 210, colors: ['#55D099', '#A4CEBB', '#0F172A'], spin: 25 });
+      FX.cameraPunch(tl, '#cam-hook', 0.90, { scale: 1.05, returnScale: 1.0, intensity: 8, duration: 0.26 });
+
+      // Salvamento orgánico por spring y offsets irregulares + expulsión de la papelera
+      tl.to('#c-excel', { y: -26, rotation: -1.5, duration: bounceSpring.duration, ease: bounceSpring.ease }, 0.95 + react(0))
+        .to('#c-wa', { y: -22, rotation: 1.5, duration: bounceSpring.duration, ease: bounceSpring.ease }, 0.95 + react(1))
+        .to('#c-erp', { y: -18, duration: bounceSpring.duration, ease: bounceSpring.ease }, 0.95 + react(2))
+        .to('#trash-zone', { scale: 0.52, opacity: 0.1, y: 150, duration: 0.36, ease: curve('kit.leave') }, 1.02);
+
+      // En "actuales -> para poder automatizar" (1.4s -> 3.6s): conexión viva entre tarjetas + KPI
+      tl.to('#hw-1', { strokeDashoffset: 0, duration: 0.45, ease: curve('kit.reveal') }, 1.75)
+        .to('#hw-2', { strokeDashoffset: 0, duration: 0.50, ease: curve('kit.reveal') }, 2.05)
+        .to('#hw-3', { strokeDashoffset: 0, duration: 0.45, ease: curve('kit.reveal') }, 2.30);
+
+      FX.sparkTrail(tl, fxSvg, [{ x: 540, y: 545 }, { x: 640, y: 595 }, { x: 740, y: 675 }, { x: 570, y: 755 }], 1.80, { count: 18, color: '#55D099', spread: 24, duration: 0.85 });
+
+      // En "automatizar" (2.48s): badge ERP hace wipe jade -> CONECTADOS y entra KPI roll
+      wipe(tl, '#erp-wipe', 2.48, { duration: 0.28 });
+      tl.set('#erp-txt', { textContent: 'CONECTADOS', color: '#050706' }, 2.62);
+      FX.burst(tl, fxSvg, 785, 795, 2.55, { count: 10, radius: 110, colors: ['#55D099', '#0F172A'] });
+
+      tl.set('#kpi-save', { opacity: 1 }, 2.75);
+      arc(tl, '#kpi-save', { x: 140, y: -50 }, { x: 0, y: 0 }, 2.75, { weight: 0.75 });
+      FX.counterRoll(tl, '#kpi-num', 0, 100, 2.85, { prefix: '', suffix: '%', duration: 0.65 });
+      FX.burst(tl, fxSvg, 880, 240, 3.48, { count: 8, radius: 85, shape: 'cross', color: '#55D099' });
+
+      // Deriva viva y empujón suave hasta el corte whip en 4.46s
+      tl.to('#cam-hook', { scale: 1.075, x: -18, y: -22, duration: 3.1, ease: curve('kit.drift') }, 1.35);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

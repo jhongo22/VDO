@@ -1,0 +1,181 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: swap; }
+
+    #root-prob {
+      position: relative; width: 1080px; height: 1920px; overflow: hidden;
+      background: #F8FAFC;
+      background-image: radial-gradient(#CBD5E1 1.5px, transparent 1.5px);
+      background-size: 36px 36px;
+      font-family: 'Figtree', sans-serif;
+    }
+    #cam-prob {
+      position: relative; width: 100%; height: 100%;
+      transform-origin: 540px 760px; perspective: 1300px;
+    }
+    .prob-headline {
+      position: absolute; left: 96px; right: 120px; top: 185px;
+      font-family: 'Bricolage', sans-serif; font-size: 68px; line-height: 1.02; color: #0F172A;
+    }
+    .prob-headline span.red { color: #DC2626; }
+
+    .monster-ui {
+      position: absolute; left: 96px; top: 390px; width: 860px; height: 760px;
+      background: #FFFFFF; border-radius: 26px; border: 2px solid #CBD5E1;
+      box-shadow: 0 34px 70px rgba(15, 23, 42, 0.14);
+      overflow: hidden; transform: rotateY(-5deg) rotateX(4deg);
+    }
+    .ui-topbar {
+      background: #1E293B; color: #E2E8F0; padding: 18px 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-family: 'Mono', monospace; font-size: 20px;
+    }
+    .ui-tabs {
+      display: flex; gap: 8px; padding: 14px 20px; background: #F1F5F9; border-bottom: 1px solid #CBD5E1;
+      overflow: hidden;
+    }
+    .ui-tab {
+      background: #E2E8F0; color: #475569; padding: 8px 14px; border-radius: 8px; font-size: 18px; white-space: nowrap;
+    }
+    .ui-body { padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+    .modal-migrar {
+      background: #FEF2F2; border: 2px solid #FECACA; border-radius: 18px; padding: 22px;
+    }
+    .modal-migrar h3 { margin: 0 0 8px 0; font-size: 30px; color: #991B1B; }
+    .modal-migrar p { margin: 0 0 16px 0; font-size: 22px; color: #7F1D1D; }
+    .progress-track {
+      width: 100%; height: 22px; background: #FEE2E2; border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      width: 100%; height: 100%; background: #DC2626; border-radius: 999px;
+      transform: scaleX(0.08); transform-origin: 0% 50%;
+    }
+    .mig-row {
+      margin-top: 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .btn-migrar {
+      display: inline-flex; align-items: center; gap: 12px;
+      background: #DC2626; color: #FFFFFF; padding: 16px 28px; border-radius: 14px;
+      font-size: 24px; font-weight: 700; transform-origin: center;
+    }
+    .pct-lbl {
+      font-family: 'Mono', monospace; font-size: 28px; font-weight: 700; color: #991B1B;
+    }
+    .alert-stack { display: flex; flex-direction: column; gap: 12px; }
+    .alert-item {
+      background: #FFF1F2; border-left: 6px solid #E11D48; padding: 13px 18px; border-radius: 10px;
+      font-size: 21px; color: #881337; font-weight: 700; opacity: 0;
+    }
+    .cursor-big {
+      position: absolute; left: 740px; top: 960px; width: 60px; height: 60px; z-index: 20;
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.28));
+    }
+    .fx-layer {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      pointer-events: none; overflow: visible; z-index: 40;
+    }
+  </style>
+
+  <div id="root-prob" data-composition-id="problema" data-width="1080" data-height="1920">
+    <div id="cam-prob">
+      <div class="prob-headline" id="prob-head">
+        <span id="ph-a">¿EMPEZAR</span> <span class="red" id="ph-b">DESDE CERO?</span>
+      </div>
+
+      <div class="monster-ui" id="monster-ui">
+        <div class="ui-topbar">
+          <span id="erp-name">SISTEMA_COMPLICADO_ERP</span>
+          <span id="erp-mod" data-layout-ignore>240 MÓDULOS</span>
+        </div>
+        <div class="ui-tabs" id="ui-tabs">
+          <div class="ui-tab">Configuración</div>
+          <div class="ui-tab">Base SQL</div>
+          <div class="ui-tab">Permisos</div>
+          <div class="ui-tab">Plantillas</div>
+          <div class="ui-tab">Migración</div>
+          <div class="ui-tab">Webhooks</div>
+        </div>
+        <div class="ui-body">
+          <div class="modal-migrar" id="modal-migrar">
+            <h3>Migrar toda tu empresa</h3>
+            <p>Borra tus hojas y chats actuales para continuar</p>
+            <div class="progress-track"><div class="progress-fill" id="mig-fill"></div></div>
+            <div class="mig-row">
+              <div class="btn-migrar" id="btn-migrar">REEMPLAZAR TODO</div>
+              <div class="pct-lbl" id="pct-lbl" data-layout-ignore>8%</div>
+            </div>
+          </div>
+
+          <div class="alert-stack">
+            <div class="alert-item" id="al-1">Error: tu equipo no sabe usar esta pantalla</div>
+            <div class="alert-item" id="al-2">Alerta: meses configurando desde cero</div>
+            <div class="alert-item" id="al-3">Bloqueo: datos incompatibles con tu operación</div>
+          </div>
+        </div>
+      </div>
+
+      <svg class="cursor-big" id="cursor-prob" viewBox="0 0 32 32">
+        <path d="M6 3 L26 15 L17 18 L22 27 L18 29 L13 20 L6 25 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <svg class="fx-layer" id="fx-prob" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true"></svg>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve, arc, drag, react, revealWords, scramble, dur } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = document.querySelector('#fx-prob');
+
+      // Llegada whip horizontal con MotionKit.arc + drag en la barra de pestañas + speedLines
+      FX.speedLines(tl, fxSvg, 0.04, { mode: 'horizontal', dir: -1, count: 18, color: '#64748B', opacity: 0.30, duration: 0.28 });
+      revealWords(tl, document.querySelector('#ph-a'), 0.04, { spread: 1.0 });
+      revealWords(tl, document.querySelector('#ph-b'), 0.14, { spread: 1.0 });
+      arc(tl, '#monster-ui', { x: 180, y: 40 }, { x: 0, y: 0 }, 0.0, { weight: 1.25 });
+      drag(tl, '#ui-tabs', 'x', 70, 0.0, dur(180, 1.25), { delayFrames: 4, extraFrames: 10 });
+
+      // Deriva continua de cámara
+      tl.fromTo('#cam-prob', { scale: 0.97, y: 12 }, { scale: 1.05, y: -22, duration: 6.9, ease: curve('kit.drift') }, 0);
+
+      // En "no automatizan" (~1.44s): progreso intenta avanzar pero se frena en 12%
+      tl.to('#mig-fill', { scaleX: 0.12, duration: 0.55, ease: curve('kit.heavy') }, 1.2);
+      FX.counterRoll(tl, '#pct-lbl', 8, 12, 1.2, { suffix: '%', duration: 0.55 });
+
+      // Cursor viaja en arco hacia el botón rojo ("pero es porque creen" ~2.5s -> 3.0s)
+      arc(tl, '#cursor-prob', { x: 0, y: 0 }, { x: -430, y: -155 }, 1.9, { weight: 0.85, xEase: curve('kit.whip'), yEase: curve('kit.land') });
+
+      // Clic físico con squashImpact + shockwave + cameraPunch en "creen que deben" (~3.04s)
+      FX.squashImpact(tl, '#btn-migrar', 2.98, { dropY: 0, scaleX: 1.12, scaleY: 0.86, duration: 0.26, transformOrigin: '50% 50%' });
+      tl.to('#cursor-prob', { scale: 0.72, duration: 0.06, ease: curve('kit.whip') }, 3.00)
+        .to('#cursor-prob', { scale: 1.0, duration: 0.16, ease: curve('kit.land') }, 3.08);
+
+      FX.cameraPunch(tl, '#cam-prob', 3.04, { scale: 1.06, returnScale: 1.02, intensity: 10, duration: 0.30 });
+      FX.burst(tl, fxSvg, 285, 815, 3.04, { count: 14, radius: 155, colors: ['#DC2626', '#F59E0B', '#0F172A'] });
+      FX.shockwave(tl, fxSvg, 285, 815, 3.04, { rings: 2, toR: 190, color: '#DC2626', strokeWidth: 6 });
+
+      // Traba y subrayado en rojo en "desde cero" (~4.24s)
+      tl.to('#mig-fill', { scaleX: 0.19, duration: 0.45, ease: curve('kit.heavy') }, 3.12);
+      FX.counterRoll(tl, '#pct-lbl', 12, 19, 3.12, { suffix: '% · ERROR', duration: 0.45 });
+      FX.accentUnderline(tl, fxSvg, 385, 255, 760, 255, 4.24, { color: '#DC2626', strokeWidth: 9, curve: 10, duration: 0.30 });
+
+      // Cascada irregular de alertas (MotionKit.react) + burst por cada bloqueo
+      ['#al-1', '#al-2', '#al-3'].forEach((sel, i) => {
+        const tAl = 3.55 + react(i, 2.5);
+        tl.fromTo(sel, { opacity: 0, x: 75 }, { opacity: 1, x: 0, duration: dur(75, 0.85), ease: curve('kit.land') }, tAl);
+        FX.burst(tl, fxSvg, 165, 925 + i * 62, tAl + 0.12, { count: 6, radius: 55, colors: ['#E11D48', '#F59E0B'] });
+      });
+
+      // En "un sistema rarísimo" (~5.21s): scramble terminal en topbar + scroll lateral de tabs
+      scramble(tl, document.querySelector('#erp-mod'), 5.15, 0.75, { text: 'ERR_MIGRACION_904' });
+      tl.to('#ui-tabs', { x: -195, duration: 1.35, ease: curve('kit.reveal') }, 4.95);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['problema'] = tl;
+    })();
+  </script>
+</template>

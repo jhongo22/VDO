@@ -1,0 +1,131 @@
+<template>
+  <style>
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+    #root-captions {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: 'Figtree', sans-serif;
+    }
+    .cap-stage {
+      position: absolute;
+      left: 90px;
+      width: 900px;
+      bottom: 240px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      visibility: hidden;
+      opacity: 0;
+      overflow: visible;
+    }
+    .cap-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 20px;
+      max-width: 860px;
+      padding: 13px 30px;
+      border-radius: 18px;
+      background-color: rgba(7, 13, 10, 0.88);
+      border: 1.5px solid rgba(165, 208, 185, 0.28);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      overflow: visible;
+    }
+    .cap-word {
+      display: inline-block;
+      font-family: 'Figtree', sans-serif;
+      color: #F4F7F5;
+      font-size: 52px;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.015em;
+      transform-origin: center center;
+    }
+  </style>
+
+  <div id="root-captions" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap-stage" id="cap-stage" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script>
+    (function () {
+      const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      const stage = document.getElementById('cap-stage');
+      const tl = gsap.timeline({ paused: true });
+      const popEase = 'back.out(2.2)';
+      const settleEase = 'power2.out';
+
+      const keyRegex = /^(botes|programas|automatizar|negocio|cero|rarísimo|nada|whatsapp|google|calendar|excel|siigo|alegra|pasarela|pagos|autonomek|conectamos|sola|copiar|pegar|conectar|gratis|hoy)$/i;
+
+      // Agrupar de 2 a 3 palabras por píldora (igual que cartoon-bot-vs-agente-ia)
+      const pages = [];
+      let cur = [];
+      for (let i = 0; i < words.length; i++) {
+        cur.push(words[i]);
+        const text = words[i].w;
+        const endsPhrase = /[.,?!]$/.test(text);
+        if (cur.length >= 3 || (cur.length >= 1 && endsPhrase) || i === words.length - 1) {
+          pages.push(cur);
+          cur = [];
+        }
+      }
+
+      pages.forEach((page, pIdx) => {
+        const firstS = page[0].s;
+        const lastE = page[page.length - 1].e;
+        const gStart = Math.max(0, firstS - 0.04);
+        const nextFirstS = pIdx + 1 < pages.length ? pages[pIdx + 1][0].s - 0.04 : lastE + 0.12;
+        const gEnd = Math.min(lastE + 0.08, nextFirstS);
+
+        const groupEl = document.createElement('div');
+        groupEl.className = 'cap-group';
+        groupEl.setAttribute('data-layout-allow-caption-zone', 'true');
+        groupEl.setAttribute('data-layout-allow-safe-zone', 'true');
+
+        const pillEl = document.createElement('div');
+        pillEl.className = 'cap-pill';
+        pillEl.setAttribute('data-layout-allow-safe-zone', 'true');
+
+        page.forEach((item) => {
+          const sp = document.createElement('span');
+          sp.className = 'cap-word';
+          sp.setAttribute('data-layout-allow-safe-zone', 'true');
+          sp.textContent = item.w;
+          pillEl.appendChild(sp);
+
+          const clean = item.w.replace(/[.,¿?¡!]/g, '');
+          const activeColor = keyRegex.test(clean) ? '#6EE7B7' : '#A5D0B9';
+
+          tl.fromTo(sp, { color: '#F4F7F5', scale: 1 }, { color: activeColor, scale: 1.07, duration: 0.06, ease: popEase }, item.s);
+          tl.to(sp, { scale: 1.0, duration: 0.08, ease: settleEase }, item.e);
+        });
+
+        groupEl.appendChild(pillEl);
+        stage.appendChild(groupEl);
+
+        tl.set(groupEl, { autoAlpha: 1, y: 0 }, gStart);
+        tl.fromTo(groupEl, { y: 8 }, { y: 0, duration: 0.12, ease: settleEase }, gStart);
+        tl.set(groupEl, { autoAlpha: 0 }, gEnd);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

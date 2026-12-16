@@ -1,6 +1,6 @@
 ---
 name: videos-explicativos-claude
-description: "Hace vídeos explicativos verticales 100 % animados en código sobre HyperFrames (Reels, TikTok, Shorts): un tema concreto explicado de forma muy visual (cómo funciona algo por dentro, por qué pasa algo, cómo ocurrió un suceso), con dibujos que se trazan, cortes en sección, cámara que hace zoom al detalle, partículas (agua, gas, calor), voz en off de ElevenLabs (por conector MCP, API o la voz que tengas) y subtítulos palabra a palabra sincronizados con la voz. Investiga con fuentes, escribe el guion (35–50 s), genera la voz con sus tiempos, anima cada idea en la palabra exacta dentro de una composición HyperFrames, mezcla música y efectos a −14 LUFS y entrega el MP4 1080×1920 a 60 fps. Úsala cuando pidan «un vídeo explicativo», «explícame en vídeo cómo funciona X», «un vídeo animado tipo el del tren / el del sifón», «faceless explainer», «vídeo con voz de ElevenLabs y animaciones», aunque no nombren la skill. Kit de Viegas Estudio adaptado a HyperFrames."
+description: "Motor interno y biblioteca compartida de audio/SVG para HyperFrames (explica.js, voz.py, voces-autonomek.json, mezcla.py a -14 LUFS, musica/ y referencias de marca Autonomek 03-mineral-jade). Para nuevas peticiones de videos o Reels usa primero la skill directora /videos-explicativos (o /ui-reel, /cartoon, /tetrico, /rustico, /editorial, /datos-3d); carga esta skill solo como infraestructura técnica de voz, mezcla o motor SVG clásico."
 ---
 
 # videos-explicativos-claude · vídeos explicativos animados con HyperFrames

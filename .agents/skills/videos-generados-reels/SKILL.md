@@ -1,6 +1,6 @@
 ---
 name: cartoon-video-director
-description: Directs and produces finished 2D cartoon videos end-to-end from a short idea with HyperFrames (HTML + GSAP rendered to MP4). It invents a fresh world, cast and art style each time, writes and voices the script, animates expressive SVG characters and props, adds music and sound effects, checks the frames and renders. Use whenever someone asks to make, animate or render a cartoon, animated short, reel, TikTok or Short, explainer, fable, kids' story, animated ad or any illustrated story video from a brief idea, even if they never say "cartoon" or "HyperFrames", and especially when they leave style, colors, scenes or pacing open. Also use for a series of episodes that must not look alike, or to fix an earlier animated video that felt flat, repetitive, slow or silent.
+description: Motor interno de rigs SVG expresivos 2D y selector anti-repetición (scripts/direction.py + cartoon-history.jsonl) para animaciones cartoon sobre HyperFrames. Para nuevas solicitudes de videos cartoon usa /cartoon o /videos-explicativos /cartoon; carga esta skill cuando necesites la especificación técnica de personajes articulados SVG, direction.py o para editar un proyecto cartoon existente.
 ---
 
 # Cartoon Video Director

@@ -1,0 +1,35 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook->problema",
+      "cut": 4.8,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#clip-hook", "axis": "x", "dir": -1, "dur": 0.34 },
+      "entry": { "selector": "#clip-problema", "axis": "x", "dir": -1, "dur": 0.42, "travel": 10 }
+    },
+    {
+      "id": "problema->herramientas",
+      "cut": 11.7,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#clip-problema", "axis": "x", "dir": -1, "dur": 0.34 },
+      "entry": { "selector": "#clip-herramientas", "axis": "x", "dir": -1, "dur": 0.42, "travel": 10 }
+    },
+    {
+      "id": "herramientas->mecanismo",
+      "cut": 26.7,
+      "technique": "zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#clip-herramientas", "axis": "z", "dir": 1, "dur": 0.24 },
+      "entry": { "selector": "#clip-mecanismo", "axis": "z", "dir": 1, "dur": 0.48, "scanRoot": "#clip-mecanismo" }
+    },
+    {
+      "id": "mecanismo->cierre",
+      "cut": 39.9,
+      "technique": "inverse zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#clip-mecanismo", "axis": "z", "dir": -1, "dur": 0.24 },
+      "entry": { "selector": "#clip-cierre", "axis": "z", "dir": -1, "dur": 0.48, "scanRoot": "#clip-cierre" }
+    }
+  ]
+}

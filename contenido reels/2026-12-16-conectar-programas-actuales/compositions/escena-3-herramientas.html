@@ -1,0 +1,244 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: swap; }
+
+    #root-herr {
+      position: relative; width: 1080px; height: 1920px; overflow: hidden;
+      background: #F1F5F9;
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      font-family: 'Figtree', sans-serif;
+    }
+    #cam-herr {
+      position: relative; width: 100%; height: 100%;
+      transform-origin: 540px 680px; perspective: 1400px;
+    }
+    .herr-title {
+      position: absolute; left: 96px; right: 120px; top: 155px;
+      font-family: 'Bricolage', sans-serif; font-size: 64px; line-height: 1.02; color: #0F172A;
+    }
+    .herr-title span.jade-word {
+      position: relative; display: inline-block; isolation: isolate; color: #059669; padding: 0 8px;
+    }
+    .nada-bar {
+      position: absolute; left: 0; right: 0; bottom: 4px; height: 14px;
+      background: rgba(85, 208, 153, 0.35); border-radius: 6px;
+      transform: scaleX(0); transform-origin: 0% 50%; z-index: 1;
+    }
+
+    /* iPhone 9:19.5 realista */
+    .iphone-chassis {
+      position: absolute; left: 95px; top: 340px; width: 320px; height: 693px;
+      background: #1E293B; border-radius: 46px; padding: 11px;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.25), inset 0 0 0 3px #94A3B8;
+      transform: rotateY(10deg) rotateX(4deg);
+    }
+    .iphone-screen {
+      width: 100%; height: 100%; border-radius: 36px; overflow: hidden; position: relative;
+      background: linear-gradient(155deg, #E0F2FE 0%, #D1FAE5 55%, #EDE9FE 100%);
+    }
+    .dyn-island {
+      width: 96px; height: 26px; background: #0F172A; border-radius: 999px;
+      margin: 12px auto 0;
+    }
+    .ios-clock {
+      text-align: center; font-family: 'Bricolage', sans-serif; font-size: 54px; color: #0F172A; margin-top: 26px;
+    }
+    .ios-notif {
+      margin: 26px 14px 0; background: rgba(255, 255, 255, 0.94); border-radius: 18px;
+      padding: 14px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+      display: flex; gap: 10px; align-items: center;
+      opacity: 0;
+    }
+    .ios-notif-ico {
+      width: 38px; height: 38px; border-radius: 10px; background: #25D366; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 20px;
+    }
+    .home-bar {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      width: 110px; height: 5px; background: #0F172A; border-radius: 999px; opacity: 0.45;
+    }
+
+    /* Tarjetas de herramientas reales */
+    .tool-card {
+      position: absolute; background: #FFFFFF; border-radius: 20px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.12), 0 0 0 2px #CBD5E1;
+      padding: 18px 22px; opacity: 0;
+    }
+    .tool-cal { left: 450px; top: 345px; width: 490px; }
+    .tool-excel { left: 450px; top: 530px; width: 490px; padding: 0; overflow: hidden; }
+    .tool-siigo { left: 450px; top: 750px; width: 235px; }
+    .tool-alegra { left: 705px; top: 750px; width: 235px; }
+    .tool-pago { left: 450px; top: 915px; width: 490px; display: flex; justify-content: space-between; align-items: center; }
+
+    .ex-bar { background: #217346; color: #FFFFFF; padding: 10px 16px; font-family: 'Mono', monospace; font-size: 18px; }
+    .ex-row { display: grid; grid-template-columns: 1fr 120px; padding: 10px 16px; font-size: 20px; border-bottom: 1px solid #E2E8F0; color: #334155; }
+
+    .broken-overlay {
+      position: absolute; left: 90px; top: 320px; width: 880px; height: 740px; pointer-events: none;
+    }
+    .broken-pill {
+      position: absolute; left: 260px; top: 1065px;
+      background: #FEF2F2; border: 2px solid #EF4444; color: #DC2626;
+      padding: 14px 28px; border-radius: 999px; font-family: 'Bricolage', sans-serif;
+      font-size: 32px; font-weight: 700; opacity: 0;
+    }
+    .fx-layer {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      pointer-events: none; overflow: visible; z-index: 40;
+    }
+  </style>
+
+  <div id="root-herr" data-composition-id="herramientas" data-width="1080" data-height="1920">
+    <div id="cam-herr">
+      <div class="herr-title" id="herr-title">
+        NO CAMBIES <span class="jade-word" id="w-nada"><span class="nada-bar" id="nada-bar"></span><span style="position:relative;z-index:2">NADA</span></span>
+      </div>
+
+      <!-- iPhone WhatsApp -->
+      <div class="iphone-chassis" id="iphone-wa">
+        <div class="iphone-screen">
+          <div class="dyn-island"></div>
+          <div class="ios-clock" data-layout-ignore>09:41</div>
+          <div class="ios-notif" id="ios-notif" data-layout-ignore>
+            <div class="ios-notif-ico">W</div>
+            <div>
+              <div style="font-size:18px;font-weight:700;color:#0F172A;">WhatsApp</div>
+              <div style="font-size:16px;color:#334155;">Pago enviado · ¿Confirmas?</div>
+            </div>
+          </div>
+          <div class="home-bar"></div>
+        </div>
+      </div>
+
+      <!-- Google Calendar -->
+      <div class="tool-card tool-cal" id="t-cal">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:28px;font-weight:700;color:#1D4ED8;">Google Calendar</span>
+          <span style="font-family:'Mono',monospace;font-size:18px;color:#64748B;" data-layout-ignore>10:30 AM</span>
+        </div>
+        <div style="margin-top:8px;background:#EFF6FF;padding:10px 14px;border-radius:10px;color:#1E40AF;font-size:22px;" data-layout-ignore>
+          Cita nueva · sin agendar
+        </div>
+      </div>
+
+      <!-- Excel -->
+      <div class="tool-card tool-excel" id="t-excel" data-layout-ignore>
+        <div class="ex-bar">Control_Clientes.xlsx · fx</div>
+        <div class="ex-row"><span>Pedido #408</span><span id="ex-amt">$0</span></div>
+        <div class="ex-row" style="color:#DC2626;font-weight:700;"><span>Falta copiar dato</span><span>#PEND</span></div>
+      </div>
+
+      <!-- Siigo y Alegra -->
+      <div class="tool-card tool-siigo" id="t-siigo">
+        <div style="font-size:28px;font-weight:700;color:#0284C7;">Siigo</div>
+        <div style="font-size:18px;color:#64748B;margin-top:4px;" data-layout-ignore>Facturación</div>
+      </div>
+      <div class="tool-card tool-alegra" id="t-alegra">
+        <div style="font-size:28px;font-weight:700;color:#059669;">Alegra</div>
+        <div style="font-size:18px;color:#64748B;margin-top:4px;" data-layout-ignore>Contabilidad</div>
+      </div>
+
+      <!-- Pasarela de pagos -->
+      <div class="tool-card tool-pago" id="t-pago">
+        <div>
+          <div style="font-size:28px;font-weight:700;color:#0F172A;">Pasarela de Pagos</div>
+          <div style="font-size:18px;color:#64748B;" data-layout-ignore>Transferencia / Tarjeta</div>
+        </div>
+        <div id="pago-amt" style="background:#DCFCE7;color:#166534;padding:8px 16px;border-radius:10px;font-family:'Mono',monospace;font-size:18px;font-weight:700;" data-layout-ignore>
+          $0
+        </div>
+      </div>
+
+      <!-- Líneas cortadas animadas por trazo -->
+      <svg class="broken-overlay" viewBox="0 0 880 740" fill="none">
+        <path id="cut-1" d="M 330 220 L 420 120" stroke="#EF4444" stroke-width="6" stroke-dasharray="180" stroke-dashoffset="180"/>
+        <path id="cut-2" d="M 330 340 L 420 320" stroke="#EF4444" stroke-width="6" stroke-dasharray="160" stroke-dashoffset="160"/>
+        <path id="cut-3" d="M 570 420 L 570 480" stroke="#EF4444" stroke-width="6" stroke-dasharray="120" stroke-dashoffset="120"/>
+      </svg>
+
+      <div class="broken-pill" id="broken-pill">NINGUNA SE HABLA</div>
+    </div>
+    <svg class="fx-layer" id="fx-herr" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true"></svg>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve, arc, trackIn, wipe, spring } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = document.querySelector('#fx-herr');
+      const popSpring = spring({ response: 0.42, damping: 0.74 });
+
+      // Llegada whip horizontal con tracking en el titular y arco de entrada en el iPhone
+      FX.speedLines(tl, fxSvg, 0.04, { mode: 'horizontal', dir: -1, count: 16, color: '#059669', opacity: 0.25, duration: 0.28 });
+      trackIn(tl, document.querySelector('#herr-title'), 0.08, { from: '0.18em', duration: 0.7 });
+      arc(tl, '#iphone-wa', { x: -120, y: 80 }, { x: 0, y: 0 }, 0.05, { weight: 1.1 });
+
+      // Cámara viva durante toda la escena
+      tl.fromTo('#cam-herr', { scale: 0.97, x: 18 }, { scale: 1.045, x: -12, duration: 15.0, ease: curve('kit.drift') }, 0);
+
+      // En "nada" (~3.28s): barrita verde wipe + acento
+      wipe(tl, '#nada-bar', 3.24, { duration: 0.30 });
+      FX.burst(tl, fxSvg, 560, 195, 3.35, { count: 8, radius: 85, shape: 'cross', color: '#059669' });
+
+      // "WhatsApp" (~5.13s): iPhone squash + notificación entrando desde arriba con bounce
+      tl.set('#ios-notif', { opacity: 1 }, 4.95)
+        .fromTo('#ios-notif', { y: -55, scale: 0.9 }, { y: 0, scale: 1, duration: popSpring.duration, ease: popSpring.ease }, 4.95);
+      FX.squashImpact(tl, '#iphone-wa', 5.05, { dropY: -12, scaleX: 1.06, scaleY: 0.94, duration: 0.26, transformOrigin: '50% 50%' });
+      FX.burst(tl, fxSvg, 255, 495, 5.10, { count: 10, radius: 110, colors: ['#25D366', '#059669', '#0F172A'] });
+
+      // Entrada física en arco + burst para cada herramienta exactamente en su timestamp hablado:
+      // Google Calendar (~6.10s)
+      tl.set('#t-cal', { opacity: 1 }, 6.00);
+      arc(tl, '#t-cal', { x: 150, y: -45 }, { x: 0, y: 0 }, 6.00, { weight: 0.8 });
+      FX.burst(tl, fxSvg, 695, 415, 6.20, { count: 8, radius: 85, colors: ['#1D4ED8', '#60A5FA'] });
+
+      // Excel (~7.30s) + counterRoll
+      tl.set('#t-excel', { opacity: 1 }, 7.20);
+      arc(tl, '#t-excel', { x: 170, y: 35 }, { x: 0, y: 0 }, 7.20, { weight: 0.85 });
+      FX.counterRoll(tl, '#ex-amt', 0, 480000, 7.35, {
+        duration: 0.65,
+        formatter: (v) => '$' + Math.round(v).toLocaleString('es-CO')
+      });
+      FX.burst(tl, fxSvg, 695, 600, 7.45, { count: 8, radius: 85, colors: ['#217346', '#55D099'] });
+
+      // Siigo (~8.22s) y Alegra (~9.09s)
+      tl.set('#t-siigo', { opacity: 1 }, 8.12);
+      arc(tl, '#t-siigo', { x: -70, y: 90 }, { x: 0, y: 0 }, 8.12, { weight: 0.75 });
+      FX.burst(tl, fxSvg, 565, 805, 8.28, { count: 8, radius: 75, colors: ['#0284C7', '#38BDF8'] });
+
+      tl.set('#t-alegra', { opacity: 1 }, 9.00);
+      arc(tl, '#t-alegra', { x: 90, y: 90 }, { x: 0, y: 0 }, 9.00, { weight: 0.75 });
+      FX.burst(tl, fxSvg, 820, 805, 9.15, { count: 8, radius: 75, colors: ['#059669', '#55D099'] });
+
+      // Pasarela de pagos (~10.32s) + counterRoll APROBADO
+      tl.set('#t-pago', { opacity: 1 }, 10.22);
+      arc(tl, '#t-pago', { x: 0, y: 120 }, { x: 0, y: 0 }, 10.22, { weight: 0.85 });
+      FX.counterRoll(tl, '#pago-amt', 0, 480, 10.35, { prefix: '$', suffix: 'k APROB.', duration: 0.6 });
+      FX.shockwave(tl, fxSvg, 695, 965, 10.45, { rings: 1, toR: 130, color: '#059669' });
+
+      // "el problema real es que ninguna se habla con la otra" (~11.96s -> 14.7s)
+      tl.to('#cut-1', { strokeDashoffset: 0, duration: 0.30, ease: curve('kit.reveal') }, 12.15)
+        .to('#cut-2', { strokeDashoffset: 0, duration: 0.30, ease: curve('kit.reveal') }, 12.35)
+        .to('#cut-3', { strokeDashoffset: 0, duration: 0.30, ease: curve('kit.reveal') }, 12.55);
+
+      FX.burst(tl, fxSvg, 465, 515, 12.32, { count: 10, radius: 95, colors: ['#EF4444', '#F59E0B'] });
+      FX.burst(tl, fxSvg, 465, 650, 12.60, { count: 10, radius: 95, colors: ['#EF4444', '#F59E0B'] });
+
+      tl.set('#broken-pill', { opacity: 1 }, 12.88);
+      FX.squashImpact(tl, '#broken-pill', 12.88, { dropY: -70, scaleX: 1.18, scaleY: 0.82, duration: 0.32 });
+      FX.cameraPunch(tl, '#cam-herr', 12.94, { scale: 1.07, returnScale: 1.03, intensity: 9, duration: 0.28 });
+      FX.shockwave(tl, fxSvg, 450, 1100, 12.94, { rings: 2, toR: 210, color: '#EF4444' });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['herramientas'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,248 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: swap; }
+
+    #root-prob {
+      position: relative; width: 1080px; height: 1920px; overflow: hidden;
+      background: #1E293B; font-family: 'Figtree', sans-serif;
+    }
+    #cam-prob {
+      position: relative; width: 100%; height: 100%; transform-origin: 540px 840px;
+    }
+    .webgl-stage { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; z-index: 1; }
+    .fx-layer { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; overflow: visible; z-index: 40; }
+    .overlay-hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; }
+
+    .ts-clock {
+      position: absolute; left: 105px; top: 190px;
+      background: rgba(15, 23, 42, 0.86); color: #FCA5A5; border: 1.5px solid rgba(239, 68, 68, 0.45);
+      border-radius: 999px; padding: 8px 18px; font-family: 'Mono', monospace; font-size: 20px;
+    }
+    .prob-headline {
+      position: absolute; left: 105px; right: 120px; top: 252px;
+      font-family: 'Bricolage', sans-serif; font-size: 68px; line-height: 1.02; color: #FFFFFF;
+      text-shadow: 0 8px 28px rgba(15, 23, 42, 0.72);
+    }
+    .prob-headline .red { color: #F87171; }
+
+    .site-badge {
+      position: absolute; left: 105px; top: 410px;
+      background: rgba(15, 23, 42, 0.92); border: 2px solid #EF4444; border-radius: 20px;
+      padding: 18px 24px; color: #FFFFFF; width: 520px;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.4);
+    }
+    .site-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'Mono', monospace; font-size: 18px; color: #FCA5A5; margin-bottom: 10px;
+    }
+    .progress-track {
+      width: 100%; height: 18px; background: #450A0A; border-radius: 999px; overflow: hidden;
+    }
+    .progress-fill {
+      width: 100%; height: 100%; background: #EF4444; border-radius: 999px;
+      transform: scaleX(0.08); transform-origin: 0% 50%;
+    }
+    .site-row {
+      margin-top: 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .btn-migrar {
+      background: #DC2626; color: #FFFFFF; padding: 10px 20px; border-radius: 12px;
+      font-size: 24px; font-weight: 700; transform-origin: center;
+    }
+    .pct-lbl { font-family: 'Mono', monospace; font-size: 26px; font-weight: 700; color: #FCA5A5; }
+
+    .alert-stack {
+      position: absolute; left: 105px; top: 1030px; width: 850px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .alert-item {
+      background: rgba(15, 23, 42, 0.92); border-left: 6px solid #EF4444; border-radius: 12px;
+      padding: 12px 18px; color: #FEE2E2; font-size: 26px; font-weight: 700;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.35); opacity: 0;
+    }
+    .cursor-big {
+      position: absolute; left: 740px; top: 820px; width: 60px; height: 60px; z-index: 20;
+      filter: drop-shadow(0 8px 14px rgba(15, 23, 42, 0.45));
+    }
+  </style>
+
+  <div id="root-prob" data-composition-id="problema" data-width="1080" data-height="1920">
+    <div id="cam-prob">
+      <canvas class="webgl-stage" id="canvas-prob" width="1080" height="1920" data-layout-allow-overflow="true"></canvas>
+      <div class="overlay-hud">
+        <div class="ts-clock" id="clock-prob" data-layout-ignore>OBRA DETENIDA · ×12</div>
+        <div class="prob-headline" id="prob-head">
+          <span id="ph-a">¿EMPEZAR</span> <span class="red" id="ph-b">DESDE CERO?</span>
+        </div>
+
+        <div class="site-badge" id="site-badge">
+          <div class="site-top">
+            <span data-layout-ignore>SISTEMA_COMPLICADO_ERP</span>
+            <span id="erp-mod" data-layout-ignore>240 MÓDULOS</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="mig-fill"></div></div>
+          <div class="site-row">
+            <div class="btn-migrar" id="btn-migrar">CONSTRUIR DESDE CERO</div>
+            <div class="pct-lbl" id="pct-lbl" data-layout-ignore>8%</div>
+          </div>
+        </div>
+
+        <div class="alert-stack">
+          <div class="alert-item" id="al-1">Error: tu equipo no sabe usar esta obra</div>
+          <div class="alert-item" id="al-2">Bloqueo: meses frenado configurando todo</div>
+        </div>
+
+        <svg class="cursor-big" id="cursor-prob" viewBox="0 0 32 32">
+          <path d="M6 3 L26 15 L17 18 L22 27 L18 29 L13 20 L6 25 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+    <svg class="fx-layer" id="fx-prob" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true"></svg>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/vendor/three/three.global.js"></script>
+  <script src="assets/tiltshift-engine.js"></script>
+  <script>
+    (function () {
+      const { curve, arc, react, revealWords, scramble, dur } = MotionKit;
+      const fxSvg = document.querySelector('#fx-prob');
+      const canvas = document.querySelector('#canvas-prob');
+      const stage = TiltShiftKit.createTiltShiftStage(canvas, {
+        width: 1080, height: 1920, isNight: false,
+        bgColor: 0xcbd5e1, fogColor: 0xcbd5e1, fogDensity: 0.0055,
+        focusY: 0.56, bandHalf: 0.14, maxBlur: 19.0, saturation: 1.18
+      });
+      const { THREE, scene, camera } = stage;
+
+      TiltShiftKit.buildCityGround(THREE, scene, { groundCol: 0x334155, blockCol: 0xcbd5e1, lineCol: 0x94a3b8 });
+
+      // Mega-estructura gris brutalista sin terminar en el bloque central
+      const megaSite = new THREE.Group();
+      const pit = new THREE.Mesh(new THREE.BoxGeometry(15, 0.4, 13), new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.95 }));
+      pit.position.y = 0.2;
+      pit.receiveShadow = true;
+      megaSite.add(pit);
+
+      // Núcleos de concreto + columnas expuestas
+      const concreteMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85 });
+      const darkSteel = new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.5, metalness: 0.5 });
+      const tower = new THREE.Mesh(new THREE.BoxGeometry(7.2, 13.5, 6.6), concreteMat);
+      tower.position.set(0, 6.75, 0);
+      tower.castShadow = true;
+      tower.receiveShadow = true;
+      megaSite.add(tower);
+
+      [[-4.2, -3.5], [4.2, -3.5], [-4.2, 3.5], [4.2, 3.5]].forEach((p) => {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.9, 15.5, 0.9), darkSteel);
+        col.position.set(p[0], 7.75, p[1]);
+        col.castShadow = true;
+        megaSite.add(col);
+      });
+
+      // Grúa torre amarilla atascada arriba
+      const craneGroup = new THREE.Group();
+      const mast = new THREE.Mesh(new THREE.BoxGeometry(1.1, 18, 1.1), new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.5 }));
+      mast.position.set(-5.8, 9, -4.5);
+      const jib = new THREE.Mesh(new THREE.BoxGeometry(14, 0.9, 0.9), new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.5 }));
+      jib.position.set(0, 17.5, -4.5);
+      jib.castShadow = true;
+      craneGroup.add(mast, jib);
+      megaSite.add(craneGroup);
+      scene.add(megaSite);
+
+      // Bloqueos rojos de obra + congestión de tráfico detenido en las avenidas
+      const rng = FX.rand(202);
+      const jamCars = [];
+      for (let i = 0; i < 12; i++) {
+        const car = TiltShiftKit.makeVehicle(THREE, i % 3 === 0 ? 0xef4444 : 0x64748b, false);
+        const z = i < 6 ? 8.8 : -7.2;
+        const x = (i < 6 ? -22 + i * 4.5 : 22 - (i - 6) * 4.5);
+        car.position.set(x, 0.05, z);
+        car.rotation.y = i < 6 ? 0 : Math.PI;
+        scene.add(car);
+        jamCars.push({ mesh: car, baseX: x, dir: i < 6 ? 1 : -1 });
+      }
+
+      // Balizas rojas parpadeantes sobre la obra
+      const beaconMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+      const beacons = [];
+      [[-4.2, 15.8, 3.5], [4.2, 15.8, 3.5], [6.8, 17.9, -4.5]].forEach((p) => {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(0.65, 10, 10), beaconMat.clone());
+        b.position.set(p[0], p[1], p[2]);
+        scene.add(b);
+        beacons.push(b);
+      });
+
+      function renderSceneAt(t) {
+        const tStep = TiltShiftKit.stepTime(t, 10);
+
+        // Grúa intenta girar en t=3.04 ("creen que deben") y se traba temblando
+        if (t < 3.0) {
+          craneGroup.rotation.y = (t / 3.0) * 0.25;
+        } else {
+          craneGroup.rotation.y = 0.25 + Math.sin((t - 3.0) * 28) * 0.04 * Math.exp(-(t - 3.0) * 1.4);
+        }
+
+        // Autos frenados avanzan y se atascan en micro-saltos frustrados
+        jamCars.forEach((c, idx) => {
+          const jitter = t > 3.0 ? Math.sin(tStep * 12 + idx) * 0.15 : Math.min(2.2, tStep * 0.8);
+          c.mesh.position.x = c.baseX + c.dir * jitter;
+        });
+
+        // Balizas rojas alternan intensidad
+        const pulse = 0.4 + 0.6 * Math.abs(Math.sin(t * 7));
+        beacons.forEach((b) => { b.scale.setScalar(t > 3.0 ? 0.9 + pulse * 0.5 : 0.8); });
+
+        // Paneo orbital suave 60 fps alrededor de la mega-obra gris
+        camera.position.set(-14 + t * 3.8, 42 - t * 0.8, 52 - t * 1.4);
+        camera.lookAt(0, 5.5, 0);
+        camera.updateMatrixWorld();
+
+        stage.render(0.55);
+      }
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { t: 6.9, duration: 6.9, ease: 'none', onUpdate: () => renderSceneAt(state.t) }, 0);
+
+      FX.speedLines(tl, fxSvg, 0.04, { mode: 'horizontal', dir: -1, count: 18, color: '#94A3B8', opacity: 0.30, duration: 0.28 });
+      revealWords(tl, document.querySelector('#ph-a'), 0.04, { spread: 1.0 });
+      revealWords(tl, document.querySelector('#ph-b'), 0.14, { spread: 1.0 });
+      arc(tl, '#site-badge', { x: 160, y: 30 }, { x: 0, y: 0 }, 0.02, { weight: 1.1 });
+
+      tl.to('#mig-fill', { scaleX: 0.12, duration: 0.55, ease: curve('kit.heavy') }, 1.2);
+      FX.counterRoll(tl, '#pct-lbl', 8, 12, 1.2, { suffix: '%', duration: 0.55 });
+
+      // Cursor viaja en arco hasta el botón y dispara atasco en "creen que deben" (~3.04s)
+      arc(tl, '#cursor-prob', { x: 0, y: 0 }, { x: -490, y: -275 }, 1.9, { weight: 0.85, xEase: curve('kit.whip'), yEase: curve('kit.land') });
+      FX.squashImpact(tl, '#btn-migrar', 2.98, { dropY: 0, scaleX: 1.12, scaleY: 0.86, duration: 0.26, transformOrigin: '50% 50%' });
+      tl.to('#cursor-prob', { scale: 0.72, duration: 0.06 }, 3.00)
+        .to('#cursor-prob', { scale: 1.0, duration: 0.16, ease: curve('kit.land') }, 3.08);
+
+      FX.cameraPunch(tl, '#cam-prob', 3.04, { scale: 1.06, returnScale: 1.0, intensity: 10, duration: 0.30 });
+      FX.burst(tl, fxSvg, 250, 545, 3.04, { count: 14, radius: 150, colors: ['#DC2626', '#F59E0B', '#FFFFFF'] });
+      FX.shockwave(tl, fxSvg, 250, 545, 3.04, { rings: 2, toR: 190, color: '#EF4444' });
+
+      tl.to('#mig-fill', { scaleX: 0.19, duration: 0.45, ease: curve('kit.heavy') }, 3.12);
+      FX.counterRoll(tl, '#pct-lbl', 12, 19, 3.12, { suffix: '% · ERROR', duration: 0.45 });
+      FX.accentUnderline(tl, fxSvg, 385, 322, 760, 322, 4.24, { color: '#F87171', strokeWidth: 9, curve: 10, duration: 0.30 });
+
+      ['#al-1', '#al-2'].forEach((sel, i) => {
+        const tAl = 3.55 + react(i, 3.0);
+        tl.fromTo(sel, { opacity: 0, x: 75 }, { opacity: 1, x: 0, duration: dur(75, 0.85), ease: curve('kit.land') }, tAl);
+        FX.burst(tl, fxSvg, 165, 1060 + i * 68, tAl + 0.12, { count: 6, radius: 55, colors: ['#EF4444', '#F59E0B'] });
+      });
+
+      scramble(tl, document.querySelector('#erp-mod'), 5.15, 0.75, { text: 'ERR_MIGRACION_904' });
+
+      renderSceneAt(0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['problema'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,234 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: swap; }
+
+    #root-mec {
+      position: relative; width: 1080px; height: 1920px; overflow: hidden;
+      background: #050706;
+      background-image:
+        radial-gradient(circle at 540px 680px, rgba(44, 112, 82, 0.30) 0%, rgba(5, 7, 6, 0) 60%),
+        linear-gradient(to right, rgba(164, 206, 187, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(164, 206, 187, 0.05) 1px, transparent 1px);
+      background-size: 100% 100%, 54px 54px, 54px 54px;
+      font-family: 'Figtree', sans-serif; color: #FFFFFF;
+    }
+    #cam-mec {
+      position: relative; width: 100%; height: 100%;
+      transform-origin: 540px 680px;
+    }
+    .mec-title {
+      position: absolute; left: 96px; right: 120px; top: 155px;
+      font-family: 'Bricolage', sans-serif; font-size: 64px; line-height: 1.02; color: #FFFFFF;
+    }
+    .mec-title span { color: #55D099; }
+
+    .flow-svg {
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none;
+    }
+
+    .node-box {
+      position: absolute; background: #121B17; border: 2px solid rgba(164, 206, 187, 0.35);
+      border-radius: 22px; padding: 18px 22px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+    }
+    .node-in { left: 105px; top: 340px; width: 390px; }
+    .node-in2 { left: 565px; top: 340px; width: 390px; }
+
+    .hub-core {
+      position: absolute; left: 430px; top: 585px; width: 220px; height: 220px;
+      border-radius: 44px; background: #0B100E; border: 3px solid #55D099;
+      box-shadow: 0 0 60px rgba(85, 208, 153, 0.28);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .hub-ring {
+      position: absolute; left: 414px; top: 569px; width: 252px; height: 252px;
+      border-radius: 52px; border: 2px dashed rgba(85, 208, 153, 0.45);
+      pointer-events: none;
+    }
+    .hub-label {
+      font-family: 'Mono', monospace; font-size: 20px; color: #A4CEBB; letter-spacing: 0.08em;
+    }
+
+    .node-out1 { left: 90px; top: 930px; width: 280px; }
+    .node-out2 { left: 395px; top: 930px; width: 280px; }
+    .node-out3 { left: 700px; top: 930px; width: 280px; }
+
+    .node-h { font-size: 30px; font-weight: 700; color: #FFFFFF; }
+    .node-sub { font-family: 'Mono', monospace; font-size: 24px; color: #B8C2BD; margin-top: 6px; }
+    .status-pill {
+      position: relative; overflow: hidden;
+      display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 8px;
+      background: rgba(85, 208, 153, 0.14); color: #55D099;
+      font-family: 'Mono', monospace; font-size: 22px; font-weight: 700;
+    }
+    .status-wipe {
+      position: absolute; inset: 0; background: #55D099; transform: scaleX(0); transform-origin: 0% 50%; z-index: 1;
+    }
+    .status-pill span { position: relative; z-index: 2; }
+
+    .copy-ghost {
+      position: absolute; left: 320px; top: 1125px; width: 440px; text-align: center;
+      padding: 12px 20px; border-radius: 14px; background: rgba(239, 68, 68, 0.14);
+      border: 2px solid #EF4444; color: #FCA5A5; font-family: 'Mono', monospace; font-size: 22px;
+      opacity: 0;
+    }
+    .fx-layer {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      pointer-events: none; overflow: visible; z-index: 40;
+    }
+  </style>
+
+  <div id="root-mec" data-composition-id="mecanismo" data-width="1080" data-height="1920">
+    <div id="cam-mec">
+      <div class="mec-title" id="mec-title">
+        CONEXIÓN <span>DIRECTA</span>
+      </div>
+
+      <!-- Cables SVG y partículas de flujo -->
+      <svg class="flow-svg" viewBox="0 0 1080 1920" fill="none">
+        <path id="w-in1" d="M 300 460 C 300 540, 490 520, 490 585" stroke="#55D099" stroke-width="5" stroke-dasharray="320" stroke-dashoffset="320"/>
+        <path id="w-in2" d="M 760 460 C 760 540, 590 520, 590 585" stroke="#55D099" stroke-width="5" stroke-dasharray="320" stroke-dashoffset="320"/>
+
+        <path id="w-out1" d="M 480 805 C 480 870, 230 850, 230 930" stroke="#55D099" stroke-width="5" stroke-dasharray="380" stroke-dashoffset="380"/>
+        <path id="w-out2" d="M 540 805 L 540 930" stroke="#55D099" stroke-width="5" stroke-dasharray="200" stroke-dashoffset="200"/>
+        <path id="w-out3" d="M 600 805 C 600 870, 830 850, 830 930" stroke="#55D099" stroke-width="5" stroke-dasharray="380" stroke-dashoffset="380"/>
+
+        <circle id="p-in1" cx="300" cy="460" r="12" fill="#FFFFFF" opacity="0"/>
+        <circle id="p-in2" cx="760" cy="460" r="12" fill="#FFFFFF" opacity="0"/>
+        <circle id="p-out1" cx="480" cy="805" r="12" fill="#55D099" opacity="0"/>
+        <circle id="p-out2" cx="540" cy="805" r="12" fill="#55D099" opacity="0"/>
+        <circle id="p-out3" cx="600" cy="805" r="12" fill="#55D099" opacity="0"/>
+      </svg>
+
+      <!-- Entradas -->
+      <div class="node-box node-in" id="n-pago">
+        <div class="node-h">Pasarela de Pagos</div>
+        <div class="node-sub" id="st-pago" data-layout-ignore>Esperando evento...</div>
+      </div>
+
+      <div class="node-box node-in2" id="n-wa">
+        <div class="node-h">WhatsApp</div>
+        <div class="node-sub" id="st-wa" data-layout-ignore>Canal listo</div>
+      </div>
+
+      <!-- Núcleo Keystone A Oficial -->
+      <div class="hub-ring" id="hub-ring"></div>
+      <div class="hub-core" id="hub-core">
+        <svg width="96" height="96" viewBox="0 0 256 256" fill="#A4CEBB">
+          <path d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z"/>
+          <path d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z"/>
+        </svg>
+        <div class="hub-label" data-layout-ignore>AUTONOMEK</div>
+      </div>
+
+      <!-- Salidas -->
+      <div class="node-box node-out1" id="n-cal">
+        <div class="node-h">Calendar</div>
+        <div class="status-pill"><div class="status-wipe" id="sw-cal"></div><span id="st-cal" data-layout-ignore>En espera</span></div>
+      </div>
+
+      <div class="node-box node-out2" id="n-ex">
+        <div class="node-h">Excel</div>
+        <div class="status-pill"><div class="status-wipe" id="sw-ex"></div><span id="st-ex" data-layout-ignore>En espera</span></div>
+      </div>
+
+      <div class="node-box node-out3" id="n-erp">
+        <div class="node-h">Siigo / Alegra</div>
+        <div class="status-pill"><div class="status-wipe" id="sw-erp"></div><span id="st-erp" data-layout-ignore>En espera</span></div>
+      </div>
+
+      <div class="copy-ghost" id="copy-ghost" data-layout-ignore>COPIAR Y PEGAR A MANO</div>
+    </div>
+    <svg class="fx-layer" id="fx-mec" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true"></svg>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve, trackIn, typeOn, wipe, exitTo, react } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = document.querySelector('#fx-mec');
+
+      // Aterrizaje zoom-through con líneas radiales + tracking título + escala creciente
+      FX.speedLines(tl, fxSvg, 0.04, { mode: 'radial', count: 22, color: '#55D099', opacity: 0.35, duration: 0.32, cx: 540, cy: 695 });
+      trackIn(tl, document.querySelector('#mec-title'), 0.08, { from: '0.24em', duration: 0.7 });
+      tl.fromTo('#cam-mec', { scale: 0.96 }, { scale: 1.045, duration: 13.2, ease: 'none' }, 0);
+      tl.to('#hub-ring', { scale: 1.08, opacity: 0.25, duration: 1.1, repeat: 9, yoyo: true, ease: curve('kit.drift') }, 0.4);
+
+      // Trazado de cables + chispas al decir "conectamos las herramientas" (~1.78s)
+      tl.to(['#w-in1', '#w-in2'], { strokeDashoffset: 0, duration: 0.78, ease: curve('kit.reveal') }, 1.6)
+        .to(['#w-out1', '#w-out2', '#w-out3'], { strokeDashoffset: 0, duration: 0.88, ease: curve('kit.reveal') }, 2.1);
+
+      FX.shockwave(tl, fxSvg, 540, 695, 1.95, { rings: 2, toR: 240, color: '#55D099', strokeWidth: 7 });
+      FX.sparkTrail(tl, fxSvg, [{ x: 300, y: 460 }, { x: 420, y: 530 }, { x: 540, y: 695 }], 1.65, { count: 14, color: '#55D099', spread: 22, duration: 0.6 });
+      FX.sparkTrail(tl, fxSvg, [{ x: 760, y: 460 }, { x: 650, y: 530 }, { x: 540, y: 695 }], 1.70, { count: 14, color: '#55D099', spread: 22, duration: 0.6 });
+
+      // Durante "que tu equipo ya conoce" (3.0 -> 5.8s): terminal typeOn
+      typeOn(tl, document.querySelector('#st-wa'), 3.4, { frames: 28 });
+
+      // "cuando entra un pago o un mensaje" (~6.96s / ~7.60s)
+      FX.squashImpact(tl, '#n-pago', 6.80, { dropY: 0, scaleX: 1.06, scaleY: 0.94, duration: 0.24, transformOrigin: '50% 50%' });
+      FX.counterRoll(tl, '#st-pago', 0, 480, 6.82, { prefix: 'Pago OK · $', suffix: 'k', duration: 0.55 });
+      tl.to('#n-pago', { borderColor: '#55D099', duration: 0.2 }, 6.82);
+      FX.burst(tl, fxSvg, 300, 400, 6.95, { count: 12, radius: 125, colors: ['#55D099', '#FFFFFF'] });
+
+      FX.squashImpact(tl, '#n-wa', 7.45, { dropY: 0, scaleX: 1.06, scaleY: 0.94, duration: 0.24, transformOrigin: '50% 50%' });
+      tl.set('#st-wa', { textContent: 'Mensaje confirmado', color: '#55D099' }, 7.50)
+        .to('#n-wa', { borderColor: '#55D099', duration: 0.2 }, 7.50);
+      FX.burst(tl, fxSvg, 760, 400, 7.58, { count: 12, radius: 125, colors: ['#55D099', '#FFFFFF'] });
+
+      // Partículas + estelas de chispas entrando al núcleo (~7.85s -> 8.65s)
+      tl.set(['#p-in1', '#p-in2'], { opacity: 1 }, 7.85)
+        .to('#p-in1', { attr: { cx: 490, cy: 585 }, duration: 0.72, ease: curve('kit.whip') }, 7.85)
+        .to('#p-in2', { attr: { cx: 590, cy: 585 }, duration: 0.72, ease: curve('kit.whip') }, 7.92)
+        .set(['#p-in1', '#p-in2'], { opacity: 0 }, 8.66);
+
+      FX.sparkTrail(tl, fxSvg, [{ x: 300, y: 460 }, { x: 400, y: 525 }, { x: 490, cy: 585, y: 585 }], 7.88, { count: 16, color: '#FFFFFF', spread: 18, duration: 0.68 });
+      FX.sparkTrail(tl, fxSvg, [{ x: 760, y: 460 }, { x: 675, y: 525 }, { x: 590, y: 585 }], 7.95, { count: 16, color: '#FFFFFF', spread: 18, duration: 0.68 });
+
+      // Impacto en núcleo exacto en "información" (~8.68s)
+      FX.squashImpact(tl, '#hub-core', 8.65, { dropY: 0, scaleX: 1.12, scaleY: 0.90, duration: 0.28, transformOrigin: '50% 50%' });
+      FX.burst(tl, fxSvg, 540, 695, 8.68, { count: 18, radius: 210, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], spin: 30 });
+      FX.shockwave(tl, fxSvg, 540, 695, 8.68, { rings: 2, toR: 260, color: '#55D099' });
+      FX.cameraPunch(tl, '#cam-mec', 8.68, { scale: 1.07, returnScale: 1.02, intensity: 9, duration: 0.28 });
+
+      // Salida simultánea hacia las 3 apps ("viaja sola de un lado a otro" ~8.8s -> 9.8s)
+      tl.set(['#p-out1', '#p-out2', '#p-out3'], { opacity: 1 }, 8.82)
+        .to('#p-out1', { attr: { cx: 230, cy: 930 }, duration: 0.75, ease: curve('kit.land') }, 8.82 + react(0))
+        .to('#p-out2', { attr: { cx: 540, cy: 930 }, duration: 0.68, ease: curve('kit.land') }, 8.82 + react(1))
+        .to('#p-out3', { attr: { cx: 830, cy: 930 }, duration: 0.75, ease: curve('kit.land') }, 8.82 + react(2))
+        .set(['#p-out1', '#p-out2', '#p-out3'], { opacity: 0 }, 9.78);
+
+      FX.sparkTrail(tl, fxSvg, [{ x: 480, y: 805 }, { x: 350, y: 865 }, { x: 230, y: 930 }], 8.84, { count: 12, color: '#55D099', spread: 20, duration: 0.7 });
+      FX.sparkTrail(tl, fxSvg, [{ x: 540, y: 805 }, { x: 540, y: 870 }, { x: 540, y: 930 }], 8.90, { count: 12, color: '#55D099', spread: 20, duration: 0.65 });
+      FX.sparkTrail(tl, fxSvg, [{ x: 600, y: 805 }, { x: 715, y: 865 }, { x: 830, y: 930 }], 8.96, { count: 12, color: '#55D099', spread: 20, duration: 0.7 });
+
+      // Actualización con wipe + squash en cada nodo destino (~9.65s -> 10.6s)
+      const outs = [
+        { box: '#n-cal', sw: '#sw-cal', st: '#st-cal', txt: 'Cita agendada', x: 230, t: 9.65 },
+        { box: '#n-ex', sw: '#sw-ex', st: '#st-ex', txt: 'Fila sumada', x: 540, t: 9.80 },
+        { box: '#n-erp', sw: '#sw-erp', st: '#st-erp', txt: 'Factura #1042', x: 840, t: 9.95 }
+      ];
+      outs.forEach((o) => {
+        wipe(tl, o.sw, o.t, { duration: 0.25 });
+        tl.set(o.st, { textContent: o.txt, color: '#050706' }, o.t + 0.12)
+          .to(o.box, { borderColor: '#55D099', duration: 0.22 }, o.t);
+        FX.squashImpact(tl, o.box, o.t, { dropY: 0, scaleX: 1.08, scaleY: 0.92, duration: 0.24, transformOrigin: '50% 50%' });
+        FX.burst(tl, fxSvg, o.x, 985, o.t + 0.06, { count: 8, radius: 95, colors: ['#55D099', '#FFFFFF'] });
+      });
+
+      // En "dejas de copiar y pegar" (~11.32s): aparece ghost pill, tache rojo animado y sale despedida junto con el trazo
+      tl.fromTo('#copy-ghost', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: curve('kit.land') }, 10.95);
+      const strikePath = FX.accentUnderline(tl, fxSvg, 330, 1152, 750, 1152, 11.45, { color: '#EF4444', strokeWidth: 8, curve: 0, duration: 0.28 });
+      exitTo(tl, '#copy-ghost', { x: -450, opacity: 0 }, 12.25, { weight: 0.7 });
+      if (strikePath) exitTo(tl, strikePath, { x: -450, opacity: 0 }, 12.25, { weight: 0.7 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['mecanismo'] = tl;
+    })();
+  </script>
+</template>
