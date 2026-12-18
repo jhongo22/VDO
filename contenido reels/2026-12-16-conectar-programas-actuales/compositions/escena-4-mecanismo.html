@@ -2,78 +2,123 @@
   <style>
     @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
     @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
     @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: swap; }
 
     #root-mec {
       position: relative; width: 1080px; height: 1920px; overflow: hidden;
       background: #050706;
-      background-image:
-        radial-gradient(circle at 540px 680px, rgba(44, 112, 82, 0.30) 0%, rgba(5, 7, 6, 0) 60%),
-        linear-gradient(to right, rgba(164, 206, 187, 0.05) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(164, 206, 187, 0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 54px 54px, 54px 54px;
       font-family: 'Figtree', sans-serif; color: #FFFFFF;
     }
+    .aurora-bg {
+      position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 0;
+    }
+    .grid-bg {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(164, 206, 187, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(164, 206, 187, 0.05) 1px, transparent 1px);
+      background-size: 54px 54px;
+    }
     #cam-mec {
-      position: relative; width: 100%; height: 100%;
-      transform-origin: 540px 680px;
+      position: relative; width: 100%; height: 100%; z-index: 5;
+      transform-origin: 540px 675px;
     }
     .mec-title {
-      position: absolute; left: 96px; right: 120px; top: 155px;
-      font-family: 'Bricolage', sans-serif; font-size: 64px; line-height: 1.02; color: #FFFFFF;
+      position: absolute; left: 90px; width: 900px; top: 192px;
+      text-align: center;
+      font-family: 'Bricolage', sans-serif; font-size: 62px; line-height: 1.02; color: #FFFFFF;
     }
     .mec-title span { color: #55D099; }
 
     .flow-svg {
-      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none;
+      position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 3;
     }
 
     .node-box {
-      position: absolute; background: #121B17; border: 2px solid rgba(164, 206, 187, 0.35);
-      border-radius: 22px; padding: 18px 22px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      position: absolute; box-sizing: border-box; z-index: 6;
+      background: linear-gradient(155deg, rgba(18, 27, 23, 0.96) 0%, rgba(11, 16, 14, 0.98) 100%);
+      border: 2px solid rgba(164, 206, 187, 0.34);
+      border-radius: 24px; padding: 20px 22px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .node-in { left: 105px; top: 340px; width: 390px; }
-    .node-in2 { left: 565px; top: 340px; width: 390px; }
+    .node-in { left: 96px; top: 295px; width: 420px; height: 165px; }
+    .node-in2 { left: 564px; top: 295px; width: 420px; height: 165px; }
 
-    .hub-core {
-      position: absolute; left: 430px; top: 585px; width: 220px; height: 220px;
-      border-radius: 44px; background: #0B100E; border: 3px solid #55D099;
-      box-shadow: 0 0 60px rgba(85, 208, 153, 0.28);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    .in-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .in-brand { display: flex; align-items: center; gap: 12px; }
+    .brand-ico-pill {
+      width: 44px; height: 44px; border-radius: 12px; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
+    .out-head { display: flex; align-items: center; gap: 10px; }
+    .out-ico {
+      width: 36px; height: 36px; border-radius: 10px; background: #FFFFFF;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .in-dot { width: 12px; height: 12px; border-radius: 50%; background: #A4CEBB; flex-shrink: 0; }
+
     .hub-ring {
-      position: absolute; left: 414px; top: 569px; width: 252px; height: 252px;
-      border-radius: 52px; border: 2px dashed rgba(85, 208, 153, 0.45);
+      position: absolute; left: 405px; top: 540px; width: 270px; height: 270px; z-index: 4;
+      border-radius: 62px; border: 2px dashed rgba(85, 208, 153, 0.48);
       pointer-events: none;
     }
+    .hub-core {
+      position: absolute; left: 425px; top: 560px; width: 230px; height: 230px; z-index: 7;
+      border-radius: 50px; background: #0B100E; border: 3px solid #55D099;
+      box-shadow: 0 0 70px rgba(85, 208, 153, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
     .hub-label {
-      font-family: 'Mono', monospace; font-size: 20px; color: #A4CEBB; letter-spacing: 0.08em;
+      font-family: 'Mono', monospace; font-size: 19px; color: #A4CEBB; letter-spacing: 0.1em;
     }
 
-    .node-out1 { left: 90px; top: 930px; width: 280px; }
-    .node-out2 { left: 395px; top: 930px; width: 280px; }
-    .node-out3 { left: 700px; top: 930px; width: 280px; }
+    .node-out1 { left: 90px; top: 915px; width: 284px; height: 195px; padding: 20px 18px; }
+    .node-out2 { left: 398px; top: 915px; width: 284px; height: 195px; padding: 20px 18px; }
+    .node-out3 { left: 706px; top: 915px; width: 284px; height: 195px; padding: 20px 18px; }
 
-    .node-h { font-size: 30px; font-weight: 700; color: #FFFFFF; }
-    .node-sub { font-family: 'Mono', monospace; font-size: 24px; color: #B8C2BD; margin-top: 6px; }
+    .node-h { font-size: 27px; font-weight: 700; color: #FFFFFF; line-height: 1.15; }
+    .node-sub { font-family: 'Mono', monospace; font-size: 21px; color: #B8C2BD; }
+    .out-meta { font-size: 17px; color: #94A3B8; font-weight: 500; margin-top: 4px; }
+
     .status-pill {
       position: relative; overflow: hidden;
-      display: inline-block; margin-top: 10px; padding: 6px 12px; border-radius: 8px;
-      background: rgba(85, 208, 153, 0.14); color: #55D099;
-      font-family: 'Mono', monospace; font-size: 22px; font-weight: 700;
+      display: block; text-align: center; padding: 10px 12px; border-radius: 12px;
+      background: rgba(85, 208, 153, 0.12); border: 1px solid rgba(85, 208, 153, 0.3);
+      color: #A4CEBB; font-family: 'Mono', monospace; font-size: 18px; font-weight: 700;
+      white-space: nowrap;
     }
     .status-wipe {
       position: absolute; inset: 0; background: #55D099; transform: scaleX(0); transform-origin: 0% 50%; z-index: 1;
     }
     .status-pill span { position: relative; z-index: 2; }
 
-    .copy-ghost {
-      position: absolute; left: 320px; top: 1125px; width: 440px; text-align: center;
-      padding: 12px 20px; border-radius: 14px; background: rgba(239, 68, 68, 0.14);
-      border: 2px solid #EF4444; color: #FCA5A5; font-family: 'Mono', monospace; font-size: 22px;
-      opacity: 0;
+    /* Barra inferior de transformación: de "Copiar y pegar" a "0 tareas manuales" */
+    .manual-bar {
+      position: absolute; left: 90px; top: 1150px; width: 900px; height: 140px; z-index: 8;
+      background: rgba(18, 27, 23, 0.92); border: 2px solid rgba(239, 68, 68, 0.55);
+      border-radius: 26px; padding: 22px 32px; box-sizing: border-box;
+      display: flex; align-items: center; justify-content: space-between; overflow: hidden;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.45);
     }
+    .manual-wipe {
+      position: absolute; inset: 0; background: linear-gradient(135deg, #121B17 0%, #1C352B 100%);
+      transform: scaleX(0); transform-origin: 0% 50%; z-index: 1;
+    }
+    .manual-content {
+      position: relative; z-index: 2; width: 100%;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .manual-t { font-family: 'Bricolage', sans-serif; font-size: 32px; color: #FCA5A5; }
+    .manual-s { font-family: 'Mono', monospace; font-size: 19px; color: #E2EAE6; margin-top: 4px; }
+    .manual-badge {
+      padding: 12px 22px; border-radius: 14px; font-family: 'Mono', monospace; font-size: 22px; font-weight: 700;
+      background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1.5px solid #EF4444;
+      flex-shrink: 0;
+    }
+
     .fx-layer {
       position: absolute; inset: 0; width: 1080px; height: 1920px;
       pointer-events: none; overflow: visible; z-index: 40;
@@ -81,36 +126,97 @@
   </style>
 
   <div id="root-mec" data-composition-id="mecanismo" data-width="1080" data-height="1920">
+    <!-- Motion Effect #20: Liquid Aurora Backdrop determinista -->
+    <svg class="aurora-bg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+      <defs>
+        <filter id="aur-blur"><feGaussianBlur stdDeviation="110"/></filter>
+        <filter id="film-grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="17" result="n"/>
+          <feColorMatrix type="saturate" values="0" in="n" result="g"/>
+          <feComponentTransfer in="g" result="a"><feFuncA type="linear" slope="0.035"/></feComponentTransfer>
+        </filter>
+      </defs>
+      <g filter="url(#aur-blur)">
+        <ellipse id="aur-1" cx="540" cy="675" rx="420" ry="340" fill="#2C7052" opacity="0.34"/>
+        <ellipse id="aur-2" cx="260" cy="400" rx="300" ry="240" fill="#55D099" opacity="0.16"/>
+        <ellipse id="aur-3" cx="820" cy="1050" rx="320" ry="260" fill="#12422E" opacity="0.42"/>
+      </g>
+      <rect width="1080" height="1920" filter="url(#film-grain)"/>
+    </svg>
+    <div class="grid-bg" data-layout-ignore="true"></div>
+
     <div id="cam-mec">
       <div class="mec-title" id="mec-title">
         CONEXIÓN <span>DIRECTA</span>
       </div>
 
-      <!-- Cables SVG y partículas de flujo -->
+      <!-- Conductos SVG multicapa + puertos + cometas reales -->
       <svg class="flow-svg" viewBox="0 0 1080 1920" fill="none">
-        <path id="w-in1" d="M 300 460 C 300 540, 490 520, 490 585" stroke="#55D099" stroke-width="5" stroke-dasharray="320" stroke-dashoffset="320"/>
-        <path id="w-in2" d="M 760 460 C 760 540, 590 520, 590 585" stroke="#55D099" stroke-width="5" stroke-dasharray="320" stroke-dashoffset="320"/>
+        <defs>
+          <linearGradient id="jade-flow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#A4CEBB"/>
+            <stop offset="50%" stop-color="#55D099"/>
+            <stop offset="100%" stop-color="#2C7052"/>
+          </linearGradient>
+        </defs>
 
-        <path id="w-out1" d="M 480 805 C 480 870, 230 850, 230 930" stroke="#55D099" stroke-width="5" stroke-dasharray="380" stroke-dashoffset="380"/>
-        <path id="w-out2" d="M 540 805 L 540 930" stroke="#55D099" stroke-width="5" stroke-dasharray="200" stroke-dashoffset="200"/>
-        <path id="w-out3" d="M 600 805 C 600 870, 830 850, 830 930" stroke="#55D099" stroke-width="5" stroke-dasharray="380" stroke-dashoffset="380"/>
+        <!-- Capa 1: Rieles base oscuros -->
+        <path d="M 306 460 C 306 525, 485 500, 485 560" stroke="rgba(164, 206, 187, 0.14)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 774 460 C 774 525, 595 500, 595 560" stroke="rgba(164, 206, 187, 0.14)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 470 790 C 470 860, 232 840, 232 915" stroke="rgba(164, 206, 187, 0.14)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 540 790 L 540 915" stroke="rgba(164, 206, 187, 0.14)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M 610 790 C 610 860, 848 840, 848 915" stroke="rgba(164, 206, 187, 0.14)" stroke-width="12" stroke-linecap="round"/>
 
-        <circle id="p-in1" cx="300" cy="460" r="12" fill="#FFFFFF" opacity="0"/>
-        <circle id="p-in2" cx="760" cy="460" r="12" fill="#FFFFFF" opacity="0"/>
-        <circle id="p-out1" cx="480" cy="805" r="12" fill="#55D099" opacity="0"/>
-        <circle id="p-out2" cx="540" cy="805" r="12" fill="#55D099" opacity="0"/>
-        <circle id="p-out3" cx="600" cy="805" r="12" fill="#55D099" opacity="0"/>
+        <!-- Capa 2: Trazos de energía vivos -->
+        <path id="w-in1" d="M 306 460 C 306 525, 485 500, 485 560" stroke="url(#jade-flow)" stroke-width="5" stroke-linecap="round"/>
+        <path id="w-in2" d="M 774 460 C 774 525, 595 500, 595 560" stroke="url(#jade-flow)" stroke-width="5" stroke-linecap="round"/>
+        <path id="w-out1" d="M 470 790 C 470 860, 232 840, 232 915" stroke="url(#jade-flow)" stroke-width="5" stroke-linecap="round"/>
+        <path id="w-out2" d="M 540 790 L 540 915" stroke="url(#jade-flow)" stroke-width="5" stroke-linecap="round"/>
+        <path id="w-out3" d="M 610 790 C 610 860, 848 840, 848 915" stroke="url(#jade-flow)" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Puertos de unión limpios en cada borde -->
+        <g fill="#0B100E" stroke="#55D099" stroke-width="3">
+          <circle cx="306" cy="460" r="7"/>
+          <circle cx="774" cy="460" r="7"/>
+          <circle cx="485" cy="560" r="7"/>
+          <circle cx="595" cy="560" r="7"/>
+          <circle cx="470" cy="790" r="7"/>
+          <circle cx="540" cy="790" r="7"/>
+          <circle cx="610" cy="790" r="7"/>
+          <circle cx="232" cy="915" r="7"/>
+          <circle cx="540" cy="915" r="7"/>
+          <circle cx="848" cy="915" r="7"/>
+        </g>
+
+        <!-- Grupos para cometas deterministas sobre la curva -->
+        <g id="m-comet-in1"></g>
+        <g id="m-comet-in2"></g>
+        <g id="m-comet-out1"></g>
+        <g id="m-comet-out2"></g>
+        <g id="m-comet-out3"></g>
       </svg>
 
       <!-- Entradas -->
       <div class="node-box node-in" id="n-pago">
-        <div class="node-h">Pasarela de Pagos</div>
-        <div class="node-sub" id="st-pago" data-layout-ignore>Esperando evento...</div>
+        <div class="in-top">
+          <div class="in-brand">
+            <div class="brand-ico-pill"><img src="assets/logos/bold/icon.png" width="30" height="30" alt="Bold"/></div>
+            <div class="node-h">Bold · Pasarela</div>
+          </div>
+          <div class="in-dot" id="dot-pago"></div>
+        </div>
+        <div class="node-sub" id="st-pago" data-layout-ignore>En línea · Esperando pago</div>
       </div>
 
       <div class="node-box node-in2" id="n-wa">
-        <div class="node-h">WhatsApp</div>
-        <div class="node-sub" id="st-wa" data-layout-ignore>Canal listo</div>
+        <div class="in-top">
+          <div class="in-brand">
+            <div class="brand-ico-pill" style="background:#ECFDF5;"><img src="assets/logos/whatsapp/logo.svg" width="28" height="28" alt="WhatsApp"/></div>
+            <div class="node-h">WhatsApp</div>
+          </div>
+          <div class="in-dot" id="dot-wa"></div>
+        </div>
+        <div class="node-sub" id="st-wa" data-layout-ignore>Canal activo · Listo</div>
       </div>
 
       <!-- Núcleo Keystone A Oficial -->
@@ -125,21 +231,52 @@
 
       <!-- Salidas -->
       <div class="node-box node-out1" id="n-cal">
-        <div class="node-h">Calendar</div>
+        <div>
+          <div class="out-head">
+            <div class="out-ico"><img src="assets/logos/calendar/logo-color.svg" width="26" height="26" alt="Calendar"/></div>
+            <div class="node-h">Calendar</div>
+          </div>
+          <div class="out-meta" data-layout-ignore>Agenda automática</div>
+        </div>
         <div class="status-pill"><div class="status-wipe" id="sw-cal"></div><span id="st-cal" data-layout-ignore>En espera</span></div>
       </div>
 
       <div class="node-box node-out2" id="n-ex">
-        <div class="node-h">Excel</div>
+        <div>
+          <div class="out-head">
+            <div class="out-ico"><img src="assets/logos/excel/logo-site.svg" width="24" height="24" alt="Excel"/></div>
+            <div class="node-h">Excel</div>
+          </div>
+          <div class="out-meta" data-layout-ignore>Control en vivo</div>
+        </div>
         <div class="status-pill"><div class="status-wipe" id="sw-ex"></div><span id="st-ex" data-layout-ignore>En espera</span></div>
       </div>
 
       <div class="node-box node-out3" id="n-erp">
-        <div class="node-h">Siigo / Alegra</div>
+        <div>
+          <div class="out-head">
+            <div class="out-ico" style="width:62px;gap:4px;padding:0 4px;">
+              <img src="assets/logos/siigo/logo.svg" width="26" height="26" alt="Siigo" style="object-fit:contain;"/>
+              <img src="assets/logos/alegra/logo.svg" width="22" height="22" alt="Alegra"/>
+            </div>
+            <div class="node-h" style="font-size:23px;">Siigo / Alegra</div>
+          </div>
+          <div class="out-meta" data-layout-ignore>Factura electrónica</div>
+        </div>
         <div class="status-pill"><div class="status-wipe" id="sw-erp"></div><span id="st-erp" data-layout-ignore>En espera</span></div>
       </div>
 
-      <div class="copy-ghost" id="copy-ghost" data-layout-ignore>COPIAR Y PEGAR A MANO</div>
+      <!-- Barra inferior de transformación Copy-Paste -> 100% Automático -->
+      <div class="manual-bar" id="manual-bar" data-layout-ignore>
+        <div class="manual-wipe" id="manual-wipe"></div>
+        <div class="manual-content">
+          <div>
+            <div class="manual-t" id="manual-t">COPIAR Y PEGAR A MANO</div>
+            <div class="manual-s" id="manual-s">Paso lento y repetitivo entre ventanas</div>
+          </div>
+          <div class="manual-badge" id="manual-badge">MANUAL</div>
+        </div>
+      </div>
     </div>
     <svg class="fx-layer" id="fx-mec" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true"></svg>
   </div>
@@ -149,83 +286,127 @@
   <script src="assets/fx-kit.js"></script>
   <script>
     (function () {
-      const { curve, trackIn, typeOn, wipe, exitTo, react } = MotionKit;
+      const { curve, trackIn, typeOn, wipe, react } = MotionKit;
       const tl = gsap.timeline({ paused: true });
       const fxSvg = document.querySelector('#fx-mec');
 
-      // Aterrizaje zoom-through con líneas radiales + tracking título + escala creciente
-      FX.speedLines(tl, fxSvg, 0.04, { mode: 'radial', count: 22, color: '#55D099', opacity: 0.35, duration: 0.32, cx: 540, cy: 695 });
-      trackIn(tl, document.querySelector('#mec-title'), 0.08, { from: '0.24em', duration: 0.7 });
-      tl.fromTo('#cam-mec', { scale: 0.96 }, { scale: 1.045, duration: 13.2, ease: 'none' }, 0);
-      tl.to('#hub-ring', { scale: 1.08, opacity: 0.25, duration: 1.1, repeat: 9, yoyo: true, ease: curve('kit.drift') }, 0.4);
+      // Aurora orbital determinista (100% seek-safe)
+      const aurProxy = { p: 0 };
+      const updateAurora = () => {
+        const a = aurProxy.p * Math.PI * 2;
+        document.querySelector('#aur-1').setAttribute('cx', (540 + Math.sin(a) * 90).toFixed(1));
+        document.querySelector('#aur-1').setAttribute('cy', (675 + Math.cos(a) * 60).toFixed(1));
+        document.querySelector('#aur-2').setAttribute('cx', (280 + Math.cos(a + 1.4) * 110).toFixed(1));
+        document.querySelector('#aur-3').setAttribute('cy', (1040 + Math.sin(a + 2.5) * 95).toFixed(1));
+      };
+      tl.fromTo(aurProxy, { p: 0 }, { p: 1, duration: 13.65, ease: 'none', onUpdate: updateAurora }, 0);
 
-      // Trazado de cables + chispas al decir "conectamos las herramientas" (~1.78s)
-      tl.to(['#w-in1', '#w-in2'], { strokeDashoffset: 0, duration: 0.78, ease: curve('kit.reveal') }, 1.6)
-        .to(['#w-out1', '#w-out2', '#w-out3'], { strokeDashoffset: 0, duration: 0.88, ease: curve('kit.reveal') }, 2.1);
-
-      FX.shockwave(tl, fxSvg, 540, 695, 1.95, { rings: 2, toR: 240, color: '#55D099', strokeWidth: 7 });
-      FX.sparkTrail(tl, fxSvg, [{ x: 300, y: 460 }, { x: 420, y: 530 }, { x: 540, y: 695 }], 1.65, { count: 14, color: '#55D099', spread: 22, duration: 0.6 });
-      FX.sparkTrail(tl, fxSvg, [{ x: 760, y: 460 }, { x: 650, y: 530 }, { x: 540, y: 695 }], 1.70, { count: 14, color: '#55D099', spread: 22, duration: 0.6 });
-
-      // Durante "que tu equipo ya conoce" (3.0 -> 5.8s): terminal typeOn
-      typeOn(tl, document.querySelector('#st-wa'), 3.4, { frames: 28 });
-
-      // "cuando entra un pago o un mensaje" (~6.96s / ~7.60s)
-      FX.squashImpact(tl, '#n-pago', 6.80, { dropY: 0, scaleX: 1.06, scaleY: 0.94, duration: 0.24, transformOrigin: '50% 50%' });
-      FX.counterRoll(tl, '#st-pago', 0, 480, 6.82, { prefix: 'Pago OK · $', suffix: 'k', duration: 0.55 });
-      tl.to('#n-pago', { borderColor: '#55D099', duration: 0.2 }, 6.82);
-      FX.burst(tl, fxSvg, 300, 400, 6.95, { count: 12, radius: 125, colors: ['#55D099', '#FFFFFF'] });
-
-      FX.squashImpact(tl, '#n-wa', 7.45, { dropY: 0, scaleX: 1.06, scaleY: 0.94, duration: 0.24, transformOrigin: '50% 50%' });
-      tl.set('#st-wa', { textContent: 'Mensaje confirmado', color: '#55D099' }, 7.50)
-        .to('#n-wa', { borderColor: '#55D099', duration: 0.2 }, 7.50);
-      FX.burst(tl, fxSvg, 760, 400, 7.58, { count: 12, radius: 125, colors: ['#55D099', '#FFFFFF'] });
-
-      // Partículas + estelas de chispas entrando al núcleo (~7.85s -> 8.65s)
-      tl.set(['#p-in1', '#p-in2'], { opacity: 1 }, 7.85)
-        .to('#p-in1', { attr: { cx: 490, cy: 585 }, duration: 0.72, ease: curve('kit.whip') }, 7.85)
-        .to('#p-in2', { attr: { cx: 590, cy: 585 }, duration: 0.72, ease: curve('kit.whip') }, 7.92)
-        .set(['#p-in1', '#p-in2'], { opacity: 0 }, 8.66);
-
-      FX.sparkTrail(tl, fxSvg, [{ x: 300, y: 460 }, { x: 400, y: 525 }, { x: 490, cy: 585, y: 585 }], 7.88, { count: 16, color: '#FFFFFF', spread: 18, duration: 0.68 });
-      FX.sparkTrail(tl, fxSvg, [{ x: 760, y: 460 }, { x: 675, y: 525 }, { x: 590, y: 585 }], 7.95, { count: 16, color: '#FFFFFF', spread: 18, duration: 0.68 });
-
-      // Impacto en núcleo exacto en "información" (~8.68s)
-      FX.squashImpact(tl, '#hub-core', 8.65, { dropY: 0, scaleX: 1.12, scaleY: 0.90, duration: 0.28, transformOrigin: '50% 50%' });
-      FX.burst(tl, fxSvg, 540, 695, 8.68, { count: 18, radius: 210, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], spin: 30 });
-      FX.shockwave(tl, fxSvg, 540, 695, 8.68, { rings: 2, toR: 260, color: '#55D099' });
-      FX.cameraPunch(tl, '#cam-mec', 8.68, { scale: 1.07, returnScale: 1.02, intensity: 9, duration: 0.28 });
-
-      // Salida simultánea hacia las 3 apps ("viaja sola de un lado a otro" ~8.8s -> 9.8s)
-      tl.set(['#p-out1', '#p-out2', '#p-out3'], { opacity: 1 }, 8.82)
-        .to('#p-out1', { attr: { cx: 230, cy: 930 }, duration: 0.75, ease: curve('kit.land') }, 8.82 + react(0))
-        .to('#p-out2', { attr: { cx: 540, cy: 930 }, duration: 0.68, ease: curve('kit.land') }, 8.82 + react(1))
-        .to('#p-out3', { attr: { cx: 830, cy: 930 }, duration: 0.75, ease: curve('kit.land') }, 8.82 + react(2))
-        .set(['#p-out1', '#p-out2', '#p-out3'], { opacity: 0 }, 9.78);
-
-      FX.sparkTrail(tl, fxSvg, [{ x: 480, y: 805 }, { x: 350, y: 865 }, { x: 230, y: 930 }], 8.84, { count: 12, color: '#55D099', spread: 20, duration: 0.7 });
-      FX.sparkTrail(tl, fxSvg, [{ x: 540, y: 805 }, { x: 540, y: 870 }, { x: 540, y: 930 }], 8.90, { count: 12, color: '#55D099', spread: 20, duration: 0.65 });
-      FX.sparkTrail(tl, fxSvg, [{ x: 600, y: 805 }, { x: 715, y: 865 }, { x: 830, y: 930 }], 8.96, { count: 12, color: '#55D099', spread: 20, duration: 0.7 });
-
-      // Actualización con wipe + squash en cada nodo destino (~9.65s -> 10.6s)
-      const outs = [
-        { box: '#n-cal', sw: '#sw-cal', st: '#st-cal', txt: 'Cita agendada', x: 230, t: 9.65 },
-        { box: '#n-ex', sw: '#sw-ex', st: '#st-ex', txt: 'Fila sumada', x: 540, t: 9.80 },
-        { box: '#n-erp', sw: '#sw-erp', st: '#st-erp', txt: 'Factura #1042', x: 840, t: 9.95 }
-      ];
-      outs.forEach((o) => {
-        wipe(tl, o.sw, o.t, { duration: 0.25 });
-        tl.set(o.st, { textContent: o.txt, color: '#050706' }, o.t + 0.12)
-          .to(o.box, { borderColor: '#55D099', duration: 0.22 }, o.t);
-        FX.squashImpact(tl, o.box, o.t, { dropY: 0, scaleX: 1.08, scaleY: 0.92, duration: 0.24, transformOrigin: '50% 50%' });
-        FX.burst(tl, fxSvg, o.x, 985, o.t + 0.06, { count: 8, radius: 95, colors: ['#55D099', '#FFFFFF'] });
+      // Longitudes exactas de cada cable SVG
+      ['#w-in1', '#w-in2', '#w-out1', '#w-out2', '#w-out3'].forEach((sel) => {
+        const p = document.querySelector(sel);
+        const len = p.getTotalLength();
+        p.style.strokeDasharray = len;
+        p.style.strokeDashoffset = len;
       });
 
-      // En "dejas de copiar y pegar" (~11.32s): aparece ghost pill, tache rojo animado y sale despedida junto con el trazo
-      tl.fromTo('#copy-ghost', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease: curve('kit.land') }, 10.95);
-      const strikePath = FX.accentUnderline(tl, fxSvg, 330, 1152, 750, 1152, 11.45, { color: '#EF4444', strokeWidth: 8, curve: 0, duration: 0.28 });
-      exitTo(tl, '#copy-ghost', { x: -450, opacity: 0 }, 12.25, { weight: 0.7 });
-      if (strikePath) exitTo(tl, strikePath, { x: -450, opacity: 0 }, 12.25, { weight: 0.7 });
+      // Cometas reales que siguen la curva bezier punto por punto
+      function spawnComet(pathSel, groupSel, at, duration, color) {
+        const path = document.querySelector(pathSel);
+        const grp = document.querySelector(groupSel);
+        if (!path || !grp) return;
+        const len = path.getTotalLength();
+        const dots = [];
+        for (let i = 0; i < 6; i++) {
+          const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          c.setAttribute('r', String(9.5 - i * 1.3));
+          c.setAttribute('fill', i === 0 ? '#FFFFFF' : color);
+          c.setAttribute('opacity', '0');
+          grp.appendChild(c);
+          dots.push(c);
+        }
+        const proxy = { p: 0 };
+        const render = () => {
+          dots.forEach((c, idx) => {
+            const u = Math.max(0, Math.min(1, proxy.p - idx * 0.048));
+            const pt = path.getPointAtLength(u * len);
+            c.setAttribute('cx', pt.x.toFixed(1));
+            c.setAttribute('cy', pt.y.toFixed(1));
+            c.setAttribute('opacity', proxy.p > 0.015 && proxy.p < 0.985 ? String((1 - idx * 0.16).toFixed(2)) : '0');
+          });
+        };
+        tl.fromTo(proxy, { p: 0 }, { p: 1, duration, ease: curve('kit.whip'), onUpdate: render }, at);
+      }
+
+      // Llegada tras Portal Dive con líneas radiales + tracking + respiración de cámara
+      FX.speedLines(tl, fxSvg, 0.04, { mode: 'radial', count: 22, color: '#55D099', opacity: 0.34, duration: 0.32, cx: 540, cy: 675 });
+      trackIn(tl, document.querySelector('#mec-title'), 0.08, { from: '0.24em', duration: 0.7 });
+      tl.fromTo('#cam-mec', { scale: 0.96 }, { scale: 1.035, duration: 13.6, ease: 'none' }, 0);
+      tl.to('#hub-ring', { scale: 1.08, rotation: 18, opacity: 0.35, duration: 1.4, repeat: 8, yoyo: true, ease: curve('kit.drift') }, 0.35);
+
+      // En "conectamos las herramientas" (~1.6s): trazado limpio de conductos + shockwave central
+      tl.to(['#w-in1', '#w-in2'], { strokeDashoffset: 0, duration: 0.72, ease: curve('kit.reveal') }, 1.55)
+        .to(['#w-out1', '#w-out2', '#w-out3'], { strokeDashoffset: 0, duration: 0.82, ease: curve('kit.reveal') }, 2.05);
+      FX.shockwave(tl, fxSvg, 540, 675, 1.95, { rings: 2, toR: 250, color: '#55D099', strokeWidth: 7 });
+
+      // Durante "que tu equipo ya conoce" (3.2 -> 5.8s): typeOn en WhatsApp y primer pulso suave de prueba
+      typeOn(tl, document.querySelector('#st-wa'), 3.3, { frames: 24 });
+
+      // "cuando entra un pago o un mensaje" (~6.75s / ~7.45s): estado inicial limpio -> evento vivo
+      FX.squashImpact(tl, '#n-pago', 6.72, { dropY: 0, scaleX: 1.06, scaleY: 0.94, duration: 0.24, transformOrigin: '50% 50%' });
+      tl.to('#n-pago', { borderColor: '#55D099', duration: 0.2 }, 6.72)
+        .set('#dot-pago', { backgroundColor: '#55D099' }, 6.72);
+      FX.counterRoll(tl, '#st-pago', 0, 480, 6.74, { prefix: 'Pago OK · $', suffix: 'k', duration: 0.55 });
+      tl.set('#st-pago', { textContent: 'En línea · Esperando pago', color: '#B8C2BD' }, 0);
+      tl.set('#st-pago', { color: '#55D099' }, 6.74);
+      FX.burst(tl, fxSvg, 306, 375, 6.86, { count: 12, radius: 125, colors: ['#55D099', '#FFFFFF'] });
+
+      FX.squashImpact(tl, '#n-wa', 7.42, { dropY: 0, scaleX: 1.06, scaleY: 0.94, duration: 0.24, transformOrigin: '50% 50%' });
+      tl.set('#st-wa', { textContent: 'Pedido #408 confirmado', color: '#55D099' }, 7.46)
+        .to('#n-wa', { borderColor: '#55D099', duration: 0.2 }, 7.46)
+        .set('#dot-wa', { backgroundColor: '#55D099' }, 7.46);
+      FX.burst(tl, fxSvg, 774, 375, 7.55, { count: 12, radius: 125, colors: ['#55D099', '#FFFFFF'] });
+
+      // Cometas reales viajando exactamente sobre #w-in1 y #w-in2 hacia el núcleo
+      spawnComet('#w-in1', '#m-comet-in1', 7.82, 0.72, '#55D099');
+      spawnComet('#w-in2', '#m-comet-in2', 7.90, 0.72, '#55D099');
+
+      // Impacto en núcleo Keystone A exacto en "información" (~8.62s)
+      FX.squashImpact(tl, '#hub-core', 8.58, { dropY: 0, scaleX: 1.12, scaleY: 0.88, duration: 0.28, transformOrigin: '50% 50%' });
+      FX.burst(tl, fxSvg, 540, 675, 8.62, { count: 20, radius: 225, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], spin: 30 });
+      FX.shockwave(tl, fxSvg, 540, 675, 8.62, { rings: 2, toR: 270, color: '#55D099' });
+      FX.cameraPunch(tl, '#cam-mec', 8.62, { scale: 1.07, returnScale: 1.02, intensity: 9, duration: 0.28 });
+
+      // Cometas saliendo simultáneamente por las 3 ramas exactas ("viaja sola de un lado a otro" 8.80 -> 9.65s)
+      spawnComet('#w-out1', '#m-comet-out1', 8.80 + react(0), 0.72, '#55D099');
+      spawnComet('#w-out2', '#m-comet-out2', 8.80 + react(1), 0.65, '#55D099');
+      spawnComet('#w-out3', '#m-comet-out3', 8.80 + react(2), 0.72, '#55D099');
+
+      // Actualización limpia de los 3 destinos (sin desbordes de texto)
+      const outs = [
+        { box: '#n-cal', sw: '#sw-cal', st: '#st-cal', txt: 'Cita 10:30 AM', x: 232, t: 9.52 },
+        { box: '#n-ex', sw: '#sw-ex', st: '#st-ex', txt: 'Fila #408 lista', x: 540, t: 9.66 },
+        { box: '#n-erp', sw: '#sw-erp', st: '#st-erp', txt: 'Factura #1042', x: 848, t: 9.80 }
+      ];
+      outs.forEach((o) => {
+        wipe(tl, o.sw, o.t, { duration: 0.24 });
+        tl.set(o.st, { textContent: o.txt, color: '#050706' }, o.t + 0.11)
+          .to(o.box, { borderColor: '#55D099', duration: 0.22 }, o.t);
+        FX.squashImpact(tl, o.box, o.t, { dropY: 0, scaleX: 1.07, scaleY: 0.93, duration: 0.24, transformOrigin: '50% 50%' });
+        FX.burst(tl, fxSvg, o.x, 1010, o.t + 0.05, { count: 9, radius: 100, colors: ['#55D099', '#FFFFFF'] });
+      });
+
+      // Segundo tren de cometas en el cierre de escena (10.5 -> 11.4s)
+      spawnComet('#w-in1', '#m-comet-in1', 10.45, 0.55, '#A4CEBB');
+      spawnComet('#w-out2', '#m-comet-out2', 11.00, 0.52, '#55D099');
+
+      // En "y dejas de copiar y pegar" (~11.15s): barra manual hace wipe a 100% AUTOMÁTICO con shockwave
+      wipe(tl, '#manual-wipe', 11.20, { duration: 0.34 });
+      tl.to('#manual-bar', { borderColor: '#55D099', duration: 0.25 }, 11.22)
+        .set('#manual-t', { textContent: 'CERO COPIAR Y PEGAR', color: '#55D099' }, 11.35)
+        .set('#manual-s', { textContent: 'Todo sincronizado en tiempo real', color: '#A4CEBB' }, 11.35)
+        .set('#manual-badge', { textContent: '100% AUTO', backgroundColor: '#55D099', color: '#050706', borderColor: '#55D099' }, 11.35);
+      FX.squashImpact(tl, '#manual-bar', 11.25, { dropY: 0, scaleX: 1.04, scaleY: 0.95, duration: 0.26, transformOrigin: '50% 50%' });
+      FX.burst(tl, fxSvg, 865, 1220, 11.38, { count: 14, radius: 145, colors: ['#55D099', '#FFFFFF'] });
 
       window.__timelines = window.__timelines || {};
       window.__timelines['mecanismo'] = tl;

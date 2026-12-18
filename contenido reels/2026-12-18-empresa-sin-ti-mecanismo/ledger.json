@@ -1,0 +1,28 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook->bottleneck",
+      "cut": 11.4,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#el-hook", "axis": "x", "dir": -1, "dur": 0.34 },
+      "entry": { "selector": "#el-bottleneck", "axis": "x", "dir": -1, "dur": 0.42, "travel": 12 }
+    },
+    {
+      "id": "bottleneck->regulator",
+      "cut": 23.9,
+      "technique": "zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#el-bottleneck", "axis": "z", "dir": 1, "dur": 0.24 },
+      "entry": { "selector": "#el-regulator", "axis": "z", "dir": 1, "dur": 0.48, "scanRoot": "#el-regulator" }
+    },
+    {
+      "id": "regulator->cta",
+      "cut": 36.3,
+      "technique": "inverse zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#el-regulator", "axis": "z", "dir": -1, "dur": 0.24 },
+      "entry": { "selector": "#el-cta", "axis": "z", "dir": -1, "dur": 0.48, "scanRoot": "#el-cta" }
+    }
+  ]
+}

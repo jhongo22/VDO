@@ -1,0 +1,222 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/fonts/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'Figtree'; src: url('assets/fonts/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: block; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #050706;
+    }
+    #cam {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 525px 810px;
+    }
+    #scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .headline-wrap {
+      position: absolute;
+      left: 88px;
+      right: 120px;
+      top: 158px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .headline-txt {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 72px;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      color: #f4f7f5;
+      margin: 0;
+    }
+    .headline-txt .red { color: #ff6b6b; }
+    .headline-txt .sage { color: #a4cebb; }
+    .strike-word {
+      position: relative;
+      display: inline-block;
+    }
+    .strike-line {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      top: 50%;
+      height: 10px;
+      background: #ff6b6b;
+      transform: scaleX(0) rotate(-6deg);
+      transform-origin: left center;
+      border-radius: 4px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="bottleneck" data-width="1080" data-height="1920">
+    <div id="cam">
+      <svg id="scene-svg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+
+      <div class="headline-wrap">
+        <div class="headline-txt" id="hl-1">TODO PASA<br><span class="sage">POR UN SOLO EJE</span></div>
+        <div class="headline-txt" id="hl-2" style="position:absolute;inset:0;opacity:0;">NO ES UNA <span class="strike-word">EMPRESA<span class="strike-line" id="strike-emp"></span></span></div>
+        <div class="headline-txt" id="hl-3" style="position:absolute;inset:0;opacity:0;">ES EL TRABAJO<br><span class="red">MÁS ESTRESANTE</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/gears.js"></script>
+  <script>
+    (function () {
+      const { el, createGear, meshPhaseDeg, drawBackdrop } = Gears;
+      const { curve } = MotionKit;
+      const svg = document.getElementById('scene-svg');
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#cam', 'fx-bottle', 1080, 1920);
+
+      // Neutral desaturated obsidian backdrop (color-coded isolation rule!)
+      drawBackdrop(svg, { cx: 525, cy: 745, centerColor: '#121816', gradId: 'bg-bottle' });
+
+      const CX = 525, CY = 745, MOD = 11;
+      const angB = -140, distB = (MOD * (20 + 12)) / 2;
+      const BX = CX + Math.cos((angB * Math.PI) / 180) * distB;
+      const BY = CY + Math.sin((angB * Math.PI) / 180) * distB;
+
+      const angC = -8, distC = (MOD * (20 + 14)) / 2;
+      const CCX = CX + Math.cos((angC * Math.PI) / 180) * distC;
+      const CCY = CY + Math.sin((angC * Math.PI) / 180) * distC;
+
+      const angD = 128, distD = (MOD * (20 + 12)) / 2;
+      const DX = CX + Math.cos((angD * Math.PI) / 180) * distD;
+      const DY = CY + Math.sin((angD * Math.PI) / 180) * distD;
+
+      // Tension vector connectors (drawn from each gear toward center TÚ axle)
+      const vecG = el('g', { id: 'torque-vectors' }, svg);
+      function makeVec(x1, y1, x2, y2, col, id) {
+        return el('line', {
+          id, x1: x1.toFixed(1), y1: y1.toFixed(1), x2: x2.toFixed(1), y2: y2.toFixed(1),
+          stroke: col, 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.16,
+          'stroke-dasharray': '18 12'
+        }, vecG);
+      }
+      const vecB = makeVec(BX, BY, CX, CY, '#58b8ff', 'vec-b');
+      const vecC = makeVec(CCX, CCY, CX, CY, '#f5b971', 'vec-c');
+      const vecD = makeVec(DX, DY, CX, CY, '#a4cebb', 'vec-d');
+
+      // Start ENTIRE chassis neutral gray (signature /precise-mechanism isolation move!)
+      const NEUTRAL = '#4d5853';
+      const trainG = el('g', { id: 'gear-train' }, svg);
+      const gearA = createGear(trainG, { id: 'b-gear-a', cx: CX, cy: CY, teeth: 20, mod: MOD, spokes: 5, accent: '#75827c', stroke: '#3c4642', rHub: 52 });
+      const gearB = createGear(trainG, { id: 'b-gear-b', cx: BX, cy: BY, teeth: 12, mod: MOD, spokes: 4, accent: NEUTRAL, stroke: '#353e3a', label: 'COTIZACIÓN', labelOffsetY: -(66 + 42), labelColor: '#7a8882', labelSize: 28 });
+      const gearC = createGear(trainG, { id: 'b-gear-c', cx: CCX, cy: CCY, teeth: 14, mod: MOD, spokes: 4, accent: NEUTRAL, stroke: '#353e3a', label: 'DESCUENTO', labelOffsetY: 77 + 46, labelColor: '#7a8882', labelSize: 28 });
+      const gearD = createGear(trainG, { id: 'b-gear-d', cx: DX, cy: DY, teeth: 12, mod: MOD, spokes: 4, accent: NEUTRAL, stroke: '#353e3a', label: 'REPORTE', labelOffsetY: 66 + 46, labelColor: '#7a8882', labelSize: 28 });
+
+      // Central overloaded human hub label "TÚ" (non-rotating plate)
+      const tuPlate = el('g', { id: 'tu-hub', transform: `translate(${CX} ${CY})` }, svg);
+      el('circle', { r: 62, fill: '#0b0e0d', stroke: '#ff6b6b', 'stroke-width': 5 }, tuPlate);
+      const tuStressArc = el('circle', {
+        r: 76, fill: 'none', stroke: '#ff6b6b', 'stroke-width': 7,
+        'stroke-dasharray': (2 * Math.PI * 76).toFixed(1),
+        'stroke-dashoffset': (2 * Math.PI * 76).toFixed(1),
+        transform: 'rotate(-90)',
+        'stroke-linecap': 'round'
+      }, tuPlate);
+      el('text', { x: 0, y: 12, 'text-anchor': 'middle', fill: '#f4f7f5', 'font-family': 'Bricolage, sans-serif', 'font-size': 42, 'font-weight': 700 }, tuPlate).textContent = 'TÚ';
+
+      // Bottom analog torque / stress dial gauge (clear below REPORTE label and above y: 1320 captions!)
+      const gaugeG = el('g', { id: 'stress-gauge', transform: `translate(525 1230)` }, svg);
+      // Gauge chassis semicircular arc
+      el('path', { d: 'M -170 0 A 170 170 0 0 1 170 0', fill: '#0a0f0d', stroke: '#35413c', 'stroke-width': 4 }, gaugeG);
+      // Color bands: safe sage → amber warning → red overload
+      el('path', { d: 'M -142 0 A 142 142 0 0 1 -55 -131', fill: 'none', stroke: '#55d099', 'stroke-width': 16, opacity: 0.7 }, gaugeG);
+      el('path', { d: 'M -46 -134 A 142 142 0 0 1 68 -124', fill: 'none', stroke: '#f5b971', 'stroke-width': 16, opacity: 0.8 }, gaugeG);
+      el('path', { d: 'M 77 -119 A 142 142 0 0 1 142 0', fill: 'none', stroke: '#ff6b6b', 'stroke-width': 18 }, gaugeG);
+      // Needle pivot
+      const needleG = el('g', { id: 'gauge-needle', transform: 'rotate(-68)' }, gaugeG);
+      el('polygon', { points: '-7,8 0,-134 7,8', fill: '#f4f7f5' }, needleG);
+      el('circle', { r: 16, fill: '#121b17', stroke: '#ff6b6b', 'stroke-width': 4 }, gaugeG);
+      el('text', { x: 0, y: 42, 'text-anchor': 'middle', fill: '#a4b2ab', 'font-family': 'JetBrains Mono, monospace', 'font-size': 28, 'font-weight': 700, 'letter-spacing': '0.1em' }, gaugeG).textContent = 'CARGA EN TU EJE';
+
+      // Pure deterministic state
+      const state = { theta: 0, needle: -68, stress: 0 };
+      function updateAll() {
+        const th = state.theta;
+        gearA.setAngle(th);
+        gearB.setAngle(meshPhaseDeg(20, 12, angB, th));
+        gearC.setAngle(meshPhaseDeg(20, 14, angC, th));
+        gearD.setAngle(meshPhaseDeg(20, 12, angD, th));
+        needleG.setAttribute('transform', `rotate(${state.needle.toFixed(2)})`);
+        tuStressArc.setAttribute('stroke-dashoffset', ((2 * Math.PI * 76) * (1 - state.stress)).toFixed(1));
+      }
+      updateAll();
+
+      // Slight straining motion right from t = 0 so scene enters alive during seam
+      tl.to(state, { theta: 42, duration: 2.5, ease: 'power1.out', onUpdate: updateAll }, 0.0);
+
+      // ─── 14.01 s (local 2.61 s): COTIZACIÓN lights up BLUE (#58b8ff) ───
+      const tCot = 2.61;
+      tl.call(() => { gearB.setColor('#58b8ff', '#4fa0dc', 1); }, null, tCot);
+      tl.to(vecB, { opacity: 1, duration: 0.25 }, tCot);
+      tl.to(state, { needle: -28, stress: 0.34, theta: 56, duration: 0.55, ease: curve('kit.land'), onUpdate: updateAll }, tCot);
+      FX.burst(tl, fxSvg, BX, BY, tCot, { count: 10, radius: 105, color: '#58b8ff', duration: 0.40, seed: 21 });
+      FX.cameraPunch(tl, '#cam', tCot, { scale: 1.035, returnScale: 1.0, intensity: 6, duration: 0.26, seed: 22 });
+
+      // ─── 15.43 s (local 4.03 s): DESCUENTO lights up AMBER (#f5b971) ───
+      const tDesc = 4.03;
+      tl.call(() => { gearC.setColor('#f5b971', '#d9a15a', 1); }, null, tDesc);
+      tl.to(vecC, { opacity: 1, duration: 0.25 }, tDesc);
+      tl.to(state, { needle: 18, stress: 0.68, theta: 66, duration: 0.55, ease: curve('kit.land'), onUpdate: updateAll }, tDesc);
+      FX.burst(tl, fxSvg, CCX, CCY, tDesc, { count: 10, radius: 112, color: '#f5b971', duration: 0.40, seed: 23 });
+      FX.cameraPunch(tl, '#cam', tDesc, { scale: 1.05, returnScale: 1.015, intensity: 7, duration: 0.26, seed: 24 });
+
+      // ─── 16.81 s (local 5.41 s): REPORTE lights up SAGE (#a4cebb) ───
+      const tRep = 5.41;
+      tl.call(() => { gearD.setColor('#a4cebb', '#79ad96', 1); }, null, tRep);
+      tl.to(vecD, { opacity: 1, duration: 0.25 }, tRep);
+      tl.to(state, { needle: 60, stress: 0.92, theta: 72, duration: 0.55, ease: curve('kit.land'), onUpdate: updateAll }, tRep);
+      FX.burst(tl, fxSvg, DX, DY, tRep, { count: 10, radius: 105, color: '#a4cebb', duration: 0.40, seed: 25 });
+      FX.cameraPunch(tl, '#cam', tRep, { scale: 1.065, returnScale: 1.03, intensity: 8, duration: 0.26, seed: 26 });
+
+      // ─── 18.42 s (local 7.02 s): "tú estés conectado" — overload shudder on TÚ hub! ───
+      const tCon = 7.02;
+      tl.call(() => { gearA.setColor('#ff6b6b', '#b94444', 1); }, null, tCon);
+      tl.to(state, { stress: 1.0, needle: 78, duration: 0.48, ease: curve('kit.whip'), onUpdate: updateAll }, tCon);
+      tl.to('#cam', { scale: 1.11, duration: 1.7, ease: curve('kit.drift') }, tCon);
+      FX.shockwave(tl, fxSvg, CX, CY, tCon, { rings: 2, fromR: 48, toR: 210, color: '#ff6b6b', strokeWidth: 6, duration: 0.5 });
+      // Deterministic tension wobble (teeth straining against locked center!)
+      tl.to(state, { theta: 76, duration: 0.08, repeat: 18, yoyo: true, ease: 'none', onUpdate: updateAll }, tCon);
+      FX.sparkTrail(tl, fxSvg, [{ x: BX, y: BY }, { x: CX, y: CY }], tCon + 0.1, { count: 10, color: '#58b8ff', spread: 16, duration: 0.45, seed: 31 });
+      FX.sparkTrail(tl, fxSvg, [{ x: CCX, y: CCY }, { x: CX, y: CY }], tCon + 0.25, { count: 10, color: '#f5b971', spread: 16, duration: 0.45, seed: 32 });
+      FX.sparkTrail(tl, fxSvg, [{ x: DX, y: DY }, { x: CX, y: CY }], tCon + 0.4, { count: 10, color: '#a4cebb', spread: 16, duration: 0.45, seed: 33 });
+
+      // ─── 20.42 s (local 9.02 s): "no tienes una empresa:" ───
+      tl.set('#hl-1', { opacity: 0 }, 8.95);
+      tl.fromTo('#hl-2', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.24, ease: curve('kit.land') }, 8.95);
+      tl.to('#strike-emp', { scaleX: 1, duration: 0.28, ease: curve('kit.whip') }, 9.32);
+
+      // ─── 21.58 s (local 10.18 s): "tienes el trabajo más estresante de todos" ───
+      const tStr = 10.15;
+      tl.set('#hl-2', { opacity: 0 }, tStr);
+      tl.fromTo('#hl-3', { opacity: 0, scale: 1.18 }, { opacity: 1, scale: 1.0, duration: 0.24, ease: curve('kit.land') }, tStr);
+      tl.to(state, { needle: 88, duration: 0.22, ease: curve('kit.whip'), onUpdate: updateAll }, tStr);
+      FX.cameraPunch(tl, '#cam', tStr, { scale: 1.14, returnScale: 1.09, intensity: 14, shakes: 6, duration: 0.42, seed: 40 });
+      FX.burst(tl, fxSvg, CX, CY, tStr, { count: 16, radius: 220, shape: 'mixed', colors: ['#ff6b6b', '#f5b971', '#ffffff'], duration: 0.48, seed: 41 });
+      FX.shockwave(tl, fxSvg, CX, CY, tStr, { rings: 2, fromR: 55, toR: 310, color: '#ff6b6b', strokeWidth: 7, duration: 0.55 });
+      // Needle vibrates at redline until zoom-through at 12.500 s
+      tl.to(state, { needle: 83, duration: 0.09, repeat: 18, yoyo: true, ease: 'none', onUpdate: updateAll }, tStr + 0.24);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['bottleneck'] = tl;
+    })();
+  </script>
+</template>

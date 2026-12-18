@@ -1,0 +1,27 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "s1-bot-frio->s2-espera",
+      "cut": 9.6,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#el-s1", "axis": "x", "dir": -1, "dur": 0.32 },
+      "entry": { "selector": "#el-s2", "axis": "x", "dir": -1, "dur": 0.4, "travel": 10 }
+    },
+    {
+      "id": "s2-espera->s3-agente",
+      "cut": 22.2,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#el-s2", "axis": "x", "dir": -1, "dur": 0.32 },
+      "entry": { "selector": "#el-s3", "axis": "x", "dir": -1, "dur": 0.4, "travel": 10 }
+    },
+    {
+      "id": "s3-agente->s4-cta",
+      "cut": 34.9,
+      "technique": "inverse zoom-through",
+      "blur": 14,
+      "exit": { "selector": "#el-s3", "axis": "z", "dir": -1, "dur": 0.2 },
+      "entry": { "selector": "#el-s4", "axis": "z", "dir": -1, "dur": 0.48, "scanRoot": "#el-s4" }
+    }
+  ]
+}

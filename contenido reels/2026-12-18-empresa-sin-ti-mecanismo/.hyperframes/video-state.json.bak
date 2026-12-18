@@ -1,0 +1,2646 @@
+{
+  "version": 1,
+  "historyId": "54bda97e-98c9-4fd5-84d7-bc637de8869e",
+  "currentRevision": "73c61805-b07b-4bda-9e94-56d54850f309",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\7a\\7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8"
+    },
+    "CLAUDE.md": {
+      "hash": "90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\90\\90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc"
+    },
+    "STORYBOARD.md": {
+      "hash": "1269bb356f548d32140d156564eb472a89ff857381696e76c5595a457fd8af74",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\12\\1269bb356f548d32140d156564eb472a89ff857381696e76c5595a457fd8af74"
+    },
+    "assets/fonts/bricolage-700.ttf": {
+      "hash": "a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\a7\\a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d"
+    },
+    "assets/fonts/figtree-500.woff2": {
+      "hash": "80f262452330131819f4f0b9a12276c8ed09f27967df8f8f568a448ae7dd3cbc",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\80\\80f262452330131819f4f0b9a12276c8ed09f27967df8f8f568a448ae7dd3cbc"
+    },
+    "assets/fonts/figtree-700.woff2": {
+      "hash": "857266a2584328c75970bcb4f156b9cc0ac7ac755e9c360680724fff2ce84cc3",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\85\\857266a2584328c75970bcb4f156b9cc0ac7ac755e9c360680724fff2ce84cc3"
+    },
+    "assets/fonts/jetbrainsmono-700.woff": {
+      "hash": "4c5107a03146f54d91fa55983fbdb0ac6f41b10816ad8a38556d2c2db1374a65",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\4c\\4c5107a03146f54d91fa55983fbdb0ac6f41b10816ad8a38556d2c2db1374a65"
+    },
+    "assets/fx-kit.js": {
+      "hash": "f9fcd0827e0b1bcc3288f26917d00c097bef1451d8289e009d1969738c46cb1d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f9\\f9fcd0827e0b1bcc3288f26917d00c097bef1451d8289e009d1969738c46cb1d"
+    },
+    "assets/gears.js": {
+      "hash": "3d60beeb1c80e3876a467ecc16f7bd25d9e514666fdc985d74fc390e230ce4e9",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\3d\\3d60beeb1c80e3876a467ecc16f7bd25d9e514666fdc985d74fc390e230ce4e9"
+    },
+    "assets/gsap.min.js": {
+      "hash": "9d6dd3499d49b3f3bc9ddf1754535134354bf787fcd6029beabaf630bf69be44",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9d\\9d6dd3499d49b3f3bc9ddf1754535134354bf787fcd6029beabaf630bf69be44"
+    },
+    "assets/marca/apilado-claro.png": {
+      "hash": "0c7c77e9d7974468fb44725d4d7e580d56301dc7b5886a5ef5f47673acaf0fa9",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\0c\\0c7c77e9d7974468fb44725d4d7e580d56301dc7b5886a5ef5f47673acaf0fa9"
+    },
+    "assets/marca/apilado-oscuro.png": {
+      "hash": "2514d6e4cd7a662ee769d3085d939f9d63c1b530a4c9d26fe8510413d1a4297d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\25\\2514d6e4cd7a662ee769d3085d939f9d63c1b530a4c9d26fe8510413d1a4297d"
+    },
+    "assets/marca/apilado-tarjeta.png": {
+      "hash": "56b9b0ef3b76932d3d4cbbab3e0c86c6f1cb1f87fee834a9578d9491ece54032",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\56\\56b9b0ef3b76932d3d4cbbab3e0c86c6f1cb1f87fee834a9578d9491ece54032"
+    },
+    "assets/marca/avatar-circular.png": {
+      "hash": "d71b7c6c5d03b30efe934ebcb31a843e7c9b20d1aceb1cc1206f467cc3575071",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\d7\\d71b7c6c5d03b30efe934ebcb31a843e7c9b20d1aceb1cc1206f467cc3575071"
+    },
+    "assets/marca/horizontal-claro.png": {
+      "hash": "3c64a21f3e712176617c6fc721fa54e2c0c0671a47ac63a0a6acdf42ca54d537",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\3c\\3c64a21f3e712176617c6fc721fa54e2c0c0671a47ac63a0a6acdf42ca54d537"
+    },
+    "assets/marca/horizontal-oscuro.png": {
+      "hash": "79110fb4e023272078f36c8754145ed4f0f3056dbdd01966c8137c665538d401",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\79\\79110fb4e023272078f36c8754145ed4f0f3056dbdd01966c8137c665538d401"
+    },
+    "assets/marca/horizontal-tarjeta.png": {
+      "hash": "15b78572bcb0a10d1640db92379253857a8156170b7c7b58ac01460128dbd8b5",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\15\\15b78572bcb0a10d1640db92379253857a8156170b7c7b58ac01460128dbd8b5"
+    },
+    "assets/marca/isotipo-claro.png": {
+      "hash": "74244674ae913fa971aa6e0a2d65365c314ef0908f1bb5368ede6f773642e248",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\74\\74244674ae913fa971aa6e0a2d65365c314ef0908f1bb5368ede6f773642e248"
+    },
+    "assets/marca/isotipo-oscuro.png": {
+      "hash": "1a325a8b8faebc97ef5b91ca66e898145b261ded38c703eae5bb16a1a4ec2598",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\1a\\1a325a8b8faebc97ef5b91ca66e898145b261ded38c703eae5bb16a1a4ec2598"
+    },
+    "assets/marca/isotipo-tile.png": {
+      "hash": "cbc2146e678accfc89a2bd631c17e16b766d339951116ca62546a6ddf621b095",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\cb\\cbc2146e678accfc89a2bd631c17e16b766d339951116ca62546a6ddf621b095"
+    },
+    "assets/motion-kit.js": {
+      "hash": "7aa00aea52a626b325b5ee011eeeda073ea77508830470e7c34c0693ba64101e",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\7a\\7aa00aea52a626b325b5ee011eeeda073ea77508830470e7c34c0693ba64101e"
+    },
+    "assets/motor/explica.css": {
+      "hash": "afce332e7e3978484bed47613a265224d9a15af9de599dce0d79e76ece61d502",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\af\\afce332e7e3978484bed47613a265224d9a15af9de599dce0d79e76ece61d502"
+    },
+    "assets/motor/explica.js": {
+      "hash": "edbcf878e81946ea785dfb915578c05c1c55918669b1281d861b0cd21aacd4fa",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\ed\\edbcf878e81946ea785dfb915578c05c1c55918669b1281d861b0cd21aacd4fa"
+    },
+    "assets/motor/fuentes/bricolage-700.ttf": {
+      "hash": "a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\a7\\a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d"
+    },
+    "assets/motor/fuentes/figtree-500.woff2": {
+      "hash": "80f262452330131819f4f0b9a12276c8ed09f27967df8f8f568a448ae7dd3cbc",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\80\\80f262452330131819f4f0b9a12276c8ed09f27967df8f8f568a448ae7dd3cbc"
+    },
+    "assets/motor/fuentes/figtree-700.woff2": {
+      "hash": "857266a2584328c75970bcb4f156b9cc0ac7ac755e9c360680724fff2ce84cc3",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\85\\857266a2584328c75970bcb4f156b9cc0ac7ac755e9c360680724fff2ce84cc3"
+    },
+    "assets/motor/fuentes/jetbrainsmono-700.woff": {
+      "hash": "4c5107a03146f54d91fa55983fbdb0ac6f41b10816ad8a38556d2c2db1374a65",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\4c\\4c5107a03146f54d91fa55983fbdb0ac6f41b10816ad8a38556d2c2db1374a65"
+    },
+    "assets/motor/fuentes/licencias/OFL-BricolageGrotesque.txt": {
+      "hash": "537f64ee4afd4ff0f2aad3c8646efd608cb49b8a216cc720de4832c6922cb3ba",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\53\\537f64ee4afd4ff0f2aad3c8646efd608cb49b8a216cc720de4832c6922cb3ba"
+    },
+    "assets/motor/fuentes/licencias/OFL-InstrumentSerif.txt": {
+      "hash": "bc75759b775a42610610fc5d8a56d6c942794ae0bd0030f0d08dc2e3eb3e1962",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\bc\\bc75759b775a42610610fc5d8a56d6c942794ae0bd0030f0d08dc2e3eb3e1962"
+    },
+    "assets/motor/fuentes/licencias/OFL-Inter.txt": {
+      "hash": "05f6002bf3f86f0040a2b0cec4d103346ba12f6659817838196f76a218d55724",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\05\\05f6002bf3f86f0040a2b0cec4d103346ba12f6659817838196f76a218d55724"
+    },
+    "assets/motor/fuentes/licencias/OFL-InterTight.txt": {
+      "hash": "707371a801128a4b3bf8e751b59a86f09204b5b0eaf977ec88f49893ac89d04c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\70\\707371a801128a4b3bf8e751b59a86f09204b5b0eaf977ec88f49893ac89d04c"
+    },
+    "assets/motor/fuentes/licencias/OFL-JetBrainsMono.txt": {
+      "hash": "a56054325c8cf79382a9b8547d0f558dc812b5caa773b84ef8b550e12f3a2b56",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\a5\\a56054325c8cf79382a9b8547d0f558dc812b5caa773b84ef8b550e12f3a2b56"
+    },
+    "assets/motor/fuentes/licencias/OFL-archivo-black.txt": {
+      "hash": "3785c7e1c353739554d20e5e18cacd68b64ee452fbbac1e68ac881616d3ca860",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\37\\3785c7e1c353739554d20e5e18cacd68b64ee452fbbac1e68ac881616d3ca860"
+    },
+    "assets/motor/fuentes/licencias/OFL-cormorant-garamond.txt": {
+      "hash": "1c640f38769fbd413926652db5ce5c29e1ea545f371cd0c0b5b760e6f1f61139",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\1c\\1c640f38769fbd413926652db5ce5c29e1ea545f371cd0c0b5b760e6f1f61139"
+    },
+    "assets/motor/fuentes/licencias/OFL-figtree.txt": {
+      "hash": "b6968cf401df4513645a114d20481bb9854ec0c482258c980e264f58924169af",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\b6\\b6968cf401df4513645a114d20481bb9854ec0c482258c980e264f58924169af"
+    },
+    "assets/motor/fuentes/licencias/OFL-fraunces.txt": {
+      "hash": "f23433fe550b22d364ab5a94c4f73e6e03225fadce87d9678398751dac711988",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f2\\f23433fe550b22d364ab5a94c4f73e6e03225fadce87d9678398751dac711988"
+    },
+    "assets/motor/fuentes/licencias/OFL-nunito.txt": {
+      "hash": "87e0b5393262ed4b7c1baa0c14f4ced89da7dc8144058bab34b7d28b53a2f0eb",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\87\\87e0b5393262ed4b7c1baa0c14f4ced89da7dc8144058bab34b7d28b53a2f0eb"
+    },
+    "assets/motor/fuentes/licencias/OFL-sora.txt": {
+      "hash": "c5cd544d8ece591c145ae7003c64d3eca32cb6ee6f27e118cbe612d63ed73d40",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\c5\\c5cd544d8ece591c145ae7003c64d3eca32cb6ee6f27e118cbe612d63ed73d40"
+    },
+    "assets/motor/fuentes/licencias/OFL-syne.txt": {
+      "hash": "8aa224061368ae2360a8442abdcb079f3dbf26b7487736db8584a4e883185936",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\8a\\8aa224061368ae2360a8442abdcb079f3dbf26b7487736db8584a4e883185936"
+    },
+    "assets/motor/materiales.js": {
+      "hash": "898f606365eef9795864b94d9abe529c7ba1339856d912989374bb87219ffa6f",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\89\\898f606365eef9795864b94d9abe529c7ba1339856d912989374bb87219ffa6f"
+    },
+    "assets/voz/timeline.js": {
+      "hash": "bf46b518a82832547c0ca469ce33e19e43ad4aa3c07b6afb3eb1ea8f1ce71815",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\bf\\bf46b518a82832547c0ca469ce33e19e43ad4aa3c07b6afb3eb1ea8f1ce71815"
+    },
+    "assets/voz/timeline.json": {
+      "hash": "a99c9b47ff1d50dc22324823d4779ebb9a310beaff4cfa82a5b73ce2be6b6f09",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\a9\\a99c9b47ff1d50dc22324823d4779ebb9a310beaff4cfa82a5b73ce2be6b6f09"
+    },
+    "compositions/bottleneck.html": {
+      "hash": "57fd5451bb74c58aefae52fdd1ed27134419eb7234b4e8bdede5a5801c0399c8",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\57\\57fd5451bb74c58aefae52fdd1ed27134419eb7234b4e8bdede5a5801c0399c8"
+    },
+    "compositions/captions.html": {
+      "hash": "1407994e413783739c55bdf898a5f53ed025e14003813792f67a624bc02fcc5c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\14\\1407994e413783739c55bdf898a5f53ed025e14003813792f67a624bc02fcc5c"
+    },
+    "compositions/cta.html": {
+      "hash": "461ade7c984cb71f42911691e1235f3e9cfa7505d849694b18bd86f6fdda78f6",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\46\\461ade7c984cb71f42911691e1235f3e9cfa7505d849694b18bd86f6fdda78f6"
+    },
+    "compositions/hook.html": {
+      "hash": "f6137b3789c0c4a054141b824a5c318aff1c97a29d53f5f110924b822301463d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f6\\f6137b3789c0c4a054141b824a5c318aff1c97a29d53f5f110924b822301463d"
+    },
+    "compositions/regulator.html": {
+      "hash": "3b9a3a2181599d3337aa752b6570d3d342cfbadb981e17141b7c1c9855dbe46e",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\3b\\3b9a3a2181599d3337aa752b6570d3d342cfbadb981e17141b7c1c9855dbe46e"
+    },
+    "estilo.json": {
+      "hash": "4b4115bb65a2d9826791d499ab7c8255fb38084d8e68f4f98b6dcfae177e0864",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\4b\\4b4115bb65a2d9826791d499ab7c8255fb38084d8e68f4f98b6dcfae177e0864"
+    },
+    "fuentes.md": {
+      "hash": "d39134e54c671b5905881d772c001b09f296aadf012042af69f4d5a1d0f3299a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\d3\\d39134e54c671b5905881d772c001b09f296aadf012042af69f4d5a1d0f3299a"
+    },
+    "guion.md": {
+      "hash": "52879cfdca3537f2fc8442d59520316f2fdb5e22f4b5e26df3ad0beb9ca41266",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\52\\52879cfdca3537f2fc8442d59520316f2fdb5e22f4b5e26df3ad0beb9ca41266"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "6660771ecdcb7fae1a2b4dc68881256ffd8d0ecabd597243fc93e3c654e46da3",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\66\\6660771ecdcb7fae1a2b4dc68881256ffd8d0ecabd597243fc93e3c654e46da3"
+    },
+    "ledger.json": {
+      "hash": "24b6c90980810a9e4b41db8931c8ecf64390e374fd0f254d31d6bde11293488c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\24\\24b6c90980810a9e4b41db8931c8ecf64390e374fd0f254d31d6bde11293488c"
+    },
+    "meta.json": {
+      "hash": "3ec78b1b085f3da80307f4212c51b4f284cd4bb97ade53b310fa29adbd7e156a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\3e\\3ec78b1b085f3da80307f4212c51b4f284cd4bb97ade53b310fa29adbd7e156a"
+    },
+    "package.json": {
+      "hash": "d407c40acda8f4cb9ffd1dc248d53e2b56b324d31e7e49ce04d3b441f3219b4e",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\d4\\d407c40acda8f4cb9ffd1dc248d53e2b56b324d31e7e49ce04d3b441f3219b4e"
+    },
+    "voz.txt": {
+      "hash": "53cc4c7955fa385e76c0faae77bdb5225c37cdc5669e1615f5344fb8fc5ed4dc",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\53\\53cc4c7955fa385e76c0faae77bdb5225c37cdc5669e1615f5344fb8fc5ed4dc"
+    },
+    "assets/voz/mezcla-cruda.wav": {
+      "hash": "e1868276daed87794b429e6d36479d4616e736f8e690ecaf00d9a99eaa6d253d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e1\\e1868276daed87794b429e6d36479d4616e736f8e690ecaf00d9a99eaa6d253d"
+    },
+    "assets/voz/mezcla.wav": {
+      "hash": "505160aa5bcc39eb371fad5921aa623fcc2602521baf6c3f89c5f4298b8890b9",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\50\\505160aa5bcc39eb371fad5921aa623fcc2602521baf6c3f89c5f4298b8890b9"
+    },
+    "assets/voz/musica-minimal-2.wav": {
+      "hash": "e923871fcfa9edd39636478983a00748e2623855ee81614af471d769f988bab4",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e9\\e923871fcfa9edd39636478983a00748e2623855ee81614af471d769f988bab4"
+    },
+    "assets/voz/voz.wav": {
+      "hash": "548e29a127dcde446c3a306e69d1e7570b91bedca39fadb6262737cc1203ba35",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\54\\548e29a127dcde446c3a306e69d1e7570b91bedca39fadb6262737cc1203ba35"
+    },
+    "resultados/gancho/contact-sheet-1.jpg": {
+      "hash": "94aaf946694471fbd1003e8a8ac1873a51b8008eac96bdf4ebc5d921358bc153",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\94\\94aaf946694471fbd1003e8a8ac1873a51b8008eac96bdf4ebc5d921358bc153"
+    },
+    "resultados/gancho/contact-sheet-2.jpg": {
+      "hash": "ff57e0f7296b513fc4ed26d2fe481501b77a2da4d9f92e44f1b5e0a5a8d22ec4",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\ff\\ff57e0f7296b513fc4ed26d2fe481501b77a2da4d9f92e44f1b5e0a5a8d22ec4"
+    },
+    "resultados/gancho/frame-00-at-0s.png": {
+      "hash": "dea7305296efb779e1563115ff228214f1e79b29a5bed10a6360baa5a249e910",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\de\\dea7305296efb779e1563115ff228214f1e79b29a5bed10a6360baa5a249e910"
+    },
+    "resultados/gancho/frame-01-at-0.5s.png": {
+      "hash": "30a754125ff8d51e44b5f061bd69cc1f88e62759d283ff322b536be88ef0f47f",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\30\\30a754125ff8d51e44b5f061bd69cc1f88e62759d283ff322b536be88ef0f47f"
+    },
+    "resultados/gancho/frame-02-at-1s.png": {
+      "hash": "9f4fda7affb122216f85f049a75809e7b8185e2c3faf2e75d927680e8cc4430b",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9f\\9f4fda7affb122216f85f049a75809e7b8185e2c3faf2e75d927680e8cc4430b"
+    },
+    "resultados/gancho/frame-03-at-2s.png": {
+      "hash": "e7fd14ce33d6d0a52a49856debf753067ea4c247a99aa5b7139147f3c2ce51f8",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e7\\e7fd14ce33d6d0a52a49856debf753067ea4c247a99aa5b7139147f3c2ce51f8"
+    },
+    "resultados/gancho/frame-04-at-3s.png": {
+      "hash": "89db0499fa258b65a3e2a42a40e56dabd4137213f8134fbf0cfb0d4d42dd280c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\89\\89db0499fa258b65a3e2a42a40e56dabd4137213f8134fbf0cfb0d4d42dd280c"
+    },
+    "resultados/gancho/frame-05-at-8.7s.png": {
+      "hash": "114e76168c5849dc42b364ee920a60e20a84501841f2b806f1a7d2f74989f7c5",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\11\\114e76168c5849dc42b364ee920a60e20a84501841f2b806f1a7d2f74989f7c5"
+    },
+    "resultados/gancho/frame-06-at-14.2s.png": {
+      "hash": "15378d839cf934fae052d4b0b00a29fa85f55e5a6bef29db227b011ef9ec364d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\15\\15378d839cf934fae052d4b0b00a29fa85f55e5a6bef29db227b011ef9ec364d"
+    },
+    "resultados/gancho/frame-07-at-17s.png": {
+      "hash": "76247825a51c1250f4f01e9ba06de639c6bb6480731d4d70818b348c5403a4ae",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\76\\76247825a51c1250f4f01e9ba06de639c6bb6480731d4d70818b348c5403a4ae"
+    },
+    "resultados/gancho/frame-08-at-21.8s.png": {
+      "hash": "95dfb744d8f7d872adb24e0ef58511f6377b78fcf5893a9f3e3885f0712ec3c5",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\95\\95dfb744d8f7d872adb24e0ef58511f6377b78fcf5893a9f3e3885f0712ec3c5"
+    },
+    "resultados/gancho/frame-09-at-24.9s.png": {
+      "hash": "991a6eb59a27742e0af5a7f3b84c3ccb21bf375aa112ac82858fadb444d03582",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\99\\991a6eb59a27742e0af5a7f3b84c3ccb21bf375aa112ac82858fadb444d03582"
+    },
+    "resultados/gancho/frame-10-at-28s.png": {
+      "hash": "cc9a0def6c30b21ba51fbba92e1c96235a7f4e673901b54bc75dc045d39257ee",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\cc\\cc9a0def6c30b21ba51fbba92e1c96235a7f4e673901b54bc75dc045d39257ee"
+    },
+    "resultados/gancho/frame-11-at-31.2s.png": {
+      "hash": "c36b671164687c7df9e21272c5b7f27f6a25e32515b66b400d4498a9181f5442",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\c3\\c36b671164687c7df9e21272c5b7f27f6a25e32515b66b400d4498a9181f5442"
+    },
+    "resultados/gancho/frame-12-at-37.2s.png": {
+      "hash": "d84d1cd2b621683d57638b2af145dd9bf6db19d5f759cf1bd864be93c2fdd3f9",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\d8\\d84d1cd2b621683d57638b2af145dd9bf6db19d5f759cf1bd864be93c2fdd3f9"
+    },
+    "resultados/gancho/frame-13-at-40.8s.png": {
+      "hash": "f8cb80efcb540f925a40809eefcf2e465e6149bc672d4dc3a69a8986b3c5ff5c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f8\\f8cb80efcb540f925a40809eefcf2e465e6149bc672d4dc3a69a8986b3c5ff5c"
+    },
+    "resultados/gancho/frame-14-at-42.346s.png": {
+      "hash": "8bf735a69e8f25aa38ec5c106f7f1d5c4957721d79d8cf77b5d82876e0664daa",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\8b\\8bf735a69e8f25aa38ec5c106f7f1d5c4957721d79d8cf77b5d82876e0664daa"
+    },
+    "resultados/review/beat-01-at-0.3s.png": {
+      "hash": "d7fa6adc7137478726756c79bda5124f86240c08f3c2792223964a57874bbce7",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\d7\\d7fa6adc7137478726756c79bda5124f86240c08f3c2792223964a57874bbce7"
+    },
+    "resultados/review/beat-02-at-5.725s.png": {
+      "hash": "94c5a52fde2b2859acc7e9ffe68d5a7d3f6c062546f9a856202415070280b8c3",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\94\\94c5a52fde2b2859acc7e9ffe68d5a7d3f6c062546f9a856202415070280b8c3"
+    },
+    "resultados/review/beat-03-at-11.7s.png": {
+      "hash": "01df960351435e7380fd46d9272f34e813d9411a447f46c9e214aa90c7e55320",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\01\\01df960351435e7380fd46d9272f34e813d9411a447f46c9e214aa90c7e55320"
+    },
+    "resultados/review/beat-04-at-17.675s.png": {
+      "hash": "45e63f80b080b068d2c978cbf8ce143ccfe2b32f7852c1d25fdf4fb8560ce0bb",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\45\\45e63f80b080b068d2c978cbf8ce143ccfe2b32f7852c1d25fdf4fb8560ce0bb"
+    },
+    "resultados/review/beat-05-at-24.2s.png": {
+      "hash": "2aefcba2e3131728ef172dc48a94a191ec4805a6666346f89150cf0020abf208",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\2a\\2aefcba2e3131728ef172dc48a94a191ec4805a6666346f89150cf0020abf208"
+    },
+    "resultados/review/beat-06-at-30.125s.png": {
+      "hash": "1f4272c8fb2291db7d83d7e6443c640097c77be0149c8fd24df34d213af7b2e5",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\1f\\1f4272c8fb2291db7d83d7e6443c640097c77be0149c8fd24df34d213af7b2e5"
+    },
+    "resultados/review/beat-07-at-36.6s.png": {
+      "hash": "f33dead8375ebee7633d7ad73062df792cc73313aaa124dbe5ca48d1ac2d5712",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f3\\f33dead8375ebee7633d7ad73062df792cc73313aaa124dbe5ca48d1ac2d5712"
+    },
+    "resultados/review/beat-08-at-39.448s.png": {
+      "hash": "bce59fab15b8680866d5a16c4bc505f9fd90b0288ddfd3c9149e4c8b08083c7a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\bc\\bce59fab15b8680866d5a16c4bc505f9fd90b0288ddfd3c9149e4c8b08083c7a"
+    },
+    "resultados/review/review-beats.jpg": {
+      "hash": "63e1ab98bd477e833be2f6da6c06aaf109ae14107ea6eded597dd83c46de2c4a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\63\\63e1ab98bd477e833be2f6da6c06aaf109ae14107ea6eded597dd83c46de2c4a"
+    },
+    "resultados/review/review-phone.jpg": {
+      "hash": "f683addd501c85a236250461600cfcd752f290cbb2699aa5dc50934af0d351cf",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f6\\f683addd501c85a236250461600cfcd752f290cbb2699aa5dc50934af0d351cf"
+    },
+    "resultados/review/review-seam-01.jpg": {
+      "hash": "71a5dfccf46ea05a8ff9a2cbd7931461e94fc21a0ad6dda9267f83e740987643",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\71\\71a5dfccf46ea05a8ff9a2cbd7931461e94fc21a0ad6dda9267f83e740987643"
+    },
+    "resultados/review/review-seam-02.jpg": {
+      "hash": "47600be9dd7e0d9967e612817d5e294af0845c8ab81862cfe6e839591ba13643",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\47\\47600be9dd7e0d9967e612817d5e294af0845c8ab81862cfe6e839591ba13643"
+    },
+    "resultados/review/review-seam-03.jpg": {
+      "hash": "c7582f0134234ad397bbc7588482fcff41275ad4fb0ce4e0f1c4373a76f599e2",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\c7\\c7582f0134234ad397bbc7588482fcff41275ad4fb0ce4e0f1c4373a76f599e2"
+    },
+    "resultados/review/review-seam-04.jpg": {
+      "hash": "2a72a495bb668d4ffac8a69613342e29388dd94335d09c77d26d5043743251a1",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\2a\\2a72a495bb668d4ffac8a69613342e29388dd94335d09c77d26d5043743251a1"
+    },
+    "resultados/review/review-seam-05.jpg": {
+      "hash": "55ed8558debd486ed716faf7fbcffcec7e7b2a7ebbea5fdcb195d98ab3b3126a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\55\\55ed8558debd486ed716faf7fbcffcec7e7b2a7ebbea5fdcb195d98ab3b3126a"
+    },
+    "resultados/review/seam-01-1-at-11.2s.png": {
+      "hash": "762de4942707b722e51dc6f8a39f1c0b0392fc0331383d5a1cb16fc8fea359a8",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\76\\762de4942707b722e51dc6f8a39f1c0b0392fc0331383d5a1cb16fc8fea359a8"
+    },
+    "resultados/review/seam-01-2-at-11.3s.png": {
+      "hash": "85989eb7ea066e2314036aef562546c517f0b9d279228c3f2ecd686ca73ff3b8",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\85\\85989eb7ea066e2314036aef562546c517f0b9d279228c3f2ecd686ca73ff3b8"
+    },
+    "resultados/review/seam-01-3-at-11.4s.png": {
+      "hash": "4cecf1cf90297688f4af546fb6b7add0980b22cbc795bc8816b676a8cbc90761",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\4c\\4cecf1cf90297688f4af546fb6b7add0980b22cbc795bc8816b676a8cbc90761"
+    },
+    "resultados/review/seam-01-4-at-11.5s.png": {
+      "hash": "5492692af01b1bef1191e2eb7dbc0296e65f8e0a6ac0f03e28be7d31fbf52402",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\54\\5492692af01b1bef1191e2eb7dbc0296e65f8e0a6ac0f03e28be7d31fbf52402"
+    },
+    "resultados/review/seam-01-5-at-11.6s.png": {
+      "hash": "361aee6fb8abf6285b3d5f03e0d90166f4e851a269f5b49793e83abedaf27757",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\36\\361aee6fb8abf6285b3d5f03e0d90166f4e851a269f5b49793e83abedaf27757"
+    },
+    "resultados/review/seam-02-1-at-23.7s.png": {
+      "hash": "4074f70710a311712749c45fb28a9957a8d83a1649161471df5cc5ec141a4143",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\40\\4074f70710a311712749c45fb28a9957a8d83a1649161471df5cc5ec141a4143"
+    },
+    "resultados/review/seam-02-2-at-23.8s.png": {
+      "hash": "93cbd262d59848bedc6be5d268f3c687d1a93e451d41b1dd229b9cdbf99e3ecd",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\93\\93cbd262d59848bedc6be5d268f3c687d1a93e451d41b1dd229b9cdbf99e3ecd"
+    },
+    "resultados/review/seam-02-3-at-23.9s.png": {
+      "hash": "6675e82b3849645c4d71f840420766ea0d0246b46c754ea0e48530d58632e69e",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\66\\6675e82b3849645c4d71f840420766ea0d0246b46c754ea0e48530d58632e69e"
+    },
+    "resultados/review/seam-02-4-at-24s.png": {
+      "hash": "4678c36c2e4f2f1efcc013cc9d865ab88ece25fd5651baaa6a83731696bad307",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\46\\4678c36c2e4f2f1efcc013cc9d865ab88ece25fd5651baaa6a83731696bad307"
+    },
+    "resultados/review/seam-02-5-at-24.1s.png": {
+      "hash": "19781b3b2385aac8de81248294d72d5001629685c79200b782d6a2ac0cd4acc2",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\19\\19781b3b2385aac8de81248294d72d5001629685c79200b782d6a2ac0cd4acc2"
+    },
+    "resultados/review/seam-03-1-at-23.75s.png": {
+      "hash": "773d738132ace36fa89a0fa29667771ba165afae6164f5938dab9307beb88f71",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\77\\773d738132ace36fa89a0fa29667771ba165afae6164f5938dab9307beb88f71"
+    },
+    "resultados/review/seam-03-2-at-23.85s.png": {
+      "hash": "08ed687b0130da8c5ae8ef605b17732c1bbcb8a446797ec0b8027edbb808730c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\08\\08ed687b0130da8c5ae8ef605b17732c1bbcb8a446797ec0b8027edbb808730c"
+    },
+    "resultados/review/seam-03-3-at-23.95s.png": {
+      "hash": "3803a6295df2158b337a8a4c77d94d62bd2426da6c836b459dc4bfcfbcd2b39f",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\38\\3803a6295df2158b337a8a4c77d94d62bd2426da6c836b459dc4bfcfbcd2b39f"
+    },
+    "resultados/review/seam-03-4-at-24.05s.png": {
+      "hash": "86b5f717856ff7594a09d51d27e3e7ecb4dec85770dbb806f4beb3d76e004f46",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\86\\86b5f717856ff7594a09d51d27e3e7ecb4dec85770dbb806f4beb3d76e004f46"
+    },
+    "resultados/review/seam-03-5-at-24.15s.png": {
+      "hash": "471015ba85f28e460ad691a186d0466403b5ceca6d08022e5000ed72832ae8dc",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\47\\471015ba85f28e460ad691a186d0466403b5ceca6d08022e5000ed72832ae8dc"
+    },
+    "resultados/review/seam-04-1-at-36.1s.png": {
+      "hash": "d2baab09589257ff763175d4f03d4d4146fb0e3fd2d50c099d8c245b714d5c66",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\d2\\d2baab09589257ff763175d4f03d4d4146fb0e3fd2d50c099d8c245b714d5c66"
+    },
+    "resultados/review/seam-04-2-at-36.2s.png": {
+      "hash": "94ace7735471177fa33db7b20cbe0e0865238d39bd67934c718f955d71135fac",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\94\\94ace7735471177fa33db7b20cbe0e0865238d39bd67934c718f955d71135fac"
+    },
+    "resultados/review/seam-04-3-at-36.3s.png": {
+      "hash": "f9b3810cfc19b871200ad185054dd7eb4f96c74162ba27939619d57690ff7f63",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f9\\f9b3810cfc19b871200ad185054dd7eb4f96c74162ba27939619d57690ff7f63"
+    },
+    "resultados/review/seam-04-4-at-36.4s.png": {
+      "hash": "31524e6f7546c1873a1d13ebf8aaf6a2970fa1288cbe9b4eef3d003992f2c53a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\31\\31524e6f7546c1873a1d13ebf8aaf6a2970fa1288cbe9b4eef3d003992f2c53a"
+    },
+    "resultados/review/seam-04-5-at-36.5s.png": {
+      "hash": "55f919fc8f90dc15ba42c32ad200b1da49f4bf0138109f9f307b8c02a43b3cbe",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\55\\55f919fc8f90dc15ba42c32ad200b1da49f4bf0138109f9f307b8c02a43b3cbe"
+    },
+    "resultados/review/seam-05-1-at-36.15s.png": {
+      "hash": "e76096e8923b05c3956a0db0c317d7890332da4cb2700475f79b748296331e35",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e7\\e76096e8923b05c3956a0db0c317d7890332da4cb2700475f79b748296331e35"
+    },
+    "resultados/review/seam-05-2-at-36.25s.png": {
+      "hash": "0402f24a6fd99b350c8184c41be311b9437b5425c8bd8a1f4ba409754e468448",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\04\\0402f24a6fd99b350c8184c41be311b9437b5425c8bd8a1f4ba409754e468448"
+    },
+    "resultados/review/seam-05-3-at-36.35s.png": {
+      "hash": "8267afd9fb0aee0a1877087e56e5820467dbebbe3f0edc2038a2e274930de5ca",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\82\\8267afd9fb0aee0a1877087e56e5820467dbebbe3f0edc2038a2e274930de5ca"
+    },
+    "resultados/review/seam-05-4-at-36.45s.png": {
+      "hash": "49189ce32770b0544f80e62920d833d38eb1588d8dfe12a4bd552555c98b44df",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\49\\49189ce32770b0544f80e62920d833d38eb1588d8dfe12a4bd552555c98b44df"
+    },
+    "resultados/review/seam-05-5-at-36.55s.png": {
+      "hash": "c10e31f478436c18e56889cfa333cb399d2f862ce083dbc3672aa0e896a95a40",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\c1\\c10e31f478436c18e56889cfa333cb399d2f862ce083dbc3672aa0e896a95a40"
+    },
+    "resultados/gancho-v2/contact-sheet-1.jpg": {
+      "hash": "7a942562a7c05c0042b5f8224cd0f6e64ebd00cae06accd63e68fc6cdeacb3e6",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\7a\\7a942562a7c05c0042b5f8224cd0f6e64ebd00cae06accd63e68fc6cdeacb3e6"
+    },
+    "resultados/gancho-v2/contact-sheet-2.jpg": {
+      "hash": "632445a980df15b95971def662af28092e3fc30b09c665b3f12ae5aaa001a65f",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\63\\632445a980df15b95971def662af28092e3fc30b09c665b3f12ae5aaa001a65f"
+    },
+    "resultados/gancho-v2/frame-00-at-0s.png": {
+      "hash": "e50d62353492a8560f73751d7a03150339323a18d24e8242230c13389a857b00",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e5\\e50d62353492a8560f73751d7a03150339323a18d24e8242230c13389a857b00"
+    },
+    "resultados/gancho-v2/frame-01-at-0.8s.png": {
+      "hash": "e217cb5b0ff07da55d1d77287b8c208e40ef47e24ba245292b8d8b02c66b43ae",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e2\\e217cb5b0ff07da55d1d77287b8c208e40ef47e24ba245292b8d8b02c66b43ae"
+    },
+    "resultados/gancho-v2/frame-02-at-8.7s.png": {
+      "hash": "c591f15a810f1e2b7035dfc18b35b30799fe9423c5c54da7a777c90c5e4c197f",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\c5\\c591f15a810f1e2b7035dfc18b35b30799fe9423c5c54da7a777c90c5e4c197f"
+    },
+    "resultados/gancho-v2/frame-03-at-9.6s.png": {
+      "hash": "f2a4a1ee28245599cacc47cd25cac6122e567bd07125047f7a466997b40c5580",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f2\\f2a4a1ee28245599cacc47cd25cac6122e567bd07125047f7a466997b40c5580"
+    },
+    "resultados/gancho-v2/frame-04-at-14.2s.png": {
+      "hash": "3a0f670d82f339527570c62be702d59302d8330821c400859a927638f9691908",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\3a\\3a0f670d82f339527570c62be702d59302d8330821c400859a927638f9691908"
+    },
+    "resultados/gancho-v2/frame-05-at-17s.png": {
+      "hash": "69c30e52a1311c49427cfeaf2a26be59aecb0169d49752880fa68cbd88fd8acd",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\69\\69c30e52a1311c49427cfeaf2a26be59aecb0169d49752880fa68cbd88fd8acd"
+    },
+    "resultados/gancho-v2/frame-06-at-21.8s.png": {
+      "hash": "772cdc9fe558ac2e6c75c2e1334f4affe1267f172299cc31cd6bf8f846feb861",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\77\\772cdc9fe558ac2e6c75c2e1334f4affe1267f172299cc31cd6bf8f846feb861"
+    },
+    "resultados/gancho-v2/frame-07-at-24.9s.png": {
+      "hash": "1748e5e64e2cc0b21621b411ed8c03dbfac2d3345477183819c9f95660634c42",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\17\\1748e5e64e2cc0b21621b411ed8c03dbfac2d3345477183819c9f95660634c42"
+    },
+    "resultados/gancho-v2/frame-08-at-28s.png": {
+      "hash": "9ddef5e5c2eebca56d4a1cf7ff5c0890b8d50294a45b2bdcdda2b34ac8b29e20",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9d\\9ddef5e5c2eebca56d4a1cf7ff5c0890b8d50294a45b2bdcdda2b34ac8b29e20"
+    },
+    "resultados/gancho-v2/frame-09-at-31.2s.png": {
+      "hash": "1f171aa861a09e045aec77f147dd00d4ae10cf82bfcd18d03b394a529eb9305e",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\1f\\1f171aa861a09e045aec77f147dd00d4ae10cf82bfcd18d03b394a529eb9305e"
+    },
+    "resultados/gancho-v2/frame-10-at-34.9s.png": {
+      "hash": "5385416627d4278004d04b6c12ea63a8033cf6c64381d83975f1b3a5d5d042c5",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\53\\5385416627d4278004d04b6c12ea63a8033cf6c64381d83975f1b3a5d5d042c5"
+    },
+    "resultados/gancho-v2/frame-11-at-37.2s.png": {
+      "hash": "ed10feff219f5b0fb7b19c7ac586f74ab0f8b986edcdf69761d26ca6fa12ecd0",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\ed\\ed10feff219f5b0fb7b19c7ac586f74ab0f8b986edcdf69761d26ca6fa12ecd0"
+    },
+    "resultados/gancho-v2/frame-12-at-40.8s.png": {
+      "hash": "ad2677ddc75e10270a29dcb754fb919753dc6d997006a9ca00a99ab5b87a1752",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\ad\\ad2677ddc75e10270a29dcb754fb919753dc6d997006a9ca00a99ab5b87a1752"
+    },
+    "resultados/gancho-v2/frame-13-at-42.346s.png": {
+      "hash": "25640b969b7b83c77e6146ff0bd467039a44296c2cc508fd51df1a19dc1fd4e8",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\25\\25640b969b7b83c77e6146ff0bd467039a44296c2cc508fd51df1a19dc1fd4e8"
+    },
+    "resultados/verify-fixes/frame-00-at-9.6s.png": {
+      "hash": "82ca8e01f9363750e46c22e3c594186b3670376895fb118d805cabe35a31466b",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\82\\82ca8e01f9363750e46c22e3c594186b3670376895fb118d805cabe35a31466b"
+    },
+    "resultados/verify-fixes/frame-01-at-11.3s.png": {
+      "hash": "9b61f929b8a9dfdfe04a89f077c6e8889e793ef0bb2c4939cbaa098cccd60747",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9b\\9b61f929b8a9dfdfe04a89f077c6e8889e793ef0bb2c4939cbaa098cccd60747"
+    },
+    "resultados/verify-fixes/frame-02-at-11.5s.png": {
+      "hash": "081bae29180acdb0f74627f98bae1f6a8496449275678973964b4f9b6eb3b328",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\08\\081bae29180acdb0f74627f98bae1f6a8496449275678973964b4f9b6eb3b328"
+    },
+    "resultados/verify-fixes/frame-03-at-23.8s.png": {
+      "hash": "8d225aaed0d217b02b8fba83227d0a43bdea9a1a48ffb42be891186e9ec8cdbc",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\8d\\8d225aaed0d217b02b8fba83227d0a43bdea9a1a48ffb42be891186e9ec8cdbc"
+    },
+    "resultados/verify-fixes/frame-04-at-24s.png": {
+      "hash": "0066b8c1607170c3ae82f08b2c368a22e2f1cfea4f221e49858bf5a91564a5ff",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\00\\0066b8c1607170c3ae82f08b2c368a22e2f1cfea4f221e49858bf5a91564a5ff"
+    },
+    "resultados/verify-fixes/frame-05-at-36.2s.png": {
+      "hash": "f4f1a5d5f02291fb9438f731b9f482e73f953200ef7d84a9dfb99c2cacb90b2b",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f4\\f4f1a5d5f02291fb9438f731b9f482e73f953200ef7d84a9dfb99c2cacb90b2b"
+    },
+    "resultados/verify-fixes/frame-06-at-36.4s.png": {
+      "hash": "f87bc7bfc24c36f1193c9216fa819bc53d33eaca0b61f2f3a7232731277d6d45",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f8\\f87bc7bfc24c36f1193c9216fa819bc53d33eaca0b61f2f3a7232731277d6d45"
+    },
+    "resultados/verify-fixes/frame-07-at-37.2s.png": {
+      "hash": "6c445d0cb9cce9c8a1a1c99310616cdd834fce2cda67935079749fb844ea1c35",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\6c\\6c445d0cb9cce9c8a1a1c99310616cdd834fce2cda67935079749fb844ea1c35"
+    },
+    "resultados/verify-fixes/frame-08-at-42.346s.png": {
+      "hash": "9c6fd4817b8781d725fb7c81905dd52acf76a3e47d4346efbe55f1b6c22d19fd",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9c\\9c6fd4817b8781d725fb7c81905dd52acf76a3e47d4346efbe55f1b6c22d19fd"
+    },
+    "resultados/verify-fixes/contact-sheet.jpg": {
+      "hash": "8fd3828ca801241340fd2967b0603f0b5f5ed2c52b45e898430f0d97c625e5f9",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\8f\\8fd3828ca801241340fd2967b0603f0b5f5ed2c52b45e898430f0d97c625e5f9"
+    }
+  },
+  "revisions": {
+    "6afe0905-6506-42ac-8275-0254cf33a4b5": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797610418219,
+      "endedAt": 1797610418330,
+      "files": {
+        "resultados/gancho/contact-sheet-1.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\94\\94aaf946694471fbd1003e8a8ac1873a51b8008eac96bdf4ebc5d921358bc153"
+        },
+        "resultados/gancho/contact-sheet-2.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\ff\\ff57e0f7296b513fc4ed26d2fe481501b77a2da4d9f92e44f1b5e0a5a8d22ec4"
+        },
+        "resultados/gancho/frame-00-at-0s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\de\\dea7305296efb779e1563115ff228214f1e79b29a5bed10a6360baa5a249e910"
+        },
+        "resultados/gancho/frame-01-at-0.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\30\\30a754125ff8d51e44b5f061bd69cc1f88e62759d283ff322b536be88ef0f47f"
+        },
+        "resultados/gancho/frame-02-at-1s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9f\\9f4fda7affb122216f85f049a75809e7b8185e2c3faf2e75d927680e8cc4430b"
+        },
+        "resultados/gancho/frame-03-at-2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e7\\e7fd14ce33d6d0a52a49856debf753067ea4c247a99aa5b7139147f3c2ce51f8"
+        },
+        "resultados/gancho/frame-04-at-3s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\89\\89db0499fa258b65a3e2a42a40e56dabd4137213f8134fbf0cfb0d4d42dd280c"
+        },
+        "resultados/gancho/frame-05-at-8.7s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\11\\114e76168c5849dc42b364ee920a60e20a84501841f2b806f1a7d2f74989f7c5"
+        },
+        "resultados/gancho/frame-06-at-14.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\15\\15378d839cf934fae052d4b0b00a29fa85f55e5a6bef29db227b011ef9ec364d"
+        },
+        "resultados/gancho/frame-07-at-17s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\76\\76247825a51c1250f4f01e9ba06de639c6bb6480731d4d70818b348c5403a4ae"
+        },
+        "resultados/gancho/frame-08-at-21.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\95\\95dfb744d8f7d872adb24e0ef58511f6377b78fcf5893a9f3e3885f0712ec3c5"
+        },
+        "resultados/gancho/frame-09-at-24.9s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\99\\991a6eb59a27742e0af5a7f3b84c3ccb21bf375aa112ac82858fadb444d03582"
+        },
+        "resultados/gancho/frame-10-at-28s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\cc\\cc9a0def6c30b21ba51fbba92e1c96235a7f4e673901b54bc75dc045d39257ee"
+        },
+        "resultados/gancho/frame-11-at-31.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\c3\\c36b671164687c7df9e21272c5b7f27f6a25e32515b66b400d4498a9181f5442"
+        },
+        "resultados/gancho/frame-12-at-37.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\d8\\d84d1cd2b621683d57638b2af145dd9bf6db19d5f759cf1bd864be93c2fdd3f9"
+        },
+        "resultados/gancho/frame-13-at-40.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f8\\f8cb80efcb540f925a40809eefcf2e465e6149bc672d4dc3a69a8986b3c5ff5c"
+        },
+        "resultados/gancho/frame-14-at-42.346s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\8b\\8bf735a69e8f25aa38ec5c106f7f1d5c4957721d79d8cf77b5d82876e0664daa"
+        }
+      }
+    },
+    "e602140e-583b-44ca-9c9b-bd65a58ce49d": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797610502053,
+      "endedAt": 1797610502295,
+      "files": {
+        "compositions/bottleneck.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\83\\830ea52841c2ba2375ea8e17723d9136d1d632176bf90aa336b080db4dcdcc0d",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\57\\57fd5451bb74c58aefae52fdd1ed27134419eb7234b4e8bdede5a5801c0399c8"
+        },
+        "compositions/captions.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\5d\\5dc6cb16ec25f180753b42424276c6f0023883244cb0317400b72870514e806d",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\14\\1407994e413783739c55bdf898a5f53ed025e14003813792f67a624bc02fcc5c"
+        },
+        "compositions/cta.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\83\\8319318e55ba50881656dd8f4d9ffcbd31b5dabcb3d189eb9984eabac0525cda",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9b\\9b9036a15ebe1828abb0fb441dd2293399b889ba7356cda62bdcde9aa1ed8acf"
+        },
+        "compositions/escena.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\db\\db62d4e4eb84f25431398a430e3625f2a58c4482f315504335565ad153e9a294",
+          "after": null
+        },
+        "compositions/hook.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\49\\4989bfbeac382fc85d227428d9f5636d7af0bcec21b1fb9fe13cfb826efb0556",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\64\\641cddd0c1a0daec758aed3c1df2430b231d2de1779c7752819acb91ab994e1d"
+        },
+        "compositions/regulator.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\c3\\c3b68d36ce9b2784c7ff2ac246d235fe96a620614999b057e6de764d485a8fae",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\3b\\3b9a3a2181599d3337aa752b6570d3d342cfbadb981e17141b7c1c9855dbe46e"
+        },
+        "index.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e1\\e1b2f690dc61e13b010f928b8a81e3627be78eb5b10963073feaf87fbdf65b6c",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\66\\6660771ecdcb7fae1a2b4dc68881256ffd8d0ecabd597243fc93e3c654e46da3"
+        },
+        "resultados/review/beat-01-at-0.3s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\d7\\d7fa6adc7137478726756c79bda5124f86240c08f3c2792223964a57874bbce7"
+        },
+        "resultados/review/beat-02-at-5.725s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\94\\94c5a52fde2b2859acc7e9ffe68d5a7d3f6c062546f9a856202415070280b8c3"
+        },
+        "resultados/review/beat-03-at-11.7s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\01\\01df960351435e7380fd46d9272f34e813d9411a447f46c9e214aa90c7e55320"
+        },
+        "resultados/review/beat-04-at-17.675s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\45\\45e63f80b080b068d2c978cbf8ce143ccfe2b32f7852c1d25fdf4fb8560ce0bb"
+        },
+        "resultados/review/beat-05-at-24.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\2a\\2aefcba2e3131728ef172dc48a94a191ec4805a6666346f89150cf0020abf208"
+        },
+        "resultados/review/beat-06-at-30.125s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\1f\\1f4272c8fb2291db7d83d7e6443c640097c77be0149c8fd24df34d213af7b2e5"
+        },
+        "resultados/review/beat-07-at-36.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f3\\f33dead8375ebee7633d7ad73062df792cc73313aaa124dbe5ca48d1ac2d5712"
+        },
+        "resultados/review/beat-08-at-39.448s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\bc\\bce59fab15b8680866d5a16c4bc505f9fd90b0288ddfd3c9149e4c8b08083c7a"
+        },
+        "resultados/review/review-beats.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\63\\63e1ab98bd477e833be2f6da6c06aaf109ae14107ea6eded597dd83c46de2c4a"
+        },
+        "resultados/review/review-phone.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f6\\f683addd501c85a236250461600cfcd752f290cbb2699aa5dc50934af0d351cf"
+        },
+        "resultados/review/review-seam-01.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\71\\71a5dfccf46ea05a8ff9a2cbd7931461e94fc21a0ad6dda9267f83e740987643"
+        },
+        "resultados/review/review-seam-02.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\47\\47600be9dd7e0d9967e612817d5e294af0845c8ab81862cfe6e839591ba13643"
+        },
+        "resultados/review/review-seam-03.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\c7\\c7582f0134234ad397bbc7588482fcff41275ad4fb0ce4e0f1c4373a76f599e2"
+        },
+        "resultados/review/review-seam-04.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\2a\\2a72a495bb668d4ffac8a69613342e29388dd94335d09c77d26d5043743251a1"
+        },
+        "resultados/review/review-seam-05.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\55\\55ed8558debd486ed716faf7fbcffcec7e7b2a7ebbea5fdcb195d98ab3b3126a"
+        },
+        "resultados/review/seam-01-1-at-11.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\76\\762de4942707b722e51dc6f8a39f1c0b0392fc0331383d5a1cb16fc8fea359a8"
+        },
+        "resultados/review/seam-01-2-at-11.3s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\85\\85989eb7ea066e2314036aef562546c517f0b9d279228c3f2ecd686ca73ff3b8"
+        },
+        "resultados/review/seam-01-3-at-11.4s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\4c\\4cecf1cf90297688f4af546fb6b7add0980b22cbc795bc8816b676a8cbc90761"
+        },
+        "resultados/review/seam-01-4-at-11.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\54\\5492692af01b1bef1191e2eb7dbc0296e65f8e0a6ac0f03e28be7d31fbf52402"
+        },
+        "resultados/review/seam-01-5-at-11.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\36\\361aee6fb8abf6285b3d5f03e0d90166f4e851a269f5b49793e83abedaf27757"
+        },
+        "resultados/review/seam-02-1-at-23.7s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\40\\4074f70710a311712749c45fb28a9957a8d83a1649161471df5cc5ec141a4143"
+        },
+        "resultados/review/seam-02-2-at-23.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\93\\93cbd262d59848bedc6be5d268f3c687d1a93e451d41b1dd229b9cdbf99e3ecd"
+        },
+        "resultados/review/seam-02-3-at-23.9s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\66\\6675e82b3849645c4d71f840420766ea0d0246b46c754ea0e48530d58632e69e"
+        },
+        "resultados/review/seam-02-4-at-24s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\46\\4678c36c2e4f2f1efcc013cc9d865ab88ece25fd5651baaa6a83731696bad307"
+        },
+        "resultados/review/seam-02-5-at-24.1s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\19\\19781b3b2385aac8de81248294d72d5001629685c79200b782d6a2ac0cd4acc2"
+        },
+        "resultados/review/seam-03-1-at-23.75s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\77\\773d738132ace36fa89a0fa29667771ba165afae6164f5938dab9307beb88f71"
+        },
+        "resultados/review/seam-03-2-at-23.85s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\08\\08ed687b0130da8c5ae8ef605b17732c1bbcb8a446797ec0b8027edbb808730c"
+        },
+        "resultados/review/seam-03-3-at-23.95s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\38\\3803a6295df2158b337a8a4c77d94d62bd2426da6c836b459dc4bfcfbcd2b39f"
+        },
+        "resultados/review/seam-03-4-at-24.05s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\86\\86b5f717856ff7594a09d51d27e3e7ecb4dec85770dbb806f4beb3d76e004f46"
+        },
+        "resultados/review/seam-03-5-at-24.15s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\47\\471015ba85f28e460ad691a186d0466403b5ceca6d08022e5000ed72832ae8dc"
+        },
+        "resultados/review/seam-04-1-at-36.1s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\d2\\d2baab09589257ff763175d4f03d4d4146fb0e3fd2d50c099d8c245b714d5c66"
+        },
+        "resultados/review/seam-04-2-at-36.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\94\\94ace7735471177fa33db7b20cbe0e0865238d39bd67934c718f955d71135fac"
+        },
+        "resultados/review/seam-04-3-at-36.3s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f9\\f9b3810cfc19b871200ad185054dd7eb4f96c74162ba27939619d57690ff7f63"
+        },
+        "resultados/review/seam-04-4-at-36.4s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\31\\31524e6f7546c1873a1d13ebf8aaf6a2970fa1288cbe9b4eef3d003992f2c53a"
+        },
+        "resultados/review/seam-04-5-at-36.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\55\\55f919fc8f90dc15ba42c32ad200b1da49f4bf0138109f9f307b8c02a43b3cbe"
+        },
+        "resultados/review/seam-05-1-at-36.15s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e7\\e76096e8923b05c3956a0db0c317d7890332da4cb2700475f79b748296331e35"
+        },
+        "resultados/review/seam-05-2-at-36.25s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\04\\0402f24a6fd99b350c8184c41be311b9437b5425c8bd8a1f4ba409754e468448"
+        },
+        "resultados/review/seam-05-3-at-36.35s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\82\\8267afd9fb0aee0a1877087e56e5820467dbebbe3f0edc2038a2e274930de5ca"
+        },
+        "resultados/review/seam-05-4-at-36.45s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\49\\49189ce32770b0544f80e62920d833d38eb1588d8dfe12a4bd552555c98b44df"
+        },
+        "resultados/review/seam-05-5-at-36.55s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\c1\\c10e31f478436c18e56889cfa333cb399d2f862ce083dbc3672aa0e896a95a40"
+        }
+      }
+    },
+    "14513c17-70f9-40df-860f-b9afa737aa1d": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797610551625,
+      "endedAt": 1797610551736,
+      "files": {
+        "compositions/cta.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9b\\9b9036a15ebe1828abb0fb441dd2293399b889ba7356cda62bdcde9aa1ed8acf",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\46\\461ade7c984cb71f42911691e1235f3e9cfa7505d849694b18bd86f6fdda78f6"
+        },
+        "compositions/hook.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\64\\641cddd0c1a0daec758aed3c1df2430b231d2de1779c7752819acb91ab994e1d",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f6\\f6137b3789c0c4a054141b824a5c318aff1c97a29d53f5f110924b822301463d"
+        },
+        "resultados/gancho-v2/contact-sheet-1.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\7a\\7a942562a7c05c0042b5f8224cd0f6e64ebd00cae06accd63e68fc6cdeacb3e6"
+        },
+        "resultados/gancho-v2/contact-sheet-2.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\63\\632445a980df15b95971def662af28092e3fc30b09c665b3f12ae5aaa001a65f"
+        },
+        "resultados/gancho-v2/frame-00-at-0s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e5\\e50d62353492a8560f73751d7a03150339323a18d24e8242230c13389a857b00"
+        },
+        "resultados/gancho-v2/frame-01-at-0.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\e2\\e217cb5b0ff07da55d1d77287b8c208e40ef47e24ba245292b8d8b02c66b43ae"
+        },
+        "resultados/gancho-v2/frame-02-at-8.7s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\c5\\c591f15a810f1e2b7035dfc18b35b30799fe9423c5c54da7a777c90c5e4c197f"
+        },
+        "resultados/gancho-v2/frame-03-at-9.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f2\\f2a4a1ee28245599cacc47cd25cac6122e567bd07125047f7a466997b40c5580"
+        },
+        "resultados/gancho-v2/frame-04-at-14.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\3a\\3a0f670d82f339527570c62be702d59302d8330821c400859a927638f9691908"
+        },
+        "resultados/gancho-v2/frame-05-at-17s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\69\\69c30e52a1311c49427cfeaf2a26be59aecb0169d49752880fa68cbd88fd8acd"
+        },
+        "resultados/gancho-v2/frame-06-at-21.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\77\\772cdc9fe558ac2e6c75c2e1334f4affe1267f172299cc31cd6bf8f846feb861"
+        },
+        "resultados/gancho-v2/frame-07-at-24.9s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\17\\1748e5e64e2cc0b21621b411ed8c03dbfac2d3345477183819c9f95660634c42"
+        },
+        "resultados/gancho-v2/frame-08-at-28s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9d\\9ddef5e5c2eebca56d4a1cf7ff5c0890b8d50294a45b2bdcdda2b34ac8b29e20"
+        },
+        "resultados/gancho-v2/frame-09-at-31.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\1f\\1f171aa861a09e045aec77f147dd00d4ae10cf82bfcd18d03b394a529eb9305e"
+        },
+        "resultados/gancho-v2/frame-10-at-34.9s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\53\\5385416627d4278004d04b6c12ea63a8033cf6c64381d83975f1b3a5d5d042c5"
+        },
+        "resultados/gancho-v2/frame-11-at-37.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\ed\\ed10feff219f5b0fb7b19c7ac586f74ab0f8b986edcdf69761d26ca6fa12ecd0"
+        },
+        "resultados/gancho-v2/frame-12-at-40.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\ad\\ad2677ddc75e10270a29dcb754fb919753dc6d997006a9ca00a99ab5b87a1752"
+        },
+        "resultados/gancho-v2/frame-13-at-42.346s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\25\\25640b969b7b83c77e6146ff0bd467039a44296c2cc508fd51df1a19dc1fd4e8"
+        }
+      }
+    },
+    "73c61805-b07b-4bda-9e94-56d54850f309": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797610582285,
+      "endedAt": 1797610582345,
+      "files": {
+        "resultados/verify-fixes/contact-sheet.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\8f\\8fd3828ca801241340fd2967b0603f0b5f5ed2c52b45e898430f0d97c625e5f9"
+        },
+        "resultados/verify-fixes/frame-00-at-9.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\82\\82ca8e01f9363750e46c22e3c594186b3670376895fb118d805cabe35a31466b"
+        },
+        "resultados/verify-fixes/frame-01-at-11.3s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9b\\9b61f929b8a9dfdfe04a89f077c6e8889e793ef0bb2c4939cbaa098cccd60747"
+        },
+        "resultados/verify-fixes/frame-02-at-11.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\08\\081bae29180acdb0f74627f98bae1f6a8496449275678973964b4f9b6eb3b328"
+        },
+        "resultados/verify-fixes/frame-03-at-23.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\8d\\8d225aaed0d217b02b8fba83227d0a43bdea9a1a48ffb42be891186e9ec8cdbc"
+        },
+        "resultados/verify-fixes/frame-04-at-24s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\00\\0066b8c1607170c3ae82f08b2c368a22e2f1cfea4f221e49858bf5a91564a5ff"
+        },
+        "resultados/verify-fixes/frame-05-at-36.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f4\\f4f1a5d5f02291fb9438f731b9f482e73f953200ef7d84a9dfb99c2cacb90b2b"
+        },
+        "resultados/verify-fixes/frame-06-at-36.4s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\f8\\f87bc7bfc24c36f1193c9216fa819bc53d33eaca0b61f2f3a7232731277d6d45"
+        },
+        "resultados/verify-fixes/frame-07-at-37.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\6c\\6c445d0cb9cce9c8a1a1c99310616cdd834fce2cda67935079749fb844ea1c35"
+        },
+        "resultados/verify-fixes/frame-08-at-42.346s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\54bda97e-98c9-4fd5-84d7-bc637de8869e\\blobs\\9c\\9c6fd4817b8781d725fb7c81905dd52acf76a3e47d4346efbe55f1b6c22d19fd"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "c7dfb4c2-f91a-43fb-90fa-737c52919050"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "760a4b9d-cee5-4ed3-b098-fbf3a711a1eb",
+        "scope": "project",
+        "report": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\.hyperframes\\artifacts\\checks\\760a4b9d-cee5-4ed3-b098-fbf3a711a1eb.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797610417334,
+        "contentHash": "2c475d43107655ca65d1a22ec1991173cb25f7c14422e90baafcd7876b40ccb1",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "id": "c7dfb4c2-f91a-43fb-90fa-737c52919050",
+        "scope": "project",
+        "report": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\.hyperframes\\artifacts\\checks\\c7dfb4c2-f91a-43fb-90fa-737c52919050.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1797610520240,
+        "contentHash": "e4c2a675b04c493bcef9d5a72fbc489dce3c5af68083bc91b6edf7c2482638c1",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "be4a1fc3-479b-432a-827c-233436dc25db-8"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-0",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-00-at-0s.png",
+        "time": 0,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416540,
+        "contentHash": "dea7305296efb779e1563115ff228214f1e79b29a5bed10a6360baa5a249e910",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-1",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-01-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416540,
+        "contentHash": "30a754125ff8d51e44b5f061bd69cc1f88e62759d283ff322b536be88ef0f47f",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-2",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-02-at-1s.png",
+        "time": 1,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416540,
+        "contentHash": "9f4fda7affb122216f85f049a75809e7b8185e2c3faf2e75d927680e8cc4430b",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-3",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-03-at-2s.png",
+        "time": 2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416540,
+        "contentHash": "e7fd14ce33d6d0a52a49856debf753067ea4c247a99aa5b7139147f3c2ce51f8",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-4",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-04-at-3s.png",
+        "time": 3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416540,
+        "contentHash": "89db0499fa258b65a3e2a42a40e56dabd4137213f8134fbf0cfb0d4d42dd280c",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-5",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-05-at-8.7s.png",
+        "time": 8.7,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416541,
+        "contentHash": "114e76168c5849dc42b364ee920a60e20a84501841f2b806f1a7d2f74989f7c5",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-6",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-06-at-14.2s.png",
+        "time": 14.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416541,
+        "contentHash": "15378d839cf934fae052d4b0b00a29fa85f55e5a6bef29db227b011ef9ec364d",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-7",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-07-at-17s.png",
+        "time": 17,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416541,
+        "contentHash": "76247825a51c1250f4f01e9ba06de639c6bb6480731d4d70818b348c5403a4ae",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-8",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-08-at-21.8s.png",
+        "time": 21.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416541,
+        "contentHash": "95dfb744d8f7d872adb24e0ef58511f6377b78fcf5893a9f3e3885f0712ec3c5",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-9",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-09-at-24.9s.png",
+        "time": 24.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416541,
+        "contentHash": "991a6eb59a27742e0af5a7f3b84c3ccb21bf375aa112ac82858fadb444d03582",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-10",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-10-at-28s.png",
+        "time": 28,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416541,
+        "contentHash": "cc9a0def6c30b21ba51fbba92e1c96235a7f4e673901b54bc75dc045d39257ee",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-11",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-11-at-31.2s.png",
+        "time": 31.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416542,
+        "contentHash": "c36b671164687c7df9e21272c5b7f27f6a25e32515b66b400d4498a9181f5442",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-12",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-12-at-37.2s.png",
+        "time": 37.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416542,
+        "contentHash": "d84d1cd2b621683d57638b2af145dd9bf6db19d5f759cf1bd864be93c2fdd3f9",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-13",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-13-at-40.8s.png",
+        "time": 40.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416542,
+        "contentHash": "f8cb80efcb540f925a40809eefcf2e465e6149bc672d4dc3a69a8986b3c5ff5c",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "34ff45eb-6c8c-4d83-818c-3e2a67b55c66-14",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho\\frame-14-at-42.346s.png",
+        "time": 42.346,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610416542,
+        "contentHash": "8bf735a69e8f25aa38ec5c106f7f1d5c4957721d79d8cf77b5d82876e0664daa",
+        "revision": null,
+        "inputFingerprint": "8ffa0121e4805abe51732f9a061e62b1a4e0751a7ee5b8f948c2660aa7509860",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-0",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\beat-01-at-0.3s.png",
+        "time": 0.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "el-hook"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431371,
+        "contentHash": "d7fa6adc7137478726756c79bda5124f86240c08f3c2792223964a57874bbce7",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-1",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\beat-02-at-5.725s.png",
+        "time": 5.725,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "el-hook mid"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431371,
+        "contentHash": "94c5a52fde2b2859acc7e9ffe68d5a7d3f6c062546f9a856202415070280b8c3",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-2",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\beat-03-at-11.7s.png",
+        "time": 11.7,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "el-bottleneck"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431372,
+        "contentHash": "01df960351435e7380fd46d9272f34e813d9411a447f46c9e214aa90c7e55320",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-3",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\beat-04-at-17.675s.png",
+        "time": 17.675,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "el-bottleneck mid"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431372,
+        "contentHash": "45e63f80b080b068d2c978cbf8ce143ccfe2b32f7852c1d25fdf4fb8560ce0bb",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-4",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\beat-05-at-24.2s.png",
+        "time": 24.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "el-regulator"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431373,
+        "contentHash": "2aefcba2e3131728ef172dc48a94a191ec4805a6666346f89150cf0020abf208",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-5",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\beat-06-at-30.125s.png",
+        "time": 30.125,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "el-regulator mid"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431373,
+        "contentHash": "1f4272c8fb2291db7d83d7e6443c640097c77be0149c8fd24df34d213af7b2e5",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-6",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\beat-07-at-36.6s.png",
+        "time": 36.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "el-cta"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431373,
+        "contentHash": "f33dead8375ebee7633d7ad73062df792cc73313aaa124dbe5ca48d1ac2d5712",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-7",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\beat-08-at-39.448s.png",
+        "time": 39.448,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "el-cta mid"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431374,
+        "contentHash": "bce59fab15b8680866d5a16c4bc505f9fd90b0288ddfd3c9149e4c8b08083c7a",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-8",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-01-1-at-11.2s.png",
+        "time": 11.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "cut -0.2"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431374,
+        "contentHash": "762de4942707b722e51dc6f8a39f1c0b0392fc0331383d5a1cb16fc8fea359a8",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-9",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-01-2-at-11.3s.png",
+        "time": 11.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "-0.1"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431375,
+        "contentHash": "85989eb7ea066e2314036aef562546c517f0b9d279228c3f2ecd686ca73ff3b8",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-10",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-01-3-at-11.4s.png",
+        "time": 11.4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "cut el-hook -> el-bottleneck"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431375,
+        "contentHash": "4cecf1cf90297688f4af546fb6b7add0980b22cbc795bc8816b676a8cbc90761",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-11",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-01-4-at-11.5s.png",
+        "time": 11.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "+0.1"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431376,
+        "contentHash": "5492692af01b1bef1191e2eb7dbc0296e65f8e0a6ac0f03e28be7d31fbf52402",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-12",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-01-5-at-11.6s.png",
+        "time": 11.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "+0.2"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431376,
+        "contentHash": "361aee6fb8abf6285b3d5f03e0d90166f4e851a269f5b49793e83abedaf27757",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-13",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-02-1-at-23.7s.png",
+        "time": 23.7,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "cut -0.2"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431377,
+        "contentHash": "4074f70710a311712749c45fb28a9957a8d83a1649161471df5cc5ec141a4143",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-14",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-02-2-at-23.8s.png",
+        "time": 23.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "-0.1"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431377,
+        "contentHash": "93cbd262d59848bedc6be5d268f3c687d1a93e451d41b1dd229b9cdbf99e3ecd",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-15",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-02-3-at-23.9s.png",
+        "time": 23.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "cut el-bottleneck -> el-regulator"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431378,
+        "contentHash": "6675e82b3849645c4d71f840420766ea0d0246b46c754ea0e48530d58632e69e",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-16",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-02-4-at-24s.png",
+        "time": 24,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "+0.1"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431378,
+        "contentHash": "4678c36c2e4f2f1efcc013cc9d865ab88ece25fd5651baaa6a83731696bad307",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-17",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-02-5-at-24.1s.png",
+        "time": 24.1,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "+0.2"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431379,
+        "contentHash": "19781b3b2385aac8de81248294d72d5001629685c79200b782d6a2ac0cd4acc2",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-18",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-03-1-at-23.75s.png",
+        "time": 23.75,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "cut -0.2"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431380,
+        "contentHash": "773d738132ace36fa89a0fa29667771ba165afae6164f5938dab9307beb88f71",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-19",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-03-2-at-23.85s.png",
+        "time": 23.85,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "-0.1"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431380,
+        "contentHash": "08ed687b0130da8c5ae8ef605b17732c1bbcb8a446797ec0b8027edbb808730c",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-20",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-03-3-at-23.95s.png",
+        "time": 23.95,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "cut el-bottleneck -> el-cta"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431381,
+        "contentHash": "3803a6295df2158b337a8a4c77d94d62bd2426da6c836b459dc4bfcfbcd2b39f",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-21",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-03-4-at-24.05s.png",
+        "time": 24.05,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "+0.1"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431381,
+        "contentHash": "86b5f717856ff7594a09d51d27e3e7ecb4dec85770dbb806f4beb3d76e004f46",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-22",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-03-5-at-24.15s.png",
+        "time": 24.15,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "+0.2"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431382,
+        "contentHash": "471015ba85f28e460ad691a186d0466403b5ceca6d08022e5000ed72832ae8dc",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-23",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-04-1-at-36.1s.png",
+        "time": 36.1,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "cut -0.2"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431383,
+        "contentHash": "d2baab09589257ff763175d4f03d4d4146fb0e3fd2d50c099d8c245b714d5c66",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-24",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-04-2-at-36.2s.png",
+        "time": 36.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "-0.1"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431384,
+        "contentHash": "94ace7735471177fa33db7b20cbe0e0865238d39bd67934c718f955d71135fac",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-25",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-04-3-at-36.3s.png",
+        "time": 36.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "cut el-regulator -> el-cta"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431385,
+        "contentHash": "f9b3810cfc19b871200ad185054dd7eb4f96c74162ba27939619d57690ff7f63",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-26",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-04-4-at-36.4s.png",
+        "time": 36.4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "+0.1"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431386,
+        "contentHash": "31524e6f7546c1873a1d13ebf8aaf6a2970fa1288cbe9b4eef3d003992f2c53a",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-27",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-04-5-at-36.5s.png",
+        "time": 36.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "+0.2"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431386,
+        "contentHash": "55f919fc8f90dc15ba42c32ad200b1da49f4bf0138109f9f307b8c02a43b3cbe",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-28",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-05-1-at-36.15s.png",
+        "time": 36.15,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "cut -0.2"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431387,
+        "contentHash": "e76096e8923b05c3956a0db0c317d7890332da4cb2700475f79b748296331e35",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-29",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-05-2-at-36.25s.png",
+        "time": 36.25,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "-0.1"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431388,
+        "contentHash": "0402f24a6fd99b350c8184c41be311b9437b5425c8bd8a1f4ba409754e468448",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-30",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-05-3-at-36.35s.png",
+        "time": 36.35,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "cut el-cta -> end"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431389,
+        "contentHash": "8267afd9fb0aee0a1877087e56e5820467dbebbe3f0edc2038a2e274930de5ca",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-31",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-05-4-at-36.45s.png",
+        "time": 36.45,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "+0.1"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431390,
+        "contentHash": "49189ce32770b0544f80e62920d833d38eb1588d8dfe12a4bd552555c98b44df",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ce81633-684b-4297-a3c8-b2a8a2db2ea8-32",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\review\\seam-05-5-at-36.55s.png",
+        "time": 36.55,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "seam",
+            "label": "+0.2"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610431390,
+        "contentHash": "c10e31f478436c18e56889cfa333cb399d2f862ce083dbc3672aa0e896a95a40",
+        "revision": null,
+        "inputFingerprint": "564b029d4b38bfe11bd928e5d2fa3bf1dd1531ba6482726b1770b5acdbfc1fe0",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-0",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-00-at-0s.png",
+        "time": 0,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520536,
+        "contentHash": "e50d62353492a8560f73751d7a03150339323a18d24e8242230c13389a857b00",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-1",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-01-at-0.8s.png",
+        "time": 0.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520539,
+        "contentHash": "e217cb5b0ff07da55d1d77287b8c208e40ef47e24ba245292b8d8b02c66b43ae",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-2",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-02-at-8.7s.png",
+        "time": 8.7,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520541,
+        "contentHash": "c591f15a810f1e2b7035dfc18b35b30799fe9423c5c54da7a777c90c5e4c197f",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-3",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-03-at-9.6s.png",
+        "time": 9.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520543,
+        "contentHash": "f2a4a1ee28245599cacc47cd25cac6122e567bd07125047f7a466997b40c5580",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-4",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-04-at-14.2s.png",
+        "time": 14.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520544,
+        "contentHash": "3a0f670d82f339527570c62be702d59302d8330821c400859a927638f9691908",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-5",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-05-at-17s.png",
+        "time": 17,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520545,
+        "contentHash": "69c30e52a1311c49427cfeaf2a26be59aecb0169d49752880fa68cbd88fd8acd",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-6",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-06-at-21.8s.png",
+        "time": 21.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520546,
+        "contentHash": "772cdc9fe558ac2e6c75c2e1334f4affe1267f172299cc31cd6bf8f846feb861",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-7",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-07-at-24.9s.png",
+        "time": 24.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520548,
+        "contentHash": "1748e5e64e2cc0b21621b411ed8c03dbfac2d3345477183819c9f95660634c42",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-8",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-08-at-28s.png",
+        "time": 28,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520549,
+        "contentHash": "9ddef5e5c2eebca56d4a1cf7ff5c0890b8d50294a45b2bdcdda2b34ac8b29e20",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-9",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-09-at-31.2s.png",
+        "time": 31.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520551,
+        "contentHash": "1f171aa861a09e045aec77f147dd00d4ae10cf82bfcd18d03b394a529eb9305e",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-10",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-10-at-34.9s.png",
+        "time": 34.9,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520552,
+        "contentHash": "5385416627d4278004d04b6c12ea63a8033cf6c64381d83975f1b3a5d5d042c5",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-11",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-11-at-37.2s.png",
+        "time": 37.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520553,
+        "contentHash": "ed10feff219f5b0fb7b19c7ac586f74ab0f8b986edcdf69761d26ca6fa12ecd0",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-12",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-12-at-40.8s.png",
+        "time": 40.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520556,
+        "contentHash": "ad2677ddc75e10270a29dcb754fb919753dc6d997006a9ca00a99ab5b87a1752",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "fa3ab2c6-70af-4563-b7a8-8fb808df5cb7-13",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\gancho-v2\\frame-13-at-42.346s.png",
+        "time": 42.346,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610520558,
+        "contentHash": "25640b969b7b83c77e6146ff0bd467039a44296c2cc508fd51df1a19dc1fd4e8",
+        "revision": null,
+        "inputFingerprint": "adabe95628e2f50a3b22317254a5bb19dcffa130307164f465e7384ee55798a8",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "be4a1fc3-479b-432a-827c-233436dc25db-0",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\verify-fixes\\frame-00-at-9.6s.png",
+        "time": 9.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610558997,
+        "contentHash": "82ca8e01f9363750e46c22e3c594186b3670376895fb118d805cabe35a31466b",
+        "revision": null,
+        "inputFingerprint": "ef1c91d5fa0a39e5c3a595d14fa836d90d6d0058822a34e4dcd24a773e2d5c7f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "be4a1fc3-479b-432a-827c-233436dc25db-1",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\verify-fixes\\frame-01-at-11.3s.png",
+        "time": 11.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610558998,
+        "contentHash": "9b61f929b8a9dfdfe04a89f077c6e8889e793ef0bb2c4939cbaa098cccd60747",
+        "revision": null,
+        "inputFingerprint": "ef1c91d5fa0a39e5c3a595d14fa836d90d6d0058822a34e4dcd24a773e2d5c7f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "be4a1fc3-479b-432a-827c-233436dc25db-2",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\verify-fixes\\frame-02-at-11.5s.png",
+        "time": 11.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610559000,
+        "contentHash": "081bae29180acdb0f74627f98bae1f6a8496449275678973964b4f9b6eb3b328",
+        "revision": null,
+        "inputFingerprint": "ef1c91d5fa0a39e5c3a595d14fa836d90d6d0058822a34e4dcd24a773e2d5c7f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "be4a1fc3-479b-432a-827c-233436dc25db-3",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\verify-fixes\\frame-03-at-23.8s.png",
+        "time": 23.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610559001,
+        "contentHash": "8d225aaed0d217b02b8fba83227d0a43bdea9a1a48ffb42be891186e9ec8cdbc",
+        "revision": null,
+        "inputFingerprint": "ef1c91d5fa0a39e5c3a595d14fa836d90d6d0058822a34e4dcd24a773e2d5c7f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "be4a1fc3-479b-432a-827c-233436dc25db-4",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\verify-fixes\\frame-04-at-24s.png",
+        "time": 24,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610559002,
+        "contentHash": "0066b8c1607170c3ae82f08b2c368a22e2f1cfea4f221e49858bf5a91564a5ff",
+        "revision": null,
+        "inputFingerprint": "ef1c91d5fa0a39e5c3a595d14fa836d90d6d0058822a34e4dcd24a773e2d5c7f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "be4a1fc3-479b-432a-827c-233436dc25db-5",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\verify-fixes\\frame-05-at-36.2s.png",
+        "time": 36.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610559003,
+        "contentHash": "f4f1a5d5f02291fb9438f731b9f482e73f953200ef7d84a9dfb99c2cacb90b2b",
+        "revision": null,
+        "inputFingerprint": "ef1c91d5fa0a39e5c3a595d14fa836d90d6d0058822a34e4dcd24a773e2d5c7f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "be4a1fc3-479b-432a-827c-233436dc25db-6",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\verify-fixes\\frame-06-at-36.4s.png",
+        "time": 36.4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610559005,
+        "contentHash": "f87bc7bfc24c36f1193c9216fa819bc53d33eaca0b61f2f3a7232731277d6d45",
+        "revision": null,
+        "inputFingerprint": "ef1c91d5fa0a39e5c3a595d14fa836d90d6d0058822a34e4dcd24a773e2d5c7f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "be4a1fc3-479b-432a-827c-233436dc25db-7",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\verify-fixes\\frame-07-at-37.2s.png",
+        "time": 37.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610559006,
+        "contentHash": "6c445d0cb9cce9c8a1a1c99310616cdd834fce2cda67935079749fb844ea1c35",
+        "revision": null,
+        "inputFingerprint": "ef1c91d5fa0a39e5c3a595d14fa836d90d6d0058822a34e4dcd24a773e2d5c7f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "be4a1fc3-479b-432a-827c-233436dc25db-8",
+        "image": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\verify-fixes\\frame-08-at-42.346s.png",
+        "time": 42.346,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797610559007,
+        "contentHash": "9c6fd4817b8781d725fb7c81905dd52acf76a3e47d4346efbe55f1b6c22d19fd",
+        "revision": null,
+        "inputFingerprint": "ef1c91d5fa0a39e5c3a595d14fa836d90d6d0058822a34e4dcd24a773e2d5c7f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "dd855ab7-8c22-4500-9072-14b1266d274b",
+      "completedAt": 1797610742157,
+      "output": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\resultados\\video-final.mp4",
+      "status": "completed",
+      "revision": "73c61805-b07b-4bda-9e94-56d54850f309"
+    },
+    "retainedRevisions": [
+      "73c61805-b07b-4bda-9e94-56d54850f309"
+    ]
+  }
+}

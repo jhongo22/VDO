@@ -1,0 +1,1563 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #fff7e6;
+      font-family: "Inter", sans-serif;
+    }
+    .s1-top-ui {
+      position: absolute;
+      left: 90px;
+      right: 120px;
+      top: 130px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .s1-tag {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 4px solid #231914;
+      background: #3b82c4;
+      color: #fff7e6;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 500;
+      font-size: 28px;
+      letter-spacing: 0.08em;
+      box-shadow: 4px 5px 0 #231914;
+      margin-bottom: 16px;
+    }
+    .s1-tag.today {
+      background: #55d099;
+      color: #231914;
+    }
+    .s1-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 68px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #231914;
+      text-shadow: 0 3px 0 rgba(255, 247, 230, 0.9);
+    }
+    .s1-logo-badge {
+      position: absolute;
+      background: #ffffff;
+      border: 5px solid #231914;
+      border-radius: 26px;
+      box-shadow: 6px 7px 0 #231914;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .s1-logo-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1" data-start="0" data-duration="11.30">
+    <div
+      id="s1-stage"
+      style="
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      "
+    >
+      <!-- Parallax Mid-Century Street SVG World -->
+      <svg
+        id="s1-svg"
+        viewBox="0 0 1080 1920"
+        width="1080"
+        height="1920"
+        style="position: absolute; inset: 0; display: block"
+      >
+        <defs>
+          <linearGradient id="s1-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFEAC2" />
+            <stop offset="58%" stop-color="#FFF7E6" />
+            <stop offset="100%" stop-color="#FCE4B8" />
+          </linearGradient>
+        </defs>
+
+        <rect width="1080" height="1920" fill="url(#s1-sky)" />
+
+        <g id="s1-cam" data-layout-allow-overflow>
+          <!-- FAR LAYER (0.3x): Mid-Century sunburst + soft clouds + distant town -->
+          <g id="s1-far">
+            <g transform="translate(540 580)" opacity="0.22">
+              <polygon points="0,0 -480,-560 -280,-560" fill="#F4B942" />
+              <polygon points="0,0 -80,-560 120,-560" fill="#F4B942" />
+              <polygon points="0,0 320,-560 520,-560" fill="#F4B942" />
+              <polygon points="0,0 680,-220 680,-20" fill="#F4B942" />
+              <polygon points="0,0 -680,-220 -680,-20" fill="#F4B942" />
+            </g>
+            <!-- Clouds -->
+            <g fill="#FFFFFF" stroke="#231914" stroke-width="4" opacity="0.9">
+              <path
+                d="M120 430 Q140 385 190 392 Q220 355 270 382 Q315 385 322 430 Z"
+              />
+              <path
+                d="M740 365 Q762 325 810 334 Q842 300 888 326 Q925 330 932 365 Z"
+              />
+            </g>
+            <!-- Distant silhouette buildings -->
+            <g
+              fill="#EBD5B3"
+              stroke="#231914"
+              stroke-width="3.5"
+              opacity="0.65"
+            >
+              <rect x="-80" y="900" width="170" height="360" rx="6" />
+              <rect x="110" y="830" width="190" height="430" rx="6" />
+              <rect x="330" y="885" width="160" height="375" rx="6" />
+              <rect x="680" y="845" width="210" height="415" rx="6" />
+              <rect x="910" y="910" width="220" height="350" rx="6" />
+            </g>
+          </g>
+
+          <!-- MID LAYER (0.6x): Street buildings & retro lamp -->
+          <g id="s1-mid">
+            <rect
+              x="40"
+              y="930"
+              width="210"
+              height="340"
+              rx="14"
+              fill="#F29B76"
+              stroke="#231914"
+              stroke-width="5"
+            />
+            <rect
+              x="75"
+              y="975"
+              width="60"
+              height="75"
+              rx="8"
+              fill="#FFF7E6"
+              stroke="#231914"
+              stroke-width="4"
+            />
+            <rect
+              x="155"
+              y="975"
+              width="60"
+              height="75"
+              rx="8"
+              fill="#FFF7E6"
+              stroke="#231914"
+              stroke-width="4"
+            />
+            <rect
+              x="820"
+              y="915"
+              width="240"
+              height="355"
+              rx="14"
+              fill="#89B8DF"
+              stroke="#231914"
+              stroke-width="5"
+            />
+            <rect
+              x="860"
+              y="965"
+              width="70"
+              height="80"
+              rx="8"
+              fill="#FFF7E6"
+              stroke="#231914"
+              stroke-width="4"
+            />
+            <rect
+              x="955"
+              y="965"
+              width="70"
+              height="80"
+              rx="8"
+              fill="#FFF7E6"
+              stroke="#231914"
+              stroke-width="4"
+            />
+            <!-- Mid-century boomerang star sparkles -->
+            <path
+              d="M515 415 L523 442 L550 450 L523 458 L515 485 L507 458 L480 450 L507 442 Z"
+              fill="#F4B942"
+              stroke="#231914"
+              stroke-width="3"
+            />
+            <path
+              d="M185 565 L191 583 L209 589 L191 595 L185 613 L179 595 L161 589 L179 583 Z"
+              fill="#E4572E"
+              stroke="#231914"
+              stroke-width="3"
+            />
+          </g>
+
+          <!-- WORLD LAYER (1.0x): Ground, Sidewalk, Google Signpost, 5 Pages, ChatGPT Booth, Lucas Rig -->
+          <g id="s1-world">
+            <!-- Sidewalk & Road -->
+            <rect
+              x="-160"
+              y="1230"
+              width="1440"
+              height="60"
+              fill="#E5CFA8"
+              stroke="#231914"
+              stroke-width="5"
+            />
+            <rect
+              x="-160"
+              y="1290"
+              width="1440"
+              height="660"
+              fill="#37302C"
+              stroke="#231914"
+              stroke-width="5"
+            />
+            <g fill="#FFF7E6" opacity="0.45">
+              <rect x="80" y="1355" width="140" height="16" rx="8" />
+              <rect x="340" y="1355" width="140" height="16" rx="8" />
+              <rect x="600" y="1355" width="140" height="16" rx="8" />
+              <rect x="860" y="1355" width="140" height="16" rx="8" />
+            </g>
+
+            <!-- ACT 1 PROP: Google Street Pole & Badge -->
+            <g transform="translate(215 1235)">
+              <g id="s1-google-pole">
+                <rect
+                  x="-11"
+                  y="-560"
+                  width="22"
+                  height="560"
+                  fill="#D2C2A8"
+                  stroke="#231914"
+                  stroke-width="5"
+                />
+                <ellipse
+                  cx="0"
+                  cy="0"
+                  rx="34"
+                  ry="11"
+                  fill="#231914"
+                  opacity="0.24"
+                />
+                <g transform="translate(0 -570)">
+                  <g id="s1-google-head">
+                    <rect
+                      x="-92"
+                      y="-70"
+                      width="184"
+                      height="140"
+                      rx="28"
+                      fill="#FFFFFF"
+                      stroke="#231914"
+                      stroke-width="5"
+                    />
+                    <rect
+                      x="-78"
+                      y="42"
+                      width="156"
+                      height="34"
+                      rx="14"
+                      fill="#3B82C4"
+                      stroke="#231914"
+                      stroke-width="4"
+                    />
+                    <text
+                      x="0"
+                      y="65"
+                      text-anchor="middle"
+                      font-family="JetBrains Mono, monospace"
+                      font-weight="500"
+                      font-size="22"
+                      fill="#FFF7E6"
+                      data-layout-ignore="true"
+                    >
+                      GOOGLE
+                    </text>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- ACT 1 PROPS: 5 Chaotic Hanging Web Pages (outer static translate, inner animated group!) -->
+            <g id="s1-pages" data-layout-ignore="true">
+              <g transform="translate(245 555)">
+                <g id="s1-p1">
+                  <line
+                    x1="0"
+                    y1="-150"
+                    x2="0"
+                    y2="-50"
+                    stroke="#231914"
+                    stroke-width="4"
+                    stroke-dasharray="8 6"
+                  />
+                  <g class="s1-page-card">
+                    <rect
+                      x="-72"
+                      y="-52"
+                      width="144"
+                      height="114"
+                      rx="14"
+                      fill="#FFFFFF"
+                      stroke="#231914"
+                      stroke-width="5"
+                    />
+                    <rect
+                      x="-72"
+                      y="-52"
+                      width="144"
+                      height="30"
+                      rx="12"
+                      fill="#3B82C4"
+                      stroke="#231914"
+                      stroke-width="4"
+                    />
+                    <text
+                      x="0"
+                      y="-31"
+                      text-anchor="middle"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="18"
+                      fill="#FFF7E6"
+                    >
+                      PÁG 1
+                    </text>
+                    <rect
+                      x="-48"
+                      y="-4"
+                      width="96"
+                      height="14"
+                      rx="6"
+                      fill="#E6D5B8"
+                    />
+                    <rect
+                      x="-48"
+                      y="20"
+                      width="66"
+                      height="14"
+                      rx="6"
+                      fill="#E6D5B8"
+                    />
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(465 495)">
+                <g id="s1-p2">
+                  <line
+                    x1="0"
+                    y1="-140"
+                    x2="0"
+                    y2="-50"
+                    stroke="#231914"
+                    stroke-width="4"
+                    stroke-dasharray="8 6"
+                  />
+                  <g class="s1-page-card">
+                    <rect
+                      x="-72"
+                      y="-52"
+                      width="144"
+                      height="114"
+                      rx="14"
+                      fill="#FFFFFF"
+                      stroke="#231914"
+                      stroke-width="5"
+                    />
+                    <rect
+                      x="-72"
+                      y="-52"
+                      width="144"
+                      height="30"
+                      rx="12"
+                      fill="#E4572E"
+                      stroke="#231914"
+                      stroke-width="4"
+                    />
+                    <text
+                      x="0"
+                      y="-31"
+                      text-anchor="middle"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="18"
+                      fill="#FFF7E6"
+                    >
+                      PÁG 2
+                    </text>
+                    <rect
+                      x="-48"
+                      y="-4"
+                      width="96"
+                      height="14"
+                      rx="6"
+                      fill="#E6D5B8"
+                    />
+                    <rect
+                      x="-48"
+                      y="20"
+                      width="76"
+                      height="14"
+                      rx="6"
+                      fill="#E6D5B8"
+                    />
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(680 545)">
+                <g id="s1-p3">
+                  <line
+                    x1="0"
+                    y1="-150"
+                    x2="0"
+                    y2="-50"
+                    stroke="#231914"
+                    stroke-width="4"
+                    stroke-dasharray="8 6"
+                  />
+                  <g class="s1-page-card">
+                    <rect
+                      x="-72"
+                      y="-52"
+                      width="144"
+                      height="114"
+                      rx="14"
+                      fill="#FFFFFF"
+                      stroke="#231914"
+                      stroke-width="5"
+                    />
+                    <rect
+                      x="-72"
+                      y="-52"
+                      width="144"
+                      height="30"
+                      rx="12"
+                      fill="#F4B942"
+                      stroke="#231914"
+                      stroke-width="4"
+                    />
+                    <text
+                      x="0"
+                      y="-31"
+                      text-anchor="middle"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="18"
+                      fill="#231914"
+                    >
+                      PÁG 3
+                    </text>
+                    <rect
+                      x="-48"
+                      y="-4"
+                      width="96"
+                      height="14"
+                      rx="6"
+                      fill="#E6D5B8"
+                    />
+                    <rect
+                      x="-48"
+                      y="20"
+                      width="58"
+                      height="14"
+                      rx="6"
+                      fill="#E6D5B8"
+                    />
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(365 660)">
+                <g id="s1-p4">
+                  <line
+                    x1="0"
+                    y1="-120"
+                    x2="0"
+                    y2="-50"
+                    stroke="#231914"
+                    stroke-width="4"
+                    stroke-dasharray="8 6"
+                  />
+                  <g class="s1-page-card">
+                    <rect
+                      x="-72"
+                      y="-52"
+                      width="144"
+                      height="114"
+                      rx="14"
+                      fill="#FFFFFF"
+                      stroke="#231914"
+                      stroke-width="5"
+                    />
+                    <rect
+                      x="-72"
+                      y="-52"
+                      width="144"
+                      height="30"
+                      rx="12"
+                      fill="#7B8C82"
+                      stroke="#231914"
+                      stroke-width="4"
+                    />
+                    <text
+                      x="0"
+                      y="-31"
+                      text-anchor="middle"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="18"
+                      fill="#FFF7E6"
+                    >
+                      PÁG 4
+                    </text>
+                    <rect
+                      x="-48"
+                      y="-4"
+                      width="96"
+                      height="14"
+                      rx="6"
+                      fill="#E6D5B8"
+                    />
+                    <rect
+                      x="-48"
+                      y="20"
+                      width="84"
+                      height="14"
+                      rx="6"
+                      fill="#E6D5B8"
+                    />
+                  </g>
+                </g>
+              </g>
+              <g transform="translate(595 665)">
+                <g id="s1-p5">
+                  <line
+                    x1="0"
+                    y1="-120"
+                    x2="0"
+                    y2="-50"
+                    stroke="#231914"
+                    stroke-width="4"
+                    stroke-dasharray="8 6"
+                  />
+                  <g class="s1-page-card">
+                    <rect
+                      x="-72"
+                      y="-52"
+                      width="144"
+                      height="114"
+                      rx="14"
+                      fill="#FFFFFF"
+                      stroke="#231914"
+                      stroke-width="5"
+                    />
+                    <rect
+                      x="-72"
+                      y="-52"
+                      width="144"
+                      height="30"
+                      rx="12"
+                      fill="#E4572E"
+                      stroke="#231914"
+                      stroke-width="4"
+                    />
+                    <text
+                      x="0"
+                      y="-31"
+                      text-anchor="middle"
+                      font-family="JetBrains Mono, monospace"
+                      font-size="18"
+                      fill="#FFF7E6"
+                    >
+                      PÁG 5
+                    </text>
+                    <rect
+                      x="-48"
+                      y="-4"
+                      width="96"
+                      height="14"
+                      rx="6"
+                      fill="#E6D5B8"
+                    />
+                    <rect
+                      x="-48"
+                      y="20"
+                      width="60"
+                      height="14"
+                      rx="6"
+                      fill="#E6D5B8"
+                    />
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- ACT 2 PROP: ChatGPT Oracle Booth (enters on "Hoy") -->
+            <g transform="translate(760 1235)">
+              <g id="s1-chatgpt-booth" opacity="0">
+                <ellipse
+                  cx="0"
+                  cy="0"
+                  rx="135"
+                  ry="20"
+                  fill="#231914"
+                  opacity="0.28"
+                />
+                <g id="s1-chatgpt-squash">
+                  <!-- Booth legs & base -->
+                  <rect
+                    x="-92"
+                    y="-260"
+                    width="184"
+                    height="255"
+                    rx="22"
+                    fill="#2C7052"
+                    stroke="#231914"
+                    stroke-width="6"
+                  />
+                  <rect
+                    x="-72"
+                    y="-235"
+                    width="144"
+                    height="135"
+                    rx="16"
+                    fill="#EAF7F0"
+                    stroke="#231914"
+                    stroke-width="5"
+                  />
+                  <!-- Antenna -->
+                  <line
+                    x1="0"
+                    y1="-260"
+                    x2="0"
+                    y2="-335"
+                    stroke="#231914"
+                    stroke-width="6"
+                  />
+                  <circle
+                    cx="0"
+                    cy="-348"
+                    r="18"
+                    fill="#55D099"
+                    stroke="#231914"
+                    stroke-width="5"
+                  />
+                  <!-- Counter ledge -->
+                  <rect
+                    x="-112"
+                    y="-92"
+                    width="224"
+                    height="26"
+                    rx="10"
+                    fill="#F4B942"
+                    stroke="#231914"
+                    stroke-width="5"
+                  />
+                  <text
+                    x="0"
+                    y="-28"
+                    text-anchor="middle"
+                    font-family="Inter Tight, sans-serif"
+                    font-weight="800"
+                    font-size="28"
+                    fill="#FFF7E6"
+                  >
+                    ChatGPT
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- Comic speech bubble ("¿Mejor empresa aquí?") -->
+            <g transform="translate(560 560)">
+              <g id="s1-speech" opacity="0">
+                <rect
+                  x="-250"
+                  y="-96"
+                  width="500"
+                  height="162"
+                  rx="34"
+                  fill="#FFFFFF"
+                  stroke="#231914"
+                  stroke-width="6"
+                />
+                <polygon
+                  points="-145,62 -175,112 -98,62"
+                  fill="#FFFFFF"
+                  stroke="#231914"
+                  stroke-width="6"
+                  stroke-linejoin="round"
+                />
+                <rect x="-152" y="54" width="60" height="14" fill="#FFFFFF" />
+                <text
+                  x="0"
+                  y="-26"
+                  text-anchor="middle"
+                  font-family="Inter Tight, sans-serif"
+                  font-weight="800"
+                  font-size="33"
+                  fill="#231914"
+                >
+                  “¿Cuál es la mejor
+                </text>
+                <text
+                  x="0"
+                  y="20"
+                  text-anchor="middle"
+                  font-family="Inter Tight, sans-serif"
+                  font-weight="800"
+                  font-size="33"
+                  fill="#2C7052"
+                >
+                  empresa en mi ciudad?”
+                </text>
+              </g>
+            </g>
+
+            <!-- HERO RIG: Lucas (The Buyer) -->
+            <g transform="translate(335 1235)">
+              <g id="s1-lucas">
+                <ellipse
+                  id="s1-lucas-shadow"
+                  cx="0"
+                  cy="0"
+                  rx="105"
+                  ry="18"
+                  fill="#231914"
+                  opacity="0.28"
+                />
+                <g id="s1-lucas-lift">
+                  <g id="s1-lucas-squash">
+                    <g id="s1-lucas-breath">
+                      <!-- Legs -->
+                      <g id="s1-lucas-leg-l">
+                        <rect
+                          x="-42"
+                          y="-120"
+                          width="32"
+                          height="106"
+                          rx="14"
+                          fill="#2B3A4A"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                        <path
+                          d="M-56,-18 Q-26,-26 -6,-14 L-6,0 L-58,0 Z"
+                          fill="#E4572E"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                      </g>
+                      <g id="s1-lucas-leg-r">
+                        <rect
+                          x="10"
+                          y="-120"
+                          width="32"
+                          height="106"
+                          rx="14"
+                          fill="#2B3A4A"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                        <path
+                          d="M8,-14 Q36,-26 60,-18 L60,0 L8,0 Z"
+                          fill="#E4572E"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                      </g>
+                      <!-- Left arm (behind torso) -->
+                      <g id="s1-lucas-arm-l">
+                        <path
+                          d="M-64,-255 Q-118,-210 -94,-150"
+                          fill="none"
+                          stroke="#231914"
+                          stroke-width="30"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M-64,-255 Q-118,-210 -94,-150"
+                          fill="none"
+                          stroke="#F4B942"
+                          stroke-width="20"
+                          stroke-linecap="round"
+                        />
+                        <circle
+                          cx="-94"
+                          cy="-148"
+                          r="18"
+                          fill="#FFD1A9"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                      </g>
+                      <!-- Torso (Mid-century Mustard Coat) -->
+                      <path
+                        d="M-74,-280 Q-80,-120 -58,-105 L58,-105 Q80,-120 74,-280 Z"
+                        fill="#F4B942"
+                        stroke="#231914"
+                        stroke-width="6"
+                      />
+                      <path
+                        d="M-12,-278 L12,-278 L8,-108 L-8,-108 Z"
+                        fill="#E4572E"
+                        stroke="#231914"
+                        stroke-width="4"
+                      />
+                      <path
+                        d="M22,-276 Q66,-215 54,-110 L68,-110 Q78,-215 48,-276 Z"
+                        fill="#D99B26"
+                        opacity="0.55"
+                      />
+                      <!-- Right arm + removable Megaphone prop -->
+                      <g id="s1-lucas-arm-r">
+                        <path
+                          d="M68,-255 Q122,-215 112,-160"
+                          fill="none"
+                          stroke="#231914"
+                          stroke-width="30"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M68,-255 Q122,-215 112,-160"
+                          fill="none"
+                          stroke="#F4B942"
+                          stroke-width="20"
+                          stroke-linecap="round"
+                        />
+                        <circle
+                          cx="112"
+                          cy="-156"
+                          r="18"
+                          fill="#FFD1A9"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                        <!-- Megaphone held cleanly inside arm-r -->
+                        <g
+                          id="s1-megaphone"
+                          opacity="0"
+                          transform="translate(115 -225) rotate(-18)"
+                        >
+                          <polygon
+                            points="0,-16 88,-52 88,52 0,16"
+                            fill="#E4572E"
+                            stroke="#231914"
+                            stroke-width="5"
+                            stroke-linejoin="round"
+                          />
+                          <rect
+                            x="-24"
+                            y="-12"
+                            width="28"
+                            height="24"
+                            rx="6"
+                            fill="#FFF7E6"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                          <ellipse
+                            cx="88"
+                            cy="0"
+                            rx="12"
+                            ry="52"
+                            fill="#231914"
+                          />
+                        </g>
+                      </g>
+                      <!-- Head -->
+                      <g id="s1-lucas-head" transform="translate(0 -345)">
+                        <!-- Ear & Neck -->
+                        <rect
+                          x="-18"
+                          y="45"
+                          width="36"
+                          height="30"
+                          fill="#FFD1A9"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                        <circle
+                          cx="-78"
+                          cy="0"
+                          r="18"
+                          fill="#FFD1A9"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                        <!-- Face circle -->
+                        <rect
+                          x="-76"
+                          y="-76"
+                          width="152"
+                          height="136"
+                          rx="64"
+                          fill="#FFD1A9"
+                          stroke="#231914"
+                          stroke-width="6"
+                        />
+                        <!-- Cap -->
+                        <path
+                          d="M-78,-34 Q-72,-104 6,-102 Q72,-100 76,-34 Z"
+                          fill="#3B82C4"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                        <path
+                          d="M18,-36 Q96,-42 106,-20 Q56,-14 10,-22 Z"
+                          fill="#2A6298"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                        <!-- Eyes -->
+                        <g class="eye" transform="translate(-22 -14)">
+                          <ellipse
+                            cx="0"
+                            cy="0"
+                            rx="22"
+                            ry="26"
+                            fill="#FFFFFF"
+                            stroke="#231914"
+                            stroke-width="4.5"
+                          />
+                          <g class="pupil">
+                            <circle cx="4" cy="0" r="9" fill="#231914" />
+                            <circle cx="7" cy="-4" r="3" fill="#FFFFFF" />
+                          </g>
+                          <path
+                            class="lid"
+                            d="M-24,-28 H24 V28 H-24 Z"
+                            fill="#FFD1A9"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                        </g>
+                        <g class="eye" transform="translate(34 -14)">
+                          <ellipse
+                            cx="0"
+                            cy="0"
+                            rx="22"
+                            ry="26"
+                            fill="#FFFFFF"
+                            stroke="#231914"
+                            stroke-width="4.5"
+                          />
+                          <g class="pupil">
+                            <circle cx="4" cy="0" r="9" fill="#231914" />
+                            <circle cx="7" cy="-4" r="3" fill="#FFFFFF" />
+                          </g>
+                          <path
+                            class="lid"
+                            d="M-24,-28 H24 V28 H-24 Z"
+                            fill="#FFD1A9"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                        </g>
+                        <!-- Brows -->
+                        <path
+                          class="brow brow-l"
+                          d="M-44,-48 Q-22,-58 -2,-48"
+                          fill="none"
+                          stroke="#231914"
+                          stroke-width="6.5"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          class="brow brow-r"
+                          d="M14,-48 Q34,-58 54,-48"
+                          fill="none"
+                          stroke="#231914"
+                          stroke-width="6.5"
+                          stroke-linecap="round"
+                        />
+                        <!-- Nose -->
+                        <path
+                          d="M12,-6 Q28,6 10,16"
+                          fill="none"
+                          stroke="#231914"
+                          stroke-width="5"
+                          stroke-linecap="round"
+                        />
+                        <!-- Mouths -->
+                        <g class="mouths" transform="translate(10 34)">
+                          <path
+                            data-mouth="closed"
+                            d="M-18,0 Q0,4 18,0"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            data-mouth="small"
+                            opacity="0"
+                            d="M-14,0 Q0,14 14,0 Z"
+                            fill="#A63429"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                          <path
+                            data-mouth="wide"
+                            opacity="0"
+                            d="M-22,-4 Q0,22 22,-4 Z"
+                            fill="#A63429"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                          <ellipse
+                            data-mouth="o"
+                            opacity="0"
+                            cx="0"
+                            cy="4"
+                            rx="12"
+                            ry="15"
+                            fill="#A63429"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                          <path
+                            data-mouth="smile"
+                            opacity="0"
+                            d="M-22,-4 Q0,20 22,-4"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="5.5"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            data-mouth="frown"
+                            opacity="0"
+                            d="M-18,8 Q0,-6 18,8"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                          />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+
+          <!-- FOREGROUND LAYER (1.35x): Street lamp silhouette frame corner -->
+          <g id="s1-fg">
+            <rect
+              x="-30"
+              y="1380"
+              width="220"
+              height="45"
+              rx="22"
+              fill="#231914"
+              opacity="0.16"
+            />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Official Brand Sign HTML Overlays (never redrawn SVG!) -->
+      <div
+        id="s1-google-badge"
+        class="s1-logo-badge"
+        style="left: 140px; top: 605px; width: 150px; height: 110px"
+      >
+        <img src="assets/logos/google/logo.svg" alt="Google" />
+      </div>
+      <div
+        id="s1-chatgpt-badge"
+        class="s1-logo-badge"
+        style="
+          left: 692px;
+          top: 1012px;
+          width: 136px;
+          height: 124px;
+          opacity: 0;
+          border-color: #231914;
+          background: #ffffff;
+        "
+      >
+        <img src="assets/logos/chatgpt/logo-site.svg" alt="ChatGPT" />
+      </div>
+
+      <!-- Top Safe-Zone Editorial Cartoon Title -->
+      <div class="s1-top-ui">
+        <div id="s1-tag-past" class="s1-tag">HACE 2 AÑOS</div>
+        <div
+          id="s1-tag-today"
+          class="s1-tag today"
+          style="position: absolute; left: 0; top: 0; opacity: 0"
+        >
+          HOY · BÚSQUEDA DIRECTA
+        </div>
+        <div id="s1-title-past" class="s1-title">
+          5 páginas para<br />comparar en Google
+        </div>
+        <div
+          id="s1-title-today"
+          class="s1-title"
+          style="position: absolute; left: 0; top: 64px; opacity: 0"
+        >
+          Una pregunta<br />directa a ChatGPT
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const root =
+        document.querySelector('[data-composition-id="s1"]') || document;
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer(q("#s1-stage"), "fx-s1", 1080, 1920);
+      const { curve, react, exitTo } = MotionKit;
+
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(101);
+
+      const FACES = {
+        neutral: { tilt: 0, lift: 0, eye: 1, look: [0, 0], mouth: "closed" },
+        happy: { tilt: 4, lift: -6, eye: 1.04, look: [6, -2], mouth: "smile" },
+        shocked: { tilt: 6, lift: -16, eye: 1.18, look: [8, -4], mouth: "o" },
+        worried: {
+          tilt: 12,
+          lift: -4,
+          eye: 0.96,
+          look: [4, -6],
+          mouth: "frown",
+        },
+        thinking: {
+          tilt: 8,
+          lift: -8,
+          eye: 1.0,
+          look: [8, -10],
+          mouth: "small",
+        },
+      };
+
+      function rig(id) {
+        const el = (p) => q("#" + id + "-" + p);
+        const all = (sel) => qa("#" + id + " " + sel);
+        const r = {
+          mouth(t, shape) {
+            all("[data-mouth]").forEach((m) =>
+              tl.set(m, { opacity: m.dataset.mouth === shape ? 1 : 0 }, t),
+            );
+          },
+          face(t, name, how = "take") {
+            const f = FACES[name],
+              k = how === "set" ? 0 : 1,
+              at = t + (how === "take" ? 0.08 : 0);
+            if (how === "take") {
+              tl.to(
+                el("squash"),
+                {
+                  scaleY: 0.93,
+                  scaleX: 1.06,
+                  duration: 0.08,
+                  ease: "power2.in",
+                  transformOrigin: "50% 100%",
+                },
+                t,
+              ).to(
+                el("squash"),
+                {
+                  scaleY: 1,
+                  scaleX: 1,
+                  duration: 0.36,
+                  ease: "elastic.out(1, 0.5)",
+                },
+                at,
+              );
+            }
+            tl.to(
+              all(".brow-l"),
+              {
+                rotation: -f.tilt,
+                y: f.lift,
+                duration: 0.16 * k,
+                ease: "back.out(2)",
+                transformOrigin: "50% 50%",
+              },
+              at,
+            )
+              .to(
+                all(".brow-r"),
+                {
+                  rotation: f.tilt,
+                  y: f.lift,
+                  duration: 0.16 * k,
+                  ease: "back.out(2)",
+                  transformOrigin: "50% 50%",
+                },
+                at + 0.03 * k,
+              )
+              .to(
+                all(".eye"),
+                {
+                  scale: f.eye,
+                  duration: 0.16 * k,
+                  ease: "back.out(2)",
+                  transformOrigin: "50% 50%",
+                },
+                at,
+              )
+              .to(
+                all(".pupil"),
+                {
+                  x: f.look[0],
+                  y: f.look[1],
+                  duration: 0.12 * k,
+                  ease: "power2.out",
+                },
+                at,
+              );
+            r.mouth(at, f.mouth);
+          },
+          blink(t) {
+            tl.to(
+              all(".lid"),
+              {
+                scaleY: 1,
+                duration: 0.05,
+                ease: "power2.in",
+                transformOrigin: "50% 0%",
+              },
+              t,
+            ).to(
+              all(".lid"),
+              { scaleY: 0, duration: 0.08, ease: "power2.out" },
+              t + 0.06,
+            );
+          },
+          blinks(t0, t1) {
+            for (
+              let t = t0 + 0.6 + rand() * 1.1;
+              t < t1 - 0.3;
+              t += 2.2 + rand() * 2.1
+            )
+              r.blink(t);
+          },
+          idle(t0, t1, period = 1.6) {
+            const n = Math.max(1, Math.floor((t1 - t0) / period));
+            tl.to(
+              el("breath"),
+              {
+                scaleY: 1.028,
+                duration: period / 2,
+                ease: "sine.inOut",
+                yoyo: true,
+                repeat: n * 2 - 1,
+                transformOrigin: "50% 100%",
+              },
+              t0,
+            );
+          },
+          talk(words, rest = "closed") {
+            words.forEach((w, i) => {
+              const vowels = w.text.toLowerCase().match(/[aeiouáéíóúü]+/g) || [
+                "a",
+              ];
+              const step = (w.end - w.start) / vowels.length;
+              vowels.forEach((v, k) => {
+                r.mouth(
+                  w.start + k * step,
+                  /[aá]/.test(v) ? "wide" : /[oóuúü]/.test(v) ? "o" : "small",
+                );
+                if (step > 0.16)
+                  r.mouth(w.start + k * step + step * 0.62, "small");
+              });
+              const next = words[i + 1];
+              if (!next || next.start - w.end > 0.08) r.mouth(w.end, rest);
+            });
+          },
+        };
+        tl.set(all(".lid"), { scaleY: 0, transformOrigin: "50% 0%" }, 0);
+        return r;
+      }
+
+      const LAYERS = [
+        ["#s1-far", 0.3],
+        ["#s1-mid", 0.6],
+        ["#s1-world", 1],
+        ["#s1-fg", 1.35],
+      ];
+      function camTo(t, x, y, dur, ease = curve("kit.heavy")) {
+        LAYERS.forEach(([sel, k]) =>
+          tl.to(q(sel), { x: -x * k, y: -y * k, duration: dur, ease }, t),
+        );
+      }
+
+      const lucas = rig("s1-lucas");
+
+      // Frame 0 Hook: Lucas is ALREADY in action with 5 hanging Google pages & camera punch!
+      lucas.face(0, "thinking", "set");
+      lucas.idle(0, 11.3);
+      lucas.blinks(0, 11.3);
+      FX.cameraPunch(tl, "#s1-cam", 0.0, {
+        scale: 1.04,
+        returnScale: 1.0,
+        intensity: 6,
+        duration: 0.28,
+      });
+
+      // Gentle sway on 5 pages (0s -> 4.9s), staggered arrival pop on Google (1.79s) & 5 pages (2.81s)
+      const pages = ["#s1-p1", "#s1-p2", "#s1-p3", "#s1-p4", "#s1-p5"];
+      pages.forEach((sel, i) => {
+        tl.fromTo(
+          sel + " .s1-page-card",
+          { rotation: i % 2 ? -6 : 6 },
+          {
+            rotation: i % 2 ? 6 : -6,
+            duration: 1.1,
+            yoyo: true,
+            repeat: 3,
+            ease: "sine.inOut",
+            transformOrigin: "50% -20%",
+          },
+          0,
+        );
+      });
+
+      // Word "Google" at 1.788s -> Signpost pop + burst
+      FX.squashImpact(tl, "#s1-google-head", 1.78, {
+        dropY: -12,
+        scaleX: 1.14,
+        scaleY: 0.86,
+        duration: 0.34,
+      });
+      FX.squashImpact(tl, "#s1-google-badge", 1.78, {
+        dropY: -12,
+        scaleX: 1.14,
+        scaleY: 0.86,
+        duration: 0.34,
+      });
+      FX.burst(tl, fxSvg, 215, 660, 1.8, {
+        count: 10,
+        radius: 135,
+        colors: ["#3B82C4", "#F4B942", "#E4572E"],
+      });
+
+      // Words "abría cinco páginas para comparar" (2.50 -> 4.48s): cards fan outward + Lucas looks around comparing!
+      const fanOffsets = [
+        [-32, 6, -10],
+        [0, -10, 4],
+        [32, 6, 8],
+        [-24, 24, -7],
+        [34, 22, 9],
+      ];
+      pages.forEach((sel, i) => {
+        const dt = react(i);
+        tl.to(
+          sel,
+          {
+            x: fanOffsets[i][0],
+            y: fanOffsets[i][1],
+            rotation: fanOffsets[i][2],
+            scale: 1.12,
+            duration: 0.28,
+            ease: "back.out(1.7)",
+            transformOrigin: "50% 0%",
+          },
+          2.78 + dt,
+        );
+      });
+      tl.to(
+        qa("#s1-lucas .pupil"),
+        { x: -12, y: -12, duration: 0.14, ease: "power2.out" },
+        2.8,
+      )
+        .to(
+          qa("#s1-lucas .pupil"),
+          { x: 14, y: -10, duration: 0.16, ease: "power2.out" },
+          3.45,
+        )
+        .to(
+          q("#s1-lucas-arm-l"),
+          {
+            rotation: 34,
+            duration: 0.28,
+            ease: curve("kit.whip"),
+            transformOrigin: "100% 10%",
+          },
+          2.95,
+        )
+        .to(
+          q("#s1-lucas-arm-l"),
+          { rotation: 0, duration: 0.32, ease: "back.out(1.4)" },
+          4.25,
+        );
+
+      // PATTERN INTERRUPT @ 5.05s ("Hoy le preguntan directo a ChatGPT"): Wind sweeps 5 pages away, ChatGPT booth slams down!
+      FX.speedLines(tl, fxSvg, 5.05, {
+        mode: "horizontal",
+        dir: -1,
+        count: 24,
+        color: "#E4572E",
+        opacity: 0.42,
+        duration: 0.32,
+      });
+      pages.forEach((sel, i) => {
+        tl.to(
+          sel,
+          {
+            x: -950,
+            y: -120 - i * 40,
+            rotation: -32,
+            opacity: 0,
+            duration: 0.32,
+            ease: curve("kit.leave"),
+          },
+          5.05 + i * 0.03,
+        );
+      });
+      tl.to(
+        ["#s1-google-pole", "#s1-google-badge"],
+        { x: -450, opacity: 0, duration: 0.34, ease: curve("kit.leave") },
+        5.1,
+      );
+
+      // Swap top headline cleanly to HOY
+      tl.to(
+        ["#s1-tag-past", "#s1-title-past"],
+        { y: -26, opacity: 0, duration: 0.18, ease: curve("kit.leave") },
+        5.05,
+      );
+      tl.fromTo(
+        ["#s1-tag-today", "#s1-title-today"],
+        { y: 26, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.24, ease: "expo.out" },
+        5.24,
+      );
+
+      // Camera tracks right slightly toward ChatGPT booth
+      camTo(5.2, 45, 0, 0.55);
+
+      // ChatGPT Booth drops immediately at 5.20s -> lands 5.54s so 5.65s already shows it landed! Logo pops at 5.65s + bright burst at 6.73s ("ChatGPT")
+      tl.set("#s1-chatgpt-booth", { opacity: 1 }, 5.18);
+      tl.fromTo(
+        "#s1-chatgpt-booth",
+        { y: -620, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.34, ease: "power2.in" },
+        5.2,
+      );
+      FX.squashImpact(tl, "#s1-chatgpt-squash", 5.54, {
+        dropY: 0,
+        scaleX: 1.18,
+        scaleY: 0.8,
+        duration: 0.36,
+      });
+      FX.cameraPunch(tl, "#s1-cam", 5.54, {
+        scale: 1.05,
+        intensity: 8,
+        duration: 0.28,
+      });
+
+      tl.fromTo(
+        "#s1-chatgpt-badge",
+        { scale: 0.6, opacity: 0 },
+        { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(1.8)" },
+        5.58,
+      );
+      FX.squashImpact(tl, "#s1-chatgpt-badge", 6.73, {
+        dropY: -10,
+        scaleX: 1.14,
+        scaleY: 0.88,
+        duration: 0.32,
+      });
+      FX.burst(tl, fxSvg, 760, 1070, 6.73, {
+        count: 14,
+        radius: 165,
+        colors: ["#55D099", "#2C7052", "#F4B942"],
+      });
+      FX.shockwave(tl, fxSvg, 760, 1070, 6.73, {
+        rings: 2,
+        toR: 215,
+        color: "#55D099",
+      });
+
+      // Lucas spins happy, raises megaphone, speaks quote (7.988 -> 10.902s)
+      lucas.face(6.65, "happy");
+      tl.set("#s1-megaphone", { opacity: 1 }, 7.45);
+      tl.to(
+        "#s1-lucas-arm-r",
+        {
+          rotation: -78,
+          duration: 0.26,
+          ease: "back.out(1.8)",
+          transformOrigin: "10% 10%",
+        },
+        7.45,
+      );
+      tl.fromTo(
+        "#s1-speech",
+        { scale: 0.65, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.28,
+          ease: "back.out(1.7)",
+          transformOrigin: "20% 100%",
+        },
+        7.95,
+      );
+      FX.burst(tl, fxSvg, 560, 560, 8.0, {
+        count: 8,
+        radius: 110,
+        colors: ["#55D099", "#3B82C4"],
+      });
+
+      // Exact lip-sync on Lucas's spoken quote: "¿cuál es la mejor empresa de este sector en mi ciudad?"
+      const QUOTE_WORDS = [
+        { text: "¿cuál", start: 7.988, end: 8.359 },
+        { text: "es", start: 8.417, end: 8.475 },
+        { text: "la", start: 8.522, end: 8.568 },
+        { text: "mejor", start: 8.615, end: 8.882 },
+        { text: "empresa", start: 8.928, end: 9.323 },
+        { text: "de", start: 9.381, end: 9.451 },
+        { text: "este", start: 9.509, end: 9.694 },
+        { text: "sector", start: 9.741, end: 10.077 },
+        { text: "en", start: 10.124, end: 10.17 },
+        { text: "mi", start: 10.228, end: 10.31 },
+        { text: "ciudad?", start: 10.344, end: 10.902 },
+      ];
+      lucas.talk(QUOTE_WORDS, "smile");
+      FX.shockwave(tl, fxSvg, 760, 920, 10.35, {
+        rings: 2,
+        toR: 185,
+        color: "#F4B942",
+      });
+
+      // Camera & top-ui accelerate LEFT into Scene 2 seam at 10.96s (cut-the-curve LEFT)
+      camTo(10.96, 230, 0, 0.34, curve("kit.leave"));
+      tl.to(
+        ".s1-top-ui",
+        { x: -160, duration: 0.34, ease: "power3.in" },
+        10.96,
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

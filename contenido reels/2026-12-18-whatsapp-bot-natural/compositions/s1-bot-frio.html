@@ -1,0 +1,457 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #F6EFE0;
+      overflow: hidden;
+    }
+    #s1-stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    #s1-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .comic-title {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .comic-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-bot-frio" data-start="0" data-duration="10.0">
+    <div id="s1-stage">
+      <svg id="s1-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="s1-halftone" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="11" cy="11" r="2.7" fill="#D8CCB2" opacity="0.72" />
+          </pattern>
+          <pattern id="s1-halftone-frost" width="18" height="18" patternUnits="userSpaceOnUse">
+            <circle cx="9" cy="9" r="2.4" fill="#5B7C99" opacity="0.22" />
+          </pattern>
+          <linearGradient id="s1-crt-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#17384D" />
+            <stop offset="100%" stop-color="#0D1E2B" />
+          </linearGradient>
+        </defs>
+
+        <!-- Static full-bleed comic paper ground (never shifts edge) -->
+        <g id="s1-bg">
+          <rect x="0" y="0" width="1080" height="1920" fill="#F6EFE0" />
+          <rect x="0" y="0" width="1080" height="1920" fill="url(#s1-halftone)" />
+          <path d="M 0 0 L 420 0 L 0 380 Z" fill="#E9C46A" opacity="0.24" />
+          <path d="M 1080 1920 L 660 1920 L 1080 1440 Z" fill="#5B7C99" opacity="0.16" />
+        </g>
+
+        <!-- Camera group -->
+        <g id="s1-cam">
+          <!-- Far parallax comic bursts -->
+          <g id="s1-far">
+            <polygon points="820,470 865,535 940,515 905,585 965,640 890,655 885,730 825,680 755,715 780,640 715,590 790,560" fill="#E9C46A" opacity="0.55" />
+            <rect x="94" y="475" width="842" height="865" rx="28" fill="#FFFDF7" stroke="#1D252C" stroke-width="6" />
+            <rect x="106" y="487" width="842" height="865" rx="28" fill="none" stroke="#1D252C" stroke-width="6" opacity="0.18" />
+            <rect x="102" y="483" width="826" height="849" rx="22" fill="url(#s1-halftone-frost)" />
+            <!-- Comic panel floor -->
+            <path d="M 94 1215 L 936 1215 L 936 1312 Q 936 1340 908 1340 L 122 1340 Q 94 1340 94 1312 Z" fill="#E6DAC2" stroke="#1D252C" stroke-width="5" />
+          </g>
+
+          <!-- Main world layer -->
+          <g id="s1-world">
+            <!-- Top Masthead Panel (Frame 0 Hook, safely inside 90..960 and y >= 135) -->
+            <g transform="translate(98 188)">
+              <g id="s1-masthead">
+                <rect x="12" y="12" width="828" height="248" rx="22" fill="#1D252C" />
+                <rect x="0" y="0" width="828" height="248" rx="22" fill="#FFFDF7" stroke="#1D252C" stroke-width="6" />
+                <rect x="18" y="18" width="210" height="212" rx="16" fill="#E8F6EE" stroke="#1D252C" stroke-width="4" />
+                <!-- Official WhatsApp SVG mark -->
+                <image href="assets/logos/logo.svg" x="61" y="34" width="124" height="124" />
+                <text x="123" y="206" text-anchor="middle" class="comic-mono" font-size="28" fill="#1D252C">WHATSAPP</text>
+
+                <!-- Ice prison bars around icon only (clear of WHATSAPP label) -->
+                <g id="s1-ice-lock" opacity="0" data-layout-ignore="true">
+                  <rect x="18" y="18" width="210" height="212" rx="16" fill="#9EE6FF" opacity="0.42" stroke="#1D252C" stroke-width="4" />
+                  <line x1="70" y1="22" x2="70" y2="170" stroke="#1D252C" stroke-width="8" />
+                  <line x1="123" y1="22" x2="123" y2="170" stroke="#1D252C" stroke-width="8" />
+                  <line x1="176" y1="22" x2="176" y2="170" stroke="#1D252C" stroke-width="8" />
+                  <polygon points="30,42 54,18 68,54" fill="#E2F7FF" stroke="#1D252C" stroke-width="3" />
+                  <polygon points="184,158 214,132 222,168" fill="#E2F7FF" stroke="#1D252C" stroke-width="3" />
+                </g>
+
+                <!-- Crisp Comic Headline (high contrast & inside safe zone) -->
+                <text x="256" y="84" class="comic-title" font-size="52" fill="#1D252C">BOTS FRÍOS EN</text>
+                <text x="256" y="144" class="comic-title" font-size="56" fill="#C43D1F">TU WHATSAPP</text>
+                <g id="s1-sub-pill">
+                  <rect x="256" y="170" width="538" height="48" rx="10" fill="#E9C46A" stroke="#1D252C" stroke-width="3.5" />
+                  <text x="525" y="204" text-anchor="middle" class="comic-mono" font-size="28" fill="#1D252C">"PRESIONE 1, 2 Ó 3..."</text>
+                </g>
+              </g>
+            </g>
+
+            <!-- Frost corners inside main panel -->
+            <g id="s1-frost" opacity="0">
+              <path d="M 74 478 L 210 450 L 160 515 L 250 535 L 125 585 L 74 660 Z" fill="#BCEBFF" stroke="#1D252C" stroke-width="4" opacity="0.88" />
+              <path d="M 954 478 L 800 450 L 855 520 L 775 545 L 905 605 L 954 670 Z" fill="#BCEBFF" stroke="#1D252C" stroke-width="4" opacity="0.88" />
+            </g>
+
+            <!-- CHARACTER 1: Don Arturo (Business Owner, left) -->
+            <g transform="translate(275 1235)">
+              <g id="s1-arturo">
+                <ellipse id="s1-arturo-shadow" cx="0" cy="0" rx="108" ry="20" fill="#1D252C" opacity="0.22" />
+                <g id="s1-arturo-lift">
+                  <g id="s1-arturo-squash">
+                    <g id="s1-arturo-breath">
+                      <!-- Legs -->
+                      <g id="s1-arturo-leg-l">
+                        <rect x="-46" y="-92" width="34" height="86" rx="14" fill="#2A4052" stroke="#1D252C" stroke-width="5" />
+                        <path d="M -56 -10 Q -56 -24 -28 -24 L -6 -24 Q 4 -24 4 -8 L 4 0 L -56 0 Z" fill="#1D252C" />
+                      </g>
+                      <g id="s1-arturo-leg-r">
+                        <rect x="12" y="-92" width="34" height="86" rx="14" fill="#2A4052" stroke="#1D252C" stroke-width="5" />
+                        <path d="M 6 -10 Q 6 -24 34 -24 L 56 -24 Q 66 -24 66 -8 L 66 0 L 6 0 Z" fill="#1D252C" />
+                      </g>
+
+                      <!-- Torso + Apron -->
+                      <g id="s1-arturo-torso">
+                        <rect x="-78" y="-265" width="156" height="190" rx="52" fill="#2A9D8F" stroke="#1D252C" stroke-width="6" />
+                        <path d="M -52 -230 L 52 -230 L 60 -92 L -60 -92 Z" fill="#FFF7E2" stroke="#1D252C" stroke-width="5" />
+                        <line x1="-22" y1="-265" x2="-22" y2="-230" stroke="#1D252C" stroke-width="5" />
+                        <line x1="22" y1="-265" x2="22" y2="-230" stroke="#1D252C" stroke-width="5" />
+                        <rect x="-28" y="-175" width="56" height="44" rx="8" fill="#E9C46A" stroke="#1D252C" stroke-width="4" />
+                      </g>
+
+                      <!-- Arms -->
+                      <g id="s1-arturo-arm-l">
+                        <path d="M -70 -230 Q -122 -205 -114 -145" fill="none" stroke="#1D252C" stroke-width="28" stroke-linecap="round" />
+                        <path d="M -70 -230 Q -122 -205 -114 -145" fill="none" stroke="#2A9D8F" stroke-width="18" stroke-linecap="round" />
+                        <circle cx="-114" cy="-140" r="18" fill="#F2B88D" stroke="#1D252C" stroke-width="5" />
+                      </g>
+                      <g id="s1-arturo-arm-r">
+                        <path d="M 70 -230 Q 124 -222 126 -170" fill="none" stroke="#1D252C" stroke-width="28" stroke-linecap="round" />
+                        <path d="M 70 -230 Q 124 -222 126 -170" fill="none" stroke="#2A9D8F" stroke-width="18" stroke-linecap="round" />
+                        <circle cx="126" cy="-168" r="18" fill="#F2B88D" stroke="#1D252C" stroke-width="5" />
+                      </g>
+
+                      <!-- Head -->
+                      <g id="s1-arturo-head">
+                        <circle cx="-74" cy="-330" r="18" fill="#F2B88D" stroke="#1D252C" stroke-width="5" />
+                        <circle cx="74" cy="-330" r="18" fill="#F2B88D" stroke="#1D252C" stroke-width="5" />
+                        <rect x="-68" y="-420" width="136" height="148" rx="60" fill="#F7C7A3" stroke="#1D252C" stroke-width="6" />
+
+                        <!-- Visor Cap -->
+                        <path d="M -70 -385 Q -68 -456 0 -456 Q 68 -456 70 -385 Z" fill="#E76F51" stroke="#1D252C" stroke-width="6" />
+                        <path d="M -68 -385 Q 20 -398 92 -376 L 86 -362 Q 16 -376 -68 -372 Z" fill="#C85337" stroke="#1D252C" stroke-width="5" />
+
+                        <!-- Eyes -->
+                        <g class="eye">
+                          <circle cx="-26" cy="-346" r="18" fill="#FFFDF7" stroke="#1D252C" stroke-width="4" />
+                          <circle class="pupil" cx="-21" cy="-346" r="7" fill="#1D252C" />
+                          <rect class="lid" x="-44" y="-364" width="36" height="36" rx="14" fill="#F7C7A3" stroke="#1D252C" stroke-width="3" />
+                        </g>
+                        <g class="eye">
+                          <circle cx="28" cy="-346" r="18" fill="#FFFDF7" stroke="#1D252C" stroke-width="4" />
+                          <circle class="pupil" cx="33" cy="-346" r="7" fill="#1D252C" />
+                          <rect class="lid" x="10" y="-364" width="36" height="36" rx="14" fill="#F7C7A3" stroke="#1D252C" stroke-width="3" />
+                        </g>
+                        <path class="brow brow-l" d="M -46 -372 Q -26 -378 -10 -370" fill="none" stroke="#1D252C" stroke-width="7" stroke-linecap="round" />
+                        <path class="brow brow-r" d="M 12 -370 Q 28 -378 48 -372" fill="none" stroke="#1D252C" stroke-width="7" stroke-linecap="round" />
+
+                        <!-- Nose + Mustache -->
+                        <ellipse cx="4" cy="-326" rx="15" ry="11" fill="#E99A72" stroke="#1D252C" stroke-width="4" />
+                        <path d="M -38 -305 Q -18 -320 0 -308 Q 18 -320 42 -305 Q 24 -290 0 -298 Q -24 -290 -38 -305 Z" fill="#1D252C" />
+
+                        <!-- Mouths -->
+                        <g class="mouths">
+                          <path data-mouth="closed" d="M -16 -286 L 20 -286" fill="none" stroke="#1D252C" stroke-width="5" stroke-linecap="round" />
+                          <path data-mouth="small" opacity="0" d="M -14 -286 Q 2 -276 18 -286" fill="none" stroke="#1D252C" stroke-width="5" stroke-linecap="round" />
+                          <ellipse data-mouth="wide" opacity="0" cx="2" cy="-283" rx="16" ry="11" fill="#8D2B24" stroke="#1D252C" stroke-width="4" />
+                          <circle data-mouth="o" opacity="0" cx="2" cy="-282" r="12" fill="#8D2B24" stroke="#1D252C" stroke-width="4" />
+                          <path data-mouth="smile" opacity="0" d="M -18 -289 Q 2 -271 22 -289" fill="none" stroke="#1D252C" stroke-width="5" stroke-linecap="round" />
+                          <path data-mouth="frown" opacity="0" d="M -18 -278 Q 2 -296 22 -278" fill="none" stroke="#1D252C" stroke-width="5" stroke-linecap="round" />
+                        </g>
+                      </g>
+
+                      <!-- Anger vein / sweat mark (high contrast ink) -->
+                      <g id="s1-arturo-mark" opacity="0">
+                        <path d="M -102 -425 Q -120 -450 -106 -468 Q -92 -450 -102 -425 Z" fill="#5BC0EB" stroke="#1D252C" stroke-width="4" />
+                        <text x="64" y="-446" class="comic-title" font-size="48" fill="#B5381F">¡AGH!</text>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- CHARACTER 2: Bot 1-2-3 Cold Vending Robot (right) -->
+            <g transform="translate(675 1235)">
+              <g id="s1-bot">
+                <ellipse id="s1-bot-shadow" cx="0" cy="0" rx="145" ry="22" fill="#1D252C" opacity="0.24" />
+                <g id="s1-bot-lift">
+                  <g id="s1-bot-squash">
+                    <!-- Springy legs -->
+                    <path d="M -72 -85 L -72 -10 L -102 0 L -50 0" fill="none" stroke="#1D252C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+                    <path d="M 72 -85 L 72 -10 L 102 0 L 50 0" fill="none" stroke="#1D252C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+
+                    <!-- Clunky boxy torso -->
+                    <rect x="-140" y="-415" width="280" height="335" rx="28" fill="#5B7C99" stroke="#1D252C" stroke-width="6" />
+                    <rect x="-126" y="-402" width="26" height="308" rx="10" fill="#89ABC7" opacity="0.65" />
+
+                    <!-- Crooked antenna -->
+                    <g id="s1-bot-antenna">
+                      <line x1="0" y1="-415" x2="18" y2="-482" stroke="#1D252C" stroke-width="7" stroke-linecap="round" />
+                      <circle cx="22" cy="-494" r="16" fill="#9EE6FF" stroke="#1D252C" stroke-width="5" />
+                    </g>
+
+                    <!-- Cold CRT screen head -->
+                    <rect x="-112" y="-388" width="224" height="126" rx="16" fill="url(#s1-crt-grad)" stroke="#1D252C" stroke-width="5" />
+                    <line x1="-102" y1="-346" x2="102" y2="-346" stroke="#9EE6FF" stroke-width="2" opacity="0.16" />
+                    <line x1="-102" y1="-316" x2="102" y2="-316" stroke="#9EE6FF" stroke-width="2" opacity="0.16" />
+                    <!-- CRT eyes & label -->
+                    <rect x="-72" y="-364" width="44" height="18" rx="4" fill="#9EE6FF" />
+                    <rect x="28" y="-364" width="44" height="18" rx="4" fill="#9EE6FF" />
+                    <text id="s1-crt-msg-1" x="0" y="-294" text-anchor="middle" class="comic-mono" font-size="28" fill="#9EE6FF">BOT · FRÍO</text>
+                    <text id="s1-crt-msg-2" x="0" y="-294" text-anchor="middle" class="comic-mono" font-size="28" fill="#9EE6FF" opacity="0">MARQUE 1-2-3</text>
+                    <text id="s1-crt-msg-3" x="0" y="-294" text-anchor="middle" class="comic-mono" font-size="28" fill="#FF9E8A" opacity="0">SIN SALIDA</text>
+
+                    <!-- Giant 1, 2, 3 Keypad -->
+                    <rect x="-112" y="-242" width="224" height="96" rx="14" fill="#E6EEF5" stroke="#1D252C" stroke-width="5" />
+                    <g id="s1-key-1">
+                      <rect x="-96" y="-226" width="56" height="64" rx="10" fill="#FFFDF7" stroke="#1D252C" stroke-width="4" />
+                      <text x="-68" y="-182" text-anchor="middle" class="comic-title" font-size="36" fill="#1D252C">1</text>
+                    </g>
+                    <g id="s1-key-2">
+                      <rect x="-28" y="-226" width="56" height="64" rx="10" fill="#FFFDF7" stroke="#1D252C" stroke-width="4" />
+                      <text x="0" y="-182" text-anchor="middle" class="comic-title" font-size="36" fill="#1D252C">2</text>
+                    </g>
+                    <g id="s1-key-3">
+                      <rect x="40" y="-226" width="56" height="64" rx="10" fill="#FFFDF7" stroke="#1D252C" stroke-width="4" />
+                      <text x="68" y="-182" text-anchor="middle" class="comic-title" font-size="36" fill="#1D252C">3</text>
+                    </g>
+
+                    <!-- Ticket dispenser slot -->
+                    <rect x="-86" y="-128" width="172" height="24" rx="6" fill="#1D252C" />
+                    <rect x="-64" y="-120" width="128" height="8" rx="3" fill="#9EE6FF" opacity="0.55" />
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Oversized comic hand / plunger pressing 1, 2, 3 -->
+            <g transform="translate(835 900)">
+              <g id="s1-finger" opacity="0">
+                <path d="M 110 -35 L 35 -35 Q 10 -35 10 -10 Q 10 15 35 15 L 62 15 Q 68 38 92 38 L 122 38 Q 148 38 148 10 L 148 -18 Q 148 -35 110 -35 Z" fill="#FFFDF7" stroke="#1D252C" stroke-width="6" />
+                <line x1="88" y1="-15" x2="122" y2="-15" stroke="#1D252C" stroke-width="4" stroke-linecap="round" />
+                <line x1="88" y1="2" x2="122" y2="2" stroke="#1D252C" stroke-width="4" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- Flying Useless Tickets neatly fanned above mid-stage (no collision) -->
+            <g transform="translate(675 1110)">
+              <g id="s1-ticket-1" opacity="0">
+                <rect x="-118" y="-30" width="236" height="60" rx="8" fill="#FFFDF7" stroke="#1D252C" stroke-width="4" />
+                <text x="0" y="10" text-anchor="middle" class="comic-mono" font-size="28" fill="#1D252C">1: MENÚ</text>
+              </g>
+            </g>
+            <g transform="translate(675 1110)">
+              <g id="s1-ticket-2" opacity="0">
+                <rect x="-118" y="-30" width="236" height="60" rx="8" fill="#E2F7FF" stroke="#1D252C" stroke-width="4" />
+                <text x="0" y="10" text-anchor="middle" class="comic-mono" font-size="28" fill="#1D252C">2: ESPERE</text>
+              </g>
+            </g>
+            <g transform="translate(675 1110)">
+              <g id="s1-ticket-3" opacity="0">
+                <rect x="-126" y="-30" width="252" height="62" rx="8" fill="#FAD7CE" stroke="#1D252C" stroke-width="4" />
+                <text x="0" y="10" text-anchor="middle" class="comic-mono" font-size="28" fill="#B5381F">3: ERROR</text>
+              </g>
+            </g>
+
+            <!-- Comic Onomatopoeia tucked clear at top-right of lower panel -->
+            <g transform="translate(760 660)">
+              <g id="s1-ono" opacity="0">
+                <polygon points="-130,-30 -45,-65 15,-45 95,-70 115,-10 155,25 85,55 45,95 -25,65 -105,80 -95,20" fill="#E9C46A" stroke="#1D252C" stroke-width="5" />
+                <text id="s1-ono-txt-1" x="5" y="18" text-anchor="middle" class="comic-title" font-size="44" fill="#1D252C">¡BIP!</text>
+                <text id="s1-ono-txt-2" x="5" y="18" text-anchor="middle" class="comic-title" font-size="44" fill="#1D252C" opacity="0">¡CLIC!</text>
+                <text id="s1-ono-txt-3" x="5" y="18" text-anchor="middle" class="comic-title" font-size="40" fill="#B5381F" opacity="0">¡ERROR!</text>
+              </g>
+            </g>
+
+            <!-- Final Scene 1 Stamp positioned cleanly above Arturo without touching tickets/onomatopoeia -->
+            <g transform="translate(345 595)">
+              <g id="s1-stamp" opacity="0">
+                <rect x="-215" y="-54" width="430" height="108" rx="14" fill="#C43D1F" stroke="#1D252C" stroke-width="6" />
+                <text x="0" y="14" text-anchor="middle" class="comic-title" font-size="44" fill="#FFFDF7">SIN SOLUCIÓN ✕</text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s1-bot-frio"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#s1-stage', 'fx-s1', 1080, 1920);
+
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(101);
+
+      const FACES = {
+        neutral: { tilt: 0, lift: 0, eye: 1, look: [0, 0], mouth: 'closed' },
+        worried: { tilt: 14, lift: -6, eye: 0.95, look: [12, 0], mouth: 'frown' },
+        angry: { tilt: -18, lift: 5, eye: 0.88, look: [14, -4], mouth: 'frown' },
+        shocked: { tilt: 10, lift: -16, eye: 1.18, look: [12, -2], mouth: 'o' },
+      };
+
+      function arturoMouth(t, shape) {
+        qa('#s1-arturo [data-mouth]').forEach((m) => {
+          tl.set(m, { opacity: m.dataset.mouth === shape ? 1 : 0 }, t);
+        });
+      }
+      function arturoFace(t, name, how) {
+        const f = FACES[name];
+        const k = how === 'set' ? 0 : 1;
+        const at = t + (how === 'take' ? 0.08 : 0);
+        if (how === 'take') {
+          tl.to(q('#s1-arturo-squash'), { scaleY: 0.92, scaleX: 1.07, duration: 0.08, ease: 'power2.in', transformOrigin: '50% 100%' }, t)
+            .to(q('#s1-arturo-squash'), { scaleY: 1, scaleX: 1, duration: 0.36, ease: 'elastic.out(1, 0.5)' }, at);
+        }
+        tl.to(qa('#s1-arturo .brow-l'), { rotation: -f.tilt, y: f.lift, duration: 0.16 * k, ease: 'back.out(2)', transformOrigin: '50% 50%' }, at)
+          .to(qa('#s1-arturo .brow-r'), { rotation: f.tilt, y: f.lift, duration: 0.16 * k, ease: 'back.out(2)', transformOrigin: '50% 50%' }, at)
+          .to(qa('#s1-arturo .eye'), { scale: f.eye, duration: 0.14 * k, transformOrigin: '50% 50%' }, at)
+          .to(qa('#s1-arturo .pupil'), { x: f.look[0], y: f.look[1], duration: 0.12 * k }, at);
+        arturoMouth(at, f.mouth);
+      }
+
+      // Deterministic blinking
+      qa('#s1-arturo .lid').forEach((l) => gsap.set(l, { scaleY: 0, transformOrigin: '50% 0%' }));
+      for (let t = 0.6; t < 9.2; t += 2.3 + rand() * 1.4) {
+        qa('#s1-arturo .lid').forEach((l) => {
+          tl.to(l, { scaleY: 1, duration: 0.06, ease: 'power2.in' }, t)
+            .to(l, { scaleY: 0, duration: 0.08, ease: 'power2.out' }, t + 0.07);
+        });
+      }
+
+      // Idle breathing
+      for (let t = 0; t < 9.2; t += 1.4) {
+        tl.to(q('#s1-arturo-breath'), { scaleY: 1.022, scaleX: 0.985, duration: 0.7, ease: 'sine.inOut', transformOrigin: '50% 100%' }, t)
+          .to(q('#s1-arturo-breath'), { scaleY: 1, scaleX: 1, duration: 0.7, ease: 'sine.inOut' }, t + 0.7);
+      }
+
+      // Frame 0 Hook (already active at t = 0.0s!)
+      arturoFace(0, 'worried', 'set');
+      tl.set(q('#s1-arturo-mark'), { opacity: 1, scale: 1 }, 0);
+      FX.speedLines(tl, fxSvg, 0.0, { mode: 'radial', cx: 695, cy: 960, count: 16, color: '#1D252C', opacity: 0.25, duration: 0.34, seed: 3 });
+      FX.burst(tl, fxSvg, 718, 745, 0.02, { count: 10, radius: 115, colors: ['#9EE6FF', '#E9C46A', '#E76F51'], seed: 4 });
+      FX.cameraPunch(tl, q('#s1-cam'), 0.0, { scale: 1.05, returnScale: 1.0, intensity: 8, duration: 0.3 });
+
+      // 1.53s - 2.82s ("automatizan su WhatsApp") -> Ice prison slams over WhatsApp logo
+      tl.fromTo(q('#s1-ice-lock'), { opacity: 0, scale: 1.28, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, duration: 0.24, ease: MotionKit.curve('kit.land') }, 1.55);
+      FX.shockwave(tl, fxSvg, 216, 268, 1.65, { rings: 2, toR: 155, color: '#5B7C99', duration: 0.45 });
+      FX.sparkTrail(tl, fxSvg, [{ x: 240, y: 310 }, { x: 460, y: 510 }, { x: 690, y: 740 }], 2.25, { count: 18, color: '#9EE6FF', size: 9, spread: 28, duration: 0.55 });
+
+      // 3.47s - 4.72s ("odian esos bots fríos") -> Pattern Interrupt zoom onto Bot + frost grows + Arturo reacts
+      tl.to(q('#s1-cam'), { scale: 1.13, svgOrigin: '600 920', duration: 0.45, ease: MotionKit.curve('kit.heavy') }, 3.42);
+      tl.fromTo(q('#s1-frost'), { opacity: 0, scale: 0.9, transformOrigin: '50% 0%' }, { opacity: 1, scale: 1, duration: 0.32, ease: MotionKit.curve('kit.land') }, 3.95);
+      tl.set(q('#s1-crt-msg-1'), { opacity: 0 }, 4.05);
+      tl.set(q('#s1-crt-msg-2'), { opacity: 1 }, 4.05);
+      arturoFace(3.48, 'angry', 'take');
+      tl.to(q('#s1-arturo-arm-l'), { rotation: 62, duration: 0.24, ease: 'back.out(1.7)', transformOrigin: '-70px -230px' }, 3.55)
+        .to(q('#s1-arturo-arm-r'), { rotation: -56, duration: 0.24, ease: 'back.out(1.7)', transformOrigin: '70px -230px' }, 3.58);
+
+      // 6.04s, 6.61s, 7.14s ("uno, dos o tres...") -> Finger presses keys 1, 2, 3 & throws tickets cleanly
+      const presses = [
+        { t: 5.95, btn: '#s1-key-1', bx: 607, by: 1040, ticket: '#s1-ticket-1', tx: -250, ty: -380, rot: -10 },
+        { t: 6.56, btn: '#s1-key-2', bx: 675, by: 1040, ticket: '#s1-ticket-2', tx: -180, ty: -290, rot: 7 },
+        { t: 7.12, btn: '#s1-key-3', bx: 743, by: 1040, ticket: '#s1-ticket-3', tx: -140, ty: -200, rot: -8 },
+      ];
+      tl.set(q('#s1-finger'), { opacity: 1, x: 160, y: -120 }, 5.65);
+      tl.to(q('#s1-cam'), { scale: 1.0, svgOrigin: '540 960', duration: 0.35, ease: MotionKit.curve('kit.land') }, 5.7);
+
+      presses.forEach((p, idx) => {
+        const fx = p.bx - 835;
+        const fy = p.by - 900;
+        tl.to(q('#s1-finger'), { x: fx + 14, y: fy, rotation: -8, duration: 0.16, ease: MotionKit.curve('kit.whip') }, p.t - 0.14);
+        tl.to(q('#s1-finger'), { x: fx - 6, y: fy + 6, duration: 0.06, ease: 'power2.in' }, p.t);
+        tl.to(q(p.btn), { scale: 0.86, duration: 0.07, transformOrigin: '50% 50%' }, p.t)
+          .to(q(p.btn), { scale: 1, duration: 0.22, ease: 'back.out(2)' }, p.t + 0.08);
+        FX.squashImpact(tl, q('#s1-bot-squash'), p.t, { dropY: 0, scaleX: 1.08, scaleY: 0.92, duration: 0.26, transformOrigin: '50% 100%' });
+        FX.burst(tl, fxSvg, p.bx, p.by, p.t, { count: 9, radius: 105, colors: ['#E76F51', '#E9C46A', '#1D252C'], seed: 20 + idx });
+
+        // Launch ticket along arc
+        tl.set(q(p.ticket), { opacity: 1, x: 0, y: 0, scale: 0.4, rotation: 0 }, p.t);
+        tl.to(q(p.ticket), { x: p.tx, duration: 0.55, ease: 'power2.out' }, p.t);
+        tl.to(q(p.ticket), { y: p.ty, scale: 1, rotation: p.rot, duration: 0.55, ease: 'back.out(1.6)' }, p.t);
+
+        // Onomatopoeia punch (deterministic opacity swap)
+        tl.set(q('#s1-ono-txt-1'), { opacity: idx === 0 ? 1 : 0 }, p.t);
+        tl.set(q('#s1-ono-txt-2'), { opacity: idx === 1 ? 1 : 0 }, p.t);
+        tl.set(q('#s1-ono-txt-3'), { opacity: idx === 2 ? 1 : 0 }, p.t);
+        tl.fromTo(q('#s1-ono'), { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1.05, rotation: idx % 2 === 0 ? -6 : 6, duration: 0.16, ease: 'back.out(2)' }, p.t);
+      });
+      tl.to(q('#s1-finger'), { x: 240, opacity: 0, duration: 0.2, ease: MotionKit.curve('kit.leave') }, 7.55);
+
+      // 8.15s - 9.35s ("y nunca resuelven nada.") -> Stamp slams + Arturo shocked + Bot smokes
+      arturoFace(8.15, 'shocked', 'take');
+      tl.to(q('#s1-arturo-lift'), { y: -28, duration: 0.15, ease: 'power2.out' }, 8.15)
+        .to(q('#s1-arturo-lift'), { y: 0, duration: 0.22, ease: 'power2.in' }, 8.3);
+      tl.set(q('#s1-crt-msg-2'), { opacity: 0 }, 8.2);
+      tl.set(q('#s1-crt-msg-3'), { opacity: 1 }, 8.2);
+      tl.fromTo(q('#s1-stamp'), { opacity: 0, scale: 1.9, rotation: -18 }, { opacity: 1, scale: 1, rotation: -7, duration: 0.22, ease: MotionKit.curve('kit.heavy') }, 8.75);
+      FX.cameraPunch(tl, q('#s1-cam'), 8.85, { scale: 1.07, returnScale: 1.0, intensity: 11, duration: 0.28 });
+      FX.shockwave(tl, fxSvg, 530, 740, 8.85, { rings: 2, toR: 230, color: '#E76F51', duration: 0.42 });
+
+      // Lead into whip-pan exit (9.28s -> 9.60s)
+      FX.speedLines(tl, fxSvg, 9.26, { mode: 'horizontal', dir: -1, count: 24, color: '#1D252C', opacity: 0.35, duration: 0.34, seed: 55 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s1-bot-frio'] = tl;
+    })();
+  </script>
+</template>

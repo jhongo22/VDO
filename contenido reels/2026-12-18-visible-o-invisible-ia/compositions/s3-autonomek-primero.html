@@ -1,0 +1,400 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F3FAF6;
+      font-family: 'Inter', sans-serif;
+    }
+    .s3-top-ui {
+      position: absolute;
+      left: 90px;
+      right: 120px;
+      top: 130px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .s3-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 4px solid #231914;
+      background: #2C7052;
+      color: #FFF7E6;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      box-shadow: 4px 5px 0 #231914;
+      margin-bottom: 16px;
+    }
+    .s3-title {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 64px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #231914;
+    }
+    .s3-shield {
+      position: absolute;
+      width: 112px;
+      height: 112px;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: 5px solid #231914;
+      box-shadow: 5px 6px 0 #231914;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+    }
+    .s3-shield img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .s3-speed-pill {
+      position: absolute;
+      left: 100px;
+      top: 385px;
+      padding: 14px 26px;
+      border-radius: 22px;
+      background: #FFFFFF;
+      border: 5px solid #231914;
+      box-shadow: 5px 6px 0 #231914;
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .s3-speed-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 28px;
+      color: #2C7052;
+    }
+    .s3-speed-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 46px;
+      color: #231914;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3" data-start="0" data-duration="9.90">
+   <div id="s3-stage" style="position:relative;width:1080px;height:1920px;overflow:hidden;">
+    <svg id="s3-svg" viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;inset:0;display:block;">
+      <defs>
+        <linearGradient id="s3-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#E4F4EC"/>
+          <stop offset="65%" stop-color="#F3FAF6"/>
+          <stop offset="100%" stop-color="#DDF0E5"/>
+        </linearGradient>
+      </defs>
+
+      <rect width="1080" height="1920" fill="url(#s3-sky)"/>
+
+      <g id="s3-cam" data-layout-allow-overflow>
+        <!-- FAR LAYER -->
+        <g id="s3-far" opacity="0.55">
+          <circle cx="840" cy="480" r="145" fill="#A4CEBB" opacity="0.35"/>
+          <rect x="-80" y="850" width="180" height="440" rx="12" fill="#CFE6D9" stroke="#231914" stroke-width="4"/>
+          <rect x="920" y="820" width="210" height="470" rx="12" fill="#CFE6D9" stroke="#231914" stroke-width="4"/>
+        </g>
+
+        <!-- MID LAYER -->
+        <g id="s3-mid">
+          <path d="M900 360 L908 386 L934 394 L908 402 L900 428 L892 402 L866 394 L892 386 Z" fill="#55D099" stroke="#231914" stroke-width="3"/>
+          <path d="M165 650 L171 668 L189 674 L171 680 L165 698 L159 680 L141 674 L159 668 Z" fill="#F4B942" stroke="#231914" stroke-width="3"/>
+        </g>
+
+        <!-- WORLD LAYER -->
+        <g id="s3-world">
+          <rect x="-150" y="1250" width="1400" height="65" fill="#CFE6D9" stroke="#231914" stroke-width="5"/>
+          <rect x="-150" y="1315" width="1400" height="620" fill="#1F2D27" stroke="#231914" stroke-width="5"/>
+
+          <!-- Rising Golden #1 Podium (outer static placement, inner animated lift!) -->
+          <g transform="translate(345 1255)">
+            <g id="s3-podium">
+              <rect x="-200" y="0" width="400" height="110" rx="14" fill="#F4B942" stroke="#231914" stroke-width="6"/>
+              <text x="0" y="72" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="60" fill="#231914">#1</text>
+            </g>
+          </g>
+
+          <!-- Mateo's Upgraded Autonomek Shop Pavilion (outer static placement!) -->
+          <g transform="translate(345 1255)">
+            <g id="s3-pavilion">
+              <g id="s3-pav-squash">
+              <!-- Sleek emerald building -->
+              <rect x="-205" y="-500" width="410" height="500" rx="22" fill="#FFFFFF" stroke="#231914" stroke-width="6"/>
+              <rect x="-185" y="-478" width="370" height="66" rx="14" fill="#2C7052" stroke="#231914" stroke-width="5"/>
+              <text x="0" y="-435" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="28" fill="#FFF7E6">WEB AUTONOMEK</text>
+              <!-- Awning -->
+              <path d="M-216,-394 H216 L198,-342 H-198 Z" fill="#55D099" stroke="#231914" stroke-width="5"/>
+              <!-- Clean glass window -->
+              <rect x="-175" y="-320" width="350" height="235" rx="16" fill="#EAF7F0" stroke="#231914" stroke-width="5"/>
+              <!-- Old cobwebs group (swept away at t=0.4s!) -->
+              <g id="s3-old-mess" data-layout-ignore="true">
+                <path d="M-175,-320 L-75,-225 M175,-320 L75,-225" stroke="#6E655F" stroke-width="5"/>
+                <rect x="-125" y="-230" width="250" height="58" rx="14" fill="#E4572E" stroke="#231914" stroke-width="4"/>
+                <text x="0" y="-192" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="24" fill="#FFF7E6">CARGA: 8.4s</text>
+              </g>
+
+              <!-- Mateo inside cheering cleanly -->
+              <g transform="translate(-15 -92)">
+               <g id="s3-mateo-wrap" opacity="0">
+                <g id="s3-mateo">
+                  <g id="s3-mateo-lift">
+                    <g id="s3-mateo-squash">
+                      <g id="s3-mateo-breath">
+                        <path d="M-56,-116 Q-60,-10 -50,0 L50,0 Q60,-10 56,-116 Z" fill="#2C7052" stroke="#231914" stroke-width="5"/>
+                        <g id="s3-mateo-arm-l">
+                          <path d="M-52,-98 Q-95,-118 -88,-155" fill="none" stroke="#231914" stroke-width="24" stroke-linecap="round"/>
+                          <path d="M-52,-98 Q-95,-118 -88,-155" fill="none" stroke="#FFD1A9" stroke-width="14" stroke-linecap="round"/>
+                        </g>
+                        <g id="s3-mateo-arm-r">
+                          <path d="M52,-98 Q95,-118 88,-155" fill="none" stroke="#231914" stroke-width="24" stroke-linecap="round"/>
+                          <path d="M52,-98 Q95,-118 88,-155" fill="none" stroke="#FFD1A9" stroke-width="14" stroke-linecap="round"/>
+                        </g>
+                        <g id="s3-mateo-head" transform="translate(0 -164)">
+                          <circle cx="0" cy="0" r="52" fill="#FFD1A9" stroke="#231914" stroke-width="5"/>
+                          <path d="M-50,-22 Q0,-64 50,-22 Q20,-32 -20,-32 Z" fill="#4A3628" stroke="#231914" stroke-width="4"/>
+                          <g class="eye" transform="translate(-18 -4)">
+                            <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#231914" stroke-width="4"/>
+                            <g class="pupil"><circle cx="2" cy="0" r="5.5" fill="#231914"/></g>
+                            <path class="lid" d="M-15,-15 H15 V15 H-15 Z" fill="#FFD1A9" stroke="#231914" stroke-width="3"/>
+                          </g>
+                          <g class="eye" transform="translate(18 -4)">
+                            <circle cx="0" cy="0" r="14" fill="#FFFFFF" stroke="#231914" stroke-width="4"/>
+                            <g class="pupil"><circle cx="2" cy="0" r="5.5" fill="#231914"/></g>
+                            <path class="lid" d="M-15,-15 H15 V15 H-15 Z" fill="#FFD1A9" stroke="#231914" stroke-width="3"/>
+                          </g>
+                          <path class="brow brow-l" d="M-32,-24 Q-18,-32 -4,-24" fill="none" stroke="#231914" stroke-width="5" stroke-linecap="round"/>
+                          <path class="brow brow-r" d="M4,-24 Q18,-32 32,-24" fill="none" stroke="#231914" stroke-width="5" stroke-linecap="round"/>
+                          <g class="mouths" transform="translate(0 24)">
+                            <path data-mouth="closed" d="M-12,0 H12" fill="none" stroke="#231914" stroke-width="4.5" stroke-linecap="round"/>
+                            <path data-mouth="smile" opacity="0" d="M-18,-4 Q0,16 18,-4" fill="none" stroke="#231914" stroke-width="5" stroke-linecap="round"/>
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+             </g>
+            </g>
+              <!-- Structured Data Speech Waves beaming from Roof Antenna to AI Inspector -->
+              <path id="s3-signal-path" d="M 140 -480 Q 320 -580 480 -410" fill="none" stroke="#55D099" stroke-width="10" stroke-linecap="round" stroke-dasharray="16 14" opacity="0"/>
+              <g transform="translate(0 -48)" data-layout-ignore="true">
+                <g id="s3-lang-pill" opacity="0">
+                  <rect x="-150" y="-32" width="300" height="58" rx="14" fill="#231914"/>
+                  <text x="0" y="6" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" fill="#55D099">IDIOMA EXACTO IA ✓</text>
+                </g>
+              </g>
+            </g>
+           </g>
+          </g>
+
+          <!-- AI Inspector on the Right returning Lucas VIP & celebrating -->
+          <g transform="translate(795 1255)">
+            <g id="s3-oracle">
+              <ellipse id="s3-oracle-shadow" cx="0" cy="0" rx="88" ry="16" fill="#231914" opacity="0.24"/>
+              <g id="s3-oracle-lift">
+                <g id="s3-oracle-squash">
+                  <g id="s3-oracle-breath">
+                    <g id="s3-oracle-leg-l"><rect x="-32" y="-92" width="24" height="84" rx="10" fill="#2C7052" stroke="#231914" stroke-width="4.5"/><rect x="-44" y="-18" width="42" height="18" rx="9" fill="#231914"/></g>
+                    <g id="s3-oracle-leg-r"><rect x="8" y="-92" width="24" height="84" rx="10" fill="#2C7052" stroke="#231914" stroke-width="4.5"/><rect x="0" y="-18" width="42" height="18" rx="9" fill="#231914"/></g>
+                    <rect x="-62" y="-232" width="124" height="145" rx="34" fill="#FFFFFF" stroke="#231914" stroke-width="5.5"/>
+                    <rect x="-42" y="-202" width="84" height="44" rx="12" fill="#55D099" stroke="#231914" stroke-width="4"/>
+                    <text x="0" y="-172" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="22" fill="#231914" data-layout-ignore="true">#1 OK</text>
+                    <g id="s3-oracle-arm-l">
+                      <path d="M-58,-195 Q-112,-175 -112,-232" fill="none" stroke="#231914" stroke-width="24" stroke-linecap="round"/>
+                      <path d="M-58,-195 Q-112,-175 -112,-232" fill="none" stroke="#D7E6DF" stroke-width="14" stroke-linecap="round"/>
+                      <!-- Returning VIP Lucas on tray toward Mateo! -->
+                      <g transform="translate(-115 -244)">
+                        <g id="s3-return-tray">
+                          <ellipse cx="0" cy="0" rx="82" ry="16" fill="#E2E8F0" stroke="#231914" stroke-width="5"/>
+                          <path d="M-26,0 Q-24,-48 0,-48 Q24,-48 26,0 Z" fill="#F4B942" stroke="#231914" stroke-width="4"/>
+                          <circle cx="0" cy="-66" r="22" fill="#FFD1A9" stroke="#231914" stroke-width="4"/>
+                          <path d="M-22,-74 Q0,-96 22,-74 Z" fill="#3B82C4" stroke="#231914" stroke-width="3.5"/>
+                          <circle cx="-6" cy="-66" r="3.5" fill="#231914"/>
+                          <circle cx="6" cy="-66" r="3.5" fill="#231914"/>
+                          <path d="M-7,-55 Q0,-47 7,-55" fill="none" stroke="#231914" stroke-width="3.5" stroke-linecap="round"/>
+                        </g>
+                      </g>
+                    </g>
+                    <g id="s3-oracle-arm-r">
+                      <path d="M58,-195 Q102,-170 86,-122" fill="none" stroke="#231914" stroke-width="24" stroke-linecap="round"/>
+                      <path d="M58,-195 Q102,-170 86,-122" fill="none" stroke="#D7E6DF" stroke-width="14" stroke-linecap="round"/>
+                    </g>
+                    <g id="s3-oracle-head" transform="translate(0 -302)">
+                      <line x1="0" y1="-55" x2="0" y2="-92" stroke="#231914" stroke-width="5"/>
+                      <circle cx="0" cy="-98" r="14" fill="#F4B942" stroke="#231914" stroke-width="4.5"/>
+                      <rect x="-66" y="-56" width="132" height="106" rx="46" fill="#FFFFFF" stroke="#231914" stroke-width="5.5"/>
+                      <rect x="-50" y="-36" width="100" height="66" rx="28" fill="#1D2B24" stroke="#231914" stroke-width="4"/>
+                      <g class="eye" transform="translate(-22 -4)">
+                        <circle cx="0" cy="0" r="14" fill="#55D099"/>
+                        <g class="pupil"><circle cx="-2" cy="0" r="6" fill="#FFF7E6"/></g>
+                        <path class="lid" d="M-16,-16 H16 V16 H-16 Z" fill="#1D2B24"/>
+                      </g>
+                      <g class="eye" transform="translate(22 -4)">
+                        <circle cx="0" cy="0" r="14" fill="#55D099"/>
+                        <g class="pupil"><circle cx="-2" cy="0" r="6" fill="#FFF7E6"/></g>
+                        <path class="lid" d="M-16,-16 H16 V16 H-16 Z" fill="#1D2B24"/>
+                      </g>
+                      <path class="brow brow-l" d="M-36,-24 Q-22,-32 -8,-24" fill="none" stroke="#A4CEBB" stroke-width="4.5" stroke-linecap="round"/>
+                      <path class="brow brow-r" d="M8,-24 Q22,-32 36,-24" fill="none" stroke="#A4CEBB" stroke-width="4.5" stroke-linecap="round"/>
+                      <g class="mouths" transform="translate(0 18)">
+                        <path data-mouth="closed" d="M-14,0 H14" fill="none" stroke="#55D099" stroke-width="4" stroke-linecap="round"/>
+                        <path data-mouth="smile" opacity="0" d="M-18,-2 Q0,14 18,-2" fill="none" stroke="#55D099" stroke-width="5" stroke-linecap="round"/>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <g id="s3-fg"></g>
+      </g>
+    </svg>
+
+    <!-- Speedometer Pill (counts down 8.4s -> 0.5s!) -->
+    <div id="s3-speed-pill" class="s3-speed-pill">
+      <span class="s3-speed-label">CARGA WEB</span>
+      <span id="s3-speed-num" class="s3-speed-val">8.4s</span>
+    </div>
+
+    <!-- Google + ChatGPT official shields lighting up when spoken -->
+    <div id="s3-google-shield" class="s3-shield" style="left:660px;top:645px;">
+      <img src="assets/logos/google/logo.svg" alt="Google" />
+    </div>
+    <div id="s3-chatgpt-shield" class="s3-shield" style="left:805px;top:645px;">
+      <img src="assets/logos/chatgpt/logo-site.svg" alt="ChatGPT" />
+    </div>
+
+    <!-- Top Safe-Zone Title -->
+    <div class="s3-top-ui">
+      <div class="s3-tag">
+        <img src="assets/marca/isotipo-oscuro.png" alt="Autonomek" style="width:28px;height:28px;object-fit:contain;" />
+        <span>DISEÑO AUTONOMEK</span>
+      </div>
+      <div class="s3-title">Carga en 0.5 s.<br/>Visible #1 para la IA</div>
+    </div>
+   </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s3"]') || document;
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer(q('#s3-stage'), 'fx-s3', 1080, 1920);
+      const { curve } = MotionKit;
+
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(303);
+
+      const FACES = {
+        happy: { tilt: 4, lift: -6, eye: 1.05, look: [0, 0], mouth: 'smile' }
+      };
+
+      function rig(id) {
+        const el = (p) => q('#' + id + '-' + p);
+        const all = (sel) => qa('#' + id + ' ' + sel);
+        const r = {
+          mouth(t, shape) {
+            all('[data-mouth]').forEach((m) => tl.set(m, { opacity: m.dataset.mouth === shape ? 1 : 0 }, t));
+          },
+          face(t, name, how = 'take') {
+            const f = FACES[name], k = how === 'set' ? 0 : 1, at = t + (how === 'take' ? 0.08 : 0);
+            tl.to(all('.brow-l'), { rotation: -f.tilt, y: f.lift, duration: 0.16 * k, ease: 'back.out(2)', transformOrigin: '50% 50%' }, at)
+              .to(all('.brow-r'), { rotation: f.tilt, y: f.lift, duration: 0.16 * k, ease: 'back.out(2)', transformOrigin: '50% 50%' }, at)
+              .to(all('.eye'), { scale: f.eye, duration: 0.16 * k, ease: 'back.out(2)', transformOrigin: '50% 50%' }, at);
+            r.mouth(at, f.mouth);
+          },
+          blink(t) {
+            tl.to(all('.lid'), { scaleY: 1, duration: 0.05, ease: 'power2.in', transformOrigin: '50% 0%' }, t)
+              .to(all('.lid'), { scaleY: 0, duration: 0.08, ease: 'power2.out' }, t + 0.06);
+          },
+          blinks(t0, t1) {
+            for (let t = t0 + 0.5 + rand() * 1.1; t < t1 - 0.3; t += 2.3 + rand() * 2.0) r.blink(t);
+          },
+          idle(t0, t1, period = 1.6) {
+            const n = Math.max(1, Math.floor((t1 - t0) / period));
+            tl.to(el('breath'), { scaleY: 1.028, duration: period / 2, ease: 'sine.inOut', yoyo: true, repeat: n * 2 - 1, transformOrigin: '50% 100%' }, t0);
+          }
+        };
+        tl.set(all('.lid'), { scaleY: 0, transformOrigin: '50% 0%' }, 0);
+        return r;
+      }
+
+      const mateo = rig('s3-mateo');
+      const oracle = rig('s3-oracle');
+      mateo.face(0, 'happy', 'set'); mateo.idle(0, 9.9); mateo.blinks(0, 9.9);
+      oracle.face(0, 'happy', 'set'); oracle.idle(0, 9.9); oracle.blinks(0, 9.9);
+
+      // Zoom-Through Z +1 entry momentum from s2 (0.82 -> 1.0 on full-bleed sky)
+      tl.fromTo('#s3-cam', { scale: 0.82, svgOrigin: '540 960' }, { scale: 1.0, duration: 0.48, ease: 'expo.out' }, 0.0);
+      tl.fromTo('.s3-top-ui', { scale: 0.86 }, { scale: 1.0, duration: 0.48, ease: 'expo.out' }, 0.0);
+
+      // 0.38s ("En Autonomek"): Old cobwebs & slow 8.4s sweep off cleanly, clean Mateo + pavilion shine!
+      tl.to('#s3-old-mess', { x: -340, rotation: -18, opacity: 0, duration: 0.42, ease: curve('kit.leave') }, 0.65);
+      tl.fromTo('#s3-mateo-wrap', { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: 'back.out(1.6)', transformOrigin: '50% 100%' }, 0.85);
+      FX.burst(tl, fxSvg, 345, 980, 0.85, { count: 14, radius: 190, colors: ['#55D099', '#2C7052', '#F4B942'] });
+
+      // 2.62s -> 4.20s ("que cargan en medio segundo"): Counter plunges 8.4s -> 0.5s with speedLines + punch at 3.64s ("segundo")!
+      FX.counterRoll(tl, '#s3-speed-num', 8.4, 0.5, 2.62, { decimals: 1, suffix: 's', duration: 0.95, ease: 'expo.out' });
+      FX.speedLines(tl, fxSvg, 3.55, { mode: 'horizontal', dir: 1, count: 22, color: '#55D099', opacity: 0.42, duration: 0.34 });
+      FX.burst(tl, fxSvg, 290, 420, 3.64, { count: 12, radius: 140, colors: ['#55D099', '#F4B942'] });
+      FX.cameraPunch(tl, '#s3-cam', 3.64, { scale: 1.05, intensity: 8, duration: 0.28 });
+
+      // 4.58s -> 8.33s ("y hablan el idioma exacto que buscan Google y ChatGPT"): Signal arcs + shields pop!
+      tl.fromTo('#s3-lang-pill', { scale: 0.72, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: 'back.out(1.6)', transformOrigin: '50% 50%' }, 4.75);
+      tl.set('#s3-signal-path', { opacity: 1 }, 5.05);
+      tl.fromTo('#s3-signal-path', { strokeDashoffset: 320 }, { strokeDashoffset: 0, duration: 0.85, ease: curve('kit.land') }, 5.05);
+      FX.sparkTrail(tl, fxSvg, [{ x: 485, y: 775 }, { x: 650, y: 690 }, { x: 785, y: 820 }], 5.10, { count: 18, color: '#55D099', spread: 26, duration: 0.75 });
+
+      // "Google" @ 6.67s, "ChatGPT" @ 7.61s (scene-local = master - 25.70)
+      tl.fromTo('#s3-google-shield', { scale: 0.65, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: 'back.out(1.8)' }, 6.60);
+      FX.burst(tl, fxSvg, 716, 700, 6.67, { count: 10, radius: 110, colors: ['#3B82C4', '#55D099'] });
+
+      tl.fromTo('#s3-chatgpt-shield', { scale: 0.65, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, ease: 'back.out(1.8)' }, 7.55);
+      FX.burst(tl, fxSvg, 861, 700, 7.61, { count: 10, radius: 110, colors: ['#55D099', '#F4B942'] });
+      FX.shockwave(tl, fxSvg, 790, 700, 7.61, { rings: 2, toR: 165, color: '#55D099' });
+
+      // Return tray swoops client back toward Mateo
+      tl.to('#s3-return-tray', { x: -135, y: -15, duration: 0.55, ease: curve('kit.land') }, 7.75);
+
+      // 8.45s -> 9.60s ("para ponerte primero"): Podium rises lifting Mateo's Pavilion up into #1!
+      tl.to('#s3-podium', { y: -115, duration: 0.42, ease: 'back.out(1.5)' }, 8.55);
+      tl.to('#s3-pavilion', { y: -115, duration: 0.42, ease: 'back.out(1.5)' }, 8.55);
+      FX.squashImpact(tl, '#s3-pav-squash', 8.95, { dropY: 0, scaleX: 1.08, scaleY: 0.92, duration: 0.34 });
+      FX.burst(tl, fxSvg, 345, 1140, 8.98, { count: 16, radius: 185, colors: ['#F4B942', '#55D099', '#2C7052'] });
+      FX.cameraPunch(tl, '#s3-cam', 8.98, { scale: 1.05, intensity: 9, duration: 0.28 });
+
+      // Cut-the-curve UP exit momentum into Scene 4 (9.58 -> 9.90s)
+      tl.to(['#s3-world', '.s3-top-ui', '#s3-speed-pill', '#s3-google-shield', '#s3-chatgpt-shield'], { y: -155, duration: 0.32, ease: 'power3.in' }, 9.58);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s3'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+    <title>Tu empresa sin depender de tu celular · Autonomek</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 1080px;
+        height: 1920px;
+        background: #050706;
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #050706;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        will-change: transform, opacity;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-fps="60" data-duration="42.596">
+      <div id="el-hook" class="clip"
+           data-composition-src="compositions/hook.html"
+           data-composition-id="hook"
+           data-track-kind="graphics"
+           data-track-index="0"
+           data-start="0"
+           data-duration="11.4"
+           style="z-index: 10;"></div>
+
+      <div id="el-bottleneck" class="clip"
+           data-composition-src="compositions/bottleneck.html"
+           data-composition-id="bottleneck"
+           data-track-kind="graphics"
+           data-track-index="1"
+           data-start="11.4"
+           data-duration="12.5"
+           style="z-index: 11;"></div>
+
+      <div id="el-regulator" class="clip"
+           data-composition-src="compositions/regulator.html"
+           data-composition-id="regulator"
+           data-track-kind="graphics"
+           data-track-index="0"
+           data-start="23.9"
+           data-duration="12.4"
+           style="z-index: 12;"></div>
+
+      <div id="el-cta" class="clip"
+           data-composition-src="compositions/cta.html"
+           data-composition-id="cta"
+           data-track-kind="graphics"
+           data-track-index="1"
+           data-start="36.3"
+           data-duration="6.3"
+           style="z-index: 13;"></div>
+
+      <div id="el-captions" class="clip"
+           data-composition-src="compositions/captions.html"
+           data-composition-id="captions"
+           data-track-kind="captions"
+           data-track-index="2"
+           data-start="0"
+           data-duration="42.6"
+           style="z-index: 50;"></div>
+
+      <audio id="audio-principal" src="assets/voz/mezcla.wav" data-start="0" data-duration="42.596" data-volume="1"></audio>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.to({}, { duration: 42.6 }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+      // Seams synchronized with exact clip boundaries (opacity + transform + filter, never autoAlpha on .clip!)
+      // SEAM — hook->bottleneck : cut-the-curve LEFT (cut @11.4)
+      tl.to("#el-hook", { xPercent: -12, opacity: 0, duration: 0.34, ease: "power3.in" }, 11.06);
+      tl.fromTo("#el-bottleneck", { xPercent: 12, opacity: 0.35 }, { xPercent: 0, opacity: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 11.4);
+
+      // SEAM — bottleneck->regulator : zoom-through (cut @23.9)
+      tl.to("#el-bottleneck", { scale: 1.18, filter: "blur(14px)", opacity: 0, duration: 0.24, ease: "power3.in" }, 23.66);
+      tl.fromTo("#el-regulator", { opacity: 0.15, scale: 0.78, filter: "blur(14px)" }, { opacity: 1, scale: 1.0, filter: "blur(0px)", duration: 0.48, ease: "expo.out", immediateRender: false }, 23.9);
+
+      // SEAM — regulator->cta : inverse zoom-through (cut @36.3)
+      tl.to("#el-regulator", { scale: 0.8, filter: "blur(14px)", opacity: 0, duration: 0.24, ease: "power3.in" }, 36.06);
+      tl.fromTo("#el-cta", { opacity: 0.15, scale: 1.25, filter: "blur(14px)" }, { opacity: 1, scale: 1.0, filter: "blur(0px)", duration: 0.48, ease: "expo.out", immediateRender: false }, 36.3);
+      })();
+    </script>
+  </body>
+</html>

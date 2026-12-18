@@ -17,7 +17,7 @@
     .studio-bg {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F1F5F9 65%, #E2E8F0 100%);
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F0FDF4 48%, #E2E8F0 100%);
       pointer-events: none;
     }
 
@@ -43,25 +43,25 @@
 
     .editorial-kicker {
       position: absolute;
-      left: 112px;
-      right: 132px;
-      top: 215px;
+      left: 90px;
+      right: 120px;
+      top: 168px;
       text-align: center;
     }
 
     .ed-sub {
       font-family: 'Mono', monospace;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       color: #2563EB;
       letter-spacing: 0.04em;
     }
 
     .ed-title {
-      margin: 10px 0 0 0;
+      margin: 8px 0 0 0;
       font-family: 'Bricolage', sans-serif;
       font-weight: 700;
-      font-size: 52px;
+      font-size: 54px;
       line-height: 1.05;
       color: #0F172A;
       letter-spacing: -0.02em;
@@ -69,15 +69,15 @@
 
     .chart-card {
       position: absolute;
-      left: 110px;
-      top: 382px;
-      width: 810px;
-      height: 940px;
+      left: 90px;
+      width: 870px;
+      top: 325px;
+      height: 1020px;
       border-radius: 34px;
       background: #FFFFFF;
-      border: 2.5px solid #E2E8F0;
-      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.10), 0 6px 18px rgba(15, 23, 42, 0.05);
-      padding: 36px 38px;
+      border: 2.5px solid #CBD5E1;
+      box-shadow: 0 28px 60px rgba(15, 23, 42, 0.11), 0 6px 18px rgba(15, 23, 42, 0.05);
+      padding: 30px 36px;
       box-sizing: border-box;
       transform-origin: 50% 50%;
     }
@@ -86,7 +86,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .legend-items {
@@ -101,8 +101,25 @@
       gap: 12px;
       font-family: 'Figtree', sans-serif;
       font-weight: 700;
-      font-size: 30px;
+      font-size: 28px;
       color: #0F172A;
+    }
+
+    .mini-logos-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FEF2F2;
+      border: 1.5px solid #FCA5A5;
+    }
+
+    .mini-logos-inline img {
+      height: 20px;
+      width: auto;
+      object-fit: contain;
     }
 
     .dot-coral { width: 16px; height: 16px; border-radius: 50%; background: #EF4444; }
@@ -110,19 +127,59 @@
 
     .asset-stamp {
       position: absolute;
-      right: 34px;
-      top: 136px;
+      right: 32px;
+      top: 158px;
       padding: 12px 20px;
       border-radius: 16px;
       background: #ECFDF5;
       border: 3px solid #10B981;
-      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.22);
+      box-shadow: 0 14px 30px rgba(16, 185, 129, 0.24);
       font-family: 'Mono', monospace;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       color: #059669;
       opacity: 0;
-      transform: rotate(-2deg);
+      transform: rotate(-2.5deg);
+      z-index: 12;
+    }
+
+    .compare-footer {
+      display: flex;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .stat-chip {
+      flex: 1;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border: 2px solid #E2E8F0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-chip-red {
+      background: #FEF2F2;
+      border-color: #FCA5A5;
+    }
+
+    .stat-chip-green {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+    }
+
+    .stat-chip-lbl {
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    .stat-chip-val {
+      font-family: 'Bricolage', sans-serif;
+      font-size: 30px;
+      font-weight: 700;
     }
   </style>
 
@@ -131,7 +188,7 @@
     <div class="studio-grid" data-layout-ignore="true"></div>
 
     <div id="cam-s4" data-layout-allow-overflow>
-      <div class="editorial-kicker">
+      <div class="editorial-kicker" data-layout-ignore="true">
         <div class="ed-sub">EFECTO COMPUESTO A 12 MESES</div>
         <h2 class="ed-title">ALQUILER vs. <span style="color:#059669;">ACTIVO PROPIO</span></h2>
       </div>
@@ -140,58 +197,82 @@
         <div class="legend-row">
           <div class="legend-items">
             <div class="legend-item"><span class="dot-emerald"></span><span>Web Rápida 0.6s + Orgánico</span></div>
-            <div class="legend-item"><span class="dot-coral"></span><span>Solo Ads (sin presupuesto = 0)</span></div>
+            <div class="legend-item">
+              <span class="dot-coral"></span>
+              <span>Solo Ads</span>
+              <span class="mini-logos-inline">
+                <img src="assets/logos/google-ads/icon-color.svg" alt="Google Ads" />
+                <img src="assets/logos/meta/logo-color.svg" alt="Meta Ads" />
+              </span>
+              <span style="font-size:24px;color:#DC2626;" data-layout-ignore="true">(pausa = 0)</span>
+            </div>
           </div>
         </div>
 
         <div id="asset-stamp" class="asset-stamp">ACTIVO 100% TUYO</div>
 
-        <svg id="chart-svg" viewBox="0 0 734 710" width="734" height="710" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <svg id="chart-svg" viewBox="0 0 798 690" width="798" height="690" fill="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="org-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#10B981" stop-opacity="0.28" />
+              <stop offset="0%" stop-color="#10B981" stop-opacity="0.30" />
               <stop offset="100%" stop-color="#10B981" stop-opacity="0.02" />
             </linearGradient>
           </defs>
 
           <g stroke="#E2E8F0" stroke-width="2">
-            <line x1="72" y1="120" x2="704" y2="120" />
-            <line x1="72" y1="245" x2="704" y2="245" />
-            <line x1="72" y1="370" x2="704" y2="370" />
-            <line x1="72" y1="495" x2="704" y2="495" />
+            <line x1="72" y1="100" x2="764" y2="100" />
+            <line x1="72" y1="225" x2="764" y2="225" />
+            <line x1="72" y1="350" x2="764" y2="350" />
+            <line x1="72" y1="475" x2="764" y2="475" />
           </g>
-          <line x1="72" y1="75" x2="72" y2="610" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
-          <line x1="72" y1="610" x2="704" y2="610" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+          <line x1="72" y1="60" x2="72" y2="595" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+          <line x1="72" y1="595" x2="764" y2="595" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
 
           <g data-layout-ignore="true">
-            <text x="58" y="616" text-anchor="end" fill="#64748B" font-family="Mono, monospace" font-size="22">0</text>
-            <text x="58" y="376" text-anchor="end" fill="#64748B" font-family="Mono, monospace" font-size="22">+</text>
-            <text x="58" y="126" text-anchor="end" fill="#059669" font-family="Mono, monospace" font-size="22" font-weight="700">10x</text>
+            <text x="58" y="601" text-anchor="end" fill="#64748B" font-family="Mono, monospace" font-size="22">0</text>
+            <text x="58" y="356" text-anchor="end" fill="#64748B" font-family="Mono, monospace" font-size="22">5x</text>
+            <text x="58" y="106" text-anchor="end" fill="#059669" font-family="Mono, monospace" font-size="24" font-weight="700">10x</text>
 
-            <text x="86" y="656" fill="#64748B" font-family="Mono, monospace" font-size="22" font-weight="700">MES 1</text>
-            <text x="352" y="656" fill="#64748B" font-family="Mono, monospace" font-size="22" font-weight="700">MES 6</text>
-            <text x="610" y="656" fill="#0F172A" font-family="Mono, monospace" font-size="22" font-weight="700">MES 12</text>
+            <text x="86" y="644" fill="#64748B" font-family="Mono, monospace" font-size="23" font-weight="700">MES 1</text>
+            <text x="380" y="644" fill="#64748B" font-family="Mono, monospace" font-size="23" font-weight="700">MES 6</text>
+            <text x="664" y="644" fill="#0F172A" font-family="Mono, monospace" font-size="23" font-weight="700">MES 12</text>
           </g>
 
-          <path id="org-area" d="M 78 592 C 190 564, 305 478, 425 344 C 535 224, 620 138, 696 96 L 696 608 L 78 608 Z" fill="url(#org-fill)" opacity="0" />
+          <path id="org-area" d="M 80 578 C 205 548, 330 460, 458 326 C 578 202, 672 118, 756 78 L 756 593 L 80 593 Z" fill="url(#org-fill)" opacity="0" />
 
-          <path id="ads-line" d="M 78 562 L 138 440 L 198 496 L 265 404 L 326 454 L 382 378 L 386 606 L 696 606"
-                stroke="#EF4444" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          <!-- Línea roja volátil que cae a cero -->
+          <path id="ads-line" d="M 80 546 L 146 420 L 210 478 L 282 384 L 348 436 L 410 356 L 414 590 L 756 590"
+                stroke="#EF4444" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
 
           <g id="ads-drop-tag" opacity="0">
-            <line x1="384" y1="340" x2="384" y2="606" stroke="#FCA5A5" stroke-width="3" stroke-dasharray="7 7" />
-            <circle cx="386" cy="606" r="11" fill="#EF4444" stroke="#FFFFFF" stroke-width="3" />
-            <rect x="408" y="514" width="270" height="54" rx="12" fill="#FEF2F2" stroke="#EF4444" stroke-width="2.5" />
-            <text x="543" y="548" text-anchor="middle" fill="#DC2626" font-family="Mono, monospace" font-size="28" font-weight="700">CAE A 0</text>
+            <line x1="412" y1="322" x2="412" y2="590" stroke="#FCA5A5" stroke-width="3" stroke-dasharray="7 7" />
+            <circle cx="414" cy="590" r="12" fill="#EF4444" stroke="#FFFFFF" stroke-width="3" />
+            <rect x="442" y="498" width="286" height="58" rx="14" fill="#FEF2F2" stroke="#EF4444" stroke-width="2.5" />
+            <text x="585" y="535" text-anchor="middle" fill="#DC2626" font-family="Mono, monospace" font-size="27" font-weight="700">PAUSA → CAE A 0</text>
           </g>
 
-          <path id="org-line" d="M 78 592 C 190 564, 305 478, 425 344 C 535 224, 620 138, 696 96"
-                stroke="#10B981" stroke-width="9" stroke-linecap="round" />
+          <!-- Línea esmeralda compuesta -->
+          <path id="org-line" d="M 80 578 C 205 548, 330 460, 458 326 C 578 202, 672 118, 756 78"
+                stroke="#10B981" stroke-width="9.5" stroke-linecap="round" />
 
-          <g id="org-tip" opacity="0" transform="translate(696, 96)">
-            <circle cx="0" cy="0" r="16" fill="#10B981" stroke="#FFFFFF" stroke-width="5" />
+          <!-- Cometa de energía recorriendo la curva orgánica -->
+          <g id="org-comet-grp"></g>
+
+          <g id="org-tip" opacity="0" transform="translate(756, 78)">
+            <circle cx="0" cy="0" r="18" fill="#10B981" stroke="#FFFFFF" stroke-width="5" />
           </g>
         </svg>
+
+        <div class="compare-footer" data-layout-ignore="true">
+          <div class="stat-chip stat-chip-red">
+            <span class="stat-chip-lbl">SOLO ADS (ALQUILER)</span>
+            <span id="ads-roi-val" class="stat-chip-val" style="color:#DC2626;">CAE A $0</span>
+          </div>
+          <div class="stat-chip stat-chip-green">
+            <span class="stat-chip-lbl">ACTIVO ORGÁNICO</span>
+            <span id="org-roi-val" class="stat-chip-val" style="color:#059669;">1.0x → $0/CLIC</span>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -203,7 +284,7 @@
       const { curve } = MotionKit;
       const fxSvg = FX.ensureLayer(rootEl, 'fx-s4', 1080, 1920);
       const camEl = rootEl.querySelector('#cam-s4');
-      const S4_START = 25.4;
+      const S4_START = 25.18;
 
       const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
       function wt(phrase, occ, fallback) {
@@ -211,7 +292,7 @@
         const target = clean(phrase);
         let c = 0;
         for (let i = 0; i < words.length; i++) {
-          if (words[i].s < S4_START - 0.1 || words[i].s > 32.6) continue;
+          if (words[i].s < S4_START - 0.1 || words[i].s > 32.8) continue;
           if (clean(words[i].w).includes(target)) {
             c++;
             if (c === (occ || 1)) return Math.max(0.02, words[i].s - S4_START);
@@ -220,13 +301,13 @@
         return fallback;
       }
 
-      const tAcelerar = wt('acelerar', 1, 1.1);
-      const tActivo = wt('activo', 1, 3.09);
-      const tPeaje = wt('peaje', 1, 6.0);
+      const tAcelerar = wt('acelerar', 1, 1.32);
+      const tActivo = wt('activo', 1, 3.31);
+      const tPeaje = wt('peaje', 1, 6.22);
 
       const card = rootEl.querySelector('#chart-card');
-      tl.fromTo(card, { rotateX: 8, y: 24, scale: 0.96 }, { rotateX: 0, y: 0, scale: 1.0, duration: 0.55, ease: curve('kit.land') }, 0.0);
-      tl.to(camEl, { scale: 1.02, y: -8, duration: 6.8, ease: curve('kit.drift') }, 0.2);
+      tl.fromTo(card, { rotateX: 8, y: 26, scale: 0.96 }, { rotateX: 0, y: 0, scale: 1.0, duration: 0.52, ease: curve('kit.land') }, 0.0);
+      tl.to(camEl, { scale: 1.025, y: -10, duration: 7.2, ease: curve('kit.drift') }, 0.15);
 
       const adsLine = rootEl.querySelector('#ads-line');
       const orgLine = rootEl.querySelector('#org-line');
@@ -236,23 +317,59 @@
       gsap.set(adsLine, { strokeDasharray: adsLen, strokeDashoffset: adsLen });
       gsap.set(orgLine, { strokeDasharray: orgLen, strokeDashoffset: orgLen });
 
-      tl.to(adsLine, { strokeDashoffset: 0, duration: 1.7, ease: curve('kit.reveal') }, Math.max(0.25, tAcelerar - 0.45));
-      const tDrop = Math.max(1.4, tAcelerar + 0.75);
-      tl.fromTo(rootEl.querySelector('#ads-drop-tag'), { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.28, ease: curve('kit.land') }, tDrop);
-      FX.cameraPunch(tl, camEl, tDrop, { scale: 1.04, returnScale: 1.01, intensity: 8, duration: 0.26, seed: 91 });
+      // Curva roja se dibuja desde el inicio y cae fuerte al pausar
+      tl.to(adsLine, { strokeDashoffset: 0, duration: 1.65, ease: curve('kit.reveal') }, 0.12);
+      const tDrop = Math.max(1.25, tAcelerar + 0.35);
+      tl.fromTo(rootEl.querySelector('#ads-drop-tag'), { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.28, ease: curve('kit.land') }, tDrop);
+      FX.cameraPunch(tl, camEl, tDrop, { scale: 1.045, returnScale: 1.01, intensity: 9, duration: 0.28, seed: 91 });
+      FX.shockwave(tl, fxSvg, 540, 1080, tDrop, { rings: 1, fromR: 15, toR: 150, color: '#EF4444', duration: 0.38 });
 
-      const tOrgStart = Math.max(2.1, tActivo - 0.65);
+      // Curva esmeralda compuesta + cometa de 5 puntos siguiendo exactamente el trazado SVG
+      const tOrgStart = Math.max(2.05, tActivo - 0.85);
       tl.to(orgLine, { strokeDashoffset: 0, duration: 2.35, ease: curve('kit.heavy') }, tOrgStart);
-      tl.to(rootEl.querySelector('#org-area'), { opacity: 1, duration: 1.4, ease: curve('kit.reveal') }, tOrgStart + 0.8);
+      tl.to(rootEl.querySelector('#org-area'), { opacity: 1, duration: 1.4, ease: curve('kit.reveal') }, tOrgStart + 0.7);
+
+      const cometGrp = rootEl.querySelector('#org-comet-grp');
+      for (let i = 0; i < 5; i++) {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('r', String(9 - i * 1.2));
+        c.setAttribute('fill', i === 0 ? '#55D099' : '#10B981');
+        c.setAttribute('opacity', '0');
+        cometGrp.appendChild(c);
+        const obj = { p: 0 };
+        tl.to(obj, {
+          p: 1,
+          duration: 1.15,
+          repeat: 3,
+          repeatDelay: 0.25,
+          ease: 'power1.inOut',
+          onUpdate: () => {
+            const pt = orgLine.getPointAtLength(obj.p * orgLen);
+            c.setAttribute('cx', pt.x.toFixed(1));
+            c.setAttribute('cy', pt.y.toFixed(1));
+            const fade = obj.p < 0.06 ? obj.p / 0.06 : obj.p > 0.9 ? (1 - obj.p) / 0.1 : 1;
+            c.setAttribute('opacity', String((1 - i * 0.16) * Math.max(0, fade)));
+          }
+        }, tOrgStart + 0.4 + i * 0.045);
+      }
+
       tl.fromTo(rootEl.querySelector('#org-tip'), { scale: 0.3, opacity: 0 }, { scale: 1.0, opacity: 1, duration: 0.28, ease: curve('kit.land') }, tOrgStart + 2.25);
 
-      const stamp = rootEl.querySelector('#asset-stamp');
-      const tStamp = Math.max(tOrgStart + 2.1, tPeaje - 0.65);
-      tl.fromTo(stamp, { scale: 1.32, y: -22, opacity: 0 }, { scale: 1.0, y: 0, opacity: 1, duration: 0.34, ease: curve('kit.heavy') }, tStamp);
-      FX.burst(tl, fxSvg, 740, 540, tStamp + 0.16, { count: 10, radius: 130, colors: ['#10B981', '#2563EB'], duration: 0.42, seed: 95 });
-      FX.shockwave(tl, fxSvg, 740, 540, tStamp + 0.16, { rings: 2, fromR: 18, toR: 165, color: '#10B981', duration: 0.44 });
+      const roiVal = rootEl.querySelector('#org-roi-val');
+      FX.counterRoll(tl, roiVal, 1.0, 10.4, tOrgStart, {
+        decimals: 1, suffix: 'x · $0/CLIC', duration: 2.35, ease: 'power2.out'
+      });
+      tl.set(roiVal, { textContent: '1.0x → $0/CLIC' }, 0);
 
-      tl.to({}, { duration: 7.133 }, 0);
+      // Sello ACTIVO 100% TUYO con impacto físico
+      const stamp = rootEl.querySelector('#asset-stamp');
+      const tStamp = Math.max(tOrgStart + 1.85, tPeaje - 1.15);
+      tl.fromTo(stamp, { scale: 1.38, y: -24, opacity: 0 }, { scale: 1.0, y: 0, opacity: 1, duration: 0.34, ease: curve('kit.heavy') }, tStamp);
+      FX.squashImpact(tl, card, tStamp + 0.16, { axis: 'y', squash: 0.97, stretch: 1.015, duration: 0.26 });
+      FX.burst(tl, fxSvg, 780, 515, tStamp + 0.16, { count: 12, radius: 145, colors: ['#10B981', '#2563EB', '#F59E0B'], duration: 0.42, seed: 95 });
+      FX.shockwave(tl, fxSvg, 780, 515, tStamp + 0.16, { rings: 2, fromR: 18, toR: 175, color: '#10B981', duration: 0.44 });
+
+      tl.to({}, { duration: 7.52 }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines['s4'] = tl;
     })();

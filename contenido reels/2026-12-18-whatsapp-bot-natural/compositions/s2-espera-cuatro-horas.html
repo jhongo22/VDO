@@ -1,0 +1,331 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #F6EFE0;
+      overflow: hidden;
+    }
+    #s2-stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    #s2-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .comic-title {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .comic-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-espera-cuatro-horas" data-start="9.6" data-duration="13.0">
+    <div id="s2-stage">
+      <svg id="s2-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="s2-halftone" width="22" height="22" patternUnits="userSpaceOnUse">
+            <circle cx="11" cy="11" r="2.7" fill="#D8CCB2" opacity="0.72" />
+          </pattern>
+          <pattern id="s2-halftone-coral" width="20" height="20" patternUnits="userSpaceOnUse">
+            <circle cx="10" cy="10" r="2.6" fill="#E76F51" opacity="0.18" />
+          </pattern>
+        </defs>
+
+        <g id="s2-bg">
+          <rect x="0" y="0" width="1080" height="1920" fill="#F6EFE0" />
+          <rect x="0" y="0" width="1080" height="1920" fill="url(#s2-halftone)" />
+          <path d="M 1080 0 L 640 0 L 1080 420 Z" fill="#E76F51" opacity="0.18" />
+        </g>
+
+        <g id="s2-cam">
+          <g id="s2-far">
+            <!-- Split Comic Panels safely inside universal mobile zone -->
+            <rect x="96" y="185" width="836" height="365" rx="24" fill="#FFFDF7" stroke="#1D252C" stroke-width="6" />
+            <rect x="96" y="575" width="836" height="765" rx="26" fill="#FFFDF7" stroke="#1D252C" stroke-width="6" />
+            <rect id="s2-coral-tint" x="102" y="581" width="824" height="753" rx="22" fill="url(#s2-halftone-coral)" opacity="0" />
+            <!-- Floor in lower panel -->
+            <path d="M 96 1218 L 932 1218 L 932 1314 Q 932 1340 906 1340 L 122 1340 Q 96 1340 96 1314 Z" fill="#E6DAC2" stroke="#1D252C" stroke-width="5" />
+          </g>
+
+          <g id="s2-world">
+            <!-- UPPER PANEL: Truth comparison ("No odian la IA" -> "Odian esperar 4 horas") -->
+            <g transform="translate(124 210)">
+              <g id="s2-top-ia">
+                <rect x="0" y="0" width="780" height="106" rx="16" fill="#E8F6EE" stroke="#1D252C" stroke-width="4" />
+                <circle cx="56" cy="53" r="34" fill="#2A9D8F" stroke="#1D252C" stroke-width="4" />
+                <text x="56" y="63" text-anchor="middle" class="comic-title" font-size="30" fill="#FFFDF7">IA</text>
+                <text x="110" y="46" class="comic-title" font-size="30" fill="#1D252C">NO ODIAN LA IA</text>
+                <text x="110" y="84" class="comic-mono" font-size="28" fill="#2C7052">✓ Respuesta clara</text>
+              </g>
+            </g>
+
+            <g transform="translate(124 338)">
+              <g id="s2-top-wait" opacity="0">
+                <rect x="0" y="0" width="780" height="186" rx="18" fill="#FAD7CE" stroke="#1D252C" stroke-width="5" />
+                <text x="26" y="62" class="comic-title" font-size="38" fill="#1D252C">ODIAN ESPERAR</text>
+                <text id="s2-hours-num" x="26" y="144" class="comic-title" font-size="74" fill="#B5381F">0 HORAS</text>
+                <rect x="436" y="38" width="318" height="108" rx="14" fill="#FFFDF7" stroke="#1D252C" stroke-width="4" />
+                <text x="595" y="82" text-anchor="middle" class="comic-mono" font-size="28" fill="#1D252C">"¿PRECIO?"</text>
+                <text x="595" y="122" text-anchor="middle" class="comic-mono" font-size="28" fill="#B5381F">SIN RESPUESTA</text>
+              </g>
+            </g>
+
+            <!-- Comic Magnifying Loupe sweeping across top panel early (0.3s - 2.6s) -->
+            <g transform="translate(190 365)">
+              <g id="s2-loupe">
+                <line x1="56" y1="56" x2="128" y2="128" stroke="#1D252C" stroke-width="22" stroke-linecap="round" />
+                <line x1="56" y1="56" x2="128" y2="128" stroke="#E9C46A" stroke-width="11" stroke-linecap="round" />
+                <circle cx="0" cy="0" r="78" fill="#9EE6FF" opacity="0.34" stroke="#1D252C" stroke-width="8" />
+                <path d="M -42 -28 Q -18 -52 12 -46" fill="none" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- CHARACTER 3: Valeria (Client waiting with phone, left-center) -->
+            <g transform="translate(300 1248)">
+              <g id="s2-valeria">
+                <ellipse id="s2-valeria-shadow" cx="0" cy="0" rx="102" ry="18" fill="#1D252C" opacity="0.22" />
+                <g id="s2-valeria-lift">
+                  <g id="s2-valeria-squash">
+                    <g id="s2-valeria-breath">
+                      <!-- Legs -->
+                      <rect x="-42" y="-110" width="28" height="106" rx="12" fill="#264653" stroke="#1D252C" stroke-width="5" />
+                      <rect x="14" y="-110" width="28" height="106" rx="12" fill="#264653" stroke="#1D252C" stroke-width="5" />
+                      <rect x="-52" y="-22" width="46" height="22" rx="9" fill="#E76F51" stroke="#1D252C" stroke-width="4" />
+                      <rect x="10" y="-22" width="46" height="22" rx="9" fill="#E76F51" stroke="#1D252C" stroke-width="4" />
+
+                      <!-- Mustard jacket torso -->
+                      <path d="M -68 -282 Q -74 -115 -56 -104 L 56 -104 Q 74 -115 68 -282 Z" fill="#E9C46A" stroke="#1D252C" stroke-width="6" />
+                      <path d="M -18 -282 L 0 -170 L 18 -282 Z" fill="#FFFDF7" stroke="#1D252C" stroke-width="4" />
+
+                      <!-- Arms -->
+                      <g id="s2-valeria-arm-l">
+                        <path d="M -62 -255 Q -105 -200 -72 -152" fill="none" stroke="#1D252C" stroke-width="26" stroke-linecap="round" />
+                        <path d="M -62 -255 Q -105 -200 -72 -152" fill="none" stroke="#E9C46A" stroke-width="16" stroke-linecap="round" />
+                        <circle cx="-70" cy="-150" r="16" fill="#E9B28B" stroke="#1D252C" stroke-width="5" />
+                      </g>
+                      <g id="s2-valeria-arm-r">
+                        <path d="M 62 -255 Q 112 -245 124 -290" fill="none" stroke="#1D252C" stroke-width="26" stroke-linecap="round" />
+                        <path d="M 62 -255 Q 112 -245 124 -290" fill="none" stroke="#E9C46A" stroke-width="16" stroke-linecap="round" />
+                        <!-- Smartphone in hand -->
+                        <rect x="108" y="-356" width="50" height="82" rx="10" fill="#1D252C" stroke="#1D252C" stroke-width="4" />
+                        <rect x="115" y="-346" width="36" height="60" rx="5" fill="#E8F6EE" />
+                        <circle cx="124" cy="-290" r="15" fill="#E9B28B" stroke="#1D252C" stroke-width="5" />
+                      </g>
+
+                      <!-- Head + Ponytail -->
+                      <g id="s2-valeria-head">
+                        <path d="M -52 -420 Q -118 -408 -108 -330 Q -84 -338 -62 -375 Z" fill="#3B2314" stroke="#1D252C" stroke-width="5" />
+                        <rect x="-60" y="-426" width="120" height="142" rx="56" fill="#F2BE9B" stroke="#1D252C" stroke-width="6" />
+                        <path d="M -62 -390 Q -48 -446 6 -446 Q 64 -444 62 -382 Q 20 -408 -62 -390 Z" fill="#3B2314" stroke="#1D252C" stroke-width="5" />
+
+                        <g class="eye">
+                          <circle cx="-20" cy="-354" r="16" fill="#FFFDF7" stroke="#1D252C" stroke-width="4" />
+                          <circle class="pupil" cx="-14" cy="-354" r="6" fill="#1D252C" />
+                          <rect class="lid" x="-36" y="-370" width="32" height="32" rx="12" fill="#F2BE9B" stroke="#1D252C" stroke-width="3" />
+                        </g>
+                        <g class="eye">
+                          <circle cx="28" cy="-354" r="16" fill="#FFFDF7" stroke="#1D252C" stroke-width="4" />
+                          <circle class="pupil" cx="34" cy="-354" r="6" fill="#1D252C" />
+                          <rect class="lid" x="12" y="-370" width="32" height="32" rx="12" fill="#F2BE9B" stroke="#1D252C" stroke-width="3" />
+                        </g>
+                        <path class="brow brow-l" d="M -38 -378 Q -20 -384 -6 -376" fill="none" stroke="#1D252C" stroke-width="6" stroke-linecap="round" />
+                        <path class="brow brow-r" d="M 12 -376 Q 28 -384 44 -378" fill="none" stroke="#1D252C" stroke-width="6" stroke-linecap="round" />
+
+                        <g class="mouths">
+                          <path data-mouth="closed" d="M -10 -314 L 18 -314" fill="none" stroke="#1D252C" stroke-width="5" stroke-linecap="round" />
+                          <path data-mouth="smile" opacity="0" d="M -16 -318 Q 4 -300 24 -318" fill="none" stroke="#1D252C" stroke-width="5" stroke-linecap="round" />
+                          <path data-mouth="frown" opacity="0" d="M -16 -306 Q 4 -322 24 -306" fill="none" stroke="#1D252C" stroke-width="5" stroke-linecap="round" />
+                          <ellipse data-mouth="o" opacity="0" cx="4" cy="-312" rx="11" ry="13" fill="#8D2B24" stroke="#1D252C" stroke-width="4" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- WhatsApp Price Inquiry Bubble flying off phone -->
+            <g transform="translate(555 785)">
+              <g id="s2-chat-price">
+                <rect x="-155" y="-54" width="310" height="108" rx="22" fill="#25D366" stroke="#1D252C" stroke-width="5" />
+                <text x="0" y="-6" text-anchor="middle" class="comic-title" font-size="30" fill="#050706">"¿Cuánto cuesta?"</text>
+                <text x="0" y="34" text-anchor="middle" class="comic-mono" font-size="28" fill="#050706">ENVIADO · 09:00</text>
+              </g>
+            </g>
+
+            <!-- Giant Giant Clock (4 hours waiting villain!) -->
+            <g transform="translate(705 1030)">
+              <g id="s2-clock" opacity="0">
+                <!-- Cobweb behind clock -->
+                <path d="M -170 -160 L -95 -95 M -190 -90 L -105 -75 M -150 -195 Q -120 -130 -185 -115" stroke="#8C8375" stroke-width="4" fill="none" />
+                <circle cx="8" cy="10" r="146" fill="#1D252C" />
+                <circle cx="0" cy="0" r="146" fill="#FFFDF7" stroke="#1D252C" stroke-width="8" />
+                <circle cx="0" cy="0" r="124" fill="#F6EFE0" stroke="#1D252C" stroke-width="4" />
+                <!-- Clock ticks -->
+                <line x1="0" y1="-114" x2="0" y2="-96" stroke="#1D252C" stroke-width="7" />
+                <line x1="114" y1="0" x2="96" y2="0" stroke="#1D252C" stroke-width="7" />
+                <line x1="0" y1="114" x2="0" y2="96" stroke="#1D252C" stroke-width="7" />
+                <line x1="-114" y1="0" x2="-96" y2="0" stroke="#1D252C" stroke-width="7" />
+                <!-- Sweeping Hands -->
+                <g id="s2-hand-hour">
+                  <line x1="0" y1="0" x2="0" y2="-62" stroke="#1D252C" stroke-width="11" stroke-linecap="round" />
+                </g>
+                <g id="s2-hand-min">
+                  <line x1="0" y1="0" x2="0" y2="-96" stroke="#C43D1F" stroke-width="7" stroke-linecap="round" />
+                </g>
+                <circle cx="0" cy="0" r="14" fill="#1D252C" />
+                <rect x="-112" y="120" width="224" height="54" rx="12" fill="#C43D1F" stroke="#1D252C" stroke-width="5" />
+                <text id="s2-clock-badge" x="0" y="157" text-anchor="middle" class="comic-title" font-size="30" fill="#FFFDF7">+4 HORAS</text>
+              </g>
+            </g>
+
+            <!-- Cracked Price Tag positioned cleanly ABOVE chat bubble (no collision!) -->
+            <g transform="translate(555 645)">
+              <g id="s2-pricetag" opacity="0">
+                <rect x="-150" y="-44" width="300" height="88" rx="14" fill="#E9C46A" stroke="#1D252C" stroke-width="5" />
+                <text x="0" y="12" text-anchor="middle" class="comic-title" font-size="34" fill="#1D252C">VENTA PERDIDA</text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s2-espera-cuatro-horas"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#s2-stage', 'fx-s2', 1080, 1920);
+
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(202);
+
+      const FACES = {
+        smile: { tilt: 6, lift: -8, eye: 1.05, look: [10, -4], mouth: 'smile' },
+        neutral: { tilt: 0, lift: 0, eye: 1, look: [8, 0], mouth: 'closed' },
+        frown: { tilt: -14, lift: 3, eye: 0.9, look: [14, 2], mouth: 'frown' },
+        shocked: { tilt: 12, lift: -16, eye: 1.2, look: [14, -4], mouth: 'o' },
+      };
+
+      function vFace(t, name, how) {
+        const f = FACES[name];
+        const k = how === 'set' ? 0 : 1;
+        const at = t + (how === 'take' ? 0.08 : 0);
+        if (how === 'take') {
+          tl.to(q('#s2-valeria-squash'), { scaleY: 0.92, scaleX: 1.07, duration: 0.08, ease: 'power2.in', transformOrigin: '50% 100%' }, t)
+            .to(q('#s2-valeria-squash'), { scaleY: 1, scaleX: 1, duration: 0.36, ease: 'elastic.out(1, 0.5)' }, at);
+        }
+        tl.to(qa('#s2-valeria .brow-l'), { rotation: -f.tilt, y: f.lift, duration: 0.16 * k, ease: 'back.out(2)', transformOrigin: '50% 50%' }, at)
+          .to(qa('#s2-valeria .brow-r'), { rotation: f.tilt, y: f.lift, duration: 0.16 * k, ease: 'back.out(2)', transformOrigin: '50% 50%' }, at)
+          .to(qa('#s2-valeria .eye'), { scale: f.eye, duration: 0.14 * k, transformOrigin: '50% 50%' }, at)
+          .to(qa('#s2-valeria .pupil'), { x: f.look[0], y: f.look[1], duration: 0.12 * k }, at);
+        qa('#s2-valeria [data-mouth]').forEach((m) => tl.set(m, { opacity: m.dataset.mouth === f.mouth ? 1 : 0 }, at));
+      }
+
+      qa('#s2-valeria .lid').forEach((l) => gsap.set(l, { scaleY: 0, transformOrigin: '50% 0%' }));
+      for (let t = 0.8; t < 12.2; t += 2.6 + rand() * 1.3) {
+        qa('#s2-valeria .lid').forEach((l) => {
+          tl.to(l, { scaleY: 1, duration: 0.06, ease: 'power2.in' }, t)
+            .to(l, { scaleY: 0, duration: 0.08, ease: 'power2.out' }, t + 0.07);
+        });
+      }
+      for (let t = 0; t < 12.4; t += 1.5) {
+        tl.to(q('#s2-valeria-breath'), { scaleY: 1.02, scaleX: 0.986, duration: 0.75, ease: 'sine.inOut', transformOrigin: '50% 100%' }, t)
+          .to(q('#s2-valeria-breath'), { scaleY: 1, scaleX: 1, duration: 0.75, ease: 'sine.inOut' }, t + 0.75);
+      }
+
+      // Entry action (local 0.0s = master 9.60s)
+      vFace(0, 'smile', 'set');
+      FX.speedLines(tl, fxSvg, 0.0, { mode: 'horizontal', dir: -1, count: 18, color: '#1D252C', opacity: 0.28, duration: 0.3, seed: 8 });
+      tl.fromTo(q('#s2-top-ia'), { x: 90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.42, ease: MotionKit.curve('kit.land') }, 0.05);
+      tl.fromTo(q('#s2-chat-price'), { scale: 0.2, y: 120, opacity: 0 }, { scale: 1, y: 0, opacity: 1, duration: 0.44, ease: 'back.out(1.7)' }, 0.25);
+
+      // Loupe sweeps across top card (0.4s -> 3.0s)
+      tl.fromTo(q('#s2-loupe'), { x: 0, y: 0, opacity: 1 }, { x: 590, y: -155, duration: 1.5, ease: MotionKit.curve('kit.whip') }, 0.5)
+        .to(q('#s2-loupe'), { x: 760, opacity: 0, duration: 0.35, ease: MotionKit.curve('kit.leave') }, 2.75);
+
+      // 3.41s ("tus clientes no odian que les responda una inteligencia artificial")
+      FX.burst(tl, fxSvg, 166, 230, 3.45, { count: 10, radius: 100, colors: ['#2A9D8F', '#55D099', '#1D252C'], seed: 12 });
+      tl.to(q('#s2-cam'), { scale: 1.07, svgOrigin: '500 450', duration: 0.55, ease: MotionKit.curve('kit.heavy') }, 3.6);
+
+      // 7.91s ("lo que odian es esperar cuatro horas...") -> PATTERN INTERRUPT!
+      tl.to(q('#s2-cam'), { scale: 1.0, svgOrigin: '540 960', duration: 0.28, ease: MotionKit.curve('kit.whip') }, 7.75);
+      tl.to(q('#s2-coral-tint'), { opacity: 1, duration: 0.35 }, 7.85);
+      tl.fromTo(q('#s2-top-wait'), { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: MotionKit.curve('kit.land') }, 7.9);
+
+      // Giant clock slams down with arc + squash!
+      tl.set(q('#s2-clock'), { opacity: 1, x: 180, y: -320, scale: 0.5 }, 7.85);
+      tl.to(q('#s2-clock'), { x: 0, duration: 0.42, ease: 'power2.out' }, 7.85);
+      tl.to(q('#s2-clock'), { y: 0, scale: 1, duration: 0.42, ease: 'back.out(1.5)' }, 7.85);
+      FX.squashImpact(tl, q('#s2-clock'), 8.27, { dropY: 0, scaleX: 1.15, scaleY: 0.86, duration: 0.28, transformOrigin: '50% 50%' });
+      FX.cameraPunch(tl, q('#s2-cam'), 8.27, { scale: 1.08, returnScale: 1.0, intensity: 11, duration: 0.3 });
+
+      // Clock hands spin 4 hours + counter rolls 0 -> 4 HORAS (matches "cuatro horas" 9.11s..9.92s!)
+      tl.to(q('#s2-hand-hour'), { rotation: 120, duration: 1.45, ease: MotionKit.curve('kit.heavy'), svgOrigin: '0 0' }, 8.35);
+      tl.to(q('#s2-hand-min'), { rotation: 1440, duration: 1.45, ease: MotionKit.curve('kit.heavy'), svgOrigin: '0 0' }, 8.35);
+      FX.counterRoll(tl, q('#s2-hours-num'), 0, 4, 8.75, { suffix: ' HORAS', duration: 0.95 });
+
+      vFace(8.6, 'frown', 'take');
+      tl.to(q('#s2-valeria-arm-r'), { rotation: 24, duration: 0.3, ease: 'back.out(1.7)', transformOrigin: '62px -255px' }, 8.9);
+
+      // 11.4s ("un precio.") -> Sale lost tag slams + Valeria shocked
+      vFace(11.15, 'shocked', 'take');
+      tl.fromTo(q('#s2-pricetag'), { opacity: 0, scale: 1.6, rotation: 12 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.22, ease: MotionKit.curve('kit.heavy') }, 11.35);
+      FX.burst(tl, fxSvg, 555, 680, 11.45, { count: 12, radius: 135, colors: ['#E76F51', '#E9C46A', '#1D252C'], seed: 31 });
+      FX.shockwave(tl, fxSvg, 555, 680, 11.45, { rings: 2, toR: 195, color: '#E76F51', duration: 0.42 });
+
+      // Lead into whip-pan exit (12.28s -> 12.60s local = 21.88s -> 22.20s master)
+      FX.speedLines(tl, fxSvg, 12.24, { mode: 'horizontal', dir: -1, count: 24, color: '#1D252C', opacity: 0.35, duration: 0.35, seed: 61 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s2-espera-cuatro-horas'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,205 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #050706;
+      overflow: hidden;
+    }
+    #s4-stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    #s4-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .comic-title {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .comic-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-cta-natural" data-start="34.9" data-duration="6.3">
+    <div id="s4-stage">
+      <svg id="s4-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="s4-halftone" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="12" r="2.4" fill="#2C7052" opacity="0.48" />
+          </pattern>
+          <radialGradient id="s4-glow" cx="50%" cy="46%" r="55%">
+            <stop offset="0%" stop-color="#2C7052" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#050706" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <g id="s4-bg">
+          <rect x="0" y="0" width="1080" height="1920" fill="#050706" />
+          <rect x="0" y="0" width="1080" height="1920" fill="url(#s4-glow)" />
+          <rect x="0" y="0" width="1080" height="1920" fill="url(#s4-halftone)" />
+        </g>
+
+        <g id="s4-cam">
+          <g id="s4-world">
+            <!-- Official Autonomek Horizontal Lockup Panel inside mobile safe margins -->
+            <g transform="translate(115 190)">
+              <rect x="0" y="0" width="800" height="140" rx="22" fill="#0B100E" stroke="#55D099" stroke-width="5" />
+              <image href="assets/marca/horizontal-oscuro.png" x="85" y="25" width="630" height="90" />
+            </g>
+
+            <!-- Hero Comic Audio Sample Card ("Ejemplo real en acción") -->
+            <g transform="translate(105 365)">
+              <g id="s4-demo-card">
+                <rect x="12" y="12" width="820" height="585" rx="28" fill="#121B17" />
+                <rect x="0" y="0" width="820" height="585" rx="28" fill="#0B100E" stroke="#A4CEBB" stroke-width="6" />
+
+                <image href="assets/logos/logo.svg" x="40" y="40" width="62" height="62" />
+                <text x="120" y="68" class="comic-title" font-size="36" fill="#FFFFFF">EJEMPLO REAL EN ACCIÓN</text>
+                <text x="120" y="106" class="comic-mono" font-size="28" fill="#55D099">AGENTE WHATSAPP</text>
+
+                <!-- Live Audio Player Box -->
+                <rect x="40" y="138" width="740" height="186" rx="20" fill="#121B17" stroke="#55D099" stroke-width="4" />
+                <circle cx="108" cy="231" r="40" fill="#55D099" />
+                <polygon points="96,211 96,251 128,231" fill="#050706" />
+
+                <!-- 16 Equalizer Bars -->
+                <g transform="translate(174 268)">
+                  <rect id="s4-eq-0" x="0" y="-42" width="16" height="42" rx="6" fill="#55D099" />
+                  <rect id="s4-eq-1" x="28" y="-68" width="16" height="68" rx="6" fill="#55D099" />
+                  <rect id="s4-eq-2" x="56" y="-34" width="16" height="34" rx="6" fill="#A4CEBB" />
+                  <rect id="s4-eq-3" x="84" y="-76" width="16" height="76" rx="6" fill="#55D099" />
+                  <rect id="s4-eq-4" x="112" y="-52" width="16" height="52" rx="6" fill="#A4CEBB" />
+                  <rect id="s4-eq-5" x="140" y="-82" width="16" height="82" rx="6" fill="#55D099" />
+                  <rect id="s4-eq-6" x="168" y="-44" width="16" height="44" rx="6" fill="#55D099" />
+                  <rect id="s4-eq-7" x="196" y="-72" width="16" height="72" rx="6" fill="#A4CEBB" />
+                  <rect id="s4-eq-8" x="224" y="-38" width="16" height="38" rx="6" fill="#55D099" />
+                  <rect id="s4-eq-9" x="252" y="-78" width="16" height="78" rx="6" fill="#55D099" />
+                  <rect id="s4-eq-10" x="280" y="-54" width="16" height="54" rx="6" fill="#A4CEBB" />
+                  <rect id="s4-eq-11" x="308" y="-64" width="16" height="64" rx="6" fill="#55D099" />
+                  <rect id="s4-eq-12" x="336" y="-40" width="16" height="40" rx="6" fill="#A4CEBB" />
+                  <rect id="s4-eq-13" x="364" y="-74" width="16" height="74" rx="6" fill="#55D099" />
+                  <rect id="s4-eq-14" x="392" y="-48" width="16" height="48" rx="6" fill="#55D099" />
+                  <rect id="s4-eq-15" x="420" y="-60" width="16" height="60" rx="6" fill="#A4CEBB" />
+                </g>
+
+                <!-- Progress Scrubber -->
+                <rect x="174" y="294" width="585" height="10" rx="5" fill="#23372E" />
+                <rect id="s4-scrubber" x="174" y="294" width="40" height="10" rx="5" fill="#55D099" />
+
+                <!-- DM Delivery Toast inside demo card (all type >= 28px) -->
+                <g transform="translate(40 362)">
+                  <g id="s4-dm-toast" opacity="0">
+                    <rect x="0" y="0" width="740" height="176" rx="20" fill="#172A22" stroke="#55D099" stroke-width="4" />
+                    <text x="32" y="62" class="comic-title" font-size="34" fill="#FFFFFF">Te enviamos un ejemplo real</text>
+                    <text x="32" y="108" class="comic-mono" font-size="28" fill="#A4CEBB">Escucha cómo responde en 1s</text>
+                    <rect x="32" y="124" width="280" height="36" rx="9" fill="#55D099" />
+                    <text x="172" y="152" text-anchor="middle" class="comic-mono" font-size="28" fill="#050706">ENVÍO DIRECTO ✓</text>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Giant CTA Button ("COMENTA NATURAL") above caption safe band -->
+            <g transform="translate(515 1110)">
+              <g id="s4-cta-btn">
+                <rect x="-340" y="-90" width="680" height="180" rx="28" fill="#2C7052" />
+                <rect id="s4-cta-face" x="-346" y="-96" width="680" height="180" rx="28" fill="#55D099" stroke="#FFFFFF" stroke-width="6" />
+                <text id="s4-cta-txt-1" x="0" y="-12" text-anchor="middle" class="comic-title" font-size="52" fill="#050706">COMENTA: NATURAL</text>
+                <text id="s4-cta-txt-2" x="0" y="-12" text-anchor="middle" class="comic-title" font-size="50" fill="#050706" opacity="0">¡COMENTA NATURAL! ✓</text>
+                <text x="0" y="46" text-anchor="middle" class="comic-mono" font-size="28" fill="#050706">DEMO EN AUDIO REAL</text>
+              </g>
+            </g>
+
+            <!-- Oversized Gloved Cursor tucked cleanly at bottom-right edge of CTA button -->
+            <g transform="translate(860 1290)">
+              <g id="s4-cursor" opacity="0">
+                <polygon points="0,0 14,96 42,72 68,116 90,102 64,58 98,52" fill="#FFFFFF" stroke="#050706" stroke-width="7" stroke-linejoin="round" />
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s4-cta-natural"]');
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#s4-stage', 'fx-s4', 1080, 1920);
+
+      // Equalizer continuous deterministic audio playback across entire scene (0.0s - 6.0s)
+      for (let b = 0; b < 16; b++) {
+        const bar = q('#s4-eq-' + b);
+        for (let t = 0; t < 5.8; t += 0.32) {
+          const h = 0.45 + ((b * 5 + Math.round(t * 12)) % 8) * 0.11;
+          tl.to(bar, { scaleY: h, duration: 0.16, ease: 'sine.inOut', transformOrigin: '50% 100%' }, t + b * 0.01)
+            .to(bar, { scaleY: 1, duration: 0.16, ease: 'sine.inOut' }, t + 0.16 + b * 0.01);
+        }
+      }
+      tl.to(q('#s4-scrubber'), { attr: { width: 585 }, duration: 5.8, ease: 'none' }, 0.05);
+
+      // 0.3s -> Cursor arcs in to corner edge & clicks "NATURAL" (~0.75s local)
+      tl.set(q('#s4-cursor'), { opacity: 1, x: 110, y: 120, scale: 1.0 }, 0.25);
+      tl.to(q('#s4-cursor'), { x: -65, y: -115, duration: 0.44, ease: 'power2.out' }, 0.28);
+      tl.to(q('#s4-cursor'), { scale: 0.85, duration: 0.06, ease: 'power2.in' }, 0.72)
+        .to(q('#s4-cursor'), { scale: 1.0, duration: 0.14, ease: 'back.out(2)' }, 0.79);
+
+      // Physical click reaction in same frame (0.76s)
+      FX.squashImpact(tl, q('#s4-cta-btn'), 0.75, { dropY: 0, scaleX: 1.09, scaleY: 0.88, duration: 0.26, transformOrigin: '50% 50%' });
+      tl.to(q('#s4-cta-face'), { fill: '#FFFFFF', duration: 0.1 }, 0.76)
+        .to(q('#s4-cta-face'), { fill: '#55D099', duration: 0.22 }, 0.88);
+      tl.set(q('#s4-cta-txt-1'), { opacity: 0 }, 0.78);
+      tl.set(q('#s4-cta-txt-2'), { opacity: 1 }, 0.78);
+      FX.burst(tl, fxSvg, 525, 1105, 0.76, { count: 16, radius: 175, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], seed: 88 });
+      FX.shockwave(tl, fxSvg, 525, 1105, 0.76, { rings: 2, toR: 245, color: '#55D099', duration: 0.46 });
+      FX.cameraPunch(tl, q('#s4-cam'), 0.76, { scale: 1.05, returnScale: 1.0, intensity: 8, duration: 0.28 });
+
+      // 2.25s ("te enviamos un ejemplo real...") -> DM Toast pops cleanly inside card
+      tl.fromTo(q('#s4-dm-toast'), { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.36, ease: MotionKit.curve('kit.land') }, 2.2);
+      FX.burst(tl, fxSvg, 680, 795, 2.45, { count: 10, radius: 110, colors: ['#55D099', '#FFFFFF'], seed: 91 });
+
+      // 4.2s subtle punch on "en acción"
+      FX.shockwave(tl, fxSvg, 212, 576, 4.35, { rings: 2, toR: 130, color: '#55D099', duration: 0.5 });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s4-cta-natural'] = tl;
+    })();
+  </script>
+</template>

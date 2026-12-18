@@ -1,0 +1,130 @@
+<template>
+  <style>
+    @font-face { font-family: 'Figtree'; src: url('assets/fonts/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: block; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: transparent;
+      pointer-events: none;
+    }
+    .cap-stage {
+      position: absolute;
+      left: 90px;
+      right: 130px; /* despeja action rail derecha */
+      top: 1345px;  /* zona segura 9:16 por encima de los 320px inferiores */
+      height: 170px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .cap-page {
+      position: absolute;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px 18px;
+      opacity: 0;
+    }
+    .cap-word {
+      display: inline-block;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 62px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #f4f7f5;
+      -webkit-text-stroke: 10px #050706;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.78));
+      transform-origin: 50% 65%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div id="cap-stage" class="cap-stage"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const stage = document.getElementById('cap-stage');
+      const tl = gsap.timeline({ paused: true });
+
+      const raw = window.TIMELINE || window.TIMELINE_VOZ || { palabras: [] };
+      const tokens = (Array.isArray(raw) ? raw : (raw.palabras || raw.words || [])).map((w) => {
+        let txt = String(w.w ?? w.palabra ?? w.text ?? '').trim();
+        if (txt.toLowerCase() === 'libertad') txt = 'LIBERTAD';
+        return {
+          text: txt,
+          start: Number(w.s ?? w.inicio ?? w.start ?? 0),
+          end: Number(w.e ?? w.fin ?? w.end ?? 0)
+        };
+      }).filter((w) => w.text.length > 0);
+
+      const pages = [];
+      let cur = [];
+      tokens.forEach((tok) => {
+        const prev = cur[cur.length - 1];
+        const gap = prev ? tok.start - prev.end : 0;
+        const endsPhrase = prev && /[.?!…:,]$/.test(prev.text);
+        if (cur.length >= 3 || (cur.length > 0 && (gap > 0.34 || endsPhrase))) {
+          pages.push(cur);
+          cur = [];
+        }
+        cur.push(tok);
+      });
+      if (cur.length) pages.push(cur);
+
+      const ACCENT = '#55d099';
+      const WARN = '#ff6b6b';
+      const BASE = '#f4f7f5';
+      const warnWords = /^(frena|estresante|apagas|bloqueado)$/i;
+
+      pages.forEach((page, pIdx) => {
+        const pageStart = Math.max(0, page[0].start - 0.04);
+        const nextPage = pages[pIdx + 1];
+        const pageEnd = nextPage ? Math.min(nextPage[0].start - 0.02, page[page.length - 1].end + 0.35) : page[page.length - 1].end + 0.45;
+
+        const pageEl = document.createElement('div');
+        pageEl.className = 'cap-page';
+        stage.appendChild(pageEl);
+
+        if (pageStart > 0) tl.set(pageEl, { opacity: 0 }, 0);
+        tl.set(pageEl, { opacity: 1 }, pageStart);
+        tl.set(pageEl, { opacity: 0 }, Math.max(pageStart + 0.08, pageEnd));
+
+        page.forEach((w) => {
+          const span = document.createElement('span');
+          span.className = 'cap-word';
+          span.textContent = w.text;
+          pageEl.appendChild(span);
+
+          const clean = w.text.replace(/[.,?!…:;¿¡]/g, '');
+          const col = warnWords.test(clean) ? WARN : ACCENT;
+          const wDur = Math.max(0.10, w.end - w.start);
+
+          tl.fromTo(
+            span,
+            { scale: 0.78, y: 10, opacity: 0, color: BASE },
+            { scale: 1.07, y: 0, opacity: 1, color: col, duration: 0.11, ease: 'back.out(1.6)' },
+            w.start
+          );
+          tl.to(
+            span,
+            { scale: 1.0, color: BASE, duration: 0.13, ease: 'power2.out' },
+            w.start + wDur
+          );
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

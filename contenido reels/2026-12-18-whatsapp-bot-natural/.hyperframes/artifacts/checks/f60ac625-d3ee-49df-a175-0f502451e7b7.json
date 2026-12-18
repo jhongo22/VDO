@@ -1,0 +1,875 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 406 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-whatsapp-bot-natural\\compositions\\s1-bot-frio.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 10,
+    "infoCount": 10,
+    "findings": [
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 34.065,
+        "selector": "#s3-core-ring",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 411.85,
+          "y": 266.81,
+          "width": 251.98,
+          "height": 251.98
+        },
+        "rect": {
+          "left": 411.85,
+          "top": 266.81,
+          "right": 663.83,
+          "bottom": 518.79,
+          "width": 251.98,
+          "height": 251.98
+        },
+        "message": "Rotating element's bounding-box center drifts 137px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 34.065,
+        "lastSeen": 34.065,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.065
+        ]
+      },
+      {
+        "selector": "#s1-masthead > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-bot-frio.html",
+        "bbox": {
+          "x": 354,
+          "y": 222,
+          "width": 358.33,
+          "height": 63
+        },
+        "time": 2.271,
+        "rect": {
+          "left": 354,
+          "top": 222,
+          "right": 712.33,
+          "bottom": 285,
+          "width": 358.33,
+          "height": 63
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "BOTS FRÍOS EN",
+        "message": "<text> \"BOTS FRÍOS EN\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.271,
+        "lastSeen": 6.813,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.271,
+          6.813
+        ]
+      },
+      {
+        "selector": "#s1-masthead > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-bot-frio.html",
+        "bbox": {
+          "x": 354,
+          "y": 278,
+          "width": 390.44,
+          "height": 68
+        },
+        "time": 2.271,
+        "rect": {
+          "left": 354,
+          "top": 278,
+          "right": 744.44,
+          "bottom": 346,
+          "width": 390.44,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "TU WHATSAPP",
+        "message": "<text> \"TU WHATSAPP\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.271,
+        "lastSeen": 6.813,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.271,
+          6.813
+        ]
+      },
+      {
+        "selector": "#el-captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-track-kind": "captions",
+          "data-track-index": "2",
+          "data-composition-id": "captions",
+          "data-start": "0",
+          "data-hf-authored-duration": "40.878"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 268.91,
+          "y": 1449.67,
+          "width": 497.48,
+          "height": 64.2
+        },
+        "time": 2.271,
+        "rect": {
+          "left": 268.91,
+          "top": 1449.67,
+          "right": 766.39,
+          "bottom": 1513.87,
+          "width": 497.48,
+          "height": 64.2
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "su WhatsApp porque",
+        "message": "<div> \"su WhatsApp porque\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.271,
+        "lastSeen": 38.607,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.271,
+          6.813,
+          11.355,
+          15.897,
+          20.439,
+          24.981,
+          29.523,
+          34.065,
+          38.607
+        ]
+      },
+      {
+        "selector": "#s2-top-ia > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-espera-cuatro-horas.html",
+        "bbox": {
+          "x": 165.59,
+          "y": 244,
+          "width": 28.82,
+          "height": 36
+        },
+        "time": 11.355,
+        "rect": {
+          "left": 165.59,
+          "top": 244,
+          "right": 194.41,
+          "bottom": 280,
+          "width": 28.82,
+          "height": 36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "IA",
+        "message": "<text> \"IA\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.355,
+        "lastSeen": 20.439,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          11.355,
+          15.897,
+          20.439
+        ]
+      },
+      {
+        "selector": "#s2-top-ia > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-espera-cuatro-horas.html",
+        "bbox": {
+          "x": 234,
+          "y": 227,
+          "width": 216.03,
+          "height": 36
+        },
+        "time": 11.355,
+        "rect": {
+          "left": 234,
+          "top": 227,
+          "right": 450.03,
+          "bottom": 263,
+          "width": 216.03,
+          "height": 36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "NO ODIAN LA IA",
+        "message": "<text> \"NO ODIAN LA IA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.355,
+        "lastSeen": 20.439,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          11.355,
+          15.897,
+          20.439
+        ]
+      },
+      {
+        "selector": "#s2-top-ia > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-espera-cuatro-horas.html",
+        "bbox": {
+          "x": 234,
+          "y": 265,
+          "width": 289.78,
+          "height": 37
+        },
+        "time": 11.355,
+        "rect": {
+          "left": 234,
+          "top": 265,
+          "right": 523.78,
+          "bottom": 302,
+          "width": 289.78,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓ Respuesta clara",
+        "message": "<text> \"✓ Respuesta clara\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.355,
+        "lastSeen": 15.897,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.355,
+          15.897
+        ]
+      },
+      {
+        "selector": "#s3-header > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-agente-natural.html",
+        "bbox": {
+          "x": 290,
+          "y": 224,
+          "width": 424.88,
+          "height": 60
+        },
+        "time": 24.981,
+        "rect": {
+          "left": 290,
+          "top": 224,
+          "right": 714.88,
+          "bottom": 284,
+          "width": 424.88,
+          "height": 60
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AGENTE NATURAL",
+        "message": "<text> \"AGENTE NATURAL\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 24.981,
+        "lastSeen": 34.065,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          24.981,
+          29.523,
+          34.065
+        ]
+      },
+      {
+        "selector": "#s3-header > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-agente-natural.html",
+        "bbox": {
+          "x": 270,
+          "y": 136.84,
+          "width": 344.74,
+          "height": 39.96
+        },
+        "time": 34.065,
+        "rect": {
+          "left": 270,
+          "top": 136.84,
+          "right": 614.74,
+          "bottom": 176.8,
+          "width": 344.74,
+          "height": 39.96
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AUTONOMEK EN ACCIÓN",
+        "message": "<text> \"AUTONOMEK EN ACCIÓN\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.065,
+        "lastSeen": 34.065,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.065
+        ]
+      },
+      {
+        "selector": "#s4-cta-txt-2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-cta-natural.html",
+        "bbox": {
+          "x": 239.9,
+          "y": 1050,
+          "width": 550.2,
+          "height": 60
+        },
+        "time": 38.607,
+        "rect": {
+          "left": 239.9,
+          "top": 1050,
+          "right": 790.1,
+          "bottom": 1110,
+          "width": 550.2,
+          "height": 60
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡COMENTA NATURAL! ✓",
+        "message": "<text> \"¡COMENTA NATURAL! ✓\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 38.607,
+        "lastSeen": 40.845,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          38.607,
+          40.845
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 6.813,
+        "selector": "#s1-arturo-mark > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 331.82,
+          "top": 744.58,
+          "right": 462.22,
+          "bottom": 803.82,
+          "width": 130.4,
+          "height": 59.24
+        },
+        "containerSelector": "#s1-ticket-1 > rect:nth-of-type(1)",
+        "text": "¡AGH!",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 302.03,
+          "top": 665.24,
+          "right": 541,
+          "bottom": 760.83,
+          "width": 238.97,
+          "height": 95.59
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-bot-frio.html",
+        "bbox": {
+          "x": 331.82,
+          "y": 744.58,
+          "width": 130.4,
+          "height": 59.24
+        },
+        "firstSeen": 6.813,
+        "lastSeen": 6.813,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.813
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 6.813,
+        "selector": "#s1-crt-msg-2",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 567.33,
+          "top": 916.4,
+          "right": 768.86,
+          "bottom": 953.42,
+          "width": 201.53,
+          "height": 37.02
+        },
+        "containerSelector": "#s1-arturo-arm-r > path:nth-of-type(1)",
+        "text": "MARQUE 1-2-3",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 558.72,
+          "top": 941.13,
+          "right": 639.55,
+          "bottom": 965.13,
+          "width": 80.83,
+          "height": 24
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-bot-frio.html",
+        "bbox": {
+          "x": 567.33,
+          "y": 916.4,
+          "width": 201.53,
+          "height": 37.02
+        },
+        "firstSeen": 6.813,
+        "lastSeen": 6.813,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.813
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 6.813,
+        "selector": "#s1-key-2 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 657.34,
+          "top": 1022.17,
+          "right": 678.86,
+          "bottom": 1066.74,
+          "width": 21.52,
+          "height": 44.57
+        },
+        "containerSelector": "#s1-finger > path:nth-of-type(1)",
+        "text": "2",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 675.17,
+          "top": 1000.42,
+          "right": 815.4,
+          "bottom": 1076.9,
+          "width": 140.23,
+          "height": 76.48
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-bot-frio.html",
+        "bbox": {
+          "x": 657.34,
+          "y": 1022.17,
+          "width": 21.52,
+          "height": 44.57
+        },
+        "firstSeen": 6.813,
+        "lastSeen": 6.813,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.813
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 6.813,
+        "selector": "#s1-ticket-1 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 360.3,
+          "top": 684.73,
+          "right": 482.55,
+          "bottom": 741.59,
+          "width": 122.25,
+          "height": 56.86
+        },
+        "containerSelector": "#s1-ticket-1 > rect:nth-of-type(1)",
+        "text": "1: MENÚ",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 302.03,
+          "top": 665.24,
+          "right": 541,
+          "bottom": 760.83,
+          "width": 238.97,
+          "height": 95.59
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-bot-frio.html",
+        "bbox": {
+          "x": 360.3,
+          "y": 684.73,
+          "width": 122.25,
+          "height": 56.86
+        },
+        "firstSeen": 6.813,
+        "lastSeen": 6.813,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.813
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 6.813,
+        "selector": "#s1-ticket-2 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 439.21,
+          "top": 798.92,
+          "right": 597.84,
+          "bottom": 856.26,
+          "width": 158.63,
+          "height": 57.34
+        },
+        "containerSelector": "#s1-bot-squash > rect:nth-of-type(1)",
+        "text": "2: ESPERE",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 528.15,
+          "top": 824.36,
+          "right": 808.04,
+          "bottom": 1159.53,
+          "width": 279.89,
+          "height": 335.17
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-bot-frio.html",
+        "bbox": {
+          "x": 439.21,
+          "y": 798.92,
+          "width": 158.63,
+          "height": 57.34
+        },
+        "firstSeen": 6.813,
+        "lastSeen": 6.813,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.813
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 6.813,
+        "selector": "#s1-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -198.26,
+          "top": 192.6,
+          "right": 963.52,
+          "bottom": 1356.6,
+          "width": 1161.79,
+          "height": 1164
+        },
+        "containerSelector": "#s1-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 198.26
+        },
+        "dataAttributes": {
+          "data-svg-origin": "546.9026571750753 955.3982327697477"
+        },
+        "sourceFile": "compositions/s1-bot-frio.html",
+        "bbox": {
+          "x": -198.26,
+          "y": 192.6,
+          "width": 1161.79,
+          "height": 1164
+        },
+        "firstSeen": 6.813,
+        "lastSeen": 6.813,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.813
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 7.308,
+        "selector": "#s1-crt-msg-2",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 572.17,
+          "top": 893.82,
+          "right": 764.02,
+          "bottom": 932.98,
+          "width": 191.85,
+          "height": 39.16
+        },
+        "containerSelector": "#s1-ticket-3 > text:nth-of-type(1)",
+        "text": "MARQUE 1-2-3",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s1-bot-frio.html",
+        "bbox": {
+          "x": 572.17,
+          "y": 893.82,
+          "width": 191.85,
+          "height": 39.16
+        },
+        "firstSeen": 7.308,
+        "lastSeen": 7.308,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.308
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 15.897,
+        "selector": "#s2-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 67.72,
+          "top": 109.74,
+          "right": 1118.46,
+          "bottom": 1402.3,
+          "width": 1050.74,
+          "height": 1292.56
+        },
+        "containerSelector": "#s2-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 38.46
+        },
+        "dataAttributes": {
+          "data-svg-origin": "500 450"
+        },
+        "sourceFile": "compositions/s2-espera-cuatro-horas.html",
+        "bbox": {
+          "x": 67.72,
+          "y": 109.74,
+          "width": 1050.74,
+          "height": 1292.56
+        },
+        "firstSeen": 15.897,
+        "lastSeen": 15.897,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15.897
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 20.439,
+        "selector": "#s2-clock-badge",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 635.39,
+          "top": 1191.36,
+          "right": 779.84,
+          "bottom": 1227.36,
+          "width": 144.45,
+          "height": 36
+        },
+        "containerSelector": "#s2-clock > circle:nth-of-type(2)",
+        "text": "+4 HORAS",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 561.62,
+          "top": 917.58,
+          "right": 853.62,
+          "bottom": 1209.15,
+          "width": 292,
+          "height": 291.58
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-espera-cuatro-horas.html",
+        "bbox": {
+          "x": 635.39,
+          "y": 1191.36,
+          "width": 144.45,
+          "height": 36
+        },
+        "firstSeen": 20.439,
+        "lastSeen": 20.439,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.439
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 34.065,
+        "selector": "#s3-baton > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 456.3,
+          "top": 1001.19,
+          "right": 584.22,
+          "bottom": 1036.44,
+          "width": 127.92,
+          "height": 35.25
+        },
+        "containerSelector": "#s3-relay-arc",
+        "text": "CHAT VIP",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 248.4,
+          "top": 944.95,
+          "right": 604.8,
+          "bottom": 1035.4,
+          "width": 356.4,
+          "height": 90.45
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s3-agente-natural.html",
+        "bbox": {
+          "x": 456.3,
+          "y": 1001.19,
+          "width": 127.92,
+          "height": 35.25
+        },
+        "firstSeen": 34.065,
+        "lastSeen": 34.065,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.065
+        ]
+      }
+    ],
+    "duration": 40.878,
+    "samples": [
+      2.271,
+      6.813,
+      11.355,
+      15.897,
+      20.439,
+      24.981,
+      29.523,
+      34.065,
+      38.607,
+      40.845
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 20,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.271,
+      11.355,
+      20.439,
+      29.523,
+      38.607
+    ],
+    "checked": 55,
+    "passed": 55
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 328
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

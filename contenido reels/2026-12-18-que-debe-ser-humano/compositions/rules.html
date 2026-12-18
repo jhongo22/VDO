@@ -1,0 +1,233 @@
+<template>
+  <style>
+    @font-face { font-family: 'InterTight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; }
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/inter-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/inter-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'JBMono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F2EFE9;
+      color: #111312;
+      font-family: 'Inter', sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+    .giant-num {
+      position: absolute;
+      left: 80px;
+      top: 138px;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 168px;
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      color: #111312;
+      margin: 0;
+    }
+    .top-rule {
+      position: absolute;
+      left: 88px;
+      width: 868px;
+      top: 306px;
+      height: 4px;
+      background: #111312;
+    }
+    .head {
+      position: absolute;
+      left: 88px;
+      top: 340px;
+      width: 868px;
+    }
+    .head h2 {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 82px;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .head p {
+      font-family: 'JBMono', monospace;
+      font-size: 28px;
+      color: #555956;
+      margin: 18px 0 0 0;
+    }
+    .list-wrap {
+      position: absolute;
+      left: 88px;
+      top: 560px;
+      width: 868px;
+    }
+    .row {
+      position: relative;
+      height: 136px;
+      border-top: 2px solid #111312;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .row:last-child {
+      border-bottom: 2px solid #111312;
+    }
+    .row-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      background: #111312;
+    }
+    .row-content {
+      position: relative;
+      width: 100%;
+      padding: 0 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 2;
+      opacity: 0;
+    }
+    .row-title {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 42px;
+      color: #F2EFE9;
+      letter-spacing: -0.02em;
+    }
+    .row-idx {
+      font-family: 'JBMono', monospace;
+      font-size: 28px;
+      color: #C7C3BA;
+    }
+    .speed-strip {
+      position: absolute;
+      left: 88px;
+      top: 1142px;
+      width: 868px;
+      height: 82px;
+      border: 2px solid #111312;
+      overflow: hidden;
+      opacity: 0;
+      display: flex;
+      align-items: center;
+      padding: 0 24px;
+      box-sizing: border-box;
+    }
+    .speed-bar {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 0;
+      background: #111312;
+    }
+    .speed-lbl {
+      position: relative;
+      z-index: 2;
+      font-family: 'JBMono', monospace;
+      font-size: 28px;
+      font-weight: 500;
+      color: #111312;
+    }
+  </style>
+
+  <div id="root" data-composition-id="rules" data-width="1080" data-height="1920">
+    <svg class="grid-bg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+      <line x1="88" y1="0" x2="88" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="232" y1="0" x2="232" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="377" y1="0" x2="377" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="522" y1="0" x2="522" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="666" y1="0" x2="666" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="811" y1="0" x2="811" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="956" y1="0" x2="956" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+    </svg>
+
+    <div id="cam" style="position:relative;width:1080px;height:1920px;">
+      <div class="giant-num">02</div>
+      <div class="top-rule"></div>
+      <div class="head">
+        <h2>regla fija</h2>
+        <p>máquina · repetitivo · exacto</p>
+      </div>
+
+      <div class="list-wrap">
+        <div class="row">
+          <div class="row-fill" id="rf-1"></div>
+          <div class="row-content" id="rc-1"><span class="row-title">Cotización estándar</span><span class="row-idx">AUTO</span></div>
+        </div>
+        <div class="row">
+          <div class="row-fill" id="rf-2"></div>
+          <div class="row-content" id="rc-2"><span class="row-title">Confirmar cita</span><span class="row-idx">AUTO</span></div>
+        </div>
+        <div class="row">
+          <div class="row-fill" id="rf-3"></div>
+          <div class="row-content" id="rc-3"><span class="row-title">Recordar pago</span><span class="row-idx">AUTO</span></div>
+        </div>
+        <div class="row">
+          <div class="row-fill" id="rf-4"></div>
+          <div class="row-content" id="rc-4"><span class="row-title">Pasar datos de tabla</span><span class="row-idx">AUTO</span></div>
+        </div>
+      </div>
+
+      <div class="speed-strip" id="speed-strip">
+        <div class="speed-bar" id="speed-bar"></div>
+        <span class="speed-lbl" id="speed-lbl">ejecución continua · sin cansancio</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script>
+    (function () {
+      const snap = MotionKit.bez(0.7, 0, 0.2, 1);
+      const tl = gsap.timeline({ paused: true });
+
+      // Active header rule settle right at entrance (global 8.30 s)
+      tl.fromTo('.top-rule', { scaleX: 0.4, transformOrigin: 'left center' }, { scaleX: 1, duration: 0.4, ease: snap }, 0.0);
+      // Pre-mark slot 1 hairline pulse so screen never feels dead 0→4.28s
+      tl.fromTo('.list-wrap', { y: 18 }, { y: 0, duration: 0.36, ease: snap }, 0.0);
+
+      // Word-timed exact snaps (offset relative to scene start 8.30 s)
+      const items = [
+        { rf: '#rf-1', rc: '#rc-1', t: 4.28 }, // 12.58 s "enviar una cotización estándar"
+        { rf: '#rf-2', rc: '#rc-2', t: 6.47 }, // 14.77 s "confirmar una cita"
+        { rf: '#rf-3', rc: '#rc-3', t: 8.26 }, // 16.56 s "recordar un pago"
+        { rf: '#rf-4', rc: '#rc-4', t: 9.74 }  // 18.04 s "pasar datos de una tabla a otra"
+      ];
+      items.forEach((it) => {
+        tl.to(it.rf, { width: '100%', duration: 0.28, ease: snap }, it.t);
+        tl.to(it.rc, { opacity: 1, duration: 0.14, ease: 'none' }, it.t + 0.12);
+      });
+
+      // Subtle living scan line before list finishes
+      tl.fromTo('#rf-1', { width: 16 }, { width: 42, duration: 3.8, ease: 'none' }, 0.2);
+
+      // 21.13 s (local 12.83 s): "Una máquina hace eso más rápido y sin cansarse"
+      const tFast = 12.83;
+      tl.to('#speed-strip', { opacity: 1, duration: 0.16, ease: 'none' }, tFast);
+      tl.to('#speed-bar', { width: '100%', duration: 0.65, ease: 'none' }, tFast + 0.1);
+      tl.call(() => { document.getElementById('speed-lbl').style.color = '#F2EFE9'; }, null, tFast + 0.42);
+      // Rapid Swiss press pulse across all 4 rows in sequence
+      items.forEach((it, idx) => {
+        tl.to(it.rf, { backgroundColor: '#2B2F2D', duration: 0.12, yoyo: true, repeat: 1, ease: 'none' }, tFast + 0.75 + idx * 0.22);
+      });
+      tl.to('#speed-bar', { width: '0%', duration: 0.42, ease: 'none' }, tFast + 1.65);
+      tl.call(() => { document.getElementById('speed-lbl').style.color = '#111312'; }, null, tFast + 1.85);
+      tl.to('#speed-bar', { width: '100%', duration: 0.55, ease: 'none' }, tFast + 2.1);
+      tl.call(() => { document.getElementById('speed-lbl').style.color = '#F2EFE9'; }, null, tFast + 2.38);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['rules'] = tl;
+    })();
+  </script>
+</template>

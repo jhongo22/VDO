@@ -1,0 +1,208 @@
+<template>
+  <style>
+    @font-face { font-family: 'InterTight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; }
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/inter-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/inter-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'JBMono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F2EFE9;
+      color: #111312;
+      font-family: 'Inter', sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+    .top-rule {
+      position: absolute;
+      left: 88px;
+      width: 868px;
+      top: 196px;
+      height: 4px;
+      background: #111312;
+    }
+    .week-area {
+      position: absolute;
+      left: 88px;
+      top: 252px;
+      width: 868px;
+      height: 600px;
+      border-bottom: 3px solid #111312;
+      overflow: hidden;
+    }
+    .k-row {
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 84px;
+    }
+    .k-bar {
+      position: absolute;
+      inset: 0;
+      background: #111312;
+      display: flex;
+      align-items: center;
+      padding: 0 28px;
+      box-sizing: border-box;
+      color: #F2EFE9;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      transform-origin: center center;
+    }
+    /* Razor guillotine knife cut line (STYLE.md §5!) */
+    .k-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 5px;
+      margin-top: -2.5px;
+      background: #1F6E4C;
+      transform: scaleX(0);
+      transform-origin: left center;
+      z-index: 5;
+    }
+    /* Liberated Jade space expands cleanly via re-flow */
+    .jade-free {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 162px;
+      background: #1F6E4C;
+      color: #F2EFE9;
+      padding: 28px 36px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .jade-free-big {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 62px;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      margin: 0;
+    }
+    .jade-free-sub {
+      font-family: 'JBMono', monospace;
+      font-size: 28px;
+      color: #CBE3D8;
+      margin: 14px 0 0 0;
+    }
+    /* Serene editorial closing question (no sales CTA, no keyword!) */
+    .close-q {
+      position: absolute;
+      left: 88px;
+      top: 928px;
+      width: 868px;
+      opacity: 0;
+    }
+    .close-q h2 {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 72px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #111312;
+      margin: 0;
+    }
+    .close-q h2 .jade {
+      color: #1F6E4C;
+    }
+    .close-note {
+      font-family: 'JBMono', monospace;
+      font-size: 28px;
+      color: #555956;
+      margin: 26px 0 0 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="knife" data-width="1080" data-height="1920">
+    <svg class="grid-bg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+      <line x1="88" y1="0" x2="88" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="232" y1="0" x2="232" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="377" y1="0" x2="377" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="522" y1="0" x2="522" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="666" y1="0" x2="666" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="811" y1="0" x2="811" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="956" y1="0" x2="956" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+    </svg>
+
+    <div id="cam" style="position:relative;width:1080px;height:1920px;">
+      <div class="top-rule"></div>
+
+      <div class="week-area">
+        <div class="k-row" style="top: 12px;">
+          <div class="k-bar" id="kb-1">Cotización estándar</div>
+          <div class="k-line" id="kl-1"></div>
+        </div>
+        <div class="k-row" style="top: 112px;">
+          <div class="k-bar" id="kb-2">Confirmar cita</div>
+          <div class="k-line" id="kl-2"></div>
+        </div>
+        <div class="k-row" style="top: 212px;">
+          <div class="k-bar" id="kb-3">Recordar pago</div>
+          <div class="k-line" id="kl-3"></div>
+        </div>
+        <div class="k-row" style="top: 312px;">
+          <div class="k-bar" id="kb-4">Pasar datos de tabla</div>
+          <div class="k-line" id="kl-4"></div>
+        </div>
+
+        <div class="jade-free" id="jade-free">
+          <p class="jade-free-big" id="jf-txt">tu tiempo real</p>
+          <p class="jade-free-sub" id="jf-sub">decisiones que dependen de ti</p>
+        </div>
+      </div>
+
+      <div class="close-q" id="close-q">
+        <h2>¿qué tarea de tu semana<br>ya deberías <span class="jade">soltar?</span></h2>
+        <p class="close-note">autonomek · criterio operativo</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script>
+    (function () {
+      const snap = MotionKit.bez(0.7, 0, 0.2, 1);
+      const tl = gsap.timeline({ paused: true });
+
+      // 34.17 s (local 0.47 s): "Cuando sueltas lo repetitivo" — KNIFE CUTS across each black bar!
+      const cuts = [
+        { line: '#kl-1', bar: '#kb-1', t: 0.47 },
+        { line: '#kl-2', bar: '#kb-2', t: 0.78 },
+        { line: '#kl-3', bar: '#kb-3', t: 1.09 },
+        { line: '#kl-4', bar: '#kb-4', t: 1.40 }
+      ];
+      cuts.forEach((c) => {
+        tl.to(c.line, { scaleX: 1, duration: 0.22, ease: 'none' }, c.t);
+        tl.to(c.bar, { scaleY: 0, duration: 0.22, ease: snap }, c.t + 0.18);
+        tl.to(c.line, { opacity: 0, duration: 0.14, ease: 'none' }, c.t + 0.40);
+      });
+
+      // 38.13 s (local 4.43 s): "Recuperas tiempo" — Jade block expands (re-flow!) to fill the freed week
+      tl.to('#jade-free', { height: 556, duration: 0.62, ease: snap }, 4.43);
+
+      // 42.97 s (local 9.27 s): "Y hoy, ¿qué tarea de tu semana ya deberías soltar?"
+      tl.fromTo('#close-q', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: snap }, 9.27);
+      // Gentle living rule sweep at end (no dead hold!)
+      tl.to('#jade-free', { height: 520, duration: 1.4, ease: 'none' }, 12.2);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['knife'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,244 @@
+<template>
+  <style>
+    @font-face { font-family: 'InterTight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; }
+    @font-face { font-family: 'InterTight'; src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/inter-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/inter-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'JBMono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F2EFE9;
+      color: #111312;
+      font-family: 'Inter', sans-serif;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+    .stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+    }
+    .giant-num {
+      position: absolute;
+      left: 80px;
+      top: 138px;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 168px;
+      line-height: 0.86;
+      letter-spacing: -0.04em;
+      color: #111312;
+      margin: 0;
+    }
+    .top-rule {
+      position: absolute;
+      left: 88px;
+      width: 868px;
+      top: 306px;
+      height: 4px;
+      background: #111312;
+      transform-origin: left center;
+    }
+    .title-mask {
+      position: absolute;
+      left: 88px;
+      width: 868px;
+      top: 342px;
+      overflow: hidden;
+    }
+    .title-h1 {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 86px;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      color: #111312;
+      margin: 0;
+    }
+    .title-h1 .jade {
+      color: #1F6E4C;
+    }
+    /* Modular week bar chart area */
+    .week-box {
+      position: absolute;
+      left: 88px;
+      top: 618px;
+      width: 868px;
+      height: 540px;
+      border-top: 2px solid #111312;
+      border-bottom: 2px solid #111312;
+      overflow: hidden;
+    }
+    .week-label-row {
+      position: absolute;
+      left: 88px;
+      top: 572px;
+      width: 868px;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JBMono', monospace;
+      font-size: 28px;
+      font-weight: 500;
+      color: #555956;
+    }
+    .m-bar {
+      position: absolute;
+      left: 0;
+      height: 66px;
+      background: #111312;
+      overflow: hidden;
+      transform-origin: left center;
+    }
+    .m-bar-txt {
+      position: absolute;
+      left: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: #F2EFE9;
+      white-space: nowrap;
+      opacity: 0;
+    }
+    .h-zone {
+      position: absolute;
+      right: 0;
+      bottom: 28px;
+      width: 340px;
+      height: 112px;
+      background: #1F6E4C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F2EFE9;
+      font-family: 'InterTight', sans-serif;
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    /* Split rule revealed at 6.93 s ("Mira la diferencia") */
+    .split-wrap {
+      position: absolute;
+      left: 88px;
+      top: 618px;
+      width: 868px;
+      height: 540px;
+      pointer-events: none;
+    }
+    .split-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 4px;
+      height: 100%;
+      background: #111312;
+      transform: scaleY(0);
+      transform-origin: top center;
+    }
+    .split-tag {
+      position: absolute;
+      top: 26px;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      letter-spacing: -0.02em;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="root" data-composition-id="poster" data-width="1080" data-height="1920">
+    <svg class="grid-bg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+      <line x1="88" y1="0" x2="88" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="232" y1="0" x2="232" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="377" y1="0" x2="377" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="522" y1="0" x2="522" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="666" y1="0" x2="666" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="811" y1="0" x2="811" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+      <line x1="956" y1="0" x2="956" y2="1920" stroke="#DDD9D0" stroke-width="1.5"/>
+    </svg>
+
+    <div class="stage" id="cam">
+      <div class="giant-num" id="num-01">01</div>
+      <div class="top-rule" id="top-rule"></div>
+
+      <div class="title-mask">
+        <h1 class="title-h1" id="h1-a">no todo se<br><span class="jade">automatiza.</span></h1>
+      </div>
+
+      <div class="week-label-row">
+        <span>tu semana</span>
+        <span>01 — 06</span>
+      </div>
+
+      <div class="week-box" id="week-box">
+        <!-- Rigid black blocks representing repetitive tasks stealing the week -->
+        <div class="m-bar" id="mb-1" style="top: 30px; width: 0px;"><span class="m-bar-txt">cotizaciones</span></div>
+        <div class="m-bar" id="mb-2" style="top: 114px; width: 0px;"><span class="m-bar-txt">confirmaciones</span></div>
+        <div class="m-bar" id="mb-3" style="top: 198px; width: 0px;"><span class="m-bar-txt">recordatorios</span></div>
+        <div class="m-bar" id="mb-4" style="top: 282px; width: 0px;"><span class="m-bar-txt">copiar datos</span></div>
+        <!-- Single jade signal block: human judgment -->
+        <div class="h-zone" id="h-zone">humano</div>
+      </div>
+
+      <div class="split-wrap" id="split-wrap">
+        <div class="split-line" id="split-line"></div>
+        <div class="split-tag" id="tag-l" style="left: 16px; color: #111312; top: 410px;">regla fija</div>
+        <div class="split-tag" id="tag-r" style="left: 468px; color: #1F6E4C; top: 410px;">criterio</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script>
+    (function () {
+      const snap = MotionKit.bez(0.7, 0, 0.2, 1);
+      const tl = gsap.timeline({ paused: true });
+
+      // Frame 0 already composed and sharp (zero blank start, zero fade-in!)
+      // Subtle press tick on rule + slight linear drift on human block so Frame 0 feels alive
+      tl.fromTo('#top-rule', { scaleX: 0.72 }, { scaleX: 1, duration: 0.38, ease: snap }, 0.0);
+      tl.fromTo('#h-zone', { x: -34 }, { x: 0, duration: 0.9, ease: 'none' }, 0.0);
+
+      // 1.60 s ("nunca debería tocar una máquina"): human jade block pulses crisp scale highlight (no fontSize/bottom layout thrash!)
+      tl.to('#h-zone', { scaleX: 1.16, scaleY: 1.08, transformOrigin: 'right bottom', duration: 0.34, ease: snap }, 1.60);
+      tl.to('#h-zone', { scaleX: 1.0, scaleY: 1.0, transformOrigin: 'right bottom', duration: 0.30, ease: snap }, 3.12);
+
+      // 4.11 s ("Otras te están robando la semana entera"): 4 rigid black bars march straight across the grid!
+      const bars = [
+        { id: '#mb-1', w: 724, t: 4.11 },
+        { id: '#mb-2', w: 800, t: 4.46 },
+        { id: '#mb-3', w: 688, t: 4.82 },
+        { id: '#mb-4', w: 840, t: 5.18 }
+      ];
+      bars.forEach((b) => {
+        tl.to(b.id, { width: b.w, duration: 0.32, ease: snap }, b.t);
+        tl.to(b.id + ' .m-bar-txt', { opacity: 1, duration: 0.14, ease: 'none' }, b.t + 0.10);
+      });
+      // Human block gets squeezed right/smaller cleanly via transforms
+      tl.to('#h-zone', { scaleX: 0.72, scaleY: 0.78, transformOrigin: 'right bottom', duration: 0.38, ease: snap }, 4.85);
+
+      // 6.93 s ("Mira la diferencia"): sharp Swiss vertical divider snaps down cleanly
+      tl.to(['#mb-1', '#mb-2', '#mb-3', '#mb-4'], { width: 404, duration: 0.34, ease: snap }, 6.93);
+      tl.to('#h-zone', { scaleX: 1.15, scaleY: 1.48, y: -120, transformOrigin: 'right bottom', duration: 0.34, ease: snap }, 6.93);
+      tl.to('#split-line', { scaleY: 1, duration: 0.36, ease: 'none' }, 6.93);
+      tl.to(['#tag-l', '#tag-r'], { opacity: 1, duration: 0.16, ease: 'none' }, 7.22);
+
+      // Clean hold with crisp rule advance right up to seam cut @8.30
+      tl.to('#cam', { x: -16, duration: 0.34, ease: 'power2.in' }, 7.96);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['poster'] = tl;
+    })();
+  </script>
+</template>

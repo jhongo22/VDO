@@ -1,0 +1,320 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: #050706;
+      overflow: hidden;
+    }
+    #s3-stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+    #s3-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .comic-title {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .comic-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-agente-natural" data-start="22.2" data-duration="13.1">
+    <div id="s3-stage">
+      <svg id="s3-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="s3-halftone" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="12" cy="12" r="2.4" fill="#2C7052" opacity="0.45" />
+          </pattern>
+          <radialGradient id="s3-glow" cx="50%" cy="42%" r="55%">
+            <stop offset="0%" stop-color="#2C7052" stop-opacity="0.42" />
+            <stop offset="100%" stop-color="#050706" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Full-bleed Mineral Jade halftone background -->
+        <g id="s3-bg">
+          <rect x="0" y="0" width="1080" height="1920" fill="#050706" />
+          <rect x="0" y="0" width="1080" height="1920" fill="url(#s3-glow)" />
+          <rect x="0" y="0" width="1080" height="1920" fill="url(#s3-halftone)" />
+        </g>
+
+        <g id="s3-cam">
+          <g id="s3-far">
+            <!-- Comic panel grid in Mineral Jade safely inside mobile safe margins -->
+            <rect x="96" y="185" width="836" height="190" rx="22" fill="#0B100E" stroke="#55D099" stroke-width="5" />
+            <rect x="96" y="398" width="836" height="445" rx="24" fill="#0B100E" stroke="#A4CEBB" stroke-width="5" />
+            <rect x="96" y="868" width="836" height="480" rx="24" fill="#121B17" stroke="#55D099" stroke-width="5" />
+          </g>
+
+          <g id="s3-world">
+            <!-- Top Autonomek Jade Brand Header (visible immediately at t=0 of S3) -->
+            <g transform="translate(122 208)">
+              <g id="s3-header">
+                <rect x="0" y="0" width="142" height="142" rx="22" fill="#121B17" stroke="#55D099" stroke-width="4" />
+                <image href="assets/marca/isotipo-oscuro.png" x="21" y="21" width="100" height="100" />
+                <text x="168" y="64" class="comic-title" font-size="50" fill="#FFFFFF">AGENTE NATURAL</text>
+                <text x="168" y="114" class="comic-mono" font-size="28" fill="#55D099">AUTONOMEK EN ACCIÓN</text>
+              </g>
+            </g>
+
+            <!-- PANEL 2: Voice Note -> Keystone AI Core -> Natural Brand Reply (1s) -->
+            <!-- Left Voice Note Pill -->
+            <g transform="translate(116 442)">
+              <g id="s3-voicenote">
+                <rect x="0" y="0" width="332" height="148" rx="20" fill="#121B17" stroke="#25D366" stroke-width="4" />
+                <image href="assets/logos/logo.svg" x="18" y="20" width="44" height="44" />
+                <text x="74" y="52" class="comic-mono" font-size="28" fill="#A4CEBB">VOZ · 0:09</text>
+                <!-- Animated voice bars -->
+                <g transform="translate(26 112)">
+                  <rect id="s3-vb-0" x="0" y="-26" width="12" height="26" rx="5" fill="#55D099" />
+                  <rect id="s3-vb-1" x="22" y="-38" width="12" height="38" rx="5" fill="#55D099" />
+                  <rect id="s3-vb-2" x="44" y="-18" width="12" height="18" rx="5" fill="#A4CEBB" />
+                  <rect id="s3-vb-3" x="66" y="-42" width="12" height="42" rx="5" fill="#55D099" />
+                  <rect id="s3-vb-4" x="88" y="-30" width="12" height="30" rx="5" fill="#A4CEBB" />
+                  <rect id="s3-vb-5" x="110" y="-44" width="12" height="44" rx="5" fill="#55D099" />
+                  <rect id="s3-vb-6" x="132" y="-22" width="12" height="22" rx="5" fill="#55D099" />
+                  <rect id="s3-vb-7" x="154" y="-36" width="12" height="36" rx="5" fill="#A4CEBB" />
+                  <rect id="s3-vb-8" x="176" y="-24" width="12" height="24" rx="5" fill="#55D099" />
+                  <rect id="s3-vb-9" x="198" y="-40" width="12" height="40" rx="5" fill="#55D099" />
+                  <rect id="s3-vb-10" x="220" y="-28" width="12" height="28" rx="5" fill="#A4CEBB" />
+                  <rect id="s3-vb-11" x="242" y="-34" width="12" height="34" rx="5" fill="#55D099" />
+                  <rect id="s3-vb-12" x="264" y="-20" width="12" height="20" rx="5" fill="#A4CEBB" />
+                  <rect id="s3-vb-13" x="286" y="-30" width="12" height="30" rx="5" fill="#55D099" />
+                </g>
+              </g>
+            </g>
+
+            <!-- Acoustic Decoding Chip -->
+            <g transform="translate(116 610)">
+              <g id="s3-decoded" opacity="0">
+                <rect x="0" y="0" width="332" height="64" rx="12" fill="#1E352B" stroke="#55D099" stroke-width="3" />
+                <text x="166" y="42" text-anchor="middle" class="comic-mono" font-size="28" fill="#F1F6F3">AUDIO OK ✓</text>
+              </g>
+            </g>
+
+            <!-- Central Autonomek Core + 1s Speed Badge -->
+            <g transform="translate(538 530)">
+              <g id="s3-core">
+                <circle cx="0" cy="0" r="72" fill="#121B17" stroke="#55D099" stroke-width="6" />
+                <circle id="s3-core-ring" cx="0" cy="0" r="90" fill="none" stroke="#A4CEBB" stroke-width="3" stroke-dasharray="14 10" />
+                <image href="assets/marca/isotipo-oscuro.png" x="-40" y="-40" width="80" height="80" />
+              </g>
+            </g>
+
+            <!-- 1 SECOND Response Pill -->
+            <g transform="translate(765 495)">
+              <g id="s3-speed-badge" opacity="0">
+                <rect x="-126" y="-58" width="252" height="116" rx="18" fill="#55D099" stroke="#050706" stroke-width="5" />
+                <text id="s3-sec-num" x="0" y="2" text-anchor="middle" class="comic-title" font-size="54" fill="#050706">4.0 h</text>
+                <text x="0" y="38" text-anchor="middle" class="comic-mono" font-size="28" fill="#050706">RESPUESTA</text>
+              </g>
+            </g>
+
+            <!-- Brand-Tone WhatsApp Reply Balloon -->
+            <g transform="translate(476 668)">
+              <g id="s3-reply" opacity="0">
+                <rect x="0" y="0" width="424" height="146" rx="20" fill="#E8F6EE" stroke="#55D099" stroke-width="5" />
+                <text x="22" y="46" class="comic-title" font-size="29" fill="#050706">"¡Hola! El plan ideal</text>
+                <text x="22" y="84" class="comic-title" font-size="29" fill="#050706">cuesta $X · ¿Agendamos?"</text>
+                <text x="22" y="124" class="comic-mono" font-size="28" fill="#2C7052">TONO REAL ✓✓</text>
+              </g>
+            </g>
+
+            <!-- PANEL 3: Human Handoff -> Sofía (Asesora Humana) catching the relay baton -->
+            <g transform="translate(122 895)">
+              <g id="s3-handoff-label">
+                <rect x="0" y="0" width="465" height="62" rx="12" fill="#0B100E" stroke="#A4CEBB" stroke-width="3.5" />
+                <text x="232" y="40" text-anchor="middle" class="comic-mono" font-size="28" fill="#55D099">PASE A HUMANO EXACTO</text>
+              </g>
+            </g>
+
+            <!-- Relay Arc Path Visual -->
+            <path id="s3-relay-arc" d="M 270 1120 Q 450 960 600 1125" fill="none" stroke="#55D099" stroke-width="5" stroke-dasharray="14 10" opacity="0.55" />
+
+            <!-- Baton Relay Parcel ("CHAT VIP") -->
+            <g transform="translate(260 1125)">
+              <g id="s3-baton" opacity="0">
+                <rect x="-82" y="-34" width="164" height="68" rx="16" fill="#55D099" stroke="#050706" stroke-width="5" />
+                <text x="0" y="10" text-anchor="middle" class="comic-title" font-size="28" fill="#050706">CHAT VIP</text>
+              </g>
+            </g>
+
+            <!-- CHARACTER 4: Sofía (Human Advisor catching handoff, right) -->
+            <g transform="translate(755 1300)">
+              <g id="s3-sofia">
+                <ellipse cx="0" cy="0" rx="108" ry="18" fill="#050706" opacity="0.45" />
+                <g id="s3-sofia-lift">
+                  <g id="s3-sofia-squash">
+                    <g id="s3-sofia-breath">
+                      <!-- Jade blazer torso -->
+                      <path d="M -78 -230 Q -86 -35 -64 0 L 64 0 Q 86 -35 78 -230 Z" fill="#2C7052" stroke="#050706" stroke-width="6" />
+                      <path d="M -22 -230 L 0 -105 L 22 -230 Z" fill="#F1F6F3" stroke="#050706" stroke-width="4" />
+
+                      <!-- Left outstretched hand catching baton -->
+                      <g id="s3-sofia-arm-l">
+                        <path d="M -72 -198 Q -138 -195 -148 -148" fill="none" stroke="#050706" stroke-width="28" stroke-linecap="round" />
+                        <path d="M -72 -198 Q -138 -195 -148 -148" fill="none" stroke="#2C7052" stroke-width="18" stroke-linecap="round" />
+                        <circle cx="-150" cy="-145" r="18" fill="#F2BE9B" stroke="#050706" stroke-width="5" />
+                      </g>
+                      <g id="s3-sofia-arm-r">
+                        <path d="M 72 -198 Q 112 -145 92 -92" fill="none" stroke="#050706" stroke-width="28" stroke-linecap="round" />
+                        <path d="M 72 -198 Q 112 -145 92 -92" fill="none" stroke="#2C7052" stroke-width="18" stroke-linecap="round" />
+                        <circle cx="90" cy="-90" r="18" fill="#F2BE9B" stroke="#050706" stroke-width="5" />
+                      </g>
+
+                      <!-- Head + Hair + Headset -->
+                      <g id="s3-sofia-head">
+                        <rect x="-62" y="-385" width="124" height="148" rx="58" fill="#F2BE9B" stroke="#050706" stroke-width="6" />
+                        <path d="M -68 -342 Q -68 -415 0 -415 Q 68 -415 68 -342 Q 20 -362 -68 -342 Z" fill="#1D252C" stroke="#050706" stroke-width="5" />
+                        <!-- Headset + Boom Mic -->
+                        <path d="M -66 -335 Q -66 -418 0 -418 Q 66 -418 66 -335" fill="none" stroke="#55D099" stroke-width="10" />
+                        <rect x="-76" y="-338" width="22" height="44" rx="10" fill="#121B17" stroke="#55D099" stroke-width="4" />
+                        <path d="M -66 -302 Q -46 -270 -10 -272" fill="none" stroke="#55D099" stroke-width="6" stroke-linecap="round" />
+                        <circle cx="-8" cy="-272" r="7" fill="#55D099" />
+
+                        <g class="eye">
+                          <circle cx="-22" cy="-312" r="16" fill="#FFFFFF" stroke="#050706" stroke-width="4" />
+                          <circle class="pupil" cx="-26" cy="-312" r="6" fill="#050706" />
+                          <rect class="lid" x="-38" y="-328" width="32" height="32" rx="12" fill="#F2BE9B" stroke="#050706" stroke-width="3" />
+                        </g>
+                        <g class="eye">
+                          <circle cx="24" cy="-312" r="16" fill="#FFFFFF" stroke="#050706" stroke-width="4" />
+                          <circle class="pupil" cx="20" cy="-312" r="6" fill="#050706" />
+                          <rect class="lid" x="8" y="-328" width="32" height="32" rx="12" fill="#F2BE9B" stroke="#050706" stroke-width="3" />
+                        </g>
+                        <path class="brow brow-l" d="M -38 -336 Q -22 -344 -8 -336" fill="none" stroke="#050706" stroke-width="6" stroke-linecap="round" />
+                        <path class="brow brow-r" d="M 10 -336 Q 24 -344 40 -336" fill="none" stroke="#050706" stroke-width="6" stroke-linecap="round" />
+                        <g class="mouths">
+                          <path data-mouth="smile" d="M -18 -276 Q 0 -256 18 -276" fill="none" stroke="#050706" stroke-width="5" stroke-linecap="round" />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Final Handoff Badge -->
+            <g transform="translate(310 1245)">
+              <g id="s3-exact-badge" opacity="0">
+                <rect x="-185" y="-44" width="370" height="88" rx="16" fill="#55D099" stroke="#050706" stroke-width="5" />
+                <text x="0" y="12" text-anchor="middle" class="comic-title" font-size="36" fill="#050706">CIERRE HUMANO ✓</text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s3-agente-natural"]');
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#s3-stage', 'fx-s3', 1080, 1920);
+
+      // Entry action (local 0.0s = master 22.20s) - header already composed!
+      FX.speedLines(tl, fxSvg, 0.0, { mode: 'horizontal', dir: -1, count: 22, color: '#55D099', opacity: 0.35, duration: 0.32, seed: 71 });
+      tl.to(q('#s3-core-ring'), { rotation: 360, duration: 12.6, ease: 'none', svgOrigin: '0 0' }, 0);
+
+      // 0.75s ("Autonomek") -> Brand burst
+      FX.burst(tl, fxSvg, 180, 240, 0.74, { count: 12, radius: 130, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], seed: 72 });
+      FX.shockwave(tl, fxSvg, 180, 240, 0.74, { rings: 2, toR: 185, color: '#55D099', duration: 0.45 });
+
+      // 2.34s - 4.4s ("entrenamos agentes que entienden notas de voz,") -> Voice bars pump + sparkTrail to core
+      tl.fromTo(q('#s3-voicenote'), { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.32, ease: 'back.out(1.6)' }, 1.85);
+      for (let b = 0; b < 14; b++) {
+        const bar = q('#s3-vb-' + b);
+        for (let t = 2.2; t < 4.8; t += 0.35) {
+          const factor = 0.55 + ((b * 7 + Math.round(t * 10)) % 9) * 0.1;
+          tl.to(bar, { scaleY: factor, duration: 0.17, ease: 'sine.inOut', transformOrigin: '50% 100%' }, t + b * 0.015)
+            .to(bar, { scaleY: 1, duration: 0.17, ease: 'sine.inOut' }, t + 0.18 + b * 0.015);
+        }
+      }
+      FX.sparkTrail(tl, fxSvg, [{ x: 464, y: 495 }, { x: 505, y: 475 }, { x: 555, y: 520 }], 3.4, { count: 20, color: '#55D099', size: 8, spread: 24, duration: 0.55 });
+      tl.fromTo(q('#s3-decoded'), { y: -14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: MotionKit.curve('kit.land') }, 3.9);
+
+      // 4.81s - 7.70s ("responden en un segundo con el tono real de tu marca") -> 1s roll + natural reply!
+      tl.fromTo(q('#s3-speed-badge'), { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: 'back.out(1.7)' }, 4.82);
+      FX.counterRoll(tl, q('#s3-sec-num'), 4.0, 1.0, 5.15, {
+        duration: 0.72,
+        formatter: (v) => (v <= 1.15 ? '1s' : v.toFixed(1) + 'h'),
+      });
+      FX.cameraPunch(tl, q('#s3-cam'), 5.85, { scale: 1.06, returnScale: 1.0, intensity: 8, duration: 0.3 });
+      FX.burst(tl, fxSvg, 775, 470, 5.85, { count: 12, radius: 135, colors: ['#55D099', '#FFFFFF', '#A4CEBB'], seed: 74 });
+      FX.accentUnderline(tl, fxSvg, 665, 535, 885, 535, 5.95, { color: '#55D099', strokeWidth: 8, curve: 8, duration: 0.28 });
+
+      tl.fromTo(q('#s3-reply'), { x: 40, opacity: 0 }, { x: 0, opacity: 1, duration: 0.36, ease: MotionKit.curve('kit.land') }, 6.35);
+      FX.shockwave(tl, fxSvg, 705, 730, 6.55, { rings: 1, toR: 160, color: '#55D099', duration: 0.4 });
+
+      // Sofía breathing + blinking
+      qa('#s3-sofia .lid').forEach((l) => gsap.set(l, { scaleY: 0, transformOrigin: '50% 0%' }));
+      for (let t = 1.0; t < 12.2; t += 2.7) {
+        qa('#s3-sofia .lid').forEach((l) => {
+          tl.to(l, { scaleY: 1, duration: 0.06, ease: 'power2.in' }, t)
+            .to(l, { scaleY: 0, duration: 0.08, ease: 'power2.out' }, t + 0.07);
+        });
+      }
+      for (let t = 0; t < 12.4; t += 1.6) {
+        tl.to(q('#s3-sofia-breath'), { scaleY: 1.018, scaleX: 0.988, duration: 0.8, ease: 'sine.inOut', transformOrigin: '50% 100%' }, t)
+          .to(q('#s3-sofia-breath'), { scaleY: 1, scaleX: 1, duration: 0.8, ease: 'sine.inOut' }, t + 0.8);
+      }
+
+      // 8.25s - 12.47s ("y pasan el chat a un humano en el momento exacto en que se necesita.")
+      tl.to(q('#s3-cam'), { scale: 1.08, y: -90, svgOrigin: '540 1120', duration: 0.55, ease: MotionKit.curve('kit.heavy') }, 8.2);
+      tl.set(q('#s3-baton'), { opacity: 1, x: 0, y: 0, scale: 0.8 }, 8.55);
+      // Parabolic handoff arc resting cleanly ABOVE Sofía's open palm
+      tl.to(q('#s3-baton'), { x: 265, duration: 1.15, ease: 'power2.inOut' }, 8.65);
+      tl.to(q('#s3-baton'), { y: -155, scale: 1.06, duration: 0.57, ease: 'power2.out' }, 8.65)
+        .to(q('#s3-baton'), { y: -14, scale: 0.96, duration: 0.58, ease: 'power2.in' }, 9.22);
+
+      // Catch impact exact on "humano" (~9.72s local = 31.92s master)
+      FX.squashImpact(tl, q('#s3-sofia-squash'), 9.75, { dropY: 0, scaleX: 1.12, scaleY: 0.89, duration: 0.3, transformOrigin: '50% 100%' });
+      FX.burst(tl, fxSvg, 575, 1155, 9.8, { count: 14, radius: 145, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], seed: 79 });
+      FX.shockwave(tl, fxSvg, 575, 1155, 9.8, { rings: 2, toR: 195, color: '#55D099', duration: 0.44 });
+      tl.fromTo(q('#s3-exact-badge'), { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: MotionKit.curve('kit.land') }, 10.75);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s3-agente-natural'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,1710 @@
+<template>
+  <style>
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #ffebc7;
+      font-family: "Inter", sans-serif;
+    }
+    .s2-top-ui {
+      position: absolute;
+      left: 90px;
+      right: 120px;
+      top: 130px;
+      z-index: 20;
+      pointer-events: none;
+    }
+    .s2-tag {
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 999px;
+      border: 4px solid #231914;
+      background: #f4b942;
+      color: #231914;
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 500;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+      box-shadow: 4px 5px 0 #231914;
+      margin-bottom: 16px;
+    }
+    .s2-tag.danger {
+      background: #e4572e;
+      color: #fff7e6;
+    }
+    .s2-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 64px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #231914;
+    }
+    .s2-mini-badge {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 4px solid #231914;
+      box-shadow: 3px 4px 0 #231914;
+      padding: 9px;
+      pointer-events: none;
+    }
+    .s2-mini-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2" data-start="0" data-duration="14.40">
+    <div
+      id="s2-stage"
+      style="
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      "
+    >
+      <svg
+        id="s2-svg"
+        viewBox="0 0 1080 1920"
+        width="1080"
+        height="1920"
+        style="position: absolute; inset: 0; display: block"
+      >
+        <defs>
+          <linearGradient id="s2-sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FFE3B3" />
+            <stop offset="62%" stop-color="#FFF4DF" />
+            <stop offset="100%" stop-color="#F7D6A4" />
+          </linearGradient>
+        </defs>
+
+        <rect width="1080" height="1920" fill="url(#s2-sky)" />
+
+        <g id="s2-cam" data-layout-allow-overflow>
+          <!-- FAR LAYER (0.3x) -->
+          <g id="s2-far" opacity="0.55">
+            <rect
+              x="-120"
+              y="790"
+              width="210"
+              height="470"
+              rx="10"
+              fill="#E9CFA6"
+              stroke="#231914"
+              stroke-width="4"
+            />
+            <rect
+              x="440"
+              y="830"
+              width="180"
+              height="430"
+              rx="10"
+              fill="#E9CFA6"
+              stroke="#231914"
+              stroke-width="4"
+            />
+            <rect
+              x="970"
+              y="770"
+              width="230"
+              height="490"
+              rx="10"
+              fill="#E9CFA6"
+              stroke="#231914"
+              stroke-width="4"
+            />
+          </g>
+
+          <!-- MID LAYER (0.6x) -->
+          <g id="s2-mid">
+            <circle
+              cx="910"
+              cy="430"
+              r="56"
+              fill="#F4B942"
+              stroke="#231914"
+              stroke-width="5"
+              opacity="0.7"
+            />
+          </g>
+
+          <!-- WORLD LAYER (1.0x): Neighboring Storefronts ("TU NEGOCIO" left vs "COMPETENCIA" right) -->
+          <g id="s2-world">
+            <!-- Sidewalk & Street -->
+            <rect
+              x="-180"
+              y="1235"
+              width="1500"
+              height="65"
+              fill="#E4CCA4"
+              stroke="#231914"
+              stroke-width="5"
+            />
+            <rect
+              x="-180"
+              y="1300"
+              width="1500"
+              height="640"
+              fill="#37302C"
+              stroke="#231914"
+              stroke-width="5"
+            />
+
+            <!-- LEFT SHOPFRONT: TU NEGOCIO (Mateo inside looking at "Reportes ✓") -->
+            <g id="s2-shop-yours" transform="translate(275 1235)">
+              <!-- Building brick box -->
+              <rect
+                x="-195"
+                y="-560"
+                width="390"
+                height="560"
+                rx="16"
+                fill="#8A9C92"
+                stroke="#231914"
+                stroke-width="6"
+              />
+              <!-- Signboard -->
+              <rect
+                x="-165"
+                y="-535"
+                width="330"
+                height="68"
+                rx="14"
+                fill="#37433D"
+                stroke="#231914"
+                stroke-width="5"
+              />
+              <text
+                x="0"
+                y="-492"
+                text-anchor="middle"
+                font-family="Inter Tight, sans-serif"
+                font-weight="800"
+                font-size="30"
+                fill="#FFF7E6"
+              >
+                TU NEGOCIO
+              </text>
+              <!-- Cozy awning -->
+              <path
+                d="M-205,-445 H205 L190,-390 H-190 Z"
+                fill="#687A70"
+                stroke="#231914"
+                stroke-width="5"
+              />
+              <!-- Big shop window -->
+              <rect
+                x="-160"
+                y="-365"
+                width="320"
+                height="275"
+                rx="14"
+                fill="#FFF7E6"
+                stroke="#231914"
+                stroke-width="5"
+              />
+
+              <!-- MATEO inside his shop window -->
+              <g transform="translate(-18 -92)">
+                <g id="s2-mateo">
+                  <g id="s2-mateo-lift">
+                    <g id="s2-mateo-squash">
+                      <g id="s2-mateo-breath">
+                        <!-- Apron torso -->
+                        <path
+                          d="M-58,-120 Q-62,-10 -52,0 L52,0 Q62,-10 58,-120 Z"
+                          fill="#5D7D6D"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                        <!-- Left hand holding "REPORTES ✓" sheet -->
+                        <g id="s2-mateo-arm-l">
+                          <path
+                            d="M-55,-100 Q-90,-70 -75,-35"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="24"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            d="M-55,-100 Q-90,-70 -75,-35"
+                            fill="none"
+                            stroke="#FFD1A9"
+                            stroke-width="14"
+                            stroke-linecap="round"
+                          />
+                          <g
+                            transform="translate(-85 -62) rotate(-8)"
+                            data-layout-ignore="true"
+                          >
+                            <g id="s2-report-paper">
+                              <rect
+                                x="-46"
+                                y="-46"
+                                width="92"
+                                height="72"
+                                rx="10"
+                                fill="#FFFFFF"
+                                stroke="#231914"
+                                stroke-width="4"
+                              />
+                              <text
+                                x="0"
+                                y="-14"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono, monospace"
+                                font-size="15"
+                                fill="#231914"
+                              >
+                                REPORTES
+                              </text>
+                              <text
+                                x="0"
+                                y="12"
+                                text-anchor="middle"
+                                font-family="Inter Tight, sans-serif"
+                                font-weight="800"
+                                font-size="22"
+                                fill="#2C7052"
+                              >
+                                TODO ✓
+                              </text>
+                            </g>
+                          </g>
+                        </g>
+                        <!-- Right hand holding coffee -->
+                        <g id="s2-mateo-arm-r">
+                          <path
+                            d="M55,-100 Q94,-72 86,-38"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="24"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            d="M55,-100 Q94,-72 86,-38"
+                            fill="none"
+                            stroke="#FFD1A9"
+                            stroke-width="14"
+                            stroke-linecap="round"
+                          />
+                          <rect
+                            x="74"
+                            y="-58"
+                            width="26"
+                            height="28"
+                            rx="6"
+                            fill="#E4572E"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                        </g>
+                        <!-- Head -->
+                        <g id="s2-mateo-head" transform="translate(0 -170)">
+                          <circle
+                            cx="0"
+                            cy="0"
+                            r="56"
+                            fill="#FFD1A9"
+                            stroke="#231914"
+                            stroke-width="5"
+                          />
+                          <path
+                            d="M-54,-22 Q0,-68 54,-22 Q24,-34 -24,-34 Z"
+                            fill="#4A3628"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                          <!-- Glasses + Eyes -->
+                          <g class="eye" transform="translate(-20 -4)">
+                            <circle
+                              cx="0"
+                              cy="0"
+                              r="15"
+                              fill="#FFFFFF"
+                              stroke="#231914"
+                              stroke-width="4"
+                            />
+                            <g class="pupil">
+                              <circle cx="2" cy="0" r="6" fill="#231914" />
+                            </g>
+                            <path
+                              class="lid"
+                              d="M-16,-16 H16 V16 H-16 Z"
+                              fill="#FFD1A9"
+                              stroke="#231914"
+                              stroke-width="3"
+                            />
+                          </g>
+                          <g class="eye" transform="translate(20 -4)">
+                            <circle
+                              cx="0"
+                              cy="0"
+                              r="15"
+                              fill="#FFFFFF"
+                              stroke="#231914"
+                              stroke-width="4"
+                            />
+                            <g class="pupil">
+                              <circle cx="2" cy="0" r="6" fill="#231914" />
+                            </g>
+                            <path
+                              class="lid"
+                              d="M-16,-16 H16 V16 H-16 Z"
+                              fill="#FFD1A9"
+                              stroke="#231914"
+                              stroke-width="3"
+                            />
+                          </g>
+                          <line
+                            x1="-5"
+                            y1="-4"
+                            x2="5"
+                            y2="-4"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                          <path
+                            class="brow brow-l"
+                            d="M-34,-26 Q-20,-34 -6,-26"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            class="brow brow-r"
+                            d="M6,-26 Q20,-34 34,-26"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                          />
+                          <g class="mouths" transform="translate(0 28)">
+                            <path
+                              data-mouth="closed"
+                              d="M-14,0 H14"
+                              fill="none"
+                              stroke="#231914"
+                              stroke-width="4.5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              data-mouth="small"
+                              opacity="0"
+                              d="M-10,0 Q0,10 10,0 Z"
+                              fill="#A63429"
+                              stroke="#231914"
+                              stroke-width="3.5"
+                            />
+                            <path
+                              data-mouth="wide"
+                              opacity="0"
+                              d="M-16,-2 Q0,16 16,-2 Z"
+                              fill="#A63429"
+                              stroke="#231914"
+                              stroke-width="3.5"
+                            />
+                            <ellipse
+                              data-mouth="o"
+                              opacity="0"
+                              cx="0"
+                              cy="4"
+                              rx="10"
+                              ry="13"
+                              fill="#A63429"
+                              stroke="#231914"
+                              stroke-width="3.5"
+                            />
+                            <path
+                              data-mouth="smile"
+                              opacity="0"
+                              d="M-16,-4 Q0,14 16,-4"
+                              fill="none"
+                              stroke="#231914"
+                              stroke-width="5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              data-mouth="frown"
+                              opacity="0"
+                              d="M-14,8 Q0,-4 14,8"
+                              fill="none"
+                              stroke="#231914"
+                              stroke-width="4.5"
+                              stroke-linecap="round"
+                            />
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <!-- Counter sill -->
+              <rect
+                x="-175"
+                y="-96"
+                width="350"
+                height="24"
+                rx="8"
+                fill="#505D56"
+                stroke="#231914"
+                stroke-width="4"
+              />
+
+              <!-- HIDDEN PROBLEM OVERLAY ON EXTERIOR: Cobwebs + Slow "8.4s" Badge + Scrambled Code -->
+              <g id="s2-cobwebs" opacity="0" data-layout-ignore="true">
+                <!-- Corner spiderwebs -->
+                <path
+                  d="M-160,-365 L-70,-280 M-160,-365 L-110,-250 M-160,-365 L-45,-325 M-145,-315 Q-115,-310 -105,-340 M-125,-285 Q-85,-285 -75,-320"
+                  fill="none"
+                  stroke="#6E655F"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <path
+                  d="M160,-365 L65,-275 M160,-365 L105,-245 M160,-365 L40,-325 M145,-310 Q110,-310 95,-340"
+                  fill="none"
+                  stroke="#6E655F"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <!-- Tangled red X + slow badge -->
+                <g transform="translate(0 -30)">
+                  <rect
+                    x="-155"
+                    y="-42"
+                    width="310"
+                    height="72"
+                    rx="16"
+                    fill="#231914"
+                    stroke="#E4572E"
+                    stroke-width="5"
+                  />
+                  <text
+                    x="0"
+                    y="-12"
+                    text-anchor="middle"
+                    font-family="JetBrains Mono, monospace"
+                    font-size="18"
+                    fill="#FF987E"
+                  >
+                    &lt;div ???&gt; CARGA 8.4s
+                  </text>
+                  <text
+                    x="0"
+                    y="16"
+                    text-anchor="middle"
+                    font-family="Inter Tight, sans-serif"
+                    font-weight="800"
+                    font-size="22"
+                    fill="#FFF7E6"
+                  >
+                    INVISIBLE PARA LA IA
+                  </text>
+                </g>
+              </g>
+            </g>
+
+            <!-- RIGHT SHOPFRONT: COMPETENCIA (Sr. Rival + Red Carpet) -->
+            <g id="s2-shop-rival" transform="translate(835 1235)">
+              <!-- Red carpet strip -->
+              <polygon
+                points="-145,26 115,26 95,0 -125,0"
+                fill="#E4572E"
+                stroke="#231914"
+                stroke-width="4"
+              />
+              <rect
+                x="-165"
+                y="-540"
+                width="330"
+                height="540"
+                rx="16"
+                fill="#FCE5D8"
+                stroke="#231914"
+                stroke-width="6"
+              />
+              <rect
+                x="-140"
+                y="-515"
+                width="280"
+                height="66"
+                rx="14"
+                fill="#E4572E"
+                stroke="#231914"
+                stroke-width="5"
+              />
+              <text
+                x="0"
+                y="-473"
+                text-anchor="middle"
+                font-family="Inter Tight, sans-serif"
+                font-weight="800"
+                font-size="28"
+                fill="#FFF7E6"
+              >
+                COMPETENCIA
+              </text>
+              <path
+                d="M-175,-430 H175 L162,-378 H-162 Z"
+                fill="#F4B942"
+                stroke="#231914"
+                stroke-width="5"
+              />
+
+              <!-- Sr. Rival welcoming in doorway -->
+              <g transform="translate(30 0)">
+                <g id="s2-rival">
+                  <ellipse
+                    id="s2-rival-shadow"
+                    cx="0"
+                    cy="0"
+                    rx="72"
+                    ry="14"
+                    fill="#231914"
+                    opacity="0.25"
+                  />
+                  <g id="s2-rival-lift">
+                    <g id="s2-rival-squash">
+                      <g id="s2-rival-breath">
+                        <rect
+                          x="-32"
+                          y="-105"
+                          width="26"
+                          height="100"
+                          rx="10"
+                          fill="#231914"
+                        />
+                        <rect
+                          x="6"
+                          y="-105"
+                          width="26"
+                          height="100"
+                          rx="10"
+                          fill="#231914"
+                        />
+                        <g id="s2-rival-arm-l">
+                          <path
+                            d="M-46,-215 Q-98,-185 -104,-140"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="26"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            d="M-46,-215 Q-98,-185 -104,-140"
+                            fill="none"
+                            stroke="#E4572E"
+                            stroke-width="16"
+                            stroke-linecap="round"
+                          />
+                          <circle
+                            cx="-104"
+                            cy="-138"
+                            r="14"
+                            fill="#FFD1A9"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                        </g>
+                        <path
+                          d="M-54,-235 L54,-235 L42,-95 L-42,-95 Z"
+                          fill="#E4572E"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                        <polygon
+                          points="-14,-235 14,-235 0,-140"
+                          fill="#FFF7E6"
+                          stroke="#231914"
+                          stroke-width="4"
+                        />
+                        <g id="s2-rival-arm-r">
+                          <path
+                            d="M46,-215 Q90,-185 88,-140"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="26"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            d="M46,-215 Q90,-185 88,-140"
+                            fill="none"
+                            stroke="#E4572E"
+                            stroke-width="16"
+                            stroke-linecap="round"
+                          />
+                          <circle
+                            cx="88"
+                            cy="-138"
+                            r="14"
+                            fill="#FFD1A9"
+                            stroke="#231914"
+                            stroke-width="4"
+                          />
+                        </g>
+                        <g id="s2-rival-head" transform="translate(0 -290)">
+                          <rect
+                            x="-54"
+                            y="-58"
+                            width="108"
+                            height="106"
+                            rx="48"
+                            fill="#FFD1A9"
+                            stroke="#231914"
+                            stroke-width="5"
+                          />
+                          <path
+                            d="M-50,-28 Q-12,-76 48,-36 Q10,-46 -32,-26 Z"
+                            fill="#231914"
+                          />
+                          <g class="eye" transform="translate(-18 -8)">
+                            <circle
+                              cx="0"
+                              cy="0"
+                              r="15"
+                              fill="#FFFFFF"
+                              stroke="#231914"
+                              stroke-width="4"
+                            />
+                            <g class="pupil">
+                              <circle cx="-3" cy="0" r="6" fill="#231914" />
+                            </g>
+                            <path
+                              class="lid"
+                              d="M-16,-16 H16 V16 H-16 Z"
+                              fill="#FFD1A9"
+                              stroke="#231914"
+                              stroke-width="3"
+                            />
+                          </g>
+                          <g class="eye" transform="translate(20 -8)">
+                            <circle
+                              cx="0"
+                              cy="0"
+                              r="15"
+                              fill="#FFFFFF"
+                              stroke="#231914"
+                              stroke-width="4"
+                            />
+                            <g class="pupil">
+                              <circle cx="-3" cy="0" r="6" fill="#231914" />
+                            </g>
+                            <path
+                              class="lid"
+                              d="M-16,-16 H16 V16 H-16 Z"
+                              fill="#FFD1A9"
+                              stroke="#231914"
+                              stroke-width="3"
+                            />
+                          </g>
+                          <path
+                            class="brow brow-l"
+                            d="M-32,-28 Q-18,-36 -4,-28"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            class="brow brow-r"
+                            d="M6,-28 Q20,-36 34,-28"
+                            fill="none"
+                            stroke="#231914"
+                            stroke-width="5"
+                            stroke-linecap="round"
+                          />
+                          <g class="mouths" transform="translate(0 22)">
+                            <path
+                              data-mouth="closed"
+                              d="M-14,0 H14"
+                              fill="none"
+                              stroke="#231914"
+                              stroke-width="4.5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              data-mouth="small"
+                              opacity="0"
+                              d="M-10,0 Q0,10 10,0 Z"
+                              fill="#A63429"
+                              stroke="#231914"
+                              stroke-width="3.5"
+                            />
+                            <path
+                              data-mouth="wide"
+                              opacity="0"
+                              d="M-18,-2 Q0,18 18,-2 Z"
+                              fill="#A63429"
+                              stroke="#231914"
+                              stroke-width="3.5"
+                            />
+                            <ellipse
+                              data-mouth="o"
+                              opacity="0"
+                              cx="0"
+                              cy="4"
+                              rx="10"
+                              ry="13"
+                              fill="#A63429"
+                              stroke="#231914"
+                              stroke-width="3.5"
+                            />
+                            <path
+                              data-mouth="smile"
+                              opacity="0"
+                              d="M-18,-4 Q0,16 18,-4"
+                              fill="none"
+                              stroke="#231914"
+                              stroke-width="5"
+                              stroke-linecap="round"
+                            />
+                            <path
+                              data-mouth="frown"
+                              opacity="0"
+                              d="M-14,8 Q0,-4 14,8"
+                              fill="none"
+                              stroke="#231914"
+                              stroke-width="4.5"
+                              stroke-linecap="round"
+                            />
+                          </g>
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- AI INSPECTOR ROBOT + SILVER PLATTER ("BANDEJA DE PLATA" WITH VIP CLIENT) -->
+            <g transform="translate(135 1270)">
+              <g id="s2-oracle">
+                <ellipse
+                  id="s2-oracle-shadow"
+                  cx="0"
+                  cy="0"
+                  rx="88"
+                  ry="16"
+                  fill="#231914"
+                  opacity="0.26"
+                />
+                <g id="s2-oracle-lift">
+                  <g id="s2-oracle-squash">
+                    <g id="s2-oracle-breath">
+                      <!-- Legs -->
+                      <g id="s2-oracle-leg-l">
+                        <rect
+                          x="-34"
+                          y="-95"
+                          width="24"
+                          height="86"
+                          rx="10"
+                          fill="#37433D"
+                          stroke="#231914"
+                          stroke-width="4.5"
+                        />
+                        <rect
+                          x="-46"
+                          y="-18"
+                          width="44"
+                          height="18"
+                          rx="9"
+                          fill="#231914"
+                        />
+                      </g>
+                      <g id="s2-oracle-leg-r">
+                        <rect
+                          x="10"
+                          y="-95"
+                          width="24"
+                          height="86"
+                          rx="10"
+                          fill="#37433D"
+                          stroke="#231914"
+                          stroke-width="4.5"
+                        />
+                        <rect
+                          x="2"
+                          y="-18"
+                          width="44"
+                          height="18"
+                          rx="9"
+                          fill="#231914"
+                        />
+                      </g>
+                      <!-- Body -->
+                      <rect
+                        x="-64"
+                        y="-235"
+                        width="128"
+                        height="148"
+                        rx="34"
+                        fill="#FFFFFF"
+                        stroke="#231914"
+                        stroke-width="5.5"
+                      />
+                      <rect
+                        x="-42"
+                        y="-205"
+                        width="84"
+                        height="44"
+                        rx="12"
+                        fill="#E8F6EF"
+                        stroke="#231914"
+                        stroke-width="4"
+                      />
+                      <!-- Left arm + Magnifier -->
+                      <g id="s2-oracle-arm-l">
+                        <path
+                          d="M-60,-200 Q-105,-175 -85,-125"
+                          fill="none"
+                          stroke="#231914"
+                          stroke-width="24"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M-60,-200 Q-105,-175 -85,-125"
+                          fill="none"
+                          stroke="#D7E6DF"
+                          stroke-width="14"
+                          stroke-linecap="round"
+                        />
+                        <!-- Magnifying glass -->
+                        <g
+                          id="s2-loupe"
+                          transform="translate(-86 -128) rotate(-25)"
+                        >
+                          <line
+                            x1="0"
+                            y1="0"
+                            x2="26"
+                            y2="-28"
+                            stroke="#231914"
+                            stroke-width="10"
+                            stroke-linecap="round"
+                          />
+                          <circle
+                            cx="44"
+                            cy="-46"
+                            r="30"
+                            fill="#B9E5FF"
+                            fill-opacity="0.7"
+                            stroke="#231914"
+                            stroke-width="6"
+                          />
+                        </g>
+                      </g>
+                      <!-- Right arm holding SILVER PLATTER ("Bandeja de Plata" + VIP Client) -->
+                      <g id="s2-oracle-arm-r">
+                        <path
+                          d="M60,-200 Q112,-175 110,-230"
+                          fill="none"
+                          stroke="#231914"
+                          stroke-width="24"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          d="M60,-200 Q112,-175 110,-230"
+                          fill="none"
+                          stroke="#D7E6DF"
+                          stroke-width="14"
+                          stroke-linecap="round"
+                        />
+                        <g transform="translate(115 -242)">
+                          <g id="s2-platter">
+                            <!-- Shiny Silver Tray -->
+                            <ellipse
+                              cx="0"
+                              cy="0"
+                              rx="88"
+                              ry="18"
+                              fill="#E2E8F0"
+                              stroke="#231914"
+                              stroke-width="5"
+                            />
+                            <ellipse
+                              cx="0"
+                              cy="-6"
+                              rx="70"
+                              ry="10"
+                              fill="#FFFFFF"
+                            />
+                            <!-- Mini VIP Client Lucas sitting on tray -->
+                            <g
+                              id="s2-vip-client"
+                              transform="translate(0 -12)"
+                              data-layout-ignore="true"
+                            >
+                              <path
+                                d="M-28,0 Q-26,-52 0,-52 Q26,-52 28,0 Z"
+                                fill="#F4B942"
+                                stroke="#231914"
+                                stroke-width="4"
+                              />
+                              <circle
+                                cx="0"
+                                cy="-70"
+                                r="24"
+                                fill="#FFD1A9"
+                                stroke="#231914"
+                                stroke-width="4"
+                              />
+                              <path
+                                d="M-24,-78 Q0,-102 24,-78 Z"
+                                fill="#3B82C4"
+                                stroke="#231914"
+                                stroke-width="3.5"
+                              />
+                              <circle cx="-7" cy="-70" r="3.5" fill="#231914" />
+                              <circle cx="7" cy="-70" r="3.5" fill="#231914" />
+                              <path
+                                d="M-7,-58 Q0,-50 7,-58"
+                                fill="none"
+                                stroke="#231914"
+                                stroke-width="3.5"
+                                stroke-linecap="round"
+                              />
+                              <rect
+                                x="-46"
+                                y="-128"
+                                width="92"
+                                height="28"
+                                rx="14"
+                                fill="#55D099"
+                                stroke="#231914"
+                                stroke-width="3.5"
+                              />
+                              <text
+                                x="0"
+                                y="-109"
+                                text-anchor="middle"
+                                font-family="JetBrains Mono, monospace"
+                                font-size="16"
+                                fill="#231914"
+                              >
+                                CLIENTE
+                              </text>
+                            </g>
+                          </g>
+                        </g>
+                      </g>
+                      <!-- Robot Head -->
+                      <g id="s2-oracle-head" transform="translate(0 -305)">
+                        <line
+                          x1="0"
+                          y1="-55"
+                          x2="0"
+                          y2="-92"
+                          stroke="#231914"
+                          stroke-width="5"
+                        />
+                        <circle
+                          cx="0"
+                          cy="-98"
+                          r="14"
+                          fill="#55D099"
+                          stroke="#231914"
+                          stroke-width="4.5"
+                        />
+                        <rect
+                          x="-66"
+                          y="-56"
+                          width="132"
+                          height="106"
+                          rx="46"
+                          fill="#FFFFFF"
+                          stroke="#231914"
+                          stroke-width="5.5"
+                        />
+                        <rect
+                          x="-50"
+                          y="-36"
+                          width="100"
+                          height="66"
+                          rx="28"
+                          fill="#1D2B24"
+                          stroke="#231914"
+                          stroke-width="4"
+                        />
+                        <g class="eye" transform="translate(-22 -4)">
+                          <circle cx="0" cy="0" r="14" fill="#55D099" />
+                          <g class="pupil">
+                            <circle cx="2" cy="0" r="6" fill="#FFF7E6" />
+                          </g>
+                          <path
+                            class="lid"
+                            d="M-16,-16 H16 V16 H-16 Z"
+                            fill="#1D2B24"
+                          />
+                        </g>
+                        <g class="eye" transform="translate(22 -4)">
+                          <circle cx="0" cy="0" r="14" fill="#55D099" />
+                          <g class="pupil">
+                            <circle cx="2" cy="0" r="6" fill="#FFF7E6" />
+                          </g>
+                          <path
+                            class="lid"
+                            d="M-16,-16 H16 V16 H-16 Z"
+                            fill="#1D2B24"
+                          />
+                        </g>
+                        <path
+                          class="brow brow-l"
+                          d="M-36,-24 Q-22,-32 -8,-24"
+                          fill="none"
+                          stroke="#A4CEBB"
+                          stroke-width="4.5"
+                          stroke-linecap="round"
+                        />
+                        <path
+                          class="brow brow-r"
+                          d="M8,-24 Q22,-32 36,-24"
+                          fill="none"
+                          stroke="#A4CEBB"
+                          stroke-width="4.5"
+                          stroke-linecap="round"
+                        />
+                        <g class="mouths" transform="translate(0 18)">
+                          <path
+                            data-mouth="closed"
+                            d="M-14,0 H14"
+                            fill="none"
+                            stroke="#55D099"
+                            stroke-width="4"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            data-mouth="small"
+                            opacity="0"
+                            d="M-10,0 Q0,10 10,0 Z"
+                            fill="#55D099"
+                          />
+                          <path
+                            data-mouth="wide"
+                            opacity="0"
+                            d="M-16,-2 Q0,16 16,-2 Z"
+                            fill="#55D099"
+                          />
+                          <ellipse
+                            data-mouth="o"
+                            opacity="0"
+                            cx="0"
+                            cy="2"
+                            rx="9"
+                            ry="11"
+                            fill="#55D099"
+                          />
+                          <path
+                            data-mouth="smile"
+                            opacity="0"
+                            d="M-16,-2 Q0,12 16,-2"
+                            fill="none"
+                            stroke="#55D099"
+                            stroke-width="4.5"
+                            stroke-linecap="round"
+                          />
+                          <path
+                            data-mouth="frown"
+                            opacity="0"
+                            d="M-14,6 Q0,-4 14,6"
+                            fill="none"
+                            stroke="#E4572E"
+                            stroke-width="4.5"
+                            stroke-linecap="round"
+                          />
+                        </g>
+                      </g>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Comic "?" & "!" Confusion Pop above AI Inspector -->
+            <g transform="translate(475 815)">
+              <g id="s2-qmark" opacity="0">
+                <rect
+                  x="-74"
+                  y="-44"
+                  width="148"
+                  height="72"
+                  rx="22"
+                  fill="#E4572E"
+                  stroke="#231914"
+                  stroke-width="5"
+                />
+                <text
+                  x="0"
+                  y="6"
+                  text-anchor="middle"
+                  font-family="Inter Tight, sans-serif"
+                  font-weight="800"
+                  font-size="38"
+                  fill="#FFF7E6"
+                >
+                  ? ? !
+                </text>
+              </g>
+            </g>
+            <!-- Comic Speech Stamp "EN BANDEJA!" -->
+            <g transform="translate(765 560)">
+              <g id="s2-onomatopoeia" opacity="0">
+                <polygon
+                  points="-140,-45 140,-58 155,44 -128,55"
+                  fill="#F4B942"
+                  stroke="#231914"
+                  stroke-width="6"
+                  stroke-linejoin="round"
+                />
+                <text
+                  x="8"
+                  y="14"
+                  text-anchor="middle"
+                  font-family="Inter Tight, sans-serif"
+                  font-weight="800"
+                  font-size="40"
+                  fill="#231914"
+                >
+                  ¡EN BANDEJA!
+                </text>
+              </g>
+            </g>
+          </g>
+
+          <g id="s2-fg"></g>
+        </g>
+      </svg>
+
+      <!-- Official Search Logos on the AI Inspector's chest (HTML overlay synced or static inside chest badge / top reference) -->
+      <div
+        id="s2-google-mini"
+        class="s2-mini-badge"
+        style="left: 90px; top: 375px"
+      >
+        <img src="assets/logos/google/logo.svg" alt="Google" />
+      </div>
+      <div
+        id="s2-chatgpt-mini"
+        class="s2-mini-badge"
+        style="left: 162px; top: 375px"
+      >
+        <img src="assets/logos/chatgpt/logo-site.svg" alt="ChatGPT" />
+      </div>
+      <div
+        id="s2-radar-pill"
+        style="
+          position: absolute;
+          left: 232px;
+          top: 384px;
+          font-family: &quot;JetBrains Mono&quot;, monospace;
+          font-size: 28px;
+          font-weight: 500;
+          color: #231914;
+          background: #ffffff;
+          border: 4px solid #231914;
+          border-radius: 14px;
+          padding: 6px 16px;
+          box-shadow: 3px 4px 0 #231914;
+        "
+      >
+        RADAR DE BUSCADORES
+      </div>
+
+      <!-- Top Safe-Zone Editorial Title -->
+      <div class="s2-top-ui">
+        <div id="s2-tag-1" class="s2-tag">LO QUE NO VES EN TUS REPORTES</div>
+        <div
+          id="s2-tag-2"
+          class="s2-tag danger"
+          style="position: absolute; left: 0; top: 0; opacity: 0"
+        >
+          TE SALTAN DE LARGO
+        </div>
+        <div id="s2-title-1" class="s2-title">
+          Tu web confunde<br />a los buscadores
+        </div>
+        <div
+          id="s2-title-2"
+          class="s2-title"
+          style="position: absolute; left: 0; top: 64px; opacity: 0"
+        >
+          Cliente en bandeja<br />a tu competencia
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const root =
+        document.querySelector('[data-composition-id="s2"]') || document;
+      const q = (s) => root.querySelector(s);
+      const qa = (s) => [...root.querySelectorAll(s)];
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer(q("#s2-stage"), "fx-s2", 1080, 1920);
+      const { curve } = MotionKit;
+
+      function mulberry32(a) {
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rand = mulberry32(202);
+
+      const FACES = {
+        neutral: { tilt: 0, lift: 0, eye: 1, look: [0, 0], mouth: "closed" },
+        happy: { tilt: 4, lift: -5, eye: 1.04, look: [0, 2], mouth: "smile" },
+        shocked: { tilt: 8, lift: -14, eye: 1.22, look: [10, 0], mouth: "o" },
+        worried: {
+          tilt: 14,
+          lift: -3,
+          eye: 0.94,
+          look: [-6, -4],
+          mouth: "frown",
+        },
+        smug: { tilt: -6, lift: -3, eye: 0.85, look: [-8, 0], mouth: "smile" },
+      };
+
+      function rig(id) {
+        const el = (p) => q("#" + id + "-" + p);
+        const all = (sel) => qa("#" + id + " " + sel);
+        const r = {
+          mouth(t, shape) {
+            all("[data-mouth]").forEach((m) =>
+              tl.set(m, { opacity: m.dataset.mouth === shape ? 1 : 0 }, t),
+            );
+          },
+          face(t, name, how = "take") {
+            const f = FACES[name],
+              k = how === "set" ? 0 : 1,
+              at = t + (how === "take" ? 0.08 : 0);
+            if (how === "take") {
+              tl.to(
+                el("squash"),
+                {
+                  scaleY: 0.93,
+                  scaleX: 1.06,
+                  duration: 0.08,
+                  ease: "power2.in",
+                  transformOrigin: "50% 100%",
+                },
+                t,
+              ).to(
+                el("squash"),
+                {
+                  scaleY: 1,
+                  scaleX: 1,
+                  duration: 0.36,
+                  ease: "elastic.out(1, 0.5)",
+                },
+                at,
+              );
+            }
+            tl.to(
+              all(".brow-l"),
+              {
+                rotation: -f.tilt,
+                y: f.lift,
+                duration: 0.16 * k,
+                ease: "back.out(2)",
+                transformOrigin: "50% 50%",
+              },
+              at,
+            )
+              .to(
+                all(".brow-r"),
+                {
+                  rotation: f.tilt,
+                  y: f.lift,
+                  duration: 0.16 * k,
+                  ease: "back.out(2)",
+                  transformOrigin: "50% 50%",
+                },
+                at + 0.03 * k,
+              )
+              .to(
+                all(".eye"),
+                {
+                  scale: f.eye,
+                  duration: 0.16 * k,
+                  ease: "back.out(2)",
+                  transformOrigin: "50% 50%",
+                },
+                at,
+              )
+              .to(
+                all(".pupil"),
+                {
+                  x: f.look[0],
+                  y: f.look[1],
+                  duration: 0.12 * k,
+                  ease: "power2.out",
+                },
+                at,
+              );
+            r.mouth(at, f.mouth);
+          },
+          blink(t) {
+            tl.to(
+              all(".lid"),
+              {
+                scaleY: 1,
+                duration: 0.05,
+                ease: "power2.in",
+                transformOrigin: "50% 0%",
+              },
+              t,
+            ).to(
+              all(".lid"),
+              { scaleY: 0, duration: 0.08, ease: "power2.out" },
+              t + 0.06,
+            );
+          },
+          blinks(t0, t1) {
+            for (
+              let t = t0 + 0.5 + rand() * 1.1;
+              t < t1 - 0.3;
+              t += 2.3 + rand() * 2.0
+            )
+              r.blink(t);
+          },
+          idle(t0, t1, period = 1.6) {
+            const n = Math.max(1, Math.floor((t1 - t0) / period));
+            tl.to(
+              el("breath"),
+              {
+                scaleY: 1.028,
+                duration: period / 2,
+                ease: "sine.inOut",
+                yoyo: true,
+                repeat: n * 2 - 1,
+                transformOrigin: "50% 100%",
+              },
+              t0,
+            );
+          },
+          walk(t0, t1, x0, x1, stride = 0.32) {
+            tl.fromTo(
+              q("#" + id),
+              { x: x0 },
+              { x: x1, duration: t1 - t0, ease: "none" },
+              t0,
+            );
+            for (let k = 0, t = t0; t + stride <= t1; k++, t += stride) {
+              const s = k % 2 ? 1 : -1;
+              tl.to(
+                el("lift"),
+                { y: -14, duration: stride / 2, ease: "sine.out" },
+                t,
+              )
+                .to(
+                  el("lift"),
+                  { y: 0, duration: stride / 2, ease: "sine.in" },
+                  t + stride / 2,
+                )
+                .to(
+                  el("leg-l"),
+                  {
+                    rotation: 20 * s,
+                    duration: stride,
+                    ease: "sine.inOut",
+                    transformOrigin: "50% 0%",
+                  },
+                  t,
+                )
+                .to(
+                  el("leg-r"),
+                  {
+                    rotation: -20 * s,
+                    duration: stride,
+                    ease: "sine.inOut",
+                    transformOrigin: "50% 0%",
+                  },
+                  t,
+                );
+            }
+          },
+        };
+        tl.set(all(".lid"), { scaleY: 0, transformOrigin: "50% 0%" }, 0);
+        return r;
+      }
+
+      const LAYERS = [
+        ["#s2-far", 0.3],
+        ["#s2-mid", 0.6],
+        ["#s2-world", 1],
+        ["#s2-fg", 1.35],
+      ];
+      function camTo(t, x, y, dur, ease = curve("kit.heavy")) {
+        LAYERS.forEach(([sel, k]) =>
+          tl.to(q(sel), { x: -x * k, y: -y * k, duration: dur, ease }, t),
+        );
+      }
+
+      const mateo = rig("s2-mateo");
+      const rival = rig("s2-rival");
+      const oracle = rig("s2-oracle");
+
+      // Cut-the-curve LEFT entry momentum from s1 (world & UI arrive from +135px -> 0 on full-bleed sky)
+      tl.fromTo(
+        [
+          "#s2-world",
+          ".s2-top-ui",
+          "#s2-google-mini",
+          "#s2-chatgpt-mini",
+          "#s2-radar-pill",
+        ],
+        { x: 135 },
+        { x: 0, duration: 0.42, ease: "power4.out" },
+        0.0,
+      );
+
+      // Scene-local timeline starts at t=0 (master 11.30s)
+      mateo.face(0, "happy", "set");
+      rival.face(0, "smug", "set");
+      oracle.face(0, "neutral", "set");
+
+      mateo.idle(0, 14.4);
+      mateo.blinks(0, 14.4);
+      rival.idle(0, 14.4);
+      rival.blinks(0, 14.4);
+      oracle.idle(0, 14.4);
+      oracle.blinks(0, 14.4);
+
+      // 0.30s -> 3.51s ("Mientras tanto, pasa algo que no ves en tus reportes"): Mateo admires his paper inside
+      tl.to(
+        "#s2-report-paper",
+        {
+          rotation: 4,
+          duration: 0.45,
+          yoyo: true,
+          repeat: 3,
+          ease: "sine.inOut",
+        },
+        1.2,
+      );
+      FX.burst(tl, fxSvg, 210, 1020, 2.75, {
+        count: 7,
+        radius: 75,
+        colors: ["#55D099", "#F4B942"],
+      });
+
+      // 3.96s ("si tu página web no está construida..."): Exterior cobwebs + 8.4s lag banner snap onto Mateo's shopfront!
+      tl.fromTo(
+        "#s2-cobwebs",
+        { scale: 0.85, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.34,
+          ease: "back.out(1.6)",
+          transformOrigin: "50% 50%",
+        },
+        3.96,
+      );
+      FX.cameraPunch(tl, "#s2-cam", 4.0, {
+        scale: 1.04,
+        intensity: 7,
+        duration: 0.25,
+      });
+
+      // 4.80s -> 6.50s ("inteligencias artificiales la lean"): Oracle Robot walks up to Mateo's door and examines it
+      oracle.walk(4.8, 6.45, -140, 155, 0.32);
+      tl.to(
+        "#s2-oracle-arm-l",
+        {
+          rotation: 38,
+          duration: 0.28,
+          ease: curve("kit.land"),
+          transformOrigin: "100% 10%",
+        },
+        6.3,
+      );
+
+      // 7.60s -> 9.31s ("la lean y la entiendan"): Oracle confused (? ? !), camera punches
+      oracle.face(7.65, "worried");
+      tl.fromTo(
+        "#s2-qmark",
+        { scale: 0.4, opacity: 0 },
+        {
+          scale: 1,
+          opacity: 1,
+          duration: 0.26,
+          ease: "back.out(2)",
+          transformOrigin: "50% 100%",
+        },
+        8.05,
+      );
+      FX.burst(tl, fxSvg, 360, 760, 8.05, {
+        count: 8,
+        radius: 95,
+        colors: ["#E4572E", "#F4B942"],
+      });
+
+      // 9.65s PATTERN INTERRUPT ("simplemente te saltan y le entregan el cliente en bandeja a tu competencia"):
+      tl.to(
+        ["#s2-tag-1", "#s2-title-1"],
+        { y: -24, opacity: 0, duration: 0.18, ease: curve("kit.leave") },
+        9.6,
+      );
+      tl.fromTo(
+        ["#s2-tag-2", "#s2-title-2"],
+        { y: 24, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.24, ease: "expo.out" },
+        9.78,
+      );
+      tl.to("#s2-qmark", { opacity: 0, scale: 0.5, duration: 0.16 }, 9.6);
+
+      // Oracle anticipates (squash down), then LEAPS IN A GIANT ARC right OVER Mateo's storefront!
+      tl.to(
+        "#s2-oracle-squash",
+        {
+          scaleY: 0.8,
+          scaleX: 1.18,
+          duration: 0.14,
+          ease: "power2.in",
+          transformOrigin: "50% 100%",
+        },
+        9.75,
+      );
+      tl.to("#s2-oracle-arm-l", { rotation: -20, duration: 0.22 }, 9.85);
+      // Horizontal travel 155 -> 525 across Mateo's door onto Competitor carpet, while arc lift flies y: 0 -> -340 -> 0!
+      tl.to("#s2-oracle", { x: 525, duration: 1.35, ease: "sine.inOut" }, 9.9);
+      tl.to(
+        "#s2-oracle-lift",
+        { y: -330, duration: 0.65, ease: "power2.out" },
+        9.9,
+      ).to(
+        "#s2-oracle-lift",
+        { y: 0, duration: 0.68, ease: "power2.in" },
+        10.57,
+      );
+      tl.to(
+        "#s2-oracle-squash",
+        { scaleY: 1.14, scaleX: 0.88, duration: 0.14 },
+        9.9,
+      ).to(
+        "#s2-oracle-squash",
+        { scaleY: 1.0, scaleX: 1.0, duration: 0.2 },
+        10.1,
+      );
+      FX.speedLines(tl, fxSvg, 9.95, {
+        mode: "horizontal",
+        dir: 1,
+        count: 20,
+        color: "#E4572E",
+        opacity: 0.35,
+        duration: 0.42,
+      });
+
+      // Pan camera smoothly to follow the leap toward Rival's storefront
+      camTo(10.1, 65, 0, 0.9);
+
+      // Landing on Competitor red carpet @ 11.25s + Serving Silver Platter!
+      FX.squashImpact(tl, "#s2-oracle-squash", 11.25, {
+        dropY: 0,
+        scaleX: 1.24,
+        scaleY: 0.76,
+        duration: 0.38,
+      });
+      FX.cameraPunch(tl, "#s2-cam", 11.25, {
+        scale: 1.05,
+        intensity: 9,
+        duration: 0.28,
+      });
+      FX.burst(tl, fxSvg, 660, 1250, 11.25, {
+        count: 12,
+        radius: 130,
+        colors: ["#F4B942", "#E4572E", "#FFF7E6"],
+      });
+
+      // Deliver VIP Client on platter + "¡EN BANDEJA!" pop @ 12.20s -> Rival cheers, Mateo shocked!
+      oracle.face(11.6, "happy");
+      rival.face(11.9, "happy");
+      tl.to(
+        "#s2-platter",
+        { x: 48, y: -16, rotation: 6, duration: 0.35, ease: "back.out(1.7)" },
+        12.0,
+      );
+      tl.to(
+        "#s2-rival-arm-l",
+        {
+          rotation: 35,
+          duration: 0.25,
+          ease: "back.out(1.7)",
+          transformOrigin: "100% 10%",
+        },
+        12.05,
+      );
+      tl.fromTo(
+        "#s2-onomatopoeia",
+        { scale: 0.5, rotation: -12, opacity: 0 },
+        {
+          scale: 1,
+          rotation: -4,
+          opacity: 1,
+          duration: 0.26,
+          ease: "back.out(1.9)",
+        },
+        12.4,
+      );
+      FX.burst(tl, fxSvg, 780, 960, 12.42, {
+        count: 14,
+        radius: 165,
+        colors: ["#F4B942", "#55D099", "#E4572E"],
+      });
+      FX.shockwave(tl, fxSvg, 780, 960, 12.42, {
+        rings: 2,
+        toR: 210,
+        color: "#F4B942",
+      });
+
+      // Mateo inside sees it at 12.80s -> SHOCKED take!
+      mateo.face(12.8, "shocked");
+      tl.to(
+        "#s2-mateo-arm-l",
+        { y: 12, rotation: -22, duration: 0.22, ease: "power2.in" },
+        12.88,
+      );
+
+      // Zoom-Through Z +1 exit momentum into Scene 3 (last 0.24s)
+      tl.to(
+        "#s2-cam",
+        {
+          scale: 1.24,
+          svgOrigin: "540 960",
+          duration: 0.24,
+          ease: "power3.in",
+        },
+        14.16,
+      );
+      tl.to(
+        ".s2-top-ui",
+        { scale: 1.15, opacity: 0, duration: 0.24, ease: "power3.in" },
+        14.16,
+      );
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

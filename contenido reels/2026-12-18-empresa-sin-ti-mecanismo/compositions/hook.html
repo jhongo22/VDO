@@ -1,0 +1,254 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/fonts/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'Figtree'; src: url('assets/fonts/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: block; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #050706;
+    }
+    #cam {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 810px;
+    }
+    #scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .headline-wrap {
+      position: absolute;
+      left: 88px;
+      right: 120px;
+      top: 158px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .headline-main {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 78px;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: #f4f7f5;
+      margin: 0;
+    }
+    .headline-main .jade {
+      color: #55d099;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="cam">
+      <svg id="scene-svg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+      <div class="headline-wrap">
+        <h1 class="headline-main" id="h1-main">¿TU EMPRESA<br>VIVE <span class="jade">SIN TI?</span></h1>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/gears.js"></script>
+  <script>
+    (function () {
+      const { el, createGear, meshPhaseDeg, drawBackdrop } = Gears;
+      const { curve } = MotionKit;
+      const svg = document.getElementById('scene-svg');
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#cam', 'fx-hook', 1080, 1920);
+
+      // 1. Watchmaker obsidian backdrop
+      drawBackdrop(svg, { cx: 525, cy: 830, gradId: 'bg-hook' });
+
+      // 2. Top Mechanical Power Lever (CELULAR) + 3-Day Flip Drum
+      const ctrlG = el('g', { id: 'ctrl-bar', transform: 'translate(525 462)' }, svg);
+
+      // Steel rail plate connecting lever to gear hub
+      el('line', { x1: 0, y1: 68, x2: 0, y2: 240, stroke: '#2c3a34', 'stroke-width': 8, 'stroke-linecap': 'round' }, ctrlG);
+      el('line', { x1: 0, y1: 68, x2: 0, y2: 240, stroke: '#52655d', 'stroke-width': 2, 'stroke-dasharray': '10 8' }, ctrlG);
+
+      // Left module: Mechanical Toggle Lever (CELULAR)
+      const swG = el('g', { transform: 'translate(-165 0)' }, ctrlG);
+      el('rect', { x: -135, y: -56, width: 270, height: 112, rx: 14, fill: '#0c1310', stroke: '#3f524a', 'stroke-width': 3 }, swG);
+      el('text', { x: -102, y: -16, fill: '#9db0a7', 'font-family': 'JetBrains Mono, monospace', 'font-size': 21, 'font-weight': 700, 'letter-spacing': '0.1em' }, swG).textContent = 'CELULAR';
+      const swState = el('text', { x: -102, y: 26, fill: '#55d099', 'font-family': 'JetBrains Mono, monospace', 'font-size': 32, 'font-weight': 700 }, swG);
+      swState.textContent = 'ON';
+
+      // Lever slot
+      el('rect', { x: 54, y: -36, width: 32, height: 72, rx: 16, fill: '#050706', stroke: '#4c5f56', 'stroke-width': 2.5 }, swG);
+      const swDot = el('circle', { cx: 105, cy: 0, r: 8, fill: '#55d099' }, swG);
+      const swHandle = el('g', { id: 'sw-handle', transform: 'translate(70 -18)' }, swG);
+      el('circle', { cx: 0, cy: 0, r: 22, fill: '#55d099', stroke: '#050706', 'stroke-width': 3 }, swHandle);
+      el('circle', { cx: 0, cy: 0, r: 8, fill: '#050706' }, swHandle);
+
+      // Right module: Mechanical 3-Day Flip Drum
+      const drumG = el('g', { transform: 'translate(165 0)' }, ctrlG);
+      el('rect', { x: -135, y: -56, width: 270, height: 112, rx: 14, fill: '#0c1310', stroke: '#3f524a', 'stroke-width': 3 }, drumG);
+      el('text', { x: -102, y: -16, fill: '#9db0a7', 'font-family': 'JetBrains Mono, monospace', 'font-size': 21, 'font-weight': 700, 'letter-spacing': '0.1em' }, drumG).textContent = 'AUSENCIA';
+      const dayTxt = el('text', { x: -102, y: 28, fill: '#f4f7f5', 'font-family': 'JetBrains Mono, monospace', 'font-size': 34, 'font-weight': 700 }, drumG);
+      dayTxt.textContent = 'DÍA 0';
+      // Circular progress arc
+      const arcBg = el('circle', { cx: 84, cy: 0, r: 30, fill: '#050706', stroke: '#27352f', 'stroke-width': 7 }, drumG);
+      const circ = 2 * Math.PI * 30;
+      const dayArc = el('circle', {
+        cx: 84, cy: 0, r: 30, fill: 'none', stroke: '#f5b971', 'stroke-width': 7,
+        'stroke-dasharray': circ.toFixed(2),
+        'stroke-dashoffset': circ.toFixed(2),
+        transform: 'rotate(-90 84 0)',
+        'stroke-linecap': 'round'
+      }, drumG);
+
+      // 3. Coupled Precision Gear Train (exact mathematical meshing!)
+      const trainG = el('g', { id: 'gear-train' }, svg);
+      const CX = 525, CY = 840, MOD = 11;
+
+      const angB = -140, distB = (MOD * (20 + 12)) / 2;
+      const BX = CX + Math.cos((angB * Math.PI) / 180) * distB;
+      const BY = CY + Math.sin((angB * Math.PI) / 180) * distB;
+
+      const angC = -8, distC = (MOD * (20 + 14)) / 2;
+      const CCX = CX + Math.cos((angC * Math.PI) / 180) * distC;
+      const CCY = CY + Math.sin((angC * Math.PI) / 180) * distC;
+
+      const angD = 128, distD = (MOD * (20 + 12)) / 2;
+      const DX = CX + Math.cos((angD * Math.PI) / 180) * distD;
+      const DY = CY + Math.sin((angD * Math.PI) / 180) * distD;
+
+      const gearA = createGear(trainG, { id: 'gear-a', cx: CX, cy: CY, teeth: 20, mod: MOD, spokes: 5, accent: '#a4cebb', stroke: '#5a7368', rHub: 38 });
+      const gearB = createGear(trainG, { id: 'gear-b', cx: BX, cy: BY, teeth: 12, mod: MOD, spokes: 4, accent: '#58b8ff', stroke: '#3c7198', label: 'VENTAS', labelOffsetY: -(66 + 44), labelSize: 28 });
+      const gearC = createGear(trainG, { id: 'gear-c', cx: CCX, cy: CCY, teeth: 14, mod: MOD, spokes: 4, accent: '#f5b971', stroke: '#8c6b42', label: 'OPERACIÓN', labelOffsetY: 77 + 48, labelSize: 28 });
+      const gearD = createGear(trainG, { id: 'gear-d', cx: DX, cy: DY, teeth: 12, mod: MOD, spokes: 4, accent: '#55d099', stroke: '#347d5d', label: 'REPORTES', labelOffsetY: 66 + 48, labelSize: 28 });
+
+      // Central hub glyph
+      const hubPlate = el('g', { transform: `translate(${CX} ${CY})` }, trainG);
+      const hubRing = el('circle', { r: 118, fill: 'none', stroke: 'rgba(164,206,187,0.18)', 'stroke-width': 2, 'stroke-dasharray': '12 10' }, hubPlate);
+      const statusRing = el('circle', { r: 144, fill: 'none', stroke: '#ff6b6b', 'stroke-width': 4, opacity: 0 }, hubPlate);
+
+      // 4. Vertical Locking Pin ("VISTO BUENO") waiting above gear train
+      const pinG = el('g', { id: 'lock-pin', transform: `translate(${CX} ${CY - 430})`, opacity: 0 }, svg);
+      // Heavy machined plunger rod
+      el('rect', { x: -16, y: -110, width: 32, height: 220, rx: 6, fill: '#2a1214', stroke: '#ff6b6b', 'stroke-width': 4 }, pinG);
+      // Tapered lock wedge tip
+      el('polygon', { points: '-22,110 22,110 10,165 -10,165', fill: '#ff6b6b', stroke: '#ffffff', 'stroke-width': 2 }, pinG);
+      // Horizontal label plate attached to plunger (centered safely clear of VENTAS label)
+      el('rect', { x: -136, y: -158, width: 272, height: 52, rx: 8, fill: '#1f0d0f', stroke: '#ff6b6b', 'stroke-width': 3 }, pinG);
+      el('text', { x: 0, y: -124, 'text-anchor': 'middle', fill: '#ff9696', 'font-family': 'JetBrains Mono, monospace', 'font-size': 26, 'font-weight': 700, 'letter-spacing': '0.08em' }, pinG).textContent = 'VISTO BUENO';
+
+      // Stamp badge "TODO SE FRENA" revealed when pin slams home — outer positions, inner scales around (0,0)!
+      const stampOuter = el('g', { id: 'stamp-blocked', transform: `translate(${CX} ${CY + 296}) rotate(-3)`, opacity: 0 }, svg);
+      const stampInner = el('g', { id: 'stamp-inner' }, stampOuter);
+      el('rect', { x: -214, y: -44, width: 428, height: 88, rx: 12, fill: '#200b0d', stroke: '#ff6b6b', 'stroke-width': 5 }, stampInner);
+      el('text', { x: 0, y: 15, 'text-anchor': 'middle', fill: '#ff6b6b', 'font-family': 'Bricolage, sans-serif', 'font-size': 48, 'font-weight': 700, 'letter-spacing': '0.05em' }, stampInner).textContent = 'TODO SE FRENA';
+
+      // Tension gauge arc around central hub (draws in as lock engages)
+      const stressArc = el('circle', {
+        cx: CX, cy: CY, r: 222, fill: 'none', stroke: '#ff6b6b', 'stroke-width': 6,
+        'stroke-dasharray': (2 * Math.PI * 222).toFixed(1),
+        'stroke-dashoffset': (2 * Math.PI * 222).toFixed(1),
+        opacity: 0,
+        transform: `rotate(-90 ${CX} ${CY})`
+      }, svg);
+
+      // Pure deterministic state proxy -> updates exact coupled tooth angles
+      const state = { theta: 0, day: 0, pinY: CY - 430, shake: 0 };
+      function renderAngles() {
+        const th = state.theta;
+        gearA.setAngle(th);
+        gearB.setAngle(meshPhaseDeg(20, 12, angB, th));
+        gearC.setAngle(meshPhaseDeg(20, 14, angC, th));
+        gearD.setAngle(meshPhaseDeg(20, 12, angD, th));
+        pinG.setAttribute('transform', `translate(${CX} ${state.pinY.toFixed(1)})`);
+      }
+      renderAngles();
+
+      // ─── FRAME 0: LIVE HOOK ALREADY IN MOTION ───
+      FX.cameraPunch(tl, '#cam', 0.0, { scale: 1.07, returnScale: 1.0, intensity: 8, duration: 0.34, seed: 1 });
+      FX.speedLines(tl, fxSvg, 0.0, { mode: 'radial', count: 16, color: '#55d099', opacity: 0.24, duration: 0.30, cx: CX, cy: CY, seed: 4 });
+
+      // Smooth initial gear rotation (0.0 → 8.55 s) — coasts forward, never dead!
+      tl.to(state, { theta: 245, duration: 4.5, ease: 'none', onUpdate: renderAngles }, 0.0);
+      tl.to(state, { theta: 430, duration: 4.05, ease: curve('kit.land'), onUpdate: renderAngles }, 4.5);
+
+      // 0.64 s ("apagas"): throw power switch OFF with physical punch!
+      tl.to(swHandle, { attr: { transform: 'translate(70 18)' }, duration: 0.22, ease: curve('kit.whip') }, 0.64);
+      tl.call(() => {
+        swState.textContent = 'OFF';
+        swState.setAttribute('fill', '#ff6b6b');
+        swDot.setAttribute('fill', '#ff6b6b');
+        swHandle.querySelector('circle').setAttribute('fill', '#ff6b6b');
+      }, null, 0.72);
+      FX.burst(tl, fxSvg, CX - 95, 480, 0.74, { count: 9, radius: 72, colors: ['#ff6b6b', '#f5b971', '#ffffff'], duration: 0.36, seed: 2 });
+      FX.cameraPunch(tl, '#cam', 0.74, { scale: 1.045, returnScale: 1.0, intensity: 7, duration: 0.28, seed: 5 });
+
+      // 2.05 s ("tres días"): mechanical flip drum counts DÍA 1 → DÍA 2 → DÍA 3
+      const days = [
+        { t: 2.05, label: 'DÍA 01', frac: 0.33 },
+        { t: 2.75, label: 'DÍA 02', frac: 0.66 },
+        { t: 3.45, label: 'DÍA 03', frac: 1.0 }
+      ];
+      days.forEach((d, idx) => {
+        tl.to(dayArc, { attr: { 'stroke-dashoffset': (circ * (1 - d.frac)).toFixed(2) }, duration: 0.42, ease: curve('kit.land') }, d.t);
+        tl.call(() => { dayTxt.textContent = d.label; }, null, d.t);
+        tl.fromTo(drumG, { scale: 1.0 }, { scale: 1.03, duration: 0.09, yoyo: true, repeat: 1, transformOrigin: 'center center', ease: 'power2.out' }, d.t);
+        if (idx === 2) {
+          FX.shockwave(tl, fxSvg, CX + 249, 462, d.t + 0.05, { rings: 1, fromR: 26, toR: 92, color: '#f5b971', strokeWidth: 4, duration: 0.42 });
+        }
+      });
+
+      // 4.53 s ("¿tu empresa sigue vendiendo y operando normal?"): subtle camera push-in to show gears working hard on momentum
+      tl.to('#cam', { scale: 1.06, duration: 2.9, ease: curve('kit.drift') }, 4.53);
+
+      // 8.01 s ("…o todo se frena esperando tu visto bueno?"): PIN SLAMS DOWN & STALLS ENTIRE SYSTEM!
+      tl.set(pinG, { opacity: 1 }, 8.01);
+      tl.to(state, { pinY: CY - 140, duration: 0.56, ease: curve('kit.heavy'), onUpdate: renderAngles }, 8.01);
+
+      // Hard mechanical impact at 8.58 s ("frena")
+      const tStall = 8.58;
+      // Tiny recoil rebound in gears to sell solid tooth-on-pin slam!
+      tl.to(state, { theta: 423, duration: 0.14, ease: curve('kit.whip'), onUpdate: renderAngles }, tStall);
+      tl.to(state, { theta: 426, duration: 0.18, ease: curve('kit.land'), onUpdate: renderAngles }, tStall + 0.14);
+
+      tl.to(statusRing, { opacity: 1, duration: 0.14 }, tStall);
+      tl.to(stressArc, { opacity: 0.85, attr: { 'stroke-dashoffset': (2 * Math.PI * 222 * 0.22).toFixed(1) }, duration: 0.55, ease: curve('kit.land') }, tStall);
+
+      // Turn all gears fault-red tint on stall
+      tl.call(() => {
+        gearA.setColor('#ff6b6b', '#8d3a3a', 1);
+        gearB.setColor('#ff6b6b', '#6e3232', 0.85);
+        gearC.setColor('#ff6b6b', '#6e3232', 0.85);
+        gearD.setColor('#ff6b6b', '#6e3232', 0.85);
+      }, null, tStall);
+
+      FX.cameraPunch(tl, '#cam', tStall, { scale: 1.09, returnScale: 1.03, intensity: 14, shakes: 6, duration: 0.42, seed: 9 });
+      FX.burst(tl, fxSvg, CX, CY - 4, tStall, { count: 16, radius: 195, shape: 'mixed', colors: ['#ff6b6b', '#f5b971', '#ffffff'], duration: 0.50, seed: 12 });
+      FX.shockwave(tl, fxSvg, CX, CY, tStall, { rings: 2, fromR: 35, toR: 280, color: '#ff6b6b', strokeWidth: 7, duration: 0.55 });
+
+      // 9.42 s ("esperando tu visto bueno"): stamp slams on dead-center!
+      const stampObj = { s: 1.42 };
+      tl.set(stampOuter, { opacity: 1 }, 9.42);
+      tl.to(stampObj, {
+        s: 1.0, duration: 0.26, ease: curve('kit.land'),
+        onUpdate: () => stampInner.setAttribute('transform', `scale(${stampObj.s.toFixed(3)})`)
+      }, 9.42);
+      FX.cameraPunch(tl, '#cam', 9.42, { scale: 1.05, returnScale: 1.03, intensity: 8, duration: 0.26, seed: 17 });
+
+      // Keep tension shudder alive until cut at 11.400 s (no dead hold!)
+      tl.to(state, { theta: 429, duration: 0.22, ease: 'power1.inOut', repeat: 6, yoyo: true, onUpdate: renderAngles }, 9.75);
+      // Slight exit anticipation drift right into seam cut
+      tl.to('#cam', { x: -24, duration: 0.5, ease: 'power2.in' }, 10.9);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['hook'] = tl;
+    })();
+  </script>
+</template>

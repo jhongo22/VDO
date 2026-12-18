@@ -1,0 +1,27 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "calle→bandeja",
+      "cut": 11.3,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#s1-wrap", "axis": "x", "dir": -1, "dur": 0.34 },
+      "entry": { "selector": "#s2-wrap", "axis": "x", "dir": -1, "dur": 0.42, "travel": 10 }
+    },
+    {
+      "id": "bandeja→autonomek",
+      "cut": 25.7,
+      "technique": "zoom-through Z +1",
+      "blur": 14,
+      "exit": { "selector": "#s2-wrap", "axis": "z", "dir": 1, "dur": 0.24 },
+      "entry": { "selector": "#s3-wrap", "axis": "z", "dir": 1, "dur": 0.48, "scanRoot": "#s3-wrap" }
+    },
+    {
+      "id": "autonomek→cta",
+      "cut": 35.6,
+      "technique": "cut-the-curve UP",
+      "exit": { "selector": "#s3-wrap", "axis": "y", "dir": -1, "dur": 0.32 },
+      "entry": { "selector": "#s4-wrap", "axis": "y", "dir": -1, "dur": 0.42, "travel": 10 }
+    }
+  ]
+}

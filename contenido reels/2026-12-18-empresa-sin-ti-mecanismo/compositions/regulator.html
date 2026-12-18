@@ -1,0 +1,259 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/fonts/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'Figtree'; src: url('assets/fonts/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: block; }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #050706;
+    }
+    #cam {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 525px 810px;
+    }
+    #scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .headline-wrap {
+      position: absolute;
+      left: 88px;
+      right: 120px;
+      top: 158px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .headline-txt {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 72px;
+      line-height: 1.0;
+      letter-spacing: -0.025em;
+      color: #f4f7f5;
+      margin: 0;
+    }
+    .headline-txt .jade { color: #55d099; }
+    .headline-txt .sage { color: #a4cebb; }
+  </style>
+
+  <div id="root" data-composition-id="regulator" data-width="1080" data-height="1920">
+    <div id="cam">
+      <svg id="scene-svg" viewBox="0 0 1080 1920" width="1080" height="1920"></svg>
+      <div class="headline-wrap">
+        <div class="headline-txt" id="hl-a">REGLAS <span class="jade">CLARAS</span><br>EN AUTOMÁTICO</div>
+        <div class="headline-txt" id="hl-b" style="position:absolute;inset:0;opacity:0;">SIN DEPENDER<br>DE TU <span class="sage">MEMORIA</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/gears.js"></script>
+  <script>
+    (function () {
+      const { el, createGear, meshPhaseDeg, drawBackdrop, createKeystoneA } = Gears;
+      const { curve } = MotionKit;
+      const svg = document.getElementById('scene-svg');
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#cam', 'fx-reg', 1080, 1920);
+
+      drawBackdrop(svg, { cx: 525, cy: 810, centerColor: '#132a20', gradId: 'bg-reg' });
+
+      const CX = 525, CY = 810, MOD = 11;
+      const angB = -140, distB = (MOD * (20 + 12)) / 2;
+      const BX = CX + Math.cos((angB * Math.PI) / 180) * distB;
+      const BY = CY + Math.sin((angB * Math.PI) / 180) * distB;
+
+      const angC = -8, distC = (MOD * (20 + 14)) / 2;
+      const CCX = CX + Math.cos((angC * Math.PI) / 180) * distC;
+      const CCY = CY + Math.sin((angC * Math.PI) / 180) * distC;
+
+      const angD = 128, distD = (MOD * (20 + 12)) / 2;
+      const DX = CX + Math.cos((angD * Math.PI) / 180) * distD;
+      const DY = CY + Math.sin((angD * Math.PI) / 180) * distD;
+
+      // 1. Platform outer structural guide ring (draws at 26.20 s / local 2.30 s)
+      const platR = 328;
+      const platCirc = 2 * Math.PI * platR;
+      const platRing = el('circle', {
+        cx: CX, cy: CY, r: platR, fill: 'none', stroke: '#55d099', 'stroke-width': 4,
+        'stroke-dasharray': platCirc.toFixed(1),
+        'stroke-dashoffset': platCirc.toFixed(1),
+        opacity: 0.78,
+        transform: `rotate(-90 ${CX} ${CY})`
+      }, svg);
+
+      // 2. Color-coded energy conduits connecting core to 3 subsystems
+      const conduitsG = el('g', { id: 'conduits' }, svg);
+      function makeConduit(x2, y2, col) {
+        const len = Math.hypot(x2 - CX, y2 - CY);
+        return el('line', {
+          x1: CX, y1: CY, x2: x2.toFixed(1), y2: y2.toFixed(1),
+          stroke: col, 'stroke-width': 8, 'stroke-linecap': 'round',
+          'stroke-dasharray': len.toFixed(1), 'stroke-dashoffset': len.toFixed(1),
+          opacity: 0.92
+        }, conduitsG);
+      }
+      const condB = makeConduit(BX, BY, '#58b8ff');
+      const condC = makeConduit(CCX, CCY, '#f5b971');
+      const condD = makeConduit(DX, DY, '#55d099');
+
+      // Animated deterministic flow beads along conduits
+      const beads = [
+        { el: el('circle', { r: 8, fill: '#58b8ff', opacity: 0 }, conduitsG), tx: BX, ty: BY, phase: 0 },
+        { el: el('circle', { r: 8, fill: '#f5b971', opacity: 0 }, conduitsG), tx: CCX, ty: CCY, phase: 0.33 },
+        { el: el('circle', { r: 8, fill: '#55d099', opacity: 0 }, conduitsG), tx: DX, ty: DY, phase: 0.66 }
+      ];
+
+      // 3. Coupled Precision Gear Train (exact mathematical meshing!)
+      const trainG = el('g', { id: 'gear-train' }, svg);
+      const gearA = createGear(trainG, { id: 'r-gear-a', cx: CX, cy: CY, teeth: 20, mod: MOD, spokes: 5, accent: '#55d099', stroke: '#3d8062', rHub: 64 });
+      const gearB = createGear(trainG, { id: 'r-gear-b', cx: BX, cy: BY, teeth: 12, mod: MOD, spokes: 4, accent: '#58b8ff', stroke: '#4489bc', label: 'COTIZA', labelOffsetY: -(66 + 40), labelSize: 28 });
+      const gearC = createGear(trainG, { id: 'r-gear-c', cx: CCX, cy: CCY, teeth: 14, mod: MOD, spokes: 4, accent: '#f5b971', stroke: '#bf9050', label: 'LÍMITE', labelOffsetY: 77 + 46, labelSize: 28 });
+      const gearD = createGear(trainG, { id: 'r-gear-d', cx: DX, cy: DY, teeth: 12, mod: MOD, spokes: 4, accent: '#55d099', stroke: '#3f9c73', label: 'REPORTE', labelOffsetY: 66 + 46, labelSize: 28 });
+
+      // 4. Old red locking pin (starts jammed at hub, cleanly ejected when Keystone A lands!)
+      const redPin = el('g', { id: 'old-pin' }, svg);
+      el('rect', { x: -16, y: -62, width: 32, height: 124, rx: 6, fill: '#351416', stroke: '#ff6b6b', 'stroke-width': 3.5 }, redPin);
+      el('line', { x1: -10, y1: -18, x2: 10, y2: 18, stroke: '#ff6b6b', 'stroke-width': 4 }, redPin);
+      el('line', { x1: 10, y1: -18, x2: -10, y2: 18, stroke: '#ff6b6b', 'stroke-width': 4 }, redPin);
+
+      // 5. Official Autonomek Keystone A Escapement Core — positioned strictly with proxy { x, y } so SVG attr never fights GSAP!
+      const coreOuter = el('g', { id: 'keystone-outer', opacity: 0 }, svg);
+      const coreInner = el('g', { id: 'keystone-inner' }, coreOuter);
+      el('circle', { r: 62, fill: '#0b100e', stroke: '#a4cebb', 'stroke-width': 5 }, coreInner);
+      createKeystoneA(coreInner, 0.29, '#a4cebb');
+
+      // 6. Three Precision Rule Check-Valves / Detents — outer positioned at (x, y), inner scales around (0, 0)!
+      function makeDetent(x, y, col) {
+        const outer = el('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, svg);
+        const inner = el('g', { opacity: 0 }, outer);
+        el('circle', { r: 22, fill: '#0b100e', stroke: col, 'stroke-width': 4 }, inner);
+        el('path', { d: 'M -8 1 L -2 7 L 9 -7', fill: 'none', stroke: col, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, inner);
+        return inner;
+      }
+      const detB = makeDetent(BX + 56, BY - 56, '#58b8ff');
+      const detC = makeDetent(CCX + 68, CCY - 68, '#f5b971');
+      const detD = makeDetent(DX - 62, DY - 54, '#55d099');
+
+      // 7. Two manual bypass arms ("MEMORIA" & "WHATSAPP") with dashed tie-rods, smoothly unhooked at end!
+      const tieMem = el('line', { x1: 265, y1: 1122, x2: DX - 25, y2: DY + 50, stroke: '#ff6b6b', 'stroke-width': 3, 'stroke-dasharray': '8 8', opacity: 0.7 }, svg);
+      const tieWa = el('line', { x1: 775, y1: 1122, x2: CCX + 10, y2: CCY + 65, stroke: '#ff6b6b', 'stroke-width': 3, 'stroke-dasharray': '8 8', opacity: 0.7 }, svg);
+
+      const memG = el('g', { id: 'arm-mem' }, svg);
+      el('rect', { x: -120, y: -38, width: 240, height: 76, rx: 12, fill: '#1a1112', stroke: '#ff6b6b', 'stroke-width': 3.5 }, memG);
+      el('text', { x: 0, y: 10, 'text-anchor': 'middle', fill: '#ff9696', 'font-family': 'JetBrains Mono, monospace', 'font-size': 28, 'font-weight': 700, 'letter-spacing': '0.06em' }, memG).textContent = 'MEMORIA';
+
+      const waG = el('g', { id: 'arm-wa' }, svg);
+      el('rect', { x: -135, y: -38, width: 270, height: 76, rx: 12, fill: '#1a1112', stroke: '#ff6b6b', 'stroke-width': 3.5 }, waG);
+      el('text', { x: 0, y: 10, 'text-anchor': 'middle', fill: '#ff9696', 'font-family': 'JetBrains Mono, monospace', 'font-size': 28, 'font-weight': 700, 'letter-spacing': '0.05em' }, waG).textContent = 'WHATSAPP';
+
+      // Initial exact SVG positions (pure JS transforms, zero conflict with GSAP!)
+      const pos = {
+        theta: 0, flow: 0,
+        coreY: CY - 390, coreSX: 1, coreSY: 1,
+        pinX: CX, pinY: CY, pinR: 0,
+        memX: 245, memY: 1150, memR: 0,
+        waX: 795, waY: 1150, waR: 0
+      };
+      function updateAll() {
+        const th = pos.theta;
+        gearA.setAngle(th);
+        gearB.setAngle(meshPhaseDeg(20, 12, angB, th));
+        gearC.setAngle(meshPhaseDeg(20, 14, angC, th));
+        gearD.setAngle(meshPhaseDeg(20, 12, angD, th));
+        coreOuter.setAttribute('transform', `translate(${CX} ${pos.coreY.toFixed(1)})`);
+        coreInner.setAttribute('transform', `scale(${pos.coreSX.toFixed(3)} ${pos.coreSY.toFixed(3)})`);
+        redPin.setAttribute('transform', `translate(${pos.pinX.toFixed(1)} ${pos.pinY.toFixed(1)}) rotate(${pos.pinR.toFixed(1)})`);
+        memG.setAttribute('transform', `translate(${pos.memX.toFixed(1)} ${pos.memY.toFixed(1)}) rotate(${pos.memR.toFixed(1)})`);
+        waG.setAttribute('transform', `translate(${pos.waX.toFixed(1)} ${pos.waY.toFixed(1)}) rotate(${pos.waR.toFixed(1)})`);
+        beads.forEach((b) => {
+          const p = (pos.flow + b.phase) % 1;
+          b.el.setAttribute('cx', (CX + (b.tx - CX) * p).toFixed(1));
+          b.el.setAttribute('cy', (CY + (b.ty - CY) * p).toFixed(1));
+        });
+      }
+      updateAll();
+
+      // NOTE: Entering via zoom-through (Z +1) → keep root scale steady in first 0.5 s!
+      // 24.43 s (local 0.53 s): "Autonomek" — Keystone A drops straight into center hub & ejects red pin!
+      const tAuto = 0.53;
+      tl.set(coreOuter, { opacity: 1 }, tAuto);
+      tl.to(pos, { coreY: CY, duration: 0.42, ease: curve('kit.heavy'), onUpdate: updateAll }, tAuto);
+      tl.to(pos, { coreSX: 1.18, coreSY: 0.84, duration: 0.08, ease: 'power2.out', onUpdate: updateAll }, tAuto + 0.40);
+      tl.to(pos, { coreSX: 0.94, coreSY: 1.07, duration: 0.11, ease: 'power2.out', onUpdate: updateAll }, tAuto + 0.48);
+      tl.to(pos, { coreSX: 1.0, coreSY: 1.0, duration: 0.16, ease: curve('kit.land'), onUpdate: updateAll }, tAuto + 0.59);
+
+      // Pin gets physically knocked out right at landing
+      tl.to(pos, { pinX: CX + 450, pinY: CY - 140, pinR: 155, duration: 0.52, ease: curve('kit.leave'), onUpdate: updateAll }, tAuto + 0.36);
+      tl.to(redPin, { opacity: 0, duration: 0.42, ease: 'power2.in' }, tAuto + 0.46);
+
+      FX.burst(tl, fxSvg, CX, CY, tAuto + 0.40, { count: 16, radius: 195, colors: ['#55d099', '#a4cebb', '#ffffff'], duration: 0.48, seed: 51 });
+      FX.shockwave(tl, fxSvg, CX, CY, tAuto + 0.40, { rings: 2, fromR: 54, toR: 295, color: '#55d099', strokeWidth: 6, duration: 0.55 });
+      FX.cameraPunch(tl, '#cam', tAuto + 0.40, { scale: 1.07, returnScale: 1.0, intensity: 10, duration: 0.34, seed: 52 });
+
+      // Start smooth synchronized gear rotation right after Keystone A seats!
+      tl.to(pos, { theta: 820, duration: 11.45, ease: 'power1.in', onUpdate: updateAll }, tAuto + 0.44);
+
+      // 26.20 s (local 2.30 s): "plataforma" — structural jade guide ring draws closed
+      tl.to(platRing, { attr: { 'stroke-dashoffset': 0 }, duration: 0.85, ease: curve('kit.land') }, 2.30);
+
+      // 27.20 s (local 3.30 s): "flujos automáticos" — color-coded conduits + traveling flow beads
+      [condB, condC, condD].forEach((c, i) => {
+        tl.to(c, { attr: { 'stroke-dashoffset': 0 }, duration: 0.55, ease: curve('kit.land') }, 3.30 + i * 0.14);
+      });
+      beads.forEach((b) => tl.set(b.el, { opacity: 1 }, 3.85));
+      tl.to(pos, { flow: 6.0, duration: 8.5, ease: 'none', onUpdate: updateAll }, 3.85);
+      FX.sparkTrail(tl, fxSvg, [{ x: CX, y: CY }, { x: BX, y: BY }], 3.5, { count: 10, color: '#58b8ff', spread: 14, duration: 0.45, seed: 61 });
+      FX.sparkTrail(tl, fxSvg, [{ x: CX, y: CY }, { x: CCX, y: CCY }], 3.7, { count: 10, color: '#f5b971', spread: 14, duration: 0.45, seed: 62 });
+      FX.sparkTrail(tl, fxSvg, [{ x: CX, y: CY }, { x: DX, y: DY }], 3.9, { count: 10, color: '#55d099', spread: 14, duration: 0.45, seed: 63 });
+
+      // 30.64 s (local 6.74 s): "reglas claras" — 3 precision check-valves snap directly onto each gear rim!
+      [
+        { el: detB, x: BX + 56, y: BY - 56, col: '#58b8ff', t: 6.74 },
+        { el: detC, x: CCX + 68, y: CCY - 68, col: '#f5b971', t: 6.94 },
+        { el: detD, x: DX - 62, y: DY - 54, col: '#55d099', t: 7.14 }
+      ].forEach((d, idx) => {
+        const sObj = { s: 1.7 };
+        tl.set(d.el, { opacity: 1 }, d.t);
+        tl.to(sObj, {
+          s: 1.0, duration: 0.24, ease: curve('kit.land'),
+          onUpdate: () => d.el.setAttribute('transform', `scale(${sObj.s.toFixed(3)})`)
+        }, d.t);
+        FX.burst(tl, fxSvg, d.x, d.y, d.t + 0.08, { count: 6, radius: 46, color: d.col, duration: 0.30, seed: 70 + idx });
+      });
+
+      // 31.91 s (local 8.01 s): "sin depender de tu memoria ni de tu WhatsApp personal"
+      tl.set('#hl-a', { opacity: 0 }, 8.05);
+      tl.fromTo('#hl-b', { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.24, ease: curve('kit.land') }, 8.05);
+
+      // 32.91 s (local 9.01 s): MEMORIA unhooks cleanly (stays legible >= 0.4s before fade)
+      tl.to(tieMem, { opacity: 0, duration: 0.22 }, 9.01);
+      tl.to(pos, { memX: 175, memY: 1185, memR: -9, duration: 0.52, ease: curve('kit.leave'), onUpdate: updateAll }, 9.01);
+      tl.to(memG, { opacity: 0.42, duration: 0.45 }, 9.45);
+      FX.shockwave(tl, fxSvg, 245, 1150, 9.01, { rings: 1, fromR: 22, toR: 85, color: '#6b7a73', strokeWidth: 3, duration: 0.35 });
+
+      // 34.57 s (local 10.67 s): WHATSAPP unhooks cleanly
+      tl.to(tieWa, { opacity: 0, duration: 0.22 }, 10.67);
+      tl.to(pos, { waX: 860, waY: 1185, waR: 9, duration: 0.52, ease: curve('kit.leave'), onUpdate: updateAll }, 10.67);
+      tl.to(waG, { opacity: 0.42, duration: 0.45 }, 11.15);
+      FX.shockwave(tl, fxSvg, 795, 1150, 10.67, { rings: 1, fromR: 22, toR: 85, color: '#6b7a73', strokeWidth: 3, duration: 0.35 });
+
+      // Gentle pull-back momentum leading cleanly into inverse zoom-through exit
+      tl.to('#cam', { scale: 0.96, duration: 0.9, ease: curve('kit.drift') }, 11.4);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['regulator'] = tl;
+    })();
+  </script>
+</template>

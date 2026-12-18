@@ -1,125 +1,127 @@
 <template>
   <style>
-    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf'); font-weight: 700; }
-    #root {
-      position: relative;
-      width: 1080px;
-      height: 1920px;
-      background: transparent;
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+    #root-captions {
+      position: absolute;
+      inset: 0;
       pointer-events: none;
+      font-family: 'Figtree', sans-serif;
     }
+    /* Ubicado en y = 1435..1575 (100% fuera de los 320px inferiores prohibidos y=1600..1920) */
     .cap-stage {
       position: absolute;
       left: 90px;
-      right: 130px;
-      top: 1410px;
+      width: 900px;
+      bottom: 345px;
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .cap-group {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
       display: flex;
       justify-content: center;
       align-items: center;
-      text-align: center;
+      visibility: hidden;
+      opacity: 0;
+      overflow: visible;
     }
-    .cap-page {
-      position: absolute;
-      width: 100%;
-      display: flex;
+    .cap-pill {
+      display: inline-flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px 22px;
-      opacity: 0;
+      align-items: center;
+      gap: 8px 20px;
+      max-width: 860px;
+      padding: 15px 32px;
+      border-radius: 20px;
+      background-color: rgba(5, 7, 6, 0.90);
+      border: 2px solid rgba(85, 208, 153, 0.36);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      text-align: center;
+      overflow: visible;
     }
     .cap-word {
       display: inline-block;
-      margin: 0 3px;
-      font-family: 'Bricolage', sans-serif;
+      font-family: 'Figtree', sans-serif;
+      color: #F4F7F5;
+      font-size: 54px;
       font-weight: 700;
-      font-size: 62px;
-      line-height: 1.1;
+      line-height: 1.12;
       letter-spacing: -0.015em;
-      color: #0F172A;
-      -webkit-text-stroke: 10px #FFFFFF;
-      paint-order: stroke fill;
-      filter: drop-shadow(0 6px 14px rgba(15, 23, 42, 0.16));
-      transform-origin: 50% 65%;
+      transform-origin: center center;
     }
   </style>
 
-  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
-    <div id="cap-stage" class="cap-stage" data-layout-allow-caption-zone data-layout-allow-safe-zone></div>
+  <div id="root-captions" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap-stage" id="cap-stage" data-layout-allow-caption-zone="true" data-layout-allow-safe-zone="true"></div>
   </div>
 
   <script src="assets/gsap.min.js"></script>
-  <script src="assets/voz/timeline.js"></script>
   <script>
     (function () {
-      const rootEl = document.querySelector('[data-composition-id="captions"]');
-      const stage = rootEl.querySelector('#cap-stage');
+      const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      const stage = document.getElementById('cap-stage');
       const tl = gsap.timeline({ paused: true });
-      const raw = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      const popEase = 'back.out(2.0)';
+      const settleEase = 'power2.out';
 
-      const tokens = raw.map((w) => ({
-        text: String(w.w || '').replace(/[.,;:!?…]+$/, ''),
-        rawText: String(w.w || ''),
-        start: Number(w.s),
-        end: Number(w.e)
-      })).filter((w) => w.text.trim().length > 0);
-
-      // Escenas 1-2 (Ads pain): azul cobalto #2563EB; Escenas 3-5 (Orgánico activo): esmeralda #059669
-      const ORGANIC_AT = 14.933;
+      const keyRegex = /^(pagar|anuncios|funciona|dinero|días|apagas|campaña|clientes|desaparecen|peor|billetes|grandes|competencia|orgánico|imán|propio|medio|segundo|google|chatgpt|solos|activo|protege|ventas|peaje|clic|comenta|gratis|posicionar|negocio)$/i;
 
       const pages = [];
       let cur = [];
-      tokens.forEach((tok, idx) => {
-        cur.push(tok);
-        const nxt = tokens[idx + 1];
-        const endPunct = /[.,;:!?…]$/.test(tok.rawText);
-        const holdForNext = cur.length === 1 && tok.text.length <= 2 && !endPunct && nxt;
-        if (!holdForNext && (endPunct || !nxt || (nxt.start - tok.end > 0.25) || cur.length >= 3)) {
+      for (let i = 0; i < words.length; i++) {
+        cur.push(words[i]);
+        const text = words[i].w;
+        const endsPhrase = /[.,?!]$/.test(text);
+        if (cur.length >= 3 || (cur.length >= 1 && endsPhrase) || i === words.length - 1) {
           pages.push(cur);
           cur = [];
         }
-      });
-      if (cur.length) pages.push(cur);
-
-      const BASE = '#0F172A';
-      const ACCENT_COBALT = '#2563EB';
-      const ACCENT_EMERALD = '#059669';
+      }
 
       pages.forEach((page, pIdx) => {
-        const pageStart = Math.max(0, page[0].start - 0.015);
-        const nextPage = pages[pIdx + 1];
-        const pageEnd = nextPage
-          ? Math.min(nextPage[0].start - 0.025, page[page.length - 1].end + 0.16)
-          : page[page.length - 1].end + 0.35;
+        const firstS = page[0].s;
+        const lastE = page[page.length - 1].e;
+        const gStart = Math.max(0, firstS - 0.04);
+        const nextFirstS = pIdx + 1 < pages.length ? pages[pIdx + 1][0].s - 0.04 : lastE + 0.14;
+        const gEnd = Math.min(lastE + 0.08, nextFirstS);
 
-        const pageEl = document.createElement('div');
-        pageEl.className = 'cap-page';
-        stage.appendChild(pageEl);
+        const groupEl = document.createElement('div');
+        groupEl.className = 'cap-group';
+        groupEl.setAttribute('data-layout-allow-caption-zone', 'true');
+        groupEl.setAttribute('data-layout-allow-safe-zone', 'true');
 
-        if (pageStart > 0) tl.set(pageEl, { opacity: 0 }, 0);
-        tl.set(pageEl, { opacity: 1 }, pageStart);
-        tl.set(pageEl, { opacity: 0 }, Math.max(pageStart + 0.08, pageEnd));
+        const pillEl = document.createElement('div');
+        pillEl.className = 'cap-pill';
+        pillEl.setAttribute('data-layout-allow-safe-zone', 'true');
 
-        page.forEach((w) => {
-          const span = document.createElement('span');
-          span.className = 'cap-word';
-          span.textContent = w.text;
-          pageEl.appendChild(span);
+        page.forEach((item) => {
+          const sp = document.createElement('span');
+          sp.className = 'cap-word';
+          sp.setAttribute('data-layout-allow-safe-zone', 'true');
+          sp.textContent = item.w;
+          pillEl.appendChild(sp);
 
-          const accent = w.start >= ORGANIC_AT ? ACCENT_EMERALD : ACCENT_COBALT;
-          const wDur = Math.max(0.09, w.end - w.start);
+          const clean = item.w.replace(/[.,¿?¡!]/g, '');
+          const activeColor = keyRegex.test(clean) ? '#55D099' : '#A4CEBB';
 
-          tl.fromTo(
-            span,
-            { scale: 0.84, y: 8, opacity: 1, color: BASE },
-            { scale: 1.08, y: 0, opacity: 1, color: accent, duration: 0.10, ease: 'back.out(1.6)' },
-            w.start
-          );
-          tl.to(
-            span,
-            { scale: 1.0, color: BASE, duration: 0.12, ease: 'power2.out' },
-            w.start + wDur
-          );
+          tl.fromTo(sp, { color: '#F4F7F5', scale: 1 }, { color: activeColor, scale: 1.07, duration: 0.06, ease: popEase }, item.s);
+          tl.to(sp, { scale: 1.0, duration: 0.08, ease: settleEase }, item.e);
         });
+
+        groupEl.appendChild(pillEl);
+        stage.appendChild(groupEl);
+
+        tl.set(groupEl, { autoAlpha: 1, y: 0 }, gStart);
+        tl.fromTo(groupEl, { y: 8 }, { y: 0, duration: 0.12, ease: settleEase }, gStart);
+        tl.set(groupEl, { autoAlpha: 0 }, gEnd);
       });
 
       window.__timelines = window.__timelines || {};

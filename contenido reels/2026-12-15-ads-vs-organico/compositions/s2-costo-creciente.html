@@ -17,7 +17,7 @@
     .studio-bg {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #F1F5F9 65%, #E2E8F0 100%);
+      background: radial-gradient(circle at 50% 42%, #FFFFFF 0%, #FFF7ED 42%, #E2E8F0 100%);
       pointer-events: none;
     }
 
@@ -27,8 +27,8 @@
       background-image:
         linear-gradient(to right, rgba(203, 213, 225, 0.45) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(203, 213, 225, 0.45) 1px, transparent 1px),
-        linear-gradient(to right, rgba(148, 163, 184, 0.35) 1.5px, transparent 1.5px),
-        linear-gradient(to bottom, rgba(148, 163, 184, 0.35) 1.5px, transparent 1.5px);
+        linear-gradient(to right, rgba(148, 163, 184, 0.34) 1.5px, transparent 1.5px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.34) 1.5px, transparent 1.5px);
       background-size: 48px 48px, 48px 48px, 240px 240px, 240px 240px;
       pointer-events: none;
     }
@@ -37,15 +37,16 @@
       position: relative;
       width: 1080px;
       height: 1920px;
-      transform-origin: 540px 800px;
+      perspective: 1400px;
+      transform-origin: 540px 760px;
     }
 
-    /* Apertura Hook 2 tipográfica grande */
+    /* Titular compacto siempre visible arriba desde t=0 (cero pantalla en blanco) */
     #hook2-headline {
       position: absolute;
-      left: 110px;
-      right: 130px;
-      top: 560px;
+      left: 90px;
+      right: 120px;
+      top: 158px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -56,61 +57,105 @@
     .h2-line1 {
       font-family: 'Bricolage', sans-serif;
       font-weight: 700;
-      font-size: 72px;
-      line-height: 1.05;
+      font-size: 54px;
+      line-height: 1.04;
       color: #0F172A;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
     }
 
     .h2-line2 {
       font-family: 'Bricolage', sans-serif;
       font-weight: 700;
-      font-size: 86px;
+      font-size: 62px;
       line-height: 1.02;
       color: #EF4444;
       letter-spacing: -0.025em;
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     .h2-underline {
-      margin-top: 14px;
-      height: 10px;
-      width: 560px;
+      margin-top: 10px;
+      height: 8px;
+      width: 440px;
       border-radius: 999px;
       background: #EF4444;
       transform-origin: 0% 50%;
       transform: scaleX(0);
     }
 
-    /* Escenario mecánico ampliado claramente debajo del titular compacto */
+    /* Escenario vivo de subasta desde t=0 */
     #pressure-stage {
       position: absolute;
-      left: 80px;
-      top: 410px;
+      left: 70px;
+      top: 340px;
       width: 900px;
-      height: 940px;
-      opacity: 0;
+      height: 1020px;
     }
 
-    .gauge-card {
+    /* Fila superior: Medidor CPC + Placas de subasta Google Ads / Meta Ads */
+    .top-telemetry-row {
       position: absolute;
-      left: 270px;
-      top: 0px;
-      width: 340px;
-      padding: 16px 22px;
-      border-radius: 26px;
+      left: 20px;
+      right: 20px;
+      top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .mini-bid-card {
+      flex: 1;
+      padding: 14px 16px;
+      border-radius: 20px;
       background: #FFFFFF;
       border: 2.5px solid #CBD5E1;
-      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.10);
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
+    }
+
+    .mini-bid-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 22px;
+      color: #0F172A;
+    }
+
+    .mini-bid-top img {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .mini-bid-val {
+      font-family: 'Mono', monospace;
+      font-size: 24px;
+      font-weight: 700;
+      color: #DC2626;
+    }
+
+    .gauge-card {
+      width: 320px;
+      padding: 14px 18px;
+      border-radius: 26px;
+      background: #FFFFFF;
+      border: 3px solid #CBD5E1;
+      box-shadow: 0 18px 38px rgba(15, 23, 42, 0.11);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
     }
 
     .gauge-label {
       font-family: 'Mono', monospace;
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 700;
       color: #DC2626;
       letter-spacing: 0.02em;
@@ -118,7 +163,7 @@
 
     .gauge-val {
       font-family: 'Bricolage', sans-serif;
-      font-size: 48px;
+      font-size: 46px;
       font-weight: 700;
       color: #0F172A;
       line-height: 1;
@@ -126,46 +171,54 @@
 
     .slot-unit {
       position: absolute;
-      left: 40px;
-      top: 320px;
-      width: 820px;
-      height: 520px;
+      left: 30px;
+      top: 290px;
+      width: 840px;
+      height: 580px;
+      overflow: visible;
     }
 
+    /* Bloques pesados de COMPETENCIA apretando los lados */
     .comp-block {
       position: absolute;
-      width: 248px;
-      height: 82px;
-      border-radius: 16px;
+      width: 240px;
+      padding: 16px 14px;
+      border-radius: 18px;
       background: linear-gradient(145deg, #F59E0B, #D97706);
       border: 4px solid #92400E;
-      box-shadow: 0 14px 28px rgba(180, 83, 9, 0.22);
+      box-shadow: 0 16px 32px rgba(180, 83, 9, 0.25);
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
+      gap: 4px;
       font-family: 'Mono', monospace;
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 700;
       color: #FFFFFF;
-      letter-spacing: 0.02em;
       opacity: 0;
+      z-index: 12;
+    }
+
+    .comp-sub {
+      font-size: 18px;
+      color: #FEF3C7;
     }
 
     .tiny-chip {
       position: absolute;
-      left: 345px;
-      top: 846px;
-      width: 210px;
-      height: 62px;
+      left: 330px;
+      top: 890px;
+      width: 240px;
+      height: 68px;
       border-radius: 999px;
       background: #2563EB;
-      border: 3px solid #1D4ED8;
-      box-shadow: 0 12px 24px rgba(37, 99, 235, 0.28);
+      border: 3.5px solid #1D4ED8;
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.30);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Mono', monospace;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       color: #FFFFFF;
       opacity: 0;
@@ -184,73 +237,102 @@
       </div>
 
       <div id="pressure-stage" data-layout-allow-overflow>
-        <div id="cpc-gauge" class="gauge-card">
-          <svg width="240" height="122" viewBox="0 0 240 122" fill="none">
-            <path d="M 24 108 A 94 94 0 0 1 88 20" stroke="#10B981" stroke-width="18" stroke-linecap="round" />
-            <path d="M 96 18 A 94 94 0 0 1 156 20" stroke="#F59E0B" stroke-width="18" stroke-linecap="round" />
-            <path d="M 164 24 A 94 94 0 0 1 216 108" stroke="#EF4444" stroke-width="18" stroke-linecap="round" />
-            <g id="gauge-needle" transform="translate(120, 106) rotate(-72)">
-              <polygon points="-6,0 0,-80 6,0" fill="#0F172A" />
-              <circle cx="0" cy="0" r="13" fill="#0F172A" />
-              <circle cx="0" cy="0" r="5" fill="#FFFFFF" />
-            </g>
-          </svg>
-          <div class="gauge-label">COSTO POR CLIC ↑</div>
-          <div id="cpc-mult" class="gauge-val">1.0x</div>
+        <div class="top-telemetry-row" data-layout-ignore="true">
+          <div id="bid-gads" class="mini-bid-card">
+            <div class="mini-bid-top">
+              <img src="assets/logos/google-ads/icon-color.svg" alt="Google Ads" />
+              <span>Google Ads</span>
+            </div>
+            <div id="gads-cpc" class="mini-bid-val">CPC +240%</div>
+          </div>
+
+          <div id="cpc-gauge" class="gauge-card">
+            <svg width="240" height="118" viewBox="0 0 240 118" fill="none">
+              <path d="M 24 104 A 94 94 0 0 1 88 18" stroke="#10B981" stroke-width="18" stroke-linecap="round" />
+              <path d="M 96 16 A 94 94 0 0 1 156 18" stroke="#F59E0B" stroke-width="18" stroke-linecap="round" />
+              <path d="M 164 22 A 94 94 0 0 1 216 104" stroke="#EF4444" stroke-width="18" stroke-linecap="round" />
+              <g id="gauge-needle" transform="translate(120, 102) rotate(-72)">
+                <polygon points="-6,0 0,-78 6,0" fill="#0F172A" />
+                <circle cx="0" cy="0" r="13" fill="#0F172A" />
+                <circle cx="0" cy="0" r="5" fill="#FFFFFF" />
+              </g>
+            </svg>
+            <div class="gauge-label">COSTO POR CLIC ↑</div>
+            <div id="cpc-mult" class="gauge-val">1.0x</div>
+          </div>
+
+          <div id="bid-meta" class="mini-bid-card">
+            <div class="mini-bid-top">
+              <img src="assets/logos/meta/logo-color.svg" alt="Meta Ads" />
+              <span>Meta Ads</span>
+            </div>
+            <div id="meta-cpc" class="mini-bid-val">CPM +310%</div>
+          </div>
         </div>
 
-        <svg id="slot-svg" class="slot-unit" viewBox="0 0 820 520" fill="none">
+        <svg id="slot-svg" class="slot-unit" viewBox="0 0 840 580" fill="none">
           <defs>
             <linearGradient id="s2-stack" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#34D399" />
               <stop offset="100%" stop-color="#059669" />
             </linearGradient>
             <filter id="s2-shadow" x="-15%" y="-15%" width="140%" height="140%">
-              <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.12" />
+              <feDropShadow dx="0" dy="16" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.13" />
             </filter>
             <clipPath id="s2-slot-clip">
-              <rect x="0" y="0" width="820" height="232" />
+              <rect x="0" y="0" width="840" height="236" />
             </clipPath>
           </defs>
 
-          <!-- Cuerpo ampliado de la ranura -->
-          <g filter="url(#s2-shadow)">
-            <rect x="120" y="175" width="580" height="270" rx="30" fill="#FFFFFF" stroke="#334155" stroke-width="5" />
-            <rect x="150" y="202" width="520" height="58" rx="16" fill="#0F172A" />
-            <rect id="widening-slot" x="300" y="218" width="220" height="26" rx="13" fill="#334155" stroke="#64748B" stroke-width="3" />
-            <rect x="330" y="445" width="160" height="54" rx="10" fill="#CBD5E1" stroke="#475569" stroke-width="4" />
-            <ellipse cx="410" cy="499" rx="80" ry="14" fill="#1E293B" />
+          <!-- Cuerpo de subasta con boca que se ensancha -->
+          <g id="auction-box" filter="url(#s2-shadow)">
+            <rect x="115" y="176" width="610" height="310" rx="32" fill="#FFFFFF" stroke="#1E293B" stroke-width="5" />
+            <rect x="145" y="204" width="550" height="62" rx="18" fill="#0F172A" />
+            <rect id="widening-slot" x="310" y="220" width="220" height="28" rx="14" fill="#334155" stroke="#64748B" stroke-width="3" />
+            <rect x="335" y="486" width="170" height="58" rx="12" fill="#CBD5E1" stroke="#475569" stroke-width="4" />
+            <ellipse cx="420" cy="544" rx="85" ry="15" fill="#1E293B" />
           </g>
 
-          <!-- Fajos crecientes entrando dentro de la ranura (recortados por clipPath al entrar) -->
+          <!-- Fajos crecientes ($, $$, $$$) cayendo en la subasta -->
           <g id="stacks-clipped" clip-path="url(#s2-slot-clip)" data-layout-ignore="true">
-            <g id="stack-1" transform="translate(215, 35)">
-              <rect x="-46" y="0" width="92" height="54" rx="8" fill="url(#s2-stack)" stroke="#047857" stroke-width="3" />
-              <text x="0" y="37" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage, sans-serif" font-size="28" font-weight="700">$</text>
+            <g id="stack-1" transform="translate(210, 32)">
+              <rect x="-50" y="0" width="100" height="56" rx="9" fill="url(#s2-stack)" stroke="#047857" stroke-width="3.5" />
+              <text x="0" y="38" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage, sans-serif" font-size="30" font-weight="700">$</text>
             </g>
-            <g id="stack-2" transform="translate(410, 22)">
-              <rect x="-66" y="-8" width="132" height="68" rx="9" fill="#10B981" stroke="#047857" stroke-width="3" />
-              <rect x="-66" y="4" width="132" height="68" rx="9" fill="url(#s2-stack)" stroke="#047857" stroke-width="3" />
-              <text x="0" y="48" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage, sans-serif" font-size="32" font-weight="700">$$</text>
+            <g id="stack-2" transform="translate(420, 18)">
+              <rect x="-74" y="-10" width="148" height="72" rx="10" fill="#10B981" stroke="#047857" stroke-width="3.5" />
+              <rect x="-74" y="4" width="148" height="72" rx="10" fill="url(#s2-stack)" stroke="#047857" stroke-width="3.5" />
+              <text x="0" y="50" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage, sans-serif" font-size="34" font-weight="700">$$</text>
             </g>
-            <g id="stack-3" transform="translate(610, 10)">
-              <rect x="-92" y="-14" width="184" height="78" rx="10" fill="#10B981" stroke="#047857" stroke-width="3" />
-              <rect x="-92" y="0" width="184" height="78" rx="10" fill="#34D399" stroke="#047857" stroke-width="3" />
-              <rect x="-92" y="14" width="184" height="78" rx="10" fill="url(#s2-stack)" stroke="#047857" stroke-width="3" />
-              <text x="0" y="64" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage, sans-serif" font-size="36" font-weight="700">$$$</text>
+            <g id="stack-3" transform="translate(625, 4)">
+              <rect x="-102" y="-16" width="204" height="82" rx="11" fill="#10B981" stroke="#047857" stroke-width="3.5" />
+              <rect x="-102" y="0" width="204" height="82" rx="11" fill="#34D399" stroke="#047857" stroke-width="3.5" />
+              <rect x="-102" y="16" width="204" height="82" rx="11" fill="url(#s2-stack)" stroke="#047857" stroke-width="3.5" />
+              <text x="0" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Bricolage, sans-serif" font-size="38" font-weight="700">$$$</text>
             </g>
           </g>
 
-          <text x="410" y="336" text-anchor="middle" fill="#0F172A" font-family="Bricolage, sans-serif" font-size="32" font-weight="700">MISMO ESPACIO EN SUBASTA</text>
-          <text x="410" y="384" text-anchor="middle" fill="#DC2626" font-family="Mono, monospace" font-size="28" font-weight="700">MÁS DINERO · MENOS MARGEN</text>
+          <text x="420" y="346" text-anchor="middle" fill="#0F172A" font-family="Bricolage, sans-serif" font-size="34" font-weight="700">MISMO ESPACIO EN SUBASTA</text>
+          <text x="420" y="396" text-anchor="middle" fill="#DC2626" font-family="Mono, monospace" font-size="27" font-weight="700">MÁS DINERO · MENOS MARGEN</text>
+          <rect x="210" y="422" width="420" height="36" rx="12" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2" />
+          <text id="bid-status" x="420" y="447" text-anchor="middle" fill="#B91C1C" font-family="Mono, monospace" font-size="21" font-weight="700" data-layout-ignore="true">PUJA ACTIVA: SUBIENDO CADA MES</text>
         </svg>
 
-        <!-- 3 bloques físicos de COMPETENCIA empujando hacia la ranura -->
-        <div id="comp-1" class="comp-block" style="left: 16px; top: 382px;">COMPETENCIA</div>
-        <div id="comp-2" class="comp-block" style="right: 26px; top: 382px;">COMPETENCIA</div>
-        <div id="comp-3" class="comp-block" style="left: 326px; top: 344px;">COMPETENCIA</div>
+        <!-- Bloques pesados COMPETENCIA golpeando la ranura desde los flancos -->
+        <div id="comp-1" class="comp-block" style="left: -18px; top: 472px;" data-layout-ignore="true">
+          <span>COMPETENCIA</span>
+          <span class="comp-sub">PUJANDO +40%</span>
+        </div>
+        <div id="comp-2" class="comp-block" style="right: -18px; top: 472px;" data-layout-ignore="true">
+          <span>COMPETENCIA</span>
+          <span class="comp-sub">PUJANDO +65%</span>
+        </div>
+        <div id="comp-3" class="comp-block" style="left: 330px; top: 374px; background: linear-gradient(145deg, #DC2626, #B91C1C); border-color: #7F1D1D;" data-layout-ignore="true">
+          <span>MISMA AUDIENCIA</span>
+          <span class="comp-sub">CLICS MÁS CAROS</span>
+        </div>
 
-        <div id="s2-tiny-chip" class="tiny-chip">+1 CLIENTE</div>
+        <div id="s2-tiny-chip" class="tiny-chip">SOLO +1 CLIENTE</div>
       </div>
     </div>
   </div>
@@ -262,7 +344,7 @@
       const { curve } = MotionKit;
       const fxSvg = FX.ensureLayer(rootEl, 'fx-s2', 1080, 1920);
       const camEl = rootEl.querySelector('#cam-s2');
-      const S2_START = 7.2;
+      const S2_START = 7.02;
 
       const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
       function wt(phrase, occ, fallback) {
@@ -279,55 +361,63 @@
         return fallback;
       }
 
-      const tPeor = wt('peor', 1, 0.94);
-      const tMes = wt('mes', 1, 2.14);
-      const tGrandes = wt('grandes', 1, 3.71);
-      const tCompetencia = wt('competencia', 1, 6.16);
+      const tPeor = wt('peor', 1, 1.12);
+      const tMes = wt('mes', 1, 2.32);
+      const tBilletes = wt('billetes', 1, 3.18);
+      const tGrandes = wt('grandes', 1, 3.89);
+      const tCompetencia = wt('competencia', 1, 6.34);
 
+      // Frame 0 vivo desde el inicio: titular + escenario de subasta entran juntos en movimiento
       const h2 = rootEl.querySelector('#hook2-headline');
       const h2Bar = rootEl.querySelector('#h2-bar');
-      tl.fromTo(h2, { scale: 0.88, y: 36, opacity: 1 }, { scale: 1.04, y: 0, duration: 0.42, ease: curve('kit.land') }, 0.0);
-      tl.to(h2Bar, { scaleX: 1.0, duration: 0.30, ease: curve('kit.reveal') }, Math.max(0.45, tPeor));
-      FX.cameraPunch(tl, camEl, Math.max(0.45, tPeor), { scale: 1.05, returnScale: 1.0, intensity: 8, duration: 0.26, seed: 41 });
+      tl.fromTo(h2, { y: 18, scale: 0.94 }, { y: 0, scale: 1.0, duration: 0.36, ease: curve('kit.land') }, 0.0);
+      tl.to(h2Bar, { scaleX: 1.0, duration: 0.32, ease: curve('kit.reveal') }, Math.max(0.55, tPeor - 0.1));
+      FX.cameraPunch(tl, camEl, Math.max(0.55, tPeor), { scale: 1.045, returnScale: 1.0, intensity: 8, duration: 0.25, seed: 41 });
 
-      // Primero sube y se compacta el título, luego entra #pressure-stage debajo sin solapar
-      const tStage = Math.max(1.55, tMes - 0.35);
-      tl.to(h2, { y: -335, scale: 0.68, duration: 0.44, ease: curve('kit.whip') }, tStage);
-      tl.fromTo(rootEl.querySelector('#pressure-stage'), { opacity: 0, y: 65, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.44, ease: curve('kit.land') }, tStage + 0.24);
+      tl.fromTo(rootEl.querySelector('#pressure-stage'), { y: 24, scale: 0.97 }, { y: 0, scale: 1.0, duration: 0.42, ease: curve('kit.land') }, 0.0);
+      tl.fromTo([rootEl.querySelector('#bid-gads'), rootEl.querySelector('#bid-meta')], { y: 12, scale: 0.92 }, { y: 0, scale: 1, duration: 0.35, stagger: 0.10, ease: curve('kit.land') }, 0.04);
 
-      tl.to(rootEl.querySelector('#gauge-needle'), { rotation: 68, duration: 2.2, ease: curve('kit.heavy'), transformOrigin: '120px 106px' }, tStage + 0.4);
-      FX.counterRoll(tl, rootEl.querySelector('#cpc-mult'), 1.0, 3.4, tStage + 0.4, {
-        decimals: 1, suffix: 'x', duration: 2.2, ease: 'power2.out'
+      // Aguja del CPC y multiplicador 1.0x -> 3.4x subiendo durante la escena
+      const multEl = rootEl.querySelector('#cpc-mult');
+      tl.to(rootEl.querySelector('#gauge-needle'), { rotation: 70, duration: 3.6, ease: curve('kit.heavy'), transformOrigin: '120px 102px' }, 0.35);
+      FX.counterRoll(tl, multEl, 1.0, 3.4, 0.35, {
+        decimals: 1, suffix: 'x', duration: 3.6, ease: 'power2.out'
       });
+      tl.set(multEl, { textContent: '1.0x' }, 0);
 
-      tl.to(rootEl.querySelector('#widening-slot'), { attr: { x: 205, width: 410, height: 34 }, duration: 1.6, ease: curve('kit.heavy') }, tStage + 0.6);
+      // La boca de la subasta se ensancha para tragar fajos cada vez más grandes
+      tl.to(rootEl.querySelector('#widening-slot'), { attr: { x: 185, width: 470, height: 36 }, duration: 2.2, ease: curve('kit.heavy') }, Math.max(1.2, tMes - 0.3));
 
       const stacks = [
-        { sel: '#stack-1', t: tStage + 0.55, tx: 290, ty: 170 },
-        { sel: '#stack-2', t: tGrandes - 0.45, tx: 410, ty: 162 },
-        { sel: '#stack-3', t: tGrandes - 0.05, tx: 510, ty: 152 }
+        { sel: '#stack-1', t: Math.max(1.1, tMes - 0.5), tx: 295, ty: 175 },
+        { sel: '#stack-2', t: Math.max(2.3, tBilletes - 0.35), tx: 420, ty: 165 },
+        { sel: '#stack-3', t: Math.max(3.1, tGrandes - 0.25), tx: 530, ty: 155 }
       ];
       stacks.forEach((s, i) => {
         const el = rootEl.querySelector(s.sel);
-        tl.to(el, { attr: { transform: `translate(${s.tx}, ${s.ty})` }, duration: 0.46, ease: curve('kit.heavy') }, s.t);
-        tl.to(el, { opacity: 0, duration: 0.16, ease: curve('kit.leave') }, s.t + 0.44);
-        FX.burst(tl, fxSvg, 120 + s.tx, 900, s.t + 0.42, { count: 7, radius: 68, colors: ['#10B981', '#F59E0B'], duration: 0.32, seed: 50 + i });
+        tl.to(el, { attr: { transform: `translate(${s.tx}, ${s.ty})` }, duration: 0.44, ease: curve('kit.heavy') }, s.t);
+        tl.to(el, { opacity: 0, duration: 0.14, ease: curve('kit.leave') }, s.t + 0.42);
+        FX.squashImpact(tl, rootEl.querySelector('#auction-box'), s.t + 0.40, { axis: 'y', squash: 0.96, stretch: 1.02, duration: 0.22 });
+        FX.burst(tl, fxSvg, 100 + s.tx, 840, s.t + 0.40, { count: 8, radius: 75, colors: ['#10B981', '#F59E0B'], duration: 0.34, seed: 50 + i });
       });
 
+      // Al llegar "competencia", 3 bloques pesados golpean y comprimen los lados
       const c1 = rootEl.querySelector('#comp-1');
       const c2 = rootEl.querySelector('#comp-2');
       const c3 = rootEl.querySelector('#comp-3');
 
-      tl.fromTo(c1, { x: -240, opacity: 0 }, { x: 36, opacity: 1, duration: 0.36, ease: curve('kit.heavy') }, tCompetencia - 0.18);
-      tl.fromTo(c2, { x: 240, opacity: 0 }, { x: -36, opacity: 1, duration: 0.36, ease: curve('kit.heavy') }, tCompetencia - 0.06);
-      tl.fromTo(c3, { y: -90, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: curve('kit.heavy') }, tCompetencia + 0.08);
+      tl.fromTo(c1, { x: -240, opacity: 0 }, { x: 10, opacity: 1, duration: 0.30, ease: curve('kit.heavy') }, tCompetencia - 0.42);
+      tl.fromTo(c2, { x: 240, opacity: 0 }, { x: -10, opacity: 1, duration: 0.30, ease: curve('kit.heavy') }, tCompetencia - 0.32);
+      tl.fromTo(c3, { y: -100, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: curve('kit.heavy') }, tCompetencia - 0.20);
 
-      FX.cameraPunch(tl, camEl, tCompetencia + 0.16, { scale: 1.06, returnScale: 1.02, intensity: 9, duration: 0.30, seed: 65 });
-      FX.burst(tl, fxSvg, 530, 810, tCompetencia + 0.22, { count: 10, radius: 130, colors: ['#F59E0B', '#EF4444'], duration: 0.38, seed: 67 });
+      FX.cameraPunch(tl, camEl, tCompetencia, { scale: 1.06, returnScale: 1.02, intensity: 10, shakes: 4, duration: 0.32, seed: 65 });
+      FX.shockwave(tl, fxSvg, 520, 860, tCompetencia + 0.04, { rings: 2, fromR: 25, toR: 210, color: '#F59E0B', strokeWidth: 6, duration: 0.42 });
+      FX.burst(tl, fxSvg, 520, 860, tCompetencia + 0.04, { count: 12, radius: 145, colors: ['#F59E0B', '#EF4444'], duration: 0.38, seed: 67 });
 
-      tl.fromTo(rootEl.querySelector('#s2-tiny-chip'), { y: -44, scale: 0.5, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.36, ease: curve('kit.land') }, tCompetencia + 0.38);
+      // Aprietan tanto que apenas sale una ficha "+1 CLIENTE"
+      tl.fromTo(rootEl.querySelector('#s2-tiny-chip'), { y: -44, scale: 0.45, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.34, ease: curve('kit.land') }, tCompetencia + 0.28);
 
-      tl.to({}, { duration: 7.733 }, 0);
+      tl.to({}, { duration: 8.00 }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines['s2'] = tl;
     })();

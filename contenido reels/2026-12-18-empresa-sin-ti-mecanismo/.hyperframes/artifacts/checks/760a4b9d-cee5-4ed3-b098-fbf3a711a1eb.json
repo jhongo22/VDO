@@ -1,0 +1,1711 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 19,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_animates_clip_element",
+        "severity": "error",
+        "message": "GSAP animation sets autoAlpha on a clip element. Selector \"#el-hook\" resolves to element <div id=\"el-hook\" class=\"clip\">. The framework manages clip visibility, and autoAlpha writes visibility as well as opacity. Do not animate these properties on clip elements.",
+        "selector": "#el-hook",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove the visibility/display/autoAlpha tween, or move the content into a child <div> and target that instead."
+      },
+      {
+        "code": "gsap_animates_clip_element",
+        "severity": "error",
+        "message": "GSAP animation sets autoAlpha on a clip element. Selector \"#el-regulator\" resolves to element <div id=\"el-regulator\" class=\"clip\">. The framework manages clip visibility, and autoAlpha writes visibility as well as opacity. Do not animate these properties on clip elements.",
+        "selector": "#el-regulator",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove the visibility/display/autoAlpha tween, or move the content into a child <div> and target that instead."
+      },
+      {
+        "code": "gsap_animates_clip_element",
+        "severity": "error",
+        "message": "GSAP animation sets autoAlpha on a clip element. Selector \"#el-cta\" resolves to element <div id=\"el-cta\" class=\"clip\">. The framework manages clip visibility, and autoAlpha writes visibility as well as opacity. Do not animate these properties on clip elements.",
+        "selector": "#el-cta",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove the visibility/display/autoAlpha tween, or move the content into a child <div> and target that instead."
+      },
+      {
+        "code": "gsap_animates_clip_element",
+        "severity": "error",
+        "message": "GSAP animation sets autoAlpha on a clip element. Selector \"#el-bottleneck\" resolves to element <div id=\"el-bottleneck\" class=\"clip\">. The framework manages clip visibility, and autoAlpha writes visibility as well as opacity. Do not animate these properties on clip elements.",
+        "selector": "#el-bottleneck",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Remove the visibility/display/autoAlpha tween, or move the content into a child <div> and target that instead."
+      },
+      {
+        "code": "missing_or_empty_sub_composition",
+        "severity": "error",
+        "message": "data-composition-src references \"compositions/hook.html\", but the file's resolved content has no element with a data-composition-id attribute.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Fix this before rendering: the render pre-flight rejects unusable sub-compositions. Write valid HTML into \"compositions/hook.html\". It needs a <template> or <body> containing an element with data-composition-id, data-width, and data-height. Preview/studio still tolerates and skips the scene while you author it. If a scene-authoring step is still running, wait for it to finish before referencing the file, or re-run the step that generates it."
+      },
+      {
+        "code": "missing_or_empty_sub_composition",
+        "severity": "error",
+        "message": "data-composition-src references \"compositions/bottleneck.html\", but the file's resolved content has no element with a data-composition-id attribute.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Fix this before rendering: the render pre-flight rejects unusable sub-compositions. Write valid HTML into \"compositions/bottleneck.html\". It needs a <template> or <body> containing an element with data-composition-id, data-width, and data-height. Preview/studio still tolerates and skips the scene while you author it. If a scene-authoring step is still running, wait for it to finish before referencing the file, or re-run the step that generates it."
+      },
+      {
+        "code": "missing_or_empty_sub_composition",
+        "severity": "error",
+        "message": "data-composition-src references \"compositions/regulator.html\", but the file's resolved content has no element with a data-composition-id attribute.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Fix this before rendering: the render pre-flight rejects unusable sub-compositions. Write valid HTML into \"compositions/regulator.html\". It needs a <template> or <body> containing an element with data-composition-id, data-width, and data-height. Preview/studio still tolerates and skips the scene while you author it. If a scene-authoring step is still running, wait for it to finish before referencing the file, or re-run the step that generates it."
+      },
+      {
+        "code": "missing_or_empty_sub_composition",
+        "severity": "error",
+        "message": "data-composition-src references \"compositions/cta.html\", but the file's resolved content has no element with a data-composition-id attribute.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Fix this before rendering: the render pre-flight rejects unusable sub-compositions. Write valid HTML into \"compositions/cta.html\". It needs a <template> or <body> containing an element with data-composition-id, data-width, and data-height. Preview/studio still tolerates and skips the scene while you author it. If a scene-authoring step is still running, wait for it to finish before referencing the file, or re-run the step that generates it."
+      },
+      {
+        "code": "missing_or_empty_sub_composition",
+        "severity": "error",
+        "message": "data-composition-src references \"compositions/captions.html\", but the file's resolved content has no element with a data-composition-id attribute.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Fix this before rendering: the render pre-flight rejects unusable sub-compositions. Write valid HTML into \"compositions/captions.html\". It needs a <template> or <body> containing an element with data-composition-id, data-width, and data-height. Preview/studio still tolerates and skips the scene while you author it. If a scene-authoring step is still running, wait for it to finish before referencing the file, or re-run the step that generates it."
+      },
+      {
+        "code": "root_missing_composition_id",
+        "severity": "error",
+        "message": "Root composition is missing `data-composition-id`.",
+        "selector": "#root",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\compositions\\bottleneck.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable `data-composition-id` to the entry composition wrapper."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"bottleneck\" but no element has data-composition-id=\"bottleneck\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\compositions\\bottleneck.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"bottleneck\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "root_missing_composition_id",
+        "severity": "error",
+        "message": "Root composition is missing `data-composition-id`.",
+        "selector": "#root",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable `data-composition-id` to the entry composition wrapper."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"captions\" but no element has data-composition-id=\"captions\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"captions\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "root_missing_composition_id",
+        "severity": "error",
+        "message": "Root composition is missing `data-composition-id`.",
+        "selector": "#root",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\compositions\\cta.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable `data-composition-id` to the entry composition wrapper."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"cta\" but no element has data-composition-id=\"cta\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\compositions\\cta.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"cta\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "root_missing_composition_id",
+        "severity": "error",
+        "message": "Root composition is missing `data-composition-id`.",
+        "selector": "#root",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\compositions\\hook.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable `data-composition-id` to the entry composition wrapper."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"hook\" but no element has data-composition-id=\"hook\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\compositions\\hook.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"hook\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "root_missing_composition_id",
+        "severity": "error",
+        "message": "Root composition is missing `data-composition-id`.",
+        "selector": "#root",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\compositions\\regulator.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable `data-composition-id` to the entry composition wrapper."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"regulator\" but no element has data-composition-id=\"regulator\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-18-empresa-sin-ti-mecanismo\\compositions\\regulator.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"regulator\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "composition_unmounted",
+        "severity": "warning",
+        "message": "compositions/escena.html is not mounted from index.html, so it is not in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Mount it with data-composition-src, or delete it if unused."
+      }
+    ],
+    "filesScanned": 6
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 17,
+    "infoCount": 4,
+    "findings": [
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 11.832,
+        "selector": "#b-gear-d > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 357.84,
+          "top": 1034.69,
+          "right": 475.45,
+          "bottom": 1065.69,
+          "width": 117.61,
+          "height": 31
+        },
+        "containerSelector": "#stress-gauge > path:nth-of-type(1)",
+        "text": "REPORTE",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 355,
+          "top": 1005,
+          "right": 695,
+          "bottom": 1175,
+          "width": 340,
+          "height": 170
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/bottleneck.html",
+        "bbox": {
+          "x": 357.84,
+          "y": 1034.69,
+          "width": 117.61,
+          "height": 31
+        },
+        "firstSeen": 11.832,
+        "lastSeen": 21.298,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          11.832,
+          16.565,
+          21.298
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 16.565,
+        "selector": "#tu-hub > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 497.72,
+          "top": 783,
+          "right": 552.28,
+          "bottom": 833,
+          "width": 54.56,
+          "height": 50
+        },
+        "containerSelector": "#vec-b",
+        "text": "TÚ",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 390.2,
+          "top": 696.9,
+          "right": 525,
+          "bottom": 810,
+          "width": 134.8,
+          "height": 113.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/bottleneck.html",
+        "bbox": {
+          "x": 497.72,
+          "y": 783,
+          "width": 54.56,
+          "height": 50
+        },
+        "firstSeen": 11.832,
+        "lastSeen": 21.298,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          11.832,
+          16.565,
+          21.298
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 21.298,
+        "selector": "#b-gear-d > g:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 280.04499999999996,
+          "y": 845.195,
+          "width": 243.43,
+          "height": 242.53
+        },
+        "rect": {
+          "left": 280.04499999999996,
+          "top": 845.195,
+          "right": 523.475,
+          "bottom": 1087.7250000000001,
+          "width": 243.43,
+          "height": 242.53
+        },
+        "message": "Rotating element's bounding-box center drifts 25px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 21.298,
+        "lastSeen": 21.298,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.298
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 21.298,
+        "selector": "#gauge-needle",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 514.6949999999999,
+          "y": 1176.625,
+          "width": 157.41,
+          "height": 47.97
+        },
+        "rect": {
+          "left": 514.6949999999999,
+          "top": 1176.625,
+          "right": 672.105,
+          "bottom": 1224.5949999999998,
+          "width": 157.41,
+          "height": 47.97
+        },
+        "message": "Rotating element's bounding-box center drifts 136px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 21.298,
+        "lastSeen": 21.298,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.298
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 26.031,
+        "selector": "#keystone-core",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 465,
+          "top": -60,
+          "right": 585,
+          "bottom": 60,
+          "width": 120,
+          "height": 120
+        },
+        "containerSelector": "#el-regulator > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 60
+        },
+        "dataAttributes": {
+          "data-svg-origin": "0 0"
+        },
+        "sourceFile": "compositions/regulator.html",
+        "bbox": {
+          "x": 465,
+          "y": -60,
+          "width": 120,
+          "height": 120
+        },
+        "firstSeen": 26.031,
+        "lastSeen": 35.497,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          26.031,
+          30.764,
+          35.497
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 40.23,
+        "selector": "#scene-svg > g:nth-of-type(3) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 388,
+          "top": 751,
+          "right": 682,
+          "bottom": 778,
+          "width": 294,
+          "height": 27
+        },
+        "containerSelector": "#cta-mech > circle:nth-of-type(1)",
+        "text": "CELULAR OFF · DÍA 03",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 280,
+          "top": 765,
+          "right": 770,
+          "bottom": 1255,
+          "width": 490,
+          "height": 490
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/cta.html",
+        "bbox": {
+          "x": 388,
+          "y": 751,
+          "width": 294,
+          "height": 27
+        },
+        "firstSeen": 40.23,
+        "lastSeen": 42.563,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          40.23,
+          42.563
+        ]
+      },
+      {
+        "selector": "#gear-c > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 634.58,
+          "y": 910.97,
+          "width": 151.2,
+          "height": 31
+        },
+        "time": 2.366,
+        "rect": {
+          "left": 634.58,
+          "top": 910.97,
+          "right": 785.78,
+          "bottom": 941.97,
+          "width": 151.2,
+          "height": 31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "OPERACIÓN",
+        "message": "<text> \"OPERACIÓN\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.366,
+        "lastSeen": 7.099,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.366,
+          7.099
+        ]
+      },
+      {
+        "selector": "#h1-main",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 270.88,
+          "y": 149,
+          "width": 506.23,
+          "height": 170.44
+        },
+        "time": 2.366,
+        "rect": {
+          "left": 270.88,
+          "top": 149,
+          "right": 777.11,
+          "bottom": 319.44,
+          "width": 506.23,
+          "height": 170.44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿TU EMPRESA VIVE SIN TI?",
+        "message": "<h1> \"¿TU EMPRESA VIVE SIN TI?\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.366,
+        "lastSeen": 7.099,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.366,
+          7.099
+        ]
+      },
+      {
+        "selector": "#el-captions",
+        "dataAttributes": {
+          "data-composition-src": "compositions/captions.html",
+          "data-composition-id": "captions",
+          "data-track-kind": "captions",
+          "data-track-index": "2",
+          "data-start": "0",
+          "data-hf-authored-duration": "42.6",
+          "data-composition-file": "compositions/captions.html"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 331.39,
+          "y": 1390.39,
+          "width": 109.18,
+          "height": 76.74
+        },
+        "time": 2.366,
+        "rect": {
+          "left": 331.39,
+          "top": 1390.39,
+          "right": 440.57,
+          "bottom": 1467.13,
+          "width": 109.18,
+          "height": 76.74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "tres",
+        "message": "<div> \"tres\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.366,
+        "lastSeen": 40.23,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.366,
+          7.099,
+          11.832,
+          16.565,
+          21.298,
+          26.031,
+          30.764,
+          35.497,
+          40.23
+        ]
+      },
+      {
+        "selector": "#b-gear-c > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/bottleneck.html",
+        "bbox": {
+          "x": 634.58,
+          "y": 880.97,
+          "width": 151.2,
+          "height": 31
+        },
+        "time": 11.832,
+        "rect": {
+          "left": 634.58,
+          "top": 880.97,
+          "right": 785.78,
+          "bottom": 911.97,
+          "width": 151.2,
+          "height": 31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "DESCUENTO",
+        "message": "<text> \"DESCUENTO\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.832,
+        "lastSeen": 21.298,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          11.832,
+          16.565,
+          21.298
+        ]
+      },
+      {
+        "selector": "#hl-1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/bottleneck.html",
+        "bbox": {
+          "x": 232.83,
+          "y": 151,
+          "width": 582.34,
+          "height": 158
+        },
+        "time": 11.832,
+        "rect": {
+          "left": 232.83,
+          "top": 151,
+          "right": 815.17,
+          "bottom": 309,
+          "width": 582.34,
+          "height": 158
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "TODO PASA POR UN SOLO EJE",
+        "message": "<div> \"TODO PASA POR UN SOLO EJE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.832,
+        "lastSeen": 16.565,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.832,
+          16.565
+        ]
+      },
+      {
+        "selector": "#stress-gauge > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/bottleneck.html",
+        "bbox": {
+          "x": 393.13,
+          "y": 1235.13,
+          "width": 263.74,
+          "height": 32.19
+        },
+        "time": 21.298,
+        "rect": {
+          "left": 393.13,
+          "top": 1235.13,
+          "right": 656.87,
+          "bottom": 1267.32,
+          "width": 263.74,
+          "height": 32.19
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CARGA EN TU EJE",
+        "message": "<text> \"CARGA EN TU EJE\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.298,
+        "lastSeen": 21.298,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.298
+        ]
+      },
+      {
+        "selector": "#hl-2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/bottleneck.html",
+        "bbox": {
+          "x": 120.99,
+          "y": 78.51,
+          "width": 805.78,
+          "height": 95.46
+        },
+        "time": 21.298,
+        "rect": {
+          "left": 120.99,
+          "top": 78.51,
+          "right": 926.77,
+          "bottom": 173.97,
+          "width": 805.78,
+          "height": 95.46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "NO ES UNA EMPRESA",
+        "message": "<div> \"NO ES UNA EMPRESA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.298,
+        "lastSeen": 21.298,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.298
+        ]
+      },
+      {
+        "selector": "#arm-wa > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/regulator.html",
+        "bbox": {
+          "x": 760.4,
+          "y": 1122,
+          "width": 109.2,
+          "height": 27
+        },
+        "time": 26.031,
+        "rect": {
+          "left": 760.4,
+          "top": 1122,
+          "right": 869.6,
+          "bottom": 1149,
+          "width": 109.2,
+          "height": 27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "WHATSAPP",
+        "message": "<text> \"WHATSAPP\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.031,
+        "lastSeen": 35.497,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          26.031,
+          30.764,
+          35.497
+        ]
+      },
+      {
+        "selector": "#hl-a",
+        "dataAttributes": {},
+        "sourceFile": "compositions/regulator.html",
+        "bbox": {
+          "x": 242.8,
+          "y": 151,
+          "width": 562.4,
+          "height": 158
+        },
+        "time": 26.031,
+        "rect": {
+          "left": 242.8,
+          "top": 151,
+          "right": 805.2,
+          "bottom": 309,
+          "width": 562.4,
+          "height": 158
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "REGLAS EN AUTOMÁTICO CLARAS",
+        "message": "<div> \"REGLAS EN AUTOMÁTICO CLARAS\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.031,
+        "lastSeen": 30.764,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.031,
+          30.764
+        ]
+      },
+      {
+        "selector": "#arm-mem > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/regulator.html",
+        "bbox": {
+          "x": 39.48,
+          "y": 1112.97,
+          "width": 104.31,
+          "height": 42.71
+        },
+        "time": 35.497,
+        "rect": {
+          "left": 39.48,
+          "top": 1112.97,
+          "right": 143.79,
+          "bottom": 1155.68,
+          "width": 104.31,
+          "height": 42.71
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MEMORIA",
+        "message": "<text> \"MEMORIA\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 35.497,
+        "lastSeen": 35.497,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.497
+        ]
+      },
+      {
+        "selector": "#hl-b",
+        "dataAttributes": {},
+        "sourceFile": "compositions/regulator.html",
+        "bbox": {
+          "x": 249.79,
+          "y": 153.37,
+          "width": 548.41,
+          "height": 157.43
+        },
+        "time": 35.497,
+        "rect": {
+          "left": 249.79,
+          "top": 153.37,
+          "right": 798.2,
+          "bottom": 310.8,
+          "width": 548.41,
+          "height": 157.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SIN DEPENDER DE TU MEMORIA",
+        "message": "<div> \"SIN DEPENDER DE TU MEMORIA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 35.497,
+        "lastSeen": 35.497,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.497
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 7.099,
+        "selector": "#el-hook > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -31.43,
+          "top": -47.14,
+          "right": 1111.43,
+          "bottom": 1984.6,
+          "width": 1142.86,
+          "height": 2031.74
+        },
+        "containerSelector": "#el-hook > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 31.43,
+          "right": 31.43,
+          "top": 47.14,
+          "bottom": 64.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": -31.43,
+          "y": -47.14,
+          "width": 1142.86,
+          "height": 2031.74
+        },
+        "firstSeen": 7.099,
+        "lastSeen": 7.099,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.099
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 21.298,
+        "selector": "#el-bottleneck > div:nth-of-type(1) > div:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -57.75,
+          "top": -89.1,
+          "right": 1141.05,
+          "bottom": 2042.1,
+          "width": 1198.8,
+          "height": 2131.2
+        },
+        "containerSelector": "#el-bottleneck > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 57.75,
+          "right": 61.05,
+          "top": 89.1,
+          "bottom": 122.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/bottleneck.html",
+        "bbox": {
+          "x": -57.75,
+          "y": -89.1,
+          "width": 1198.8,
+          "height": 2131.2
+        },
+        "firstSeen": 21.298,
+        "lastSeen": 21.298,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.298
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 35.497,
+        "selector": "#scene-svg > g:nth-of-type(7)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1194.08,
+          "top": 1089.78,
+          "right": 1231.94,
+          "bottom": 1127.64,
+          "width": 37.86,
+          "height": 37.86
+        },
+        "containerSelector": "#el-regulator > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1.89,
+          "top": 2.92,
+          "right": 1078,
+          "bottom": 1916,
+          "width": 1076.11,
+          "height": 1913.09
+        },
+        "overflow": {
+          "right": 153.94
+        },
+        "dataAttributes": {
+          "data-svg-origin": "765.1801288546736 696.9746301204677"
+        },
+        "sourceFile": "compositions/regulator.html",
+        "bbox": {
+          "x": 1194.08,
+          "y": 1089.78,
+          "width": 37.86,
+          "height": 37.86
+        },
+        "firstSeen": 35.497,
+        "lastSeen": 35.497,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.497
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 35.497,
+        "selector": "#arm-mem",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -26.62,
+          "top": 1084.33,
+          "right": 209.75,
+          "bottom": 1183.33,
+          "width": 236.37,
+          "height": 98.99
+        },
+        "containerSelector": "#el-regulator > div:nth-of-type(1) > div:nth-of-type(1) > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 1.89,
+          "top": 2.92,
+          "right": 1078,
+          "bottom": 1916,
+          "width": 1076.11,
+          "height": 1913.09
+        },
+        "overflow": {
+          "left": 28.51
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/regulator.html",
+        "bbox": {
+          "x": -26.62,
+          "y": 1084.33,
+          "width": 236.37,
+          "height": 98.99
+        },
+        "firstSeen": 35.497,
+        "lastSeen": 35.497,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.497
+        ]
+      }
+    ],
+    "duration": 42.596,
+    "samples": [
+      2.366,
+      7.099,
+      11.832,
+      16.565,
+      21.298,
+      26.031,
+      30.764,
+      35.497,
+      40.23,
+      42.563
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 21,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.366,
+      11.832,
+      21.298,
+      30.764,
+      40.23
+    ],
+    "checked": 40,
+    "passed": 40
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 8,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"CELULAR\" at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CELULAR",
+        "selector": "#ctrl-bar > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/hook.html",
+        "bbox": {
+          "x": 258,
+          "y": 425,
+          "width": 102.91,
+          "height": 27
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          8.119
+        ],
+        "fontPx": 21,
+        "floorPx": 28,
+        "seconds": 11.367,
+        "elements": [
+          {
+            "selector": "#ctrl-bar > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "CELULAR",
+            "fontPx": 21,
+            "time": 0,
+            "seconds": 11.367
+          },
+          {
+            "selector": "#ctrl-bar > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "AUSENCIA",
+            "fontPx": 21,
+            "time": 0,
+            "seconds": 11.367
+          },
+          {
+            "selector": "#gear-b > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "VENTAS",
+            "fontPx": 24,
+            "time": 0,
+            "seconds": 11.367
+          },
+          {
+            "selector": "#gear-c > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "OPERACIÓN",
+            "fontPx": 24,
+            "time": 0,
+            "seconds": 11.367
+          },
+          {
+            "selector": "#gear-d > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "REPORTES",
+            "fontPx": 24,
+            "time": 0,
+            "seconds": 11.367
+          },
+          {
+            "selector": "#lock-pin > text:nth-of-type(1)",
+            "text": "VISTO BUENO",
+            "fontPx": 24.72,
+            "time": 8.119,
+            "seconds": 3.248
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"CARGA EN TU EJE\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CARGA EN TU EJE",
+        "selector": "#stress-gauge > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/bottleneck.html",
+        "bbox": {
+          "x": 449.09,
+          "y": 1193,
+          "width": 237.6,
+          "height": 29
+        },
+        "time": 11.492,
+        "times": [
+          11.492,
+          11.492,
+          11.492,
+          11.492
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 12.367,
+        "elements": [
+          {
+            "selector": "#stress-gauge > text:nth-of-type(1)",
+            "text": "CARGA EN TU EJE",
+            "fontPx": 22,
+            "time": 11.492,
+            "seconds": 12.367
+          },
+          {
+            "selector": "#b-gear-b > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "COTIZACIÓN",
+            "fontPx": 24,
+            "time": 11.492,
+            "seconds": 12.367
+          },
+          {
+            "selector": "#b-gear-c > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "DESCUENTO",
+            "fontPx": 24,
+            "time": 11.492,
+            "seconds": 12.367
+          },
+          {
+            "selector": "#b-gear-d > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "REPORTE",
+            "fontPx": 24,
+            "time": 11.492,
+            "seconds": 12.367
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"NO ES UNA EMPRESA\" (4 words) is on screen 1.17 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "NO ES UNA EMPRESA",
+        "selector": "#hl-2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/bottleneck.html",
+        "bbox": {
+          "x": 120.99,
+          "y": 79.33,
+          "width": 805.78,
+          "height": 95.46
+        },
+        "time": 20.384,
+        "words": 4,
+        "seconds": 1.171,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 20.111,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.236,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.361,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 20.486,
+            "opacity": 0.96,
+            "heightPx": 95
+          },
+          {
+            "time": 20.611,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 20.736,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 20.861,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 21.111,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 21.236,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 21.36,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 21.485,
+            "opacity": 1,
+            "heightPx": 95
+          },
+          {
+            "time": 21.61,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.735,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 21.86,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"WHATSAPP\" at 20 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "WHATSAPP",
+        "selector": "#arm-wa > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/regulator.html",
+        "bbox": {
+          "x": 745.85,
+          "y": 1111.31,
+          "width": 102,
+          "height": 25.22
+        },
+        "time": 23.984,
+        "times": [
+          23.984,
+          23.984,
+          23.984,
+          23.984,
+          23.984
+        ],
+        "fontPx": 19.61,
+        "floorPx": 28,
+        "seconds": 11.117,
+        "elements": [
+          {
+            "selector": "#arm-wa > text:nth-of-type(1)",
+            "text": "WHATSAPP",
+            "fontPx": 19.61,
+            "time": 23.984,
+            "seconds": 11.117
+          },
+          {
+            "selector": "#arm-mem > text:nth-of-type(1)",
+            "text": "MEMORIA",
+            "fontPx": 20.55,
+            "time": 23.984,
+            "seconds": 9.493
+          },
+          {
+            "selector": "#r-gear-b > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "COTIZA",
+            "fontPx": 22.42,
+            "time": 23.984,
+            "seconds": 12.241
+          },
+          {
+            "selector": "#r-gear-c > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "LÍMITE",
+            "fontPx": 22.42,
+            "time": 23.984,
+            "seconds": 12.241
+          },
+          {
+            "selector": "#r-gear-d > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "REPORTE",
+            "fontPx": 22.42,
+            "time": 23.984,
+            "seconds": 12.241
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"MEMORIA\" (1 word) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "MEMORIA",
+        "selector": "#arm-mem > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/regulator.html",
+        "bbox": {
+          "x": 147.75,
+          "y": 1119.85,
+          "width": 102.26999999999998,
+          "height": 31.299999999999955
+        },
+        "time": 33.141,
+        "words": 1,
+        "seconds": 0.297,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 32.853,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 32.978,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 33.102,
+            "opacity": 0.96,
+            "heightPx": 30
+          },
+          {
+            "time": 33.227,
+            "opacity": 0.88,
+            "heightPx": 31
+          },
+          {
+            "time": 33.352,
+            "opacity": 0.7,
+            "heightPx": 35
+          },
+          {
+            "time": 33.477,
+            "opacity": 0.28,
+            "heightPx": 43
+          },
+          {
+            "time": 33.602,
+            "opacity": 0.28,
+            "heightPx": 43
+          },
+          {
+            "time": 33.727,
+            "opacity": 0.28,
+            "heightPx": 43
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"WHATSAPP\" (1 word) is on screen 0.16 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "WHATSAPP",
+        "selector": "#arm-wa > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/regulator.html",
+        "bbox": {
+          "x": 802.16,
+          "y": 1119.62,
+          "width": 110.27999999999997,
+          "height": 31.75999999999999
+        },
+        "time": 34.921,
+        "words": 1,
+        "seconds": 0.164,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 34.601,
+            "opacity": 1,
+            "heightPx": 27
+          },
+          {
+            "time": 34.726,
+            "opacity": 0.98,
+            "heightPx": 27
+          },
+          {
+            "time": 34.851,
+            "opacity": 0.91,
+            "heightPx": 29
+          },
+          {
+            "time": 34.976,
+            "opacity": 0.77,
+            "heightPx": 32
+          },
+          {
+            "time": 35.101,
+            "opacity": 0.41,
+            "heightPx": 39
+          },
+          {
+            "time": 35.226,
+            "opacity": 0.28,
+            "heightPx": 42
+          },
+          {
+            "time": 35.351,
+            "opacity": 0.28,
+            "heightPx": 42
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"CELULAR OFF · DÍA 03\" (4 words) is on screen 0.02 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "CELULAR OFF · DÍA 03",
+        "selector": "#scene-svg > g:nth-of-type(3) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cta.html",
+        "bbox": {
+          "x": 369.55,
+          "y": 725.63,
+          "width": 329.69,
+          "height": 30.279999999999973
+        },
+        "time": 36.35,
+        "words": 4,
+        "seconds": 0.023,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 35.976,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 36.1,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 36.225,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 36.35,
+            "opacity": 0.59,
+            "heightPx": 30
+          },
+          {
+            "time": 36.475,
+            "opacity": 0.92,
+            "heightPx": 28
+          },
+          {
+            "time": 36.6,
+            "opacity": 0.99,
+            "heightPx": 27
+          },
+          {
+            "time": 36.725,
+            "opacity": 1,
+            "heightPx": 27
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"CELULAR OFF · DÍA 03\" at 21 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CELULAR OFF · DÍA 03",
+        "selector": "#scene-svg > g:nth-of-type(3) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/cta.html",
+        "bbox": {
+          "x": 369.55,
+          "y": 725.63,
+          "width": 329.69,
+          "height": 30.28
+        },
+        "time": 36.35,
+        "times": [
+          36.35,
+          36.35
+        ],
+        "fontPx": 21,
+        "floorPx": 28,
+        "seconds": 6.246,
+        "elements": [
+          {
+            "selector": "#scene-svg > g:nth-of-type(3) > text:nth-of-type(1)",
+            "text": "CELULAR OFF · DÍA 03",
+            "fontPx": 21,
+            "time": 36.35,
+            "seconds": 6.246
+          },
+          {
+            "selector": "#cta-url",
+            "text": "autonomek.com",
+            "fontPx": 24,
+            "time": 36.35,
+            "seconds": 6.246
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 341
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

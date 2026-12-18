@@ -2,52 +2,111 @@
   <style>
     @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: swap; }
     @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
     @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: swap; }
 
     #root-cta {
       position: relative; width: 1080px; height: 1920px; overflow: hidden;
       background: #050706;
-      background-image: radial-gradient(circle at 540px 760px, rgba(44, 112, 82, 0.34) 0%, rgba(5, 7, 6, 0) 64%);
       font-family: 'Figtree', sans-serif; color: #FFFFFF;
     }
+    .aurora-bg { position: absolute; inset: 0; width: 1080px; height: 1920px; pointer-events: none; z-index: 0; }
+    .grid-bg {
+      position: absolute; inset: 0; pointer-events: none; z-index: 1;
+      background-image:
+        linear-gradient(to right, rgba(164, 206, 187, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(164, 206, 187, 0.045) 1px, transparent 1px);
+      background-size: 54px 54px;
+    }
+    .wm-keystone {
+      position: absolute; left: 190px; top: 360px; width: 700px; height: 700px;
+      opacity: 0.055; pointer-events: none; z-index: 1;
+    }
     #cam-cta {
-      position: relative; width: 100%; height: 100%;
-      transform-origin: 540px 760px;
+      position: relative; width: 100%; height: 100%; z-index: 5;
+      transform-origin: 540px 675px;
     }
-    .cta-card {
-      position: absolute; left: 96px; top: 310px; width: 888px;
-      background: #121B17; border: 2px solid rgba(164, 206, 187, 0.35);
-      border-radius: 36px; padding: 54px 48px; box-sizing: border-box;
-      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.55);
-      display: flex; flex-direction: column; align-items: center; text-align: center;
+
+    .cta-header {
+      position: absolute; left: 90px; width: 900px; top: 195px;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 20px;
     }
-    .brand-lockup { width: 440px; height: auto; margin-bottom: 26px; }
-    .cta-sub {
-      font-size: 35px; line-height: 1.24; color: #E2EAE6; margin-bottom: 34px;
+    .brand-lockup { width: 390px; height: auto; }
+    .cta-headline {
+      font-family: 'Bricolage', sans-serif; font-size: 54px; line-height: 1.05; color: #FFFFFF;
     }
-    .cta-pill {
-      position: relative; overflow: hidden;
-      background: #55D099; color: #050706;
-      font-family: 'Bricolage', sans-serif; font-weight: 700; font-size: 48px;
-      padding: 24px 54px; border-radius: 999px;
-      box-shadow: 0 18px 44px rgba(85, 208, 153, 0.34);
+    .cta-headline span { color: #55D099; }
+
+    /* Barra interactiva Liquid Glass de comentario (reemplaza el botón plano de footer) */
+    .comment-bar {
+      position: absolute; left: 120px; top: 430px; width: 840px; height: 132px;
+      background: linear-gradient(145deg, rgba(18, 27, 23, 0.96) 0%, rgba(11, 16, 14, 0.98) 100%);
+      border: 2.5px solid rgba(85, 208, 153, 0.55); border-radius: 32px; padding: 16px 20px 16px 34px; box-sizing: border-box;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 50px rgba(85, 208, 153, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex; align-items: center; justify-content: space-between; overflow: hidden;
     }
-    .cta-checklist {
-      margin-top: 32px; display: flex; flex-direction: column; gap: 12px; width: 100%; align-items: center;
+    .glass-sweep {
+      position: absolute; top: -25%; left: -45%; width: 36%; height: 150%;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 255, 255, 0.25) 50%, transparent 80%);
+      transform: skewX(-18deg); pointer-events: none; z-index: 10;
     }
-    .cta-chk {
-      background: rgba(164, 206, 187, 0.08); border: 1px solid rgba(85, 208, 153, 0.28);
-      color: #A4CEBB; border-radius: 14px; padding: 10px 24px;
-      font-family: 'Mono', monospace; font-size: 22px; font-weight: 700;
+    .cb-left { display: flex; flex-direction: column; gap: 4px; }
+    .cb-hint { font-family: 'Mono', monospace; font-size: 17px; color: #A4CEBB; }
+    .cb-word { font-family: 'Bricolage', sans-serif; font-size: 46px; color: #FFFFFF; letter-spacing: 0.02em; }
+    .cb-btn {
+      background: #55D099; color: #050706; border-radius: 22px; padding: 20px 34px;
+      font-family: 'Bricolage', sans-serif; font-size: 32px; font-weight: 700;
+      box-shadow: 0 14px 34px rgba(85, 208, 153, 0.35);
+      flex-shrink: 0;
+    }
+
+    /* Tarjeta de respuesta automática que brota al hacer clic en CONECTAR */
+    .reply-card {
+      position: absolute; left: 140px; top: 598px; width: 800px;
+      background: rgba(18, 27, 23, 0.94); border: 2px solid #55D099;
+      border-radius: 24px; padding: 22px 28px; box-sizing: border-box;
+      box-shadow: 0 22px 52px rgba(0, 0, 0, 0.48);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
       opacity: 0;
     }
-    .cta-url {
-      margin-top: 26px; font-family: 'Mono', monospace; font-size: 30px; color: #A4CEBB;
-      letter-spacing: 0.04em;
+    .rc-left { display: flex; align-items: center; gap: 16px; }
+    .rc-ava {
+      width: 54px; height: 54px; border-radius: 16px; background: #0B100E; border: 1.5px solid #55D099;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
+    .rc-title { font-size: 28px; font-weight: 700; color: #FFFFFF; }
+    .rc-sub { font-size: 22px; color: #A4CEBB; margin-top: 4px; }
+    .rc-chip {
+      background: rgba(85, 208, 153, 0.16); border: 1px solid #55D099; color: #55D099;
+      padding: 8px 16px; border-radius: 10px; font-family: 'Mono', monospace; font-size: 17px; font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Lista de valor limpia en la parte media-baja */
+    .cta-checklist {
+      position: absolute; left: 140px; top: 760px; width: 800px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .cta-chk {
+      background: rgba(18, 27, 23, 0.85); border: 1.5px solid rgba(164, 206, 187, 0.28);
+      border-radius: 20px; padding: 20px 26px;
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 25px; font-weight: 700; color: #F1F6F3;
+      opacity: 0;
+    }
+    .chk-tag {
+      font-family: 'Mono', monospace; font-size: 18px; color: #55D099;
+      background: rgba(85, 208, 153, 0.12); padding: 6px 14px; border-radius: 8px;
+    }
+
+    .cta-url {
+      position: absolute; left: 90px; width: 900px; top: 1125px; text-align: center;
+      font-family: 'Mono', monospace; font-size: 32px; color: #A4CEBB; letter-spacing: 0.06em;
+    }
+
     .cursor-cta {
-      position: absolute; left: 820px; top: 960px; width: 64px; height: 64px; z-index: 20;
-      filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.45));
+      position: absolute; left: 860px; top: 820px; width: 64px; height: 64px; z-index: 25;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
     }
     .fx-layer {
       position: absolute; inset: 0; width: 1080px; height: 1920px;
@@ -56,23 +115,79 @@
   </style>
 
   <div id="root-cta" data-composition-id="cierre" data-width="1080" data-height="1920">
+    <!-- Aurora Mineral Jade -->
+    <svg class="aurora-bg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+      <defs><filter id="cta-blur"><feGaussianBlur stdDeviation="120"/></filter></defs>
+      <g filter="url(#cta-blur)">
+        <ellipse id="c-aur1" cx="540" cy="640" rx="440" ry="340" fill="#2C7052" opacity="0.35"/>
+        <ellipse id="c-aur2" cx="260" cy="1080" rx="300" ry="260" fill="#55D099" opacity="0.14"/>
+      </g>
+    </svg>
+    <div class="grid-bg" data-layout-ignore="true"></div>
+    <svg class="wm-keystone" viewBox="0 0 256 256" fill="#A4CEBB" data-layout-ignore="true">
+      <path d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z"/>
+      <path d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z"/>
+    </svg>
+
     <div id="cam-cta">
-      <div class="cta-card" id="cta-card">
+      <div class="cta-header">
         <img class="brand-lockup" src="assets/marca/horizontal-oscuro.png" alt="Autonomek" />
-        <div class="cta-sub" id="cta-sub">
-          <div id="cta-s1">Revisamos gratis qué procesos</div>
-          <div id="cta-s2">puedes automatizar hoy mismo</div>
-        </div>
-        <div class="cta-pill" id="cta-pill">COMENTA "CONECTAR"</div>
-
-        <div class="cta-checklist">
-          <div class="cta-chk" id="chk-1" data-layout-ignore>✓ WhatsApp + Google Calendar conectados</div>
-          <div class="cta-chk" id="chk-2" data-layout-ignore>✓ Excel + Siigo / Alegra sincronizados</div>
-          <div class="cta-chk" id="chk-3" data-layout-ignore>✓ Revisión de procesos 100% gratis</div>
-        </div>
-
-        <div class="cta-url" id="cta-url">autonomek.com</div>
+        <div class="cta-headline" id="cta-head">CONECTA TUS <span>PROGRAMAS</span></div>
       </div>
+
+      <!-- Barra Liquid Glass de comentario -->
+      <div class="comment-bar" id="comment-bar">
+        <div class="glass-sweep" id="glass-sweep" data-layout-ignore></div>
+        <div class="cb-left">
+          <div class="cb-hint" data-layout-ignore>COMENTA LA PALABRA</div>
+          <div class="cb-word">"CONECTAR"</div>
+        </div>
+        <div class="cb-btn" id="cb-btn">ENVIAR</div>
+      </div>
+
+      <!-- Respuesta instantánea que aparece al pulsar ENVIAR -->
+      <div class="reply-card" id="reply-card">
+        <div class="rc-left">
+          <div class="rc-ava">
+            <svg width="28" height="28" viewBox="0 0 256 256" fill="#A4CEBB">
+              <path d="M 18 221 L 18 190 L 108 34.12 L 148 34.12 L 198.74 122 L 154.86 122 L 128 75.47 L 61.88 190 L 61.88 221 Z"/>
+              <path d="M 113.84 144 L 211.44 144 L 238 190 L 238 221 L 194.12 221 L 194.12 190 L 187.77 179 L 93.63 179 Z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="rc-title">Diagnóstico gratuito activado</div>
+            <div class="rc-sub">Revisamos qué procesos puedes automatizar hoy</div>
+          </div>
+        </div>
+        <div class="rc-chip" data-layout-ignore>GRATIS</div>
+      </div>
+
+      <div class="cta-checklist">
+        <div class="cta-chk" id="chk-1" data-layout-ignore>
+          <span style="display:inline-flex;align-items:center;gap:12px;">
+            <img src="assets/logos/whatsapp/logo.svg" width="26" height="26" alt="WhatsApp" style="background:#ECFDF5;border-radius:7px;padding:3px;"/>
+            <img src="assets/logos/calendar/logo-color.svg" width="26" height="26" alt="Calendar" style="background:#FFFFFF;border-radius:7px;padding:3px;"/>
+            WhatsApp + Google Calendar
+          </span>
+          <span class="chk-tag">SIN CAMBIAR APPS</span>
+        </div>
+        <div class="cta-chk" id="chk-2" data-layout-ignore>
+          <span style="display:inline-flex;align-items:center;gap:12px;">
+            <img src="assets/logos/excel/logo-site.svg" width="26" height="26" alt="Excel" style="background:#FFFFFF;border-radius:7px;padding:3px;"/>
+            <img src="assets/logos/siigo/logo.svg" width="26" height="26" alt="Siigo" style="background:#FFFFFF;border-radius:7px;padding:3px;object-fit:contain;"/>
+            <img src="assets/logos/alegra/logo.svg" width="26" height="26" alt="Alegra" style="background:#FFFFFF;border-radius:7px;padding:2px;"/>
+            <img src="assets/logos/bold/icon.png" width="26" height="26" alt="Bold" style="background:#FFFFFF;border-radius:7px;padding:2px;"/>
+            Excel · Siigo · Alegra · Bold
+          </span>
+          <span class="chk-tag">SIN COPIAR A MANO</span>
+        </div>
+        <div class="cta-chk" id="chk-3" data-layout-ignore>
+          <span>Revisión de tus procesos</span>
+          <span class="chk-tag">100% GRATIS</span>
+        </div>
+      </div>
+
+      <div class="cta-url" id="cta-url">autonomek.com</div>
 
       <svg class="cursor-cta" id="cursor-cta" viewBox="0 0 32 32">
         <path d="M6 3 L26 15 L17 18 L22 27 L18 29 L13 20 L6 25 Z" fill="#FFFFFF" stroke="#050706" stroke-width="2.5" stroke-linejoin="round"/>
@@ -90,37 +205,57 @@
       const tl = gsap.timeline({ paused: true });
       const fxSvg = document.querySelector('#fx-cta');
 
-      // Aterrizaje compatible con inverse zoom-through (scale >= 1.0 bajando suave a 1.0)
-      FX.speedLines(tl, fxSvg, 0.04, { mode: 'radial', count: 20, color: '#55D099', opacity: 0.32, duration: 0.30, cx: 540, cy: 760 });
+      // Aurora sutil determinista
+      const aurP = { p: 0 };
+      tl.fromTo(aurP, { p: 0 }, {
+        p: 1, duration: 6.85, ease: 'none',
+        onUpdate: () => {
+          const a = aurP.p * Math.PI * 2;
+          document.querySelector('#c-aur1').setAttribute('cx', (540 + Math.sin(a) * 80).toFixed(1));
+          document.querySelector('#c-aur2').setAttribute('cy', (1080 + Math.cos(a) * 70).toFixed(1));
+        }
+      }, 0);
+
+      // Aterrizaje compatible con cierre desde Escena 4 (scale 1.12 -> 1.0)
+      FX.speedLines(tl, fxSvg, 0.04, { mode: 'radial', count: 20, color: '#55D099', opacity: 0.30, duration: 0.30, cx: 540, cy: 675 });
       tl.fromTo('#cam-cta', { scale: 1.08 }, { scale: 1.0, duration: 5.9, ease: 'none' }, 0);
-      revealWords(tl, document.querySelector('#cta-s1'), 0.14, { spread: 0.8 });
-      revealWords(tl, document.querySelector('#cta-s2'), 0.28, { spread: 0.8 });
+      revealWords(tl, document.querySelector('#cta-head'), 0.14, { spread: 0.85 });
 
-      // Cursor viaja en arco hacia el botón CONECTAR ("Comenta la palabra CONECTAR" ~0.34 -> 1.56s)
-      arc(tl, '#cursor-cta', { x: 0, y: 0 }, { x: -245, y: -330 }, 0.65, { weight: 0.85, xEase: curve('kit.whip'), yEase: curve('kit.land') });
+      // Cursor viaja hacia el botón derecho ENVIAR (x=815, y=496) -> nunca tapa la palabra CONECTAR
+      arc(tl, '#cursor-cta', { x: 0, y: 0 }, { x: -45, y: -320 }, 0.55, { weight: 0.85, xEase: curve('kit.whip'), yEase: curve('kit.land') });
+      // Magnetic Pull sobre #cb-btn (solo X)
+      tl.to('#cb-btn', { x: 6, duration: 0.14, ease: curve('kit.reveal') }, 1.38);
 
-      // Click con squashImpact + shockwave + burst + cameraPunch exacto en "CONECTAR" (~1.56s)
-      FX.squashImpact(tl, '#cta-pill', 1.52, { dropY: 0, scaleX: 1.10, scaleY: 0.88, duration: 0.28, transformOrigin: '50% 50%' });
-      tl.to('#cursor-cta', { scale: 0.74, duration: 0.06 }, 1.54)
+      // Clic físico exacto en "CONECTAR" (~1.56s)
+      FX.squashImpact(tl, '#cb-btn', 1.52, { dropY: 0, scaleX: 1.12, scaleY: 0.86, duration: 0.24, transformOrigin: '50% 50%' });
+      tl.to('#cb-btn', { x: 0, duration: 0.16, ease: curve('kit.land') }, 1.66)
+        .set('#cb-btn', { textContent: 'ENVIADO ✓' }, 1.62);
+      tl.to('#cursor-cta', { scale: 0.72, duration: 0.06 }, 1.54)
         .to('#cursor-cta', { scale: 1.0, duration: 0.14, ease: curve('kit.land') }, 1.62);
 
-      FX.burst(tl, fxSvg, 540, 625, 1.56, { count: 18, radius: 240, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], spin: 25 });
-      FX.shockwave(tl, fxSvg, 540, 625, 1.56, { rings: 2, toR: 310, color: '#55D099', strokeWidth: 7 });
+      FX.burst(tl, fxSvg, 815, 496, 1.56, { count: 18, radius: 220, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], spin: 24 });
+      FX.shockwave(tl, fxSvg, 815, 496, 1.56, { rings: 2, toR: 290, color: '#55D099', strokeWidth: 7 });
       FX.cameraPunch(tl, '#cam-cta', 1.56, { scale: 1.05, returnScale: 1.0, intensity: 7, duration: 0.28 });
-      FX.accentUnderline(tl, fxSvg, 300, 695, 780, 695, 1.75, { color: '#55D099', strokeWidth: 8, curve: 8, duration: 0.30 });
 
-      // En "revisamos gratis qué procesos puedes automatizar hoy mismo" (2.7s -> 5.85s): checklist vivo
+      // Barrido especular único sobre la barra Liquid Glass + salida limpia del cursor
+      tl.fromTo('#glass-sweep', { x: 0 }, { x: 1450, duration: 0.45, ease: curve('kit.whip') }, 1.65);
+      exitTo(tl, '#cursor-cta', { x: 240, y: 200, opacity: 0 }, 1.88, { weight: 0.65 });
+
+      // Tarjeta de diagnóstico activado brota en 1.82s
+      tl.fromTo('#reply-card', { opacity: 0, y: -26, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: curve('kit.land') }, 1.82);
+
+      // En "revisamos gratis qué procesos puedes automatizar hoy mismo" (2.7s -> 5.2s): 3 filas limpias
       ['#chk-1', '#chk-2', '#chk-3'].forEach((sel, i) => {
         const tChk = 2.70 + react(i, 4.5);
-        tl.fromTo(sel, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.34, ease: curve('kit.land') }, tChk);
-        FX.burst(tl, fxSvg, 210, 745 + i * 62, tChk + 0.1, { count: 6, radius: 55, shape: 'cross', color: '#55D099' });
+        tl.fromTo(sel, { opacity: 0, y: 28 }, { opacity: 1, y: 0, duration: 0.34, ease: curve('kit.land') }, tChk);
+        FX.burst(tl, fxSvg, 160, 800 + i * 96, tChk + 0.08, { count: 7, radius: 60, shape: 'cross', color: '#55D099' });
       });
 
-      // Terminal typeOn en URL + salida limpia del cursor y pulso final a t=5.82s ("hoy mismo" @ 5.59s)
-      typeOn(tl, document.querySelector('#cta-url'), 4.65, { frames: 26 });
-      tl.to('#cta-card', { borderColor: '#55D099', duration: 0.45 }, 4.75);
-      FX.shockwave(tl, fxSvg, 540, 625, 5.65, { rings: 1, toR: 250, color: '#A4CEBB', strokeWidth: 5 });
-      exitTo(tl, '#cursor-cta', { x: 180, y: 180, opacity: 0 }, 5.50, { weight: 0.65 });
+      // Terminal typeOn en URL + pulso final limpio a t=5.72s y segundo destello especular a t=6.25s (hold <= 0.6s para Gate G3)
+      typeOn(tl, document.querySelector('#cta-url'), 4.60, { frames: 24 });
+      FX.shockwave(tl, fxSvg, 540, 496, 5.72, { rings: 1, toR: 280, color: '#A4CEBB', strokeWidth: 5 });
+      tl.fromTo('#glass-sweep', { x: 0 }, { x: 1450, duration: 0.46, ease: curve('kit.whip') }, 6.15);
+      FX.shockwave(tl, fxSvg, 540, 496, 6.22, { rings: 1, toR: 240, color: '#55D099', strokeWidth: 4 });
 
       window.__timelines = window.__timelines || {};
       window.__timelines['cierre'] = tl;

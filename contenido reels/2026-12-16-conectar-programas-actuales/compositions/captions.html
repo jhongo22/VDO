@@ -8,11 +8,12 @@
       pointer-events: none;
       font-family: 'Figtree', sans-serif;
     }
+    /* Ubicado en y = 1435..1575 (100% fuera de los 320px inferiores prohibidos y=1600..1920) */
     .cap-stage {
       position: absolute;
       left: 90px;
       width: 900px;
-      bottom: 240px;
+      bottom: 345px;
       height: 140px;
       display: flex;
       align-items: center;
@@ -38,11 +39,11 @@
       align-items: center;
       gap: 8px 20px;
       max-width: 860px;
-      padding: 13px 30px;
-      border-radius: 18px;
-      background-color: rgba(7, 13, 10, 0.88);
-      border: 1.5px solid rgba(165, 208, 185, 0.28);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      padding: 15px 32px;
+      border-radius: 20px;
+      background-color: rgba(5, 7, 6, 0.90);
+      border: 2px solid rgba(85, 208, 153, 0.36);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
       text-align: center;
       overflow: visible;
     }
@@ -50,7 +51,7 @@
       display: inline-block;
       font-family: 'Figtree', sans-serif;
       color: #F4F7F5;
-      font-size: 52px;
+      font-size: 54px;
       font-weight: 700;
       line-height: 1.12;
       letter-spacing: -0.015em;
@@ -68,12 +69,11 @@
       const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
       const stage = document.getElementById('cap-stage');
       const tl = gsap.timeline({ paused: true });
-      const popEase = 'back.out(2.2)';
+      const popEase = 'back.out(2.0)';
       const settleEase = 'power2.out';
 
       const keyRegex = /^(botes|programas|automatizar|negocio|cero|rarísimo|nada|whatsapp|google|calendar|excel|siigo|alegra|pasarela|pagos|autonomek|conectamos|sola|copiar|pegar|conectar|gratis|hoy)$/i;
 
-      // Agrupar de 2 a 3 palabras por píldora (igual que cartoon-bot-vs-agente-ia)
       const pages = [];
       let cur = [];
       for (let i = 0; i < words.length; i++) {
@@ -110,7 +110,7 @@
           pillEl.appendChild(sp);
 
           const clean = item.w.replace(/[.,¿?¡!]/g, '');
-          const activeColor = keyRegex.test(clean) ? '#6EE7B7' : '#A5D0B9';
+          const activeColor = keyRegex.test(clean) ? '#55D099' : '#A4CEBB';
 
           tl.fromTo(sp, { color: '#F4F7F5', scale: 1 }, { color: activeColor, scale: 1.07, duration: 0.06, ease: popEase }, item.s);
           tl.to(sp, { scale: 1.0, duration: 0.08, ease: settleEase }, item.e);

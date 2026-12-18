@@ -17,7 +17,7 @@
     .studio-bg {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 38%, rgba(236, 253, 245, 0.92) 0%, #F8FAFC 56%, #E2E8F0 100%);
+      background: radial-gradient(circle at 50% 34%, rgba(236, 253, 245, 0.96) 0%, #F8FAFC 56%, #E2E8F0 100%);
       pointer-events: none;
     }
 
@@ -42,9 +42,9 @@
 
     .stage-safe {
       position: absolute;
-      left: 112px;
-      width: 790px;
-      top: 265px;
+      left: 90px;
+      width: 870px;
+      top: 175px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -54,55 +54,57 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 16px;
     }
 
     .brand-logo-img {
-      width: 540px;
+      width: 490px;
       height: auto;
       display: block;
     }
 
     .brand-tag {
-      padding: 12px 26px;
+      padding: 10px 26px;
       border-radius: 999px;
       background: #FFFFFF;
       border: 2px solid #CBD5E1;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
       font-family: 'Mono', monospace;
-      font-size: 28px;
+      font-size: 25px;
       font-weight: 700;
       color: #475569;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.03em;
       text-align: center;
     }
 
+    /* Liquid Glass Comment Panel */
     .comment-panel {
-      margin-top: 68px;
+      margin-top: 38px;
       width: 100%;
-      padding: 32px;
+      padding: 28px 30px;
       border-radius: 30px;
-      background: #FFFFFF;
-      border: 2.5px solid #E2E8F0;
-      box-shadow: 0 24px 52px rgba(15, 23, 42, 0.10), 0 6px 14px rgba(15, 23, 42, 0.04);
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(18px);
+      border: 2.5px solid #CBD5E1;
+      box-shadow: 0 24px 52px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       position: relative;
       box-sizing: border-box;
     }
 
     .comment-label {
       font-family: 'Mono', monospace;
-      font-size: 28px;
+      font-size: 24px;
       font-weight: 700;
       color: #64748B;
       letter-spacing: 0.02em;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .comment-input-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 22px;
+      padding: 16px 22px;
       border-radius: 20px;
       background: #F8FAFC;
       border: 2.5px solid #CBD5E1;
@@ -115,7 +117,6 @@
       min-height: 58px;
     }
 
-    /* Seek-safe typing via clip-path steps(8) */
     #typed-word {
       display: inline-block;
       font-family: 'Bricolage', sans-serif;
@@ -134,26 +135,104 @@
     }
 
     #send-btn {
-      padding: 14px 26px;
-      border-radius: 14px;
+      padding: 14px 28px;
+      border-radius: 15px;
       background: #2563EB;
       color: #FFFFFF;
       font-family: 'Mono', monospace;
-      font-size: 28px;
+      font-size: 26px;
       font-weight: 700;
       box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
     }
 
-    .cta-pill-wrap {
-      margin-top: 52px;
+    /* Vista previa de lo que desbloquea el comentario gratis */
+    .diag-card {
+      margin-top: 28px;
       width: 100%;
+      padding: 26px 28px;
+      border-radius: 28px;
+      background: #FFFFFF;
+      border: 2.5px solid #A7F3D0;
+      box-shadow: 0 22px 46px rgba(16, 185, 129, 0.12), 0 6px 14px rgba(15, 23, 42, 0.05);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      opacity: 0;
+    }
+
+    .diag-hdr {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'Mono', monospace;
+      font-size: 22px;
+      font-weight: 700;
+      color: #059669;
+    }
+
+    .diag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+    }
+
+    .diag-row-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: 'Figtree', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+
+    .diag-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .diag-ico img {
+      width: 26px;
+      height: 26px;
+      object-fit: contain;
+    }
+
+    .diag-badge {
+      font-family: 'Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #059669;
+      background: #ECFDF5;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #6EE7B7;
+    }
+
+    .cta-pill-wrap {
+      margin-top: 28px;
+      width: 100%;
+      position: relative;
     }
 
     #cta-btn {
+      position: relative;
+      overflow: hidden;
       padding: 24px 28px;
       border-radius: 24px;
       background: linear-gradient(135deg, #10B981, #059669);
-      box-shadow: 0 22px 44px rgba(16, 185, 129, 0.30);
+      box-shadow: 0 22px 44px rgba(16, 185, 129, 0.32);
       font-family: 'Bricolage', sans-serif;
       font-size: 32px;
       font-weight: 700;
@@ -162,14 +241,26 @@
       text-align: center;
     }
 
+    .cta-sweep {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 240px;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      transform: skewX(-22deg);
+      pointer-events: none;
+    }
+
     #cursor-icon {
       position: absolute;
-      left: 650px;
-      top: 170px;
+      left: 690px;
+      top: 155px;
       width: 56px;
       height: 56px;
       opacity: 0;
       pointer-events: none;
+      z-index: 20;
     }
   </style>
 
@@ -199,8 +290,39 @@
           </svg>
         </div>
 
+        <div id="diag-card" class="diag-card" data-layout-ignore="true">
+          <div class="diag-hdr">
+            <span>REVISIÓN INCLUIDA (SIN COSTO)</span>
+            <span>GRATIS</span>
+          </div>
+          <div id="diag-1" class="diag-row">
+            <div class="diag-row-left">
+              <div class="diag-ico">⚡</div>
+              <span>Auditoría Web Ultra-Rápida</span>
+            </div>
+            <span class="diag-badge">&lt; 0.6s</span>
+          </div>
+          <div id="diag-2" class="diag-row">
+            <div class="diag-row-left">
+              <div class="diag-ico"><img src="assets/logos/google/logo-color.svg" alt="Google" /></div>
+              <span>Posicionamiento SEO en Google</span>
+            </div>
+            <span class="diag-badge">#1 LOCAL</span>
+          </div>
+          <div id="diag-3" class="diag-row">
+            <div class="diag-row-left">
+              <div class="diag-ico"><img src="assets/logos/chatgpt/logo-site.svg" alt="ChatGPT" /></div>
+              <span>Visibilidad IA en ChatGPT</span>
+            </div>
+            <span class="diag-badge">GEO PRO</span>
+          </div>
+        </div>
+
         <div class="cta-pill-wrap">
-          <div id="cta-btn">COMENTA "ORGÁNICO" → DIAGNÓSTICO</div>
+          <div id="cta-btn">
+            <div id="cta-sweep" class="cta-sweep"></div>
+            COMENTA "ORGÁNICO" → DIAGNÓSTICO
+          </div>
         </div>
       </div>
     </div>
@@ -213,7 +335,7 @@
       const { curve } = MotionKit;
       const fxSvg = FX.ensureLayer(rootEl, 'fx-s5', 1080, 1920);
       const camEl = rootEl.querySelector('#cam-s5');
-      const S5_START = 32.533;
+      const S5_START = 32.30;
 
       const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
       function wt(phrase, occ, fallback) {
@@ -230,32 +352,53 @@
         return fallback;
       }
 
-      const tOrganico = wt('organico', 1, 1.1);
-      const tRevisamos = wt('revisamos', 1, 2.0);
+      const tOrganico = wt('organico', 1, 1.34);
+      const tRevisamos = wt('revisamos', 1, 2.24);
+      const tGoogle = wt('google', 1, 4.70);
+      const tGpt = wt('chatgpt', 1, 5.32);
 
-      tl.fromTo(rootEl.querySelector('#brand-logo'), { y: 26, scale: 0.92 }, { y: 0, scale: 1.0, duration: 0.44, ease: curve('kit.land') }, 0.0);
-      tl.fromTo(rootEl.querySelector('#comment-panel'), { y: 34, scale: 0.94, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.45, ease: curve('kit.land') }, 0.14);
-      tl.fromTo(rootEl.querySelector('#cta-btn'), { y: 30, scale: 0.92, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.46, ease: curve('kit.land') }, 0.28);
+      tl.fromTo(rootEl.querySelector('#brand-logo'), { y: 22, scale: 0.92 }, { y: 0, scale: 1.0, duration: 0.42, ease: curve('kit.land') }, 0.0);
+      tl.fromTo(rootEl.querySelector('#comment-panel'), { y: 30, scale: 0.95, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.42, ease: curve('kit.land') }, 0.10);
+      tl.fromTo(rootEl.querySelector('#cta-btn'), { y: 28, scale: 0.93, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.44, ease: curve('kit.land') }, 0.22);
 
-      tl.to(rootEl.querySelector('#caret'), { opacity: 0.1, duration: 0.35, yoyo: true, repeat: 15, ease: 'none' }, 0.0);
+      tl.to(rootEl.querySelector('#caret'), { opacity: 0.1, duration: 0.34, yoyo: true, repeat: 16, ease: 'none' }, 0.0);
 
-      // Escritura stepped 100% seek-safe de "ORGÁNICO" sincronizada a la voz
+      // Escritura stepped 100% seek-safe de "ORGÁNICO"
       const typedEl = rootEl.querySelector('#typed-word');
-      tl.fromTo(typedEl, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.64, ease: 'steps(8)' }, Math.max(0.55, tOrganico - 0.12));
+      tl.fromTo(typedEl, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.62, ease: 'steps(8)' }, Math.max(0.45, tOrganico - 0.15));
 
       const cursor = rootEl.querySelector('#cursor-icon');
-      const tClick = Math.max(tOrganico + 0.72, tRevisamos + 0.05);
-      tl.fromTo(cursor, { x: 90, y: 90, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.42, ease: curve('kit.land') }, tClick - 0.44);
-      tl.to(cursor, { scale: 0.82, duration: 0.09, yoyo: true, repeat: 1, ease: curve('kit.whip') }, tClick);
-      tl.to(rootEl.querySelector('#send-btn'), { scale: 0.92, backgroundColor: '#10B981', duration: 0.12, yoyo: true, repeat: 1, ease: curve('kit.whip') }, tClick);
+      const sendBtn = rootEl.querySelector('#send-btn');
+      const tClick = Math.max(tOrganico + 0.65, tRevisamos - 0.05);
 
-      FX.burst(tl, fxSvg, 780, 695, tClick + 0.02, { count: 12, radius: 135, colors: ['#10B981', '#2563EB', '#F59E0B'], duration: 0.42, seed: 105 });
-      FX.shockwave(tl, fxSvg, 780, 695, tClick + 0.02, { rings: 2, fromR: 16, toR: 170, color: '#10B981', duration: 0.45 });
+      tl.fromTo(cursor, { x: 95, y: 85, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: 0.40, ease: curve('kit.land') }, tClick - 0.42);
+      tl.to(cursor, { scale: 0.80, duration: 0.09, yoyo: true, repeat: 1, ease: curve('kit.whip') }, tClick);
+      tl.to(sendBtn, { scale: 0.92, backgroundColor: '#10B981', duration: 0.14, ease: curve('kit.whip') }, tClick);
+      tl.to(sendBtn, { scale: 1.0, duration: 0.16, ease: curve('kit.land') }, tClick + 0.14);
+      tl.call(() => { sendBtn.textContent = 'ENVIADO ✓'; }, [], tClick + 0.06);
+      tl.to(cursor, { x: 130, y: 80, opacity: 0, duration: 0.34, ease: curve('kit.leave') }, tClick + 0.25);
 
-      tl.to(rootEl.querySelector('#cta-btn'), { scale: 1.03, duration: 0.85, yoyo: true, repeat: 4, ease: curve('kit.drift') }, tClick + 0.25);
-      tl.to(camEl, { scale: 1.02, y: -8, duration: 5.8, ease: curve('kit.drift') }, 0.3);
+      FX.burst(tl, fxSvg, 770, 520, tClick + 0.02, { count: 14, radius: 145, colors: ['#10B981', '#2563EB', '#F59E0B'], duration: 0.42, seed: 105 });
+      FX.shockwave(tl, fxSvg, 770, 520, tClick + 0.02, { rings: 2, fromR: 16, toR: 175, color: '#10B981', duration: 0.45 });
 
-      tl.to({}, { duration: 6.4 }, 0);
+      // Tarjeta de diagnóstico desbloqueado con Google y ChatGPT
+      const diag = rootEl.querySelector('#diag-card');
+      const tDiag = tClick + 0.16;
+      tl.fromTo(diag, { y: 32, scale: 0.94, opacity: 0 }, { y: 0, scale: 1.0, opacity: 1, duration: 0.40, ease: curve('kit.land') }, tDiag);
+      tl.fromTo(rootEl.querySelector('#diag-1'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: curve('kit.reveal') }, tDiag + 0.08);
+      tl.fromTo(rootEl.querySelector('#diag-2'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: curve('kit.reveal') }, tDiag + 0.26);
+      tl.fromTo(rootEl.querySelector('#diag-3'), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: curve('kit.reveal') }, tDiag + 0.44);
+
+      // Pulso de acento justo al decir "Google" y "ChatGPT"
+      tl.to(rootEl.querySelector('#diag-2'), { scale: 1.025, borderColor: '#2563EB', duration: 0.22, yoyo: true, repeat: 1, ease: curve('kit.whip') }, tGoogle);
+      tl.to(rootEl.querySelector('#diag-3'), { scale: 1.025, borderColor: '#10B981', duration: 0.22, yoyo: true, repeat: 1, ease: curve('kit.whip') }, tGpt);
+
+      // Destello specular sweep por transform X (zero layout reflow)
+      tl.fromTo(rootEl.querySelector('#cta-sweep'), { x: -260 }, { x: 960, duration: 0.65, ease: 'power2.inOut' }, 5.45);
+      tl.to(rootEl.querySelector('#cta-btn'), { scale: 1.03, duration: 0.65, yoyo: true, repeat: 1, ease: curve('kit.drift') }, 4.95);
+      tl.to(camEl, { scale: 1.02, y: -8, duration: 6.1, ease: curve('kit.drift') }, 0.25);
+
+      tl.to({}, { duration: 6.70 }, 0);
       window.__timelines = window.__timelines || {};
       window.__timelines['s5'] = tl;
     })();

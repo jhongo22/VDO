@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+    <title>Qué debe seguir siendo humano en tu empresa</title>
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 1080px;
+        height: 1920px;
+        background: #F2EFE9;
+        overflow: hidden;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #F2EFE9;
+      }
+      .clip {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        will-change: transform, opacity;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-width="1080" data-height="1920" data-fps="60" data-duration="47.565">
+      <div id="el-poster" class="clip"
+           data-composition-src="compositions/poster.html"
+           data-composition-id="poster"
+           data-track-kind="graphics"
+           data-track-index="0"
+           data-start="0"
+           data-duration="8.3"
+           style="z-index: 10;"></div>
+
+      <div id="el-rules" class="clip"
+           data-composition-src="compositions/rules.html"
+           data-composition-id="rules"
+           data-track-kind="graphics"
+           data-track-index="1"
+           data-start="8.3"
+           data-duration="15.9"
+           style="z-index: 11;"></div>
+
+      <div id="el-exception" class="clip"
+           data-composition-src="compositions/exception.html"
+           data-composition-id="exception"
+           data-track-kind="graphics"
+           data-track-index="0"
+           data-start="24.2"
+           data-duration="9.5"
+           style="z-index: 12;"></div>
+
+      <div id="el-knife" class="clip"
+           data-composition-src="compositions/knife.html"
+           data-composition-id="knife"
+           data-track-kind="graphics"
+           data-track-index="1"
+           data-start="33.7"
+           data-duration="13.9"
+           style="z-index: 13;"></div>
+
+      <div id="el-captions" class="clip"
+           data-composition-src="compositions/captions.html"
+           data-composition-id="captions"
+           data-track-kind="captions"
+           data-track-index="2"
+           data-start="0"
+           data-duration="47.6"
+           style="z-index: 50;"></div>
+
+      <audio id="audio-principal" src="assets/voz/mezcla.wav" data-start="0" data-duration="47.565" data-volume="1"></audio>
+    </div>
+
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        tl.to({}, { duration: 47.6 }, 0);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["main"] = tl;
+
+        // Clean press-matched transitions (opacity + transform, exact frame-grid bounds, zero white flash!)
+        // poster -> rules : cut-the-curve LEFT @8.3
+        tl.to("#el-poster", { xPercent: -12, opacity: 0, duration: 0.30, ease: "power3.in" }, 8.0);
+        tl.fromTo("#el-rules", { xPercent: 12, opacity: 0.4 }, { xPercent: 0, opacity: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 8.3);
+
+        // rules -> exception : cut-the-curve UP @24.2
+        tl.to("#el-rules", { yPercent: -10, opacity: 0, duration: 0.30, ease: "power3.in" }, 23.9);
+        tl.fromTo("#el-exception", { yPercent: 10, opacity: 0.4 }, { yPercent: 0, opacity: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 24.2);
+
+        // exception -> knife : cut-the-curve LEFT @33.7
+        tl.to("#el-exception", { xPercent: -12, opacity: 0, duration: 0.30, ease: "power3.in" }, 33.4);
+        tl.fromTo("#el-knife", { xPercent: 12, opacity: 0.4 }, { xPercent: 0, opacity: 1, duration: 0.38, ease: "power4.out", immediateRender: false }, 33.7);
+      })();
+    </script>
+  </body>
+</html>
