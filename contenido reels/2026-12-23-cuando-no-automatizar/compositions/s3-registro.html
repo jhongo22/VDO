@@ -1,0 +1,169 @@
+<template>
+  <style>
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: block; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: block; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0D100F; }
+    .sign {
+      position: absolute;
+      left: 96px;
+      right: 196px;
+      top: 295px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .sign .tag {
+      display: inline-block;
+      padding: 6px 24px;
+      background: #F4B83A;
+      border: 6px solid #1A1512;
+      border-radius: 16px;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      letter-spacing: 0.04em;
+      color: #1A1512;
+      transform: rotate(2deg);
+    }
+    .sign .hl {
+      margin-top: 10px;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 74px;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: #F3E7CE;
+      -webkit-text-stroke: 11px #1A1512;
+      paint-order: stroke fill;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-registro" data-start="0" data-duration="4.4" data-width="1080" data-height="1920">
+    <svg id="s3-svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <g id="s3-cam">
+        <g id="s3-stage"></g>
+        <g id="s3-world">
+          <!-- Conveyor belt -->
+          <g id="s3-belt" transform="translate(0,1045)">
+            <rect x="-40" y="0" width="840" height="58" rx="28" fill="#2A2522" stroke="#1A1512" stroke-width="9"/>
+            <rect x="30" y="58" width="44" height="108" fill="#252C29" stroke="#1A1512" stroke-width="7"/>
+            <rect x="520" y="58" width="44" height="108" fill="#252C29" stroke="#1A1512" stroke-width="7"/>
+            <g id="s3-rollers">
+              <circle cx="80" cy="29" r="19" fill="#F4B83A" stroke="#1A1512" stroke-width="5"/>
+              <circle cx="240" cy="29" r="19" fill="#F4B83A" stroke="#1A1512" stroke-width="5"/>
+              <circle cx="400" cy="29" r="19" fill="#F4B83A" stroke="#1A1512" stroke-width="5"/>
+              <circle cx="560" cy="29" r="19" fill="#F4B83A" stroke="#1A1512" stroke-width="5"/>
+              <circle cx="720" cy="29" r="19" fill="#F4B83A" stroke="#1A1512" stroke-width="5"/>
+            </g>
+          </g>
+
+          <!-- Square narrow intake funnel on the right -->
+          <g transform="translate(835,1210)">
+            <g id="s3-funnel">
+              <rect x="-125" y="-560" width="260" height="560" rx="20" fill="#303936" stroke="#1A1512" stroke-width="10"/>
+              <!-- Slot opening -->
+              <rect x="-142" y="-330" width="54" height="190" rx="10" fill="#121514" stroke="#1A1512" stroke-width="8"/>
+              <text x="8" y="-488" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="26" fill="#F4B83A">SISTEMA</text>
+              <!-- Red jam lamp -->
+              <circle id="s3-lamp" cx="8" cy="-425" r="32" fill="#2C322F" stroke="#1A1512" stroke-width="7"/>
+              <!-- Steam pipes -->
+              <rect x="-20" y="-620" width="56" height="62" fill="#252C29" stroke="#1A1512" stroke-width="7"/>
+            </g>
+          </g>
+
+          <!-- Three wildly mismatched record cards (each in its OWN non-overlapping lane!) -->
+          <g transform="translate(465,695)">
+            <g id="s3-card-1">
+              <rect x="-102" y="-102" width="204" height="204" rx="14" fill="#F3E7CE" stroke="#1A1512" stroke-width="8"/>
+              <text x="0" y="-36" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="22" fill="#1A1512" opacity="0.55">CLIENTE</text>
+              <text x="0" y="16" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="46" fill="#1A1512">JUAN</text>
+              <text x="0" y="64" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="22" fill="#F2543D">sin tel.</text>
+            </g>
+          </g>
+
+          <g transform="translate(650,915)">
+            <g id="s3-card-2">
+              <polygon points="-96,-94 108,-78 92,98 -104,90" fill="#FFE6B0" stroke="#1A1512" stroke-width="8" stroke-linejoin="round"/>
+              <text x="0" y="-10" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="34" fill="#1A1512">¿CORREO?</text>
+              <text x="0" y="42" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="24" fill="#F2543D">vacío</text>
+            </g>
+          </g>
+
+          <g transform="translate(425,945)">
+            <g id="s3-card-3">
+              <rect x="-98" y="-76" width="196" height="152" rx="10" fill="#F2543D" stroke="#1A1512" stroke-width="8"/>
+              <text x="0" y="22" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="68" fill="#F3E7CE" stroke="#1A1512" stroke-width="3">???</text>
+            </g>
+          </g>
+
+          <!-- Don Turbo grounded left -->
+          <g id="s3-don-anchor" transform="translate(220,1210)"></g>
+          <g id="s3-marks"></g>
+        </g>
+        <g id="s3-overlay"></g>
+      </g>
+    </svg>
+
+    <div class="sign">
+      <div class="tag">SEÑAL 2</div>
+      <div class="hl">REGISTROS<br/>DIFERENTES</div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/toon-rig.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s3-registro"]') || document;
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      const SCENE_START = 13.65;
+      const SCENE_DUR = 4.4;
+
+      q('#s3-stage').innerHTML = ToonRig.buildStageSVG('s3', { accent: ToonRig.AMBER, coneCol: '#F4B83A', coneOp: 0.1, lampX: 540 });
+      q('#s3-overlay').innerHTML = ToonRig.buildFilmOverlay('s3');
+      q('#s3-don-anchor').innerHTML = ToonRig.buildDonSVG('s3-don', { tie: ToonRig.AMBER, hatBand: ToonRig.RED });
+
+      const don = ToonRig.rig(tl, root, 's3-don');
+      const fxSvg = FX.ensureLayer(root.querySelector('#root'), 'fx-s3', 1080, 1920);
+      const marks = q('#s3-marks');
+
+      don.face(0, 'thinking', 'set');
+
+      // Card 1 slides in early cleanly into TOP-CENTER slot (zero overlap with Don!)
+      tl.set(['#s3-card-2', '#s3-card-3'], { opacity: 0 }, 0);
+      tl.fromTo('#s3-card-1', { x: -80, y: 120, scale: 0.75, rotation: -8, opacity: 1 }, { x: 0, y: 0, scale: 1, rotation: -4, duration: 0.9, ease: MotionKit.curve('kit.land') }, 0.25);
+      FX.burst(tl, fxSvg, 465, 695, 1.15, { count: 8, radius: 95, colors: ['#F4B83A', '#F3E7CE'], seed: 51 });
+
+      // Card 2 crashes into funnel lip slot
+      tl.fromTo('#s3-card-2', { x: -240, y: 0, scale: 0.8, rotation: 10, opacity: 1 }, { x: 0, y: 0, scale: 1, rotation: 5, duration: 0.85, ease: 'power3.in', immediateRender: false }, 1.65);
+      FX.cameraPunch(tl, '#s3-cam', 2.5, { scale: 1.05, intensity: 8, duration: 0.26, seed: 8 });
+      FX.burst(tl, fxSvg, 650, 915, 2.5, { count: 10, radius: 120, colors: ['#F2543D', '#F4B83A'], seed: 52 });
+      don.face(2.5, 'worried');
+
+      // Card 3 ("???") slams cleanly left of Card 2 on "distinta." (3.67s local!)
+      tl.fromTo('#s3-card-3', { x: -160, y: 40, scale: 0.7, rotation: -14, opacity: 1 }, { x: 0, y: 0, scale: 1, rotation: -5, duration: 0.8, ease: 'power4.in', immediateRender: false }, 2.86);
+      tl.set('#s3-lamp', { fill: '#F2543D' }, 3.65);
+      FX.squashImpact(tl, '#s3-funnel', 3.67, { dropY: 0, scaleX: 1.09, scaleY: 0.92, duration: 0.34, transformOrigin: '50% 100%' });
+      FX.shockwave(tl, fxSvg, 650, 910, 3.67, { rings: 2, toR: 225, color: '#F2543D', strokeWidth: 9 });
+      FX.burst(tl, fxSvg, 650, 910, 3.67, { count: 14, radius: 185, colors: ['#F2543D', '#F4B83A', '#F3E7CE'], seed: 53 });
+      FX.cameraPunch(tl, '#s3-cam', 3.67, { scale: 1.08, returnScale: 1.0, intensity: 12, duration: 0.32, seed: 13 });
+      don.dustPuff(marks, 845, 585, 3.68, 6, '#F3E7CE', 54);
+      don.face(3.62, 'shocked');
+      don.hatPop(3.66, 48);
+      don.armSwing('l', 3.6, -120, 0.2, 'back.out(1.6)');
+      don.armSwing('r', 3.62, -120, 0.2, 'back.out(1.6)');
+      don.sweat(marks, 225, 830, 3.7, 4, 55);
+
+      don.idle(0, SCENE_DUR, 1.0);
+      don.blinks(0, SCENE_DUR);
+      don.talk((window.TIMELINE && window.TIMELINE.palabras) || [], SCENE_START, SCENE_START + SCENE_DUR, 'frown');
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s3-registro'] = tl;
+    })();
+  </script>
+</template>

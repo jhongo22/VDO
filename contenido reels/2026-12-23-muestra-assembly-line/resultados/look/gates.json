@@ -1,0 +1,59 @@
+{
+ "film": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-23-muestra-assembly-line\\resultados\\video-final.mp4",
+ "duration": 12.0,
+ "fps": 60.0,
+ "gates": [
+  {
+   "id": "G0",
+   "name": "render exists",
+   "status": "PASS",
+   "detail": "duration 12.00 s matches --expect 12.00 s; audio stream present"
+  },
+  {
+   "id": "G2",
+   "name": "no empty frame",
+   "status": "PASS",
+   "detail": "no run of > 3 flat frames"
+  },
+  {
+   "id": "G3",
+   "name": "end card hold, CTA share",
+   "status": "FAIL",
+   "detail": "end hold 1.42 s > 1.40 s; no cuts: final-shot share not computed"
+  }
+ ],
+ "motion_mean_luma_diff": 2.13,
+ "human_band": {
+  "median": 6.8,
+  "q1": 4.4,
+  "q3": 9.8
+ },
+ "audio": {
+  "dur": 12.0,
+  "audible": [
+   0.0,
+   12.0
+  ],
+  "lead": 0.0,
+  "tail": 0.0,
+  "dropouts": [],
+  "onsets": [
+   0.08,
+   1.25,
+   2.52,
+   3.7800000000000002,
+   5.04,
+   6.3100000000000005,
+   7.57,
+   8.23,
+   10.1,
+   11.36
+  ],
+  "silent": false
+ },
+ "loudness": {
+  "integrated_lufs": "-14.0",
+  "lra_lu": "0.9",
+  "true_peak_dbfs": "-1.4"
+ }
+}

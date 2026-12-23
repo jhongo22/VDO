@@ -1,0 +1,84 @@
+<template>
+  <style>
+    @font-face { font-family: 'AlfaSlab'; src: url('assets/fonts/alfa-slab-one-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: block; }
+    @font-face { font-family: 'PlexMono'; src: url('assets/fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'InterTight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; }
+    #act3-root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #F0E3C6; }
+    #act3-bg, #act3-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #act3-stage .dz-shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    #act3-stage svg { display: block; overflow: visible; }
+  </style>
+  <div id="act3-root" data-composition-id="act3" data-width="1080" data-height="1920">
+    <canvas id="act3-bg" width="1080" height="1920"></canvas>
+    <div id="act3-stage"></div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/dossier.js"></script>
+  <script>
+    (function () {
+      const { C, S, slab, mono, sans, at, shop, bot, hand, lens, stamp, fridge, rays, act, F } = DZ;
+
+      const big = (id, ch) => `<g id="${id}"><text x="540" y="1110" font-family="AlfaSlab" font-size="1050" text-anchor="middle" fill="${C.red}" dx="22" dy="22" data-layout-ignore="true" data-layout-allow-overflow="true">${ch}</text><text x="540" y="1110" font-family="AlfaSlab" font-size="1050" text-anchor="middle" fill="${C.white}" data-layout-ignore="true" data-layout-allow-overflow="true">${ch}</text></g>`;
+      const words = ['Reparo neveras', 'En Medellín', 'Desde 2006', 'Revisión $50.000', 'Lunes a sábado', 'Garantía escrita'];
+      const block = (id, x, y, w, col, icon, label) => at(id, x, y, `<rect x="${-w / 2}" y="-172" width="${w}" height="172" fill="${col}" ${S}/><rect x="${w / 2 - 120}" y="-168" width="115" height="164" fill="url(#dz-dot-ink)" opacity=".3"/><text x="${-w / 2 + 44}" y="-46" font-family="AlfaSlab" font-size="104" fill="${C.ink}">${icon}</text><text x="${-w / 2 + 250}" y="-54" font-family="AlfaSlab" font-size="88" fill="${C.ink}">${label}</text>`);
+      let crowd = ''; [[90, 1330, 300, 380, C.sky], [390, 1340, 280, 330, C.yellow], [690, 1335, 300, 400, C.green], [980, 1335, 290, 340, C.sky]].forEach((q, i) => { crowd += `<g transform="translate(${q[0]} ${q[1]})">${shop('c7c' + i, q[2], q[3], q[4], '· · ·', { n: 5, fs: 50 })}</g>`; });
+      const K = act('act3', 34.25, Object.assign([
+        { id: 'c1', at: 34.25, bg: { base: C.blue, dots: [{ col: C.ink, f: F.edge(1.3), angle: .4 }, { col: C.sky, f: F.halo(540, 740, 200, 1, 260), angle: .1 }] },
+          svg: big('c1g', 'G') + big('c1e', 'E') + big('c1o', 'O') + `<g id="c1all" opacity="0">${slab(520, 830, 390, 'GEO', { fill: C.white, shadow: C.red, off: 16 })}</g><g id="c1sub" opacity="0"><rect x="100" y="905" width="850" height="230" fill="${C.yellow}" ${S}/>${mono(525, 1000, 62, 'Generative Engine', { a: 'middle' })}${mono(525, 1086, 62, 'Optimization', { a: 'middle' })}</g>` },
+        { id: 'c2', at: 35.93, bg: { base: C.paper, dots: [{ col: C.sky, f: F.halo(520, 760, 460, .9, 10), angle: .4 }] },
+          svg: at('c2shw', 520, 1310, shop('c2sh', 680, 1010, C.blue, 'TU NEGOCIO', { fs: 74, door: false, n: 8 })) + `<rect x="196" y="730" width="648" height="562" fill="${C.white}"/>` + words.map((w, i) => `<rect id="c2h${i}" x="196" y="${742 + i * 91}" width="648" height="78" fill="${i % 3 === 2 ? C.sky : C.yellow}"/><g id="c2l${i}">${sans(222, 800 + i * 91, 56, w)}</g>`).join('')
+            + `<g id="c2pen"><path d="M0 0 L34 -92 L300 -470 L388 -410 L128 -30 Z" fill="${C.red}" ${S}/><path d="M0 0 L34 -92 L128 -30 Z" fill="${C.white}" ${S}/><path d="M0 0 L12 -34 L46 -12 Z" fill="${C.ink}"/></g>` },
+        { id: 'c3', at: 37.62, bg: { base: C.green, dots: [{ col: C.yellow, f: F.halo(520, 620, 220, 1.1, 240), angle: .4 }, { col: C.ink, f: F.edge(1), angle: .1 }] },
+          svg: at('c3rays', 520, 640, rays(0, 0, 12, 1500, C.yellow, .3)) + at('c3botw', 520, 660, bot('c3bot'), { s: 1.45, filter: 'boil' }) + ['neveras', 'Medellín', 'desde 2006'].map((w, i) => at('c3w' + i, 520, 640, `<rect x="-215" y="-56" width="430" height="112" fill="${C.yellow}" ${S}/>${sans(0, 25, 72, w, { a: 'middle' })}`)).join('') },
+        { id: 'c4', at: 39.24, bg: { base: C.yellow, dots: [{ col: C.red, f: F.edge(1.2), angle: .4 }] },
+          svg: `<g id="c4q1"><text x="80" y="780" font-family="AlfaSlab" font-size="760" fill="${C.red}" data-layout-ignore="true">“</text></g><g id="c4q2"><text x="980" y="1500" font-family="AlfaSlab" font-size="760" text-anchor="end" fill="${C.red}" data-layout-ignore="true">”</text></g>` + at('c4c', 520, 790, `<rect x="-420" y="-190" width="840" height="380" fill="${C.white}" ${S}/>${sans(-370, -72, 70, 'Según')}<text x="-370" y="42" font-family="AlfaSlab" font-size="100" fill="${C.ink}">Tu Negocio</text>${sans(-370, 138, 62, 'la revisión vale $50.000')}`, { r: -3 }) },
+        { id: 'c5', at: 40.52, bg: { base: C.sky, dots: [{ col: C.ink, f: F.edge(1), angle: .4, op: .8 }, { col: C.white, f: F.top(1), angle: .15 }] },
+          svg: at('c5p2', 540, 780, `<rect x="-390" y="-500" width="780" height="1000" fill="${C.yellow}" ${S}/>`, { r: 6 }) + at('c5p', 520, 780, `<rect x="-400" y="-510" width="800" height="1020" fill="${C.white}" ${S}/><text x="-345" y="-370" font-family="AlfaSlab" font-size="124" fill="${C.ink}">GEO:</text>${sans(-345, -270, 70, 'Generative Engine')}${sans(-345, -190, 70, 'Optimization')}<rect id="c5m" x="-360" y="-118" width="440" height="92" fill="${C.yellow}"/>${sans(-345, -48, 74, 'Princeton')}${sans(-345, 30, 48, 'Aggarwal y otros, 2024')}` + [0, 1, 2, 3, 4, 5].map((i) => `<rect x="-345" y="${92 + i * 58}" width="${[690, 640, 690, 600, 670, 420][i]}" height="22" fill="${C.ink}" opacity=".28"/>`).join('')) + stamp('c5st', 690, 1130, 420, ['KDD 2024'], { fs: 78, r: -10 }) + `<g id="c5lw">${lens('c5lens', 175)}</g>` },
+        { id: 'c6', at: 42.75, bg: { base: C.paper, dots: [{ col: C.blue, f: F.bottom(1), angle: .4 }, { col: C.yellow, f: F.glow(520, 500, 620, 1), angle: .15 }] },
+          svg: `<rect x="-100" y="1312" width="1300" height="800" fill="${C.ink}"/>` + `<g id="c6tow">` + block('c6b2', 520, 1312, 800, C.green, '24', 'Cifras') + block('c6b1', 520, 1140, 760, C.yellow, '“ ”', 'Citas') + block('c6b0', 520, 968, 720, C.sky, '[1]', 'Fuentes') + `</g>` + `<g id="c6lift">${at('c6shw', 520, 1312, shop('c6sh', 330, 470, C.blue, 'TU NEGOCIO', { fs: 44, n: 5 }), { filter: 'boil' })}</g>` },
+        { id: 'c7', at: 45.42, bg: { base: C.ink, dots: [{ col: C.blue, f: F.glow(520, 520, 900, 1), angle: .4 }] },
+          svg: at('c7beam', 520, -100, `<path d="M-60 0 L60 0 L430 1500 H-430 Z" fill="${C.yellow}" opacity=".35"/>`) + at('c7shw', 520, 1330, shop('c7sh', 480, 860, C.blue, 'TU NEGOCIO', { fs: 64 })) + crowd + `<rect x="-100" y="1330" width="1300" height="800" fill="${C.red}"/>` },
+        { id: 'c8', at: 47.02, bg: { base: C.paper, dots: [{ col: C.red, f: F.edge(1), angle: .4 }, { col: C.sky, f: F.halo(520, 700, 260, 1, 130), angle: .1 }] },
+          svg: slab(520, 330, 110, 'hasta', { id: 'c8h', shadow: null }) + `<clipPath id="c8clip"><rect id="c8cr" x="-100" y="1060" width="1300" height="720"/></clipPath>` + at('c8num', 520, 850, `<text x="0" y="0" font-family="AlfaSlab" font-size="400" text-anchor="middle" fill="${C.white}" stroke="${C.ink}" stroke-width="14" paint-order="stroke">40%</text>`) + `<g clip-path="url(#c8clip)"><g id="c8f"><text x="520" y="850" font-family="AlfaSlab" font-size="400" text-anchor="middle" fill="${C.blue}" data-layout-ignore="true">40%</text><text x="520" y="850" font-family="AlfaSlab" font-size="400" text-anchor="middle" fill="url(#dz-dot-ink)" opacity=".4" data-layout-ignore="true">40%</text></g></g>`
+            + at('c8l', 520, 1020, `<rect x="-400" y="-70" width="800" height="140" fill="${C.yellow}" ${S}/>${sans(0, 24, 68, 'más visibilidad en la IA', { a: 'middle' })}`) + `<g id="c8s">${mono(520, 1190, 38, 'Fuente: Aggarwal et al., KDD 2024', { a: 'middle' })}</g>` }
+      ], { end: 49.28 }));
+      const { tl, L } = K, whip = MotionKit.curve('kit.whip');
+      // 17 · G E O
+      const gt = [0, 34.64, 34.82, 34.98];
+      tl.set(['#c1e', '#c1o', '#c1g'], { opacity: 0 }, 0);
+      tl.set('#c1sub', { opacity: 0 }, 0);
+      [['#c1g', 34.3, gt[1]], ['#c1e', gt[1], gt[2]], ['#c1o', gt[2], gt[3]]].forEach(([s, a, b]) => { K.show(s, a); tl.fromTo(s, { scale: 1.5, svgOrigin: '540 760' }, { scale: 1, duration: .16, ease: 'power3.out', immediateRender: false }, L(a)); if (s === '#c1g') tl.to(s, { scale: 1.06, duration: .16, ease: 'none' }, L(a) + .16); K.hide(s, b); K.shake('c1', a, 22); });
+      K.slam('c1', '#c1all', gt[3] + .04, 30); K.show('#c1sub', gt[3] + .16); K.rise('#c1sub', gt[3] + .16, { y: 500 }, { d: .22 });
+      // 18 · local hecho de texto
+      const c2p = { }; tl.set('#c2pen', { x: 200, y: 806 }, 0);
+      words.forEach((w, i) => { const t = 36.0 + i * .235; K.wipe('#c2h' + i, t, .2); tl.fromTo('#c2l' + i, { opacity: 0 }, { opacity: 1, duration: .02 }, L(t + .07)); tl.fromTo('#c2pen', { x: 200, y: 806 + i * 91 }, { x: 800, y: 800 + i * 91, duration: .22, ease: 'none', immediateRender: false }, L(t)); });
+      K.cam('c2', 35.93, { scale: 1.1, y: 30 }, { scale: 1, y: 0 }, 1.66, 'sine.inOut');
+      // 19 · la IA entiende
+      tl.fromTo('#c3rays', { rotation: 0, transformOrigin: '50% 50%' }, { rotation: 26, duration: 1.65, ease: 'none' }, L(37.62));
+      [[-420, 1120], [420, 980], [-420, 300]].forEach((q, i) => { const t = 37.62 + i * .2; tl.fromTo('#c3w' + i, { x: q[0] * 1.5, y: q[1] - 640, scale: 1, opacity: 1 }, { x: 0, y: 20, scale: .1, duration: .46, ease: 'power2.in', transformOrigin: '50% 50%' }, L(t)); K.hide('#c3w' + i, t + .46); K.squash('#c3botw', t + .46, .95); });
+      K.look('c3bot', 37.7, 0, 24); tl.set('.c3bot-eyes', { opacity: 0 }, L(38.56)); tl.set('.c3bot-arcs', { opacity: 1 }, L(38.56)); tl.set('.c3bot-smile', { opacity: 1 }, L(38.56)); tl.set('.c3bot-flat', { opacity: 0 }, L(38.56)); K.shake('c3', 38.56, 16); K.hop('#c3botw', 38.62, 70, .34);
+      K.cam('c3', 37.62, {}, { scale: 1.07 }, 1.62);
+      // 20 · cita
+      K.pop('#c4q1', 39.24, { d: .24 }); K.pop('#c4c', 39.34, { d: .28, from: .5 }); K.pop('#c4q2', 39.5, { d: .24 }); K.shake('c4', 39.52, 18); K.cam('c4', 39.24, {}, { scale: 1.1 }, 1.28);
+      // 21 · estudio
+      K.rise('#c5p2', 40.52, { y: 1200, r: 20 }, { d: .4 }); K.rise('#c5p', 40.6, { y: 1300, r: -14 }, { d: .42 }); K.wipe('#c5m', 41.34, .3); K.slam('c5', '#c5st', 42.05, 24);
+      tl.set('#c5lw', { x: 1500, y: 300 }, 0); tl.to('#c5lw', { x: 640, y: 690, duration: .5, ease: whip }, L(41.0)); tl.to('#c5lw', { x: 860, y: 480, duration: .5, ease: 'power2.inOut' }, L(41.7));
+      K.cam('c5', 40.52, {}, { scale: 1.09 }, 2.23);
+      // 22 · torre
+      tl.set(['#c6b0', '#c6b1', '#c6b2'], { opacity: 0 }, 0);
+      K.rise('#c6shw', 42.75, { y: -400 }, { d: .26, e: 'power2.in' }); K.squash('#c6shw', 43.0, .85);
+      [['#c6b2', 43.28, -172], ['#c6b1', 43.88, -344], ['#c6b0', 44.64, -516]].forEach(([s, t, y], i) => { K.show(s, t - .02); tl.fromTo(s, { x: i % 2 ? 1100 : -1100 }, { x: 0, duration: .22, ease: 'power3.out' }, L(t - .02)); tl.to('#c6lift', { y, duration: .26, ease: 'back.out(2.2)' }, L(t)); K.shake('c6', t + .06, 20); K.squash('#c6shw', t + .2, .88); });
+      K.look('c6sh', 43.3, 0, 14); K.look('c6sh', 44.8, 0, -10); K.cam('c6', 42.75, { scale: 1.12, y: -60 }, { scale: 1, y: 60 }, 2.3, 'sine.inOut');
+      // 23a · visibilidad
+      K.rise('#c7shw', 45.42, { y: 760 }, { d: .7, e: 'back.out(1.5)' }); tl.fromTo('#c7beam', { rotation: -26, transformOrigin: '50% 0%' }, { rotation: 0, duration: .8, ease: 'back.out(1.6)' }, L(45.42)); tl.to('#c7beam', { rotation: 4, duration: .7, ease: 'sine.inOut' }, L(46.25));
+      [0, 1, 2, 3].forEach((i) => K.look('c7c' + i, 45.8 + i * .07, i < 2 ? 14 : -14, -14)); K.cam('c7', 45.42, {}, { scale: 1.09 }, 1.6); K.hop('#c7shw', 46.25, 50, .34);
+      // 23b · 40 %
+      K.pop('#c8h', 47.02, { d: .22 }); K.pop('#c8num', 47.3, { d: .3, from: .5 }); tl.to('#c8cr', { attr: { y: 380 }, duration: 1.15, ease: 'power2.inOut' }, L(47.6)); K.shake('c8', 47.78, 22);
+      K.rise('#c8l', 48.2, { y: 700 }, { d: .34 }); K.pop('#c8s', 47.6, { d: .2, from: .8 }); K.cam('c8', 47.02, {}, { scale: 1.06 }, 2.26);
+
+      K.done();
+    })();
+  </script>
+</template>

@@ -1,0 +1,445 @@
+<template>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    #act-jade-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        radial-gradient(880px 760px at 50% 34%, rgba(44, 112, 82, 0.34), transparent 64%),
+        radial-gradient(640px 540px at 50% 82%, rgba(85, 208, 153, 0.12), transparent 66%),
+        #050706;
+      font-family: 'Inter', sans-serif;
+      color: #FFFFFF;
+    }
+    .jade-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(164, 206, 187, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(164, 206, 187, 0.055) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+
+    #cam-jade {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 700px;
+      will-change: transform;
+    }
+
+    /* Headline (safe zone y>=148) */
+    #jade-head {
+      position: absolute;
+      left: 90px;
+      top: 148px;
+      width: 900px;
+      text-align: center;
+    }
+    .j-kicker {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #a4cebb;
+      margin-bottom: 10px;
+    }
+    .j-title {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 68px;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: #FFFFFF;
+    }
+    .j-title span { color: #55d099; }
+
+    /* Engineering hero card */
+    #eng-card {
+      position: absolute;
+      left: 110px;
+      top: 318px;
+      width: 860px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, #121b17 0%, #0b100e 100%);
+      border: 2px solid rgba(164, 206, 187, 0.35);
+      box-shadow:
+        0 38px 80px -24px rgba(0, 0, 0, 0.75),
+        0 0 60px -20px rgba(85, 208, 153, 0.28);
+      padding: 28px 34px 30px;
+    }
+    .eng-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .eng-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 21px;
+      color: #a4cebb;
+    }
+    .eng-iso {
+      width: 36px;
+      height: 36px;
+      object-fit: contain;
+    }
+    .eng-pill {
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(85, 208, 153, 0.14);
+      border: 1px solid rgba(85, 208, 153, 0.45);
+      color: #55d099;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 17px;
+      font-weight: 500;
+    }
+
+    /* Speed Hero Gauge */
+    .speed-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 24px 0 20px;
+    }
+    .speed-label {
+      font-size: 22px;
+      color: #b8c2bd;
+      font-weight: 500;
+    }
+    .speed-sub {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 18px;
+      color: #7d8a84;
+      margin-top: 6px;
+    }
+    #speed-num {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 98px;
+      line-height: 0.92;
+      color: #55d099;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+    .speed-bar-bg {
+      height: 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 24px;
+    }
+    #speed-bar-fill {
+      height: 100%;
+      width: 100%;
+      border-radius: 999px;
+      background: #E11D48;
+      transform-origin: left center;
+    }
+
+    /* 3 Engineering Layers */
+    .eng-layers {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .eng-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(164, 206, 187, 0.20);
+    }
+    .eng-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .eng-code {
+      padding: 5px 12px;
+      border-radius: 9px;
+      background: rgba(85, 208, 153, 0.14);
+      color: #55d099;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 18px;
+      font-weight: 500;
+      min-width: 132px;
+      text-align: center;
+    }
+    .eng-name {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 700;
+      font-size: 25px;
+      color: #FFFFFF;
+    }
+    .eng-ok {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #55d099;
+      color: #050706;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* SVG Signal Wires connecting Engineering Card -> 3 Readers */
+    #wires-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+
+    /* 3 Verified Reader Nodes */
+    #jade-readers {
+      position: absolute;
+      left: 110px;
+      top: 1020px;
+      width: 860px;
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .jr-card {
+      flex: 1;
+      padding: 18px 16px;
+      border-radius: 20px;
+      background: #121b17;
+      border: 2px solid rgba(85, 208, 153, 0.55);
+      box-shadow: 0 18px 40px -16px rgba(85, 208, 153, 0.30);
+      text-align: center;
+    }
+    .jr-check {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #55d099;
+      color: #050706;
+      font-weight: 800;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 8px;
+    }
+    .jr-name {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      color: #FFFFFF;
+    }
+    .jr-sub {
+      font-size: 17px;
+      color: #a4cebb;
+      margin-top: 3px;
+    }
+
+    /* Official Autonomek Lockup (safe above captions at top: 1295px) */
+    #brand-lockup {
+      position: absolute;
+      left: 110px;
+      top: 1188px;
+      width: 860px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+    }
+    #brand-logo {
+      height: 52px;
+      width: auto;
+      object-fit: contain;
+    }
+    .lockup-sep {
+      width: 2px;
+      height: 36px;
+      background: rgba(164, 206, 187, 0.35);
+    }
+    .lockup-url {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 24px;
+      color: #55d099;
+      font-weight: 500;
+    }
+  </style>
+
+  <div id="act-jade-root" data-composition-id="act-jade" data-start="37.40" data-duration="9.80" data-width="1080" data-height="1920">
+    <div class="jade-grid"></div>
+
+    <div id="cam-jade">
+      <div id="jade-head">
+        <div class="j-kicker">INGENIERÍA WEB REAL</div>
+        <div class="j-title">Rápida y <span>entendible.</span></div>
+      </div>
+
+      <svg id="wires-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+        <path id="w-left"  d="M 320 905 C 320 960, 240 960, 240 1020" fill="none" stroke="rgba(85,208,153,0.45)" stroke-width="4" stroke-dasharray="10 8"/>
+        <path id="w-mid"   d="M 540 905 L 540 1020" fill="none" stroke="rgba(85,208,153,0.45)" stroke-width="4" stroke-dasharray="10 8"/>
+        <path id="w-right" d="M 760 905 C 760 960, 840 960, 840 1020" fill="none" stroke="rgba(85,208,153,0.45)" stroke-width="4" stroke-dasharray="10 8"/>
+        <circle id="p-left"  cx="320" cy="905" r="8" fill="#55d099"/>
+        <circle id="p-mid"   cx="540" cy="905" r="8" fill="#55d099"/>
+        <circle id="p-right" cx="760" cy="905" r="8" fill="#55d099"/>
+      </svg>
+
+      <div id="eng-card">
+        <div class="eng-top">
+          <div class="eng-brand">
+            <img class="eng-iso" src="assets/marca/isotipo-oscuro.png" alt="Autonomek" />
+            <span>autonomek.com</span>
+          </div>
+          <div class="eng-pill">Next.js · Edge CDN</div>
+        </div>
+
+        <div class="speed-row">
+          <div>
+            <div class="speed-label">Tiempo de carga real</div>
+            <div class="speed-sub">WebP · LCP &lt; 0,8 s</div>
+          </div>
+          <div id="speed-num">4.6 s</div>
+        </div>
+        <div class="speed-bar-bg">
+          <div id="speed-bar-fill"></div>
+        </div>
+
+        <div class="eng-layers">
+          <div id="el-1" class="eng-item">
+            <div class="eng-item-left">
+              <div class="eng-code">&lt;h1&gt; claro</div>
+              <div class="eng-name">Qué vendes + Quién + Ciudad</div>
+            </div>
+            <div class="eng-ok">✓</div>
+          </div>
+          <div id="el-2" class="eng-item">
+            <div class="eng-item-left">
+              <div class="eng-code">WebP</div>
+              <div class="eng-name">Imágenes ligeras en móvil</div>
+            </div>
+            <div class="eng-ok">✓</div>
+          </div>
+          <div id="el-3" class="eng-item">
+            <div class="eng-item-left">
+              <div class="eng-code">JSON-LD</div>
+              <div class="eng-name">Schema.org + Meta + llms.txt</div>
+            </div>
+            <div class="eng-ok">✓</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="jade-readers">
+        <div id="jr-1" class="jr-card">
+          <div class="jr-check">✓</div>
+          <div class="jr-name">Cliente</div>
+          <div class="jr-sub">Te entiende</div>
+        </div>
+        <div id="jr-2" class="jr-card">
+          <div class="jr-check">✓</div>
+          <div class="jr-name">Google</div>
+          <div class="jr-sub">Te indexa</div>
+        </div>
+        <div id="jr-3" class="jr-card">
+          <div class="jr-check">✓</div>
+          <div class="jr-name">ChatGPT</div>
+          <div class="jr-sub">Te recomienda</div>
+        </div>
+      </div>
+
+      <div id="brand-lockup">
+        <img id="brand-logo" src="assets/marca/horizontal-oscuro.png" alt="Autonomek" />
+        <div class="lockup-sep"></div>
+        <div class="lockup-url">autonomek.com</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#act-jade-root', 'fx-jade', 1080, 1920);
+
+      // Local clip clock: 0.00 = global 37.40 s
+      // Match zoom-through Z scale-sign (d(scale)/dt > 0)!
+      gsap.set('#act-jade-root', { opacity: 0 });
+      gsap.set('#cam-jade', { scale: 0.36 });
+      gsap.set(['#el-1', '#el-2', '#el-3'], { opacity: 0, x: -34 });
+      gsap.set(['#jr-1', '#jr-2', '#jr-3'], { opacity: 0, y: 40, scale: 0.88 });
+      gsap.set('#brand-lockup', { opacity: 0, y: 26 });
+      gsap.set(['#p-left', '#p-mid', '#p-right'], { opacity: 0 });
+
+      // Entry matching global 37.40 -> 38.25 (local 0.00 -> 0.85)
+      tl.to('#act-jade-root', { opacity: 1, duration: 0.28, ease: 'power2.out' }, 0.14);
+      tl.to('#cam-jade', { scale: 1.0, duration: 0.82, ease: 'power4.out' }, 0.0);
+      FX.speedLines(tl, fxSvg, 0.20, { mode: 'radial', count: 20, color: '#55d099', opacity: 0.35, duration: 0.38 });
+      FX.cameraPunch(tl, '#eng-card', 0.65, { scale: 1.04, returnScale: 1.0, intensity: 8, duration: 0.30 });
+      FX.shockwave(tl, fxSvg, 540, 620, 0.65, { rings: 2, fromR: 40, toR: 360, color: '#55d099', strokeWidth: 6, duration: 0.6 });
+
+      // Pre-stage engineering layers early right after landing so card never looks blank at 38.4s
+      tl.to('#el-1', { opacity: 1, x: 0, duration: 0.34, ease: curve('kit.land') }, 0.72);
+      tl.to('#el-2', { opacity: 1, x: 0, duration: 0.34, ease: curve('kit.land') }, 1.02);
+      tl.to('#el-3', { opacity: 1, x: 0, duration: 0.34, ease: curve('kit.land') }, 1.32);
+
+      // Subtle emphasis punches on "Autonomek" & layer beats
+      FX.squashImpact(tl, '#el-1', 2.20, { dropY: 0, scaleX: 1.03, scaleY: 0.97, duration: 0.20 });
+      FX.squashImpact(tl, '#el-2', 2.85, { dropY: 0, scaleX: 1.03, scaleY: 0.97, duration: 0.20 });
+      FX.squashImpact(tl, '#el-3', 3.45, { dropY: 0, scaleX: 1.03, scaleY: 0.97, duration: 0.20 });
+
+      // Speed gauge rolls 4.6 s -> 0.6 s on "cero coma seis" (global 41.56..42.42 = local 4.16..5.02)
+      const spdProxy = { v: 4.6 };
+      const spdEl = document.getElementById('speed-num');
+      tl.to(spdProxy, {
+        v: 0.6,
+        duration: 0.86,
+        ease: curve('kit.heavy'),
+        onUpdate: function () {
+          spdEl.textContent = spdProxy.v.toFixed(1) + ' s';
+        }
+      }, 4.08);
+      tl.to('#speed-bar-fill', { scaleX: 0.14, backgroundColor: '#55d099', duration: 0.86, ease: curve('kit.heavy') }, 4.08);
+      FX.burst(tl, fxSvg, 815, 490, 4.94, { count: 12, radius: 130, colors: ['#55d099', '#a4cebb', '#FFFFFF'], duration: 0.45 });
+      FX.shockwave(tl, fxSvg, 815, 490, 4.94, { rings: 2, fromR: 20, toR: 185, color: '#55d099', strokeWidth: 6, duration: 0.5 });
+
+      // Animated dashed flow along SVG signal wires
+      tl.to(['#w-left', '#w-mid', '#w-right'], { strokeDashoffset: -72, duration: 4.6, ease: 'none' }, 5.10);
+
+      // Signal particles fire into Cliente (local 7.14), Google (local 7.70), ChatGPT (local 7.96)
+      function fireWire(pId, cardId, t, endX, startX) {
+        tl.set(pId, { opacity: 1, attr: { cx: startX, cy: 905 } }, t - 0.30);
+        tl.to(pId, { attr: { cx: endX, cy: 1020 }, duration: 0.32, ease: curve('kit.whip') }, t - 0.30);
+        tl.to(pId, { opacity: 0, duration: 0.12 }, t + 0.02);
+        tl.to(cardId, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: curve('kit.land') }, t);
+        FX.squashImpact(tl, cardId, t + 0.06, { dropY: 0, scaleX: 1.07, scaleY: 0.93, duration: 0.22 });
+      }
+      fireWire('#p-left', '#jr-1', 7.14, 240, 320);
+      fireWire('#p-mid', '#jr-2', 7.70, 540, 540);
+      fireWire('#p-right', '#jr-3', 7.96, 840, 760);
+      FX.burst(tl, fxSvg, 840, 1070, 8.02, { count: 10, radius: 110, colors: ['#55d099', '#a4cebb'], duration: 0.4 });
+
+      // Official Autonomek lockup settles cleanly at global 45.55 (local 8.15), active pulse through 9.80
+      tl.to('#brand-lockup', { opacity: 1, y: 0, duration: 0.38, ease: curve('kit.land') }, 8.15);
+      tl.to('#cam-jade', { scale: 1.022, duration: 1.65, ease: curve('kit.drift') }, 8.15);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['act-jade'] = tl;
+    })();
+  </script>
+</template>

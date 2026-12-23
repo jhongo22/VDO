@@ -1,0 +1,147 @@
+<template>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    #cap-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    /* Safe zone universal: x 90-990, y 120-1600 -> captions sit at y 1310-1490 */
+    #cap-stage {
+      position: absolute;
+      left: 90px;
+      top: 1310px;
+      width: 900px;
+      height: 180px;
+    }
+    .cap-page {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      align-content: center;
+      justify-content: center;
+      gap: 14px 22px;
+      text-align: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .cap-word {
+      display: inline-block;
+      padding: 9px 19px;
+      border-radius: 16px;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 56px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      background-color: rgba(15, 23, 42, 0.88);
+      box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+      transform-origin: center center;
+    }
+    .cap-word.jade-base {
+      background-color: rgba(18, 27, 23, 0.92);
+      border: 1px solid rgba(164, 206, 187, 0.30);
+    }
+  </style>
+
+  <div id="cap-root" data-composition-id="captions" data-start="0" data-duration="47.2" data-width="1080" data-height="1920">
+    <div id="cap-stage"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const raw = (window.__VOZ_TIMELINE && window.__VOZ_TIMELINE.palabras) || [];
+      const merged = [];
+      for (let i = 0; i < raw.length; i++) {
+        const w = raw[i];
+        if (i + 2 < raw.length &&
+            w.w.toLowerCase() === 'cero' &&
+            raw[i + 1].w.toLowerCase() === 'coma' &&
+            raw[i + 2].w.toLowerCase() === 'seis') {
+          merged.push({ w: '0,6', s: w.s, e: raw[i + 2].e });
+          i += 2;
+          continue;
+        }
+        merged.push({ w: w.w.replace(/\.\.\./g, '…'), s: w.s, e: w.e });
+      }
+
+      // Break cleanly into 3-word max readable karaoke pages
+      const pages = [];
+      let cur = [];
+      for (let i = 0; i < merged.length; i++) {
+        const tok = merged[i];
+        cur.push(tok);
+        const endsSentence = /[.?!:…]$/.test(tok.w);
+        const commaBreak = /,$/.test(tok.w) && cur.length >= 2;
+        if (cur.length >= 3 || endsSentence || commaBreak) {
+          pages.push(cur);
+          cur = [];
+        }
+      }
+      if (cur.length) pages.push(cur);
+
+      const stage = document.getElementById('cap-stage');
+      const tl = gsap.timeline({ paused: true });
+
+      const RED_WORDS = /^(invisible|vacías|sin|no|falta|mitad|sale|tarda|diseño|error)$/i;
+      const JADE_WORDS = /^(autonomek|0,6|segundos|ingeniería|webp|clientes|buscadores|recomienden)$/i;
+
+      pages.forEach((pg, pi) => {
+        const pStart = Math.max(0, pg[0].s - 0.03);
+        const nextStart = (pi + 1 < pages.length) ? pages[pi + 1][0].s : (pg[pg.length - 1].e + 0.65);
+        const pEnd = Math.min(47.12, Math.max(pg[pg.length - 1].e + 0.08, nextStart - 0.04));
+
+        const pageEl = document.createElement('div');
+        pageEl.className = 'cap-page';
+        const isJadeWorld = pg[0].s >= 37.35;
+        const baseBg = isJadeWorld ? 'rgba(18, 27, 23, 0.92)' : 'rgba(15, 23, 42, 0.88)';
+
+        const spans = pg.map((tok) => {
+          const el = document.createElement('span');
+          el.className = 'cap-word' + (isJadeWorld ? ' jade-base' : '');
+          el.textContent = tok.w;
+          pageEl.appendChild(el);
+          return el;
+        });
+        stage.appendChild(pageEl);
+
+        // 100% seek-safe visibility window via tl.set (zero innerHTML mutation!)
+        tl.set(pageEl, { autoAlpha: 1 }, pStart);
+        tl.set(pageEl, { autoAlpha: 0 }, pEnd);
+
+        spans.forEach((el, idx) => {
+          const tok = pg[idx];
+          const clean = tok.w.replace(/[.,?!:…]/g, '');
+          let hiBg = isJadeWorld ? '#55d099' : '#4F46E5';
+          let hiFg = isJadeWorld ? '#050706' : '#FFFFFF';
+          if (!isJadeWorld && RED_WORDS.test(clean)) {
+            hiBg = '#E11D48';
+            hiFg = '#FFFFFF';
+          } else if (!isJadeWorld && JADE_WORDS.test(clean)) {
+            hiBg = '#55d099';
+            hiFg = '#050706';
+          }
+          const tOn = Math.max(pStart, tok.s);
+          const tOff = Math.min(pEnd, (idx + 1 < pg.length) ? pg[idx + 1].s : pEnd);
+
+          tl.set(el, { backgroundColor: hiBg, color: hiFg }, tOn);
+          tl.fromTo(el, { scale: 0.90 }, { scale: 1.07, duration: 0.11, ease: 'power3.out' }, tOn);
+          tl.to(el, { scale: 1.0, duration: 0.14, ease: 'power2.out' }, tOn + 0.11);
+          if (tOff > tOn + 0.04 && idx + 1 < pg.length) {
+            tl.set(el, { backgroundColor: baseBg, color: '#FFFFFF' }, tOff);
+          }
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

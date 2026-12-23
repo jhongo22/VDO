@@ -1,0 +1,49 @@
+{
+  "fps": 60,
+  "seams": [
+    {
+      "id": "hook→sello",
+      "cut": 9.2,
+      "technique": "zoom-through forward (dive into signal ring)",
+      "blur": 14,
+      "exit": { "selector": "#wrap-s1-hook", "axis": "z", "dir": 1 },
+      "entry": { "selector": "#wrap-s2-sello", "axis": "z", "dir": 1, "scanRoot": "#wrap-s2-sello" }
+    },
+    {
+      "id": "sello→registro",
+      "cut": 13.65,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-s2-sello", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#wrap-s3-registro", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "registro→excepcion",
+      "cut": 18.05,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-s3-registro", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#wrap-s4-excepcion", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "excepcion→palanca",
+      "cut": 22.45,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-s4-excepcion", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#wrap-s5-palanca", "axis": "x", "dir": -1 }
+    },
+    {
+      "id": "palanca→orden",
+      "cut": 27.85,
+      "technique": "zoom-through forward (dive into jade portal)",
+      "blur": 16,
+      "exit": { "selector": "#wrap-s5-palanca", "axis": "z", "dir": 1 },
+      "entry": { "selector": "#wrap-s6-orden", "axis": "z", "dir": 1, "scanRoot": "#wrap-s6-orden" }
+    },
+    {
+      "id": "orden→cierre",
+      "cut": 38.25,
+      "technique": "cut-the-curve LEFT",
+      "exit": { "selector": "#wrap-s6-orden", "axis": "x", "dir": -1 },
+      "entry": { "selector": "#wrap-s7-cierre", "axis": "x", "dir": -1 }
+    }
+  ]
+}

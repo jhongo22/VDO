@@ -1,0 +1,186 @@
+<template>
+  <style>
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: block; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: block; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0A100D; }
+    .sign {
+      position: absolute;
+      left: 96px;
+      right: 196px;
+      top: 290px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .sign .tag {
+      display: inline-block;
+      padding: 6px 24px;
+      background: #55D099;
+      border: 6px solid #1A1512;
+      border-radius: 16px;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      letter-spacing: 0.04em;
+      color: #0B1410;
+    }
+    .sign .hl {
+      margin-top: 10px;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 68px;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #F3E7CE;
+      -webkit-text-stroke: 11px #1A1512;
+      paint-order: stroke fill;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s6-orden" data-start="0" data-duration="10.4" data-width="1080" data-height="1920">
+    <svg id="s6-svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <g id="s6-cam">
+        <g id="s6-stage"></g>
+        <g id="s6-world">
+          <!-- Crisp One-Page Process Sheet mounted center-left (already composed for Z-push!) -->
+          <g id="s6-sheet" transform="translate(360,775)">
+            <rect x="-215" y="-245" width="430" height="475" rx="22" fill="#F3E7CE" stroke="#1A1512" stroke-width="10"/>
+            <!-- Jade Header Bar inside the physical paper sheet -->
+            <rect x="-215" y="-245" width="430" height="82" rx="18" fill="#2C7052" stroke="#1A1512" stroke-width="9"/>
+            <text x="0" y="-190" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="38" fill="#F3E7CE">1 HOJA DE ORDEN</text>
+
+            <!-- Step 1: Proceso -->
+            <g id="s6-row-1" transform="translate(0,-95)">
+              <rect x="-175" y="-36" width="350" height="76" rx="14" fill="#E6F3EC" stroke="#1A1512" stroke-width="6"/>
+              <circle cx="-126" cy="2" r="24" fill="#55D099" stroke="#1A1512" stroke-width="5"/>
+              <path id="s6-chk-1" d="M-137 2 L-128 12 L-114 -8" fill="none" stroke="#1A1512" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/>
+              <text x="-82" y="14" font-family="Inter Tight" font-weight="800" font-size="34" fill="#1A1512">1. PROCESO</text>
+            </g>
+
+            <!-- Step 2: Reglas -->
+            <g id="s6-row-2" transform="translate(0,12)">
+              <rect x="-175" y="-36" width="350" height="76" rx="14" fill="#E6F3EC" stroke="#1A1512" stroke-width="6"/>
+              <circle cx="-126" cy="2" r="24" fill="#55D099" stroke="#1A1512" stroke-width="5"/>
+              <path id="s6-chk-2" d="M-137 2 L-128 12 L-114 -8" fill="none" stroke="#1A1512" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/>
+              <text x="-82" y="14" font-family="Inter Tight" font-weight="800" font-size="34" fill="#1A1512">2. REGLAS</text>
+            </g>
+
+            <!-- Step 3: Sistema -->
+            <g id="s6-row-3" transform="translate(0,119)">
+              <rect x="-175" y="-36" width="350" height="76" rx="14" fill="#E6F3EC" stroke="#1A1512" stroke-width="6"/>
+              <circle cx="-126" cy="2" r="24" fill="#55D099" stroke="#1A1512" stroke-width="5"/>
+              <path id="s6-chk-3" d="M-137 2 L-128 12 L-114 -8" fill="none" stroke="#1A1512" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/>
+              <text x="-82" y="14" font-family="Inter Tight" font-weight="800" font-size="34" fill="#1A1512">3. SISTEMA</text>
+            </g>
+          </g>
+
+          <!-- Clean Jade Conveyor Belt running smoothly at bottom -->
+          <g id="s6-belt" transform="translate(0,1045)">
+            <rect x="-60" y="0" width="760" height="58" rx="28" fill="#1F332A" stroke="#1A1512" stroke-width="9"/>
+            <line x1="-20" y1="29" x2="660" y2="29" stroke="#55D099" stroke-width="6" stroke-dasharray="18 18" opacity="0.55"/>
+            <rect x="70" y="58" width="40" height="108" fill="#1A2620" stroke="#1A1512" stroke-width="7"/>
+            <rect x="500" y="58" width="40" height="108" fill="#1A2620" stroke="#1A1512" stroke-width="7"/>
+          </g>
+
+          <!-- Smooth aligned jade parcels gliding along belt -->
+          <g id="s6-parcels">
+            <g transform="translate(-140,992)">
+              <g id="s6-p1">
+                <rect x="-46" y="-44" width="92" height="88" rx="14" fill="#55D099" stroke="#1A1512" stroke-width="7"/>
+                <path d="M-18 2 L-5 15 L20 -14" fill="none" stroke="#1A1512" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+            <g transform="translate(-310,992)">
+              <g id="s6-p2">
+                <rect x="-46" y="-44" width="92" height="88" rx="14" fill="#A4CEBB" stroke="#1A1512" stroke-width="7"/>
+                <path d="M-18 2 L-5 15 L20 -14" fill="none" stroke="#1A1512" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+            <g transform="translate(-480,992)">
+              <g id="s6-p3">
+                <rect x="-46" y="-44" width="92" height="88" rx="14" fill="#55D099" stroke="#1A1512" stroke-width="7"/>
+                <path d="M-18 2 L-5 15 L20 -14" fill="none" stroke="#1A1512" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>
+            </g>
+          </g>
+
+          <!-- Jade lever stand -->
+          <g id="s6-lever-box" transform="translate(650,1210)">
+            <rect x="-36" y="-220" width="72" height="220" rx="14" fill="#21352C" stroke="#1A1512" stroke-width="8"/>
+            <g id="s6-lever">
+              <line x1="0" y1="-210" x2="10" y2="-360" stroke="#F3E7CE" stroke-width="16" stroke-linecap="round"/>
+              <circle cx="10" cy="-365" r="38" fill="#55D099" stroke="#1A1512" stroke-width="8"/>
+            </g>
+          </g>
+
+          <!-- Don Turbo calm & smiling on right -->
+          <g id="s6-don-anchor" transform="translate(825,1210)"></g>
+          <g id="s6-marks"></g>
+        </g>
+        <g id="s6-overlay"></g>
+      </g>
+    </svg>
+
+    <div class="sign">
+      <div class="tag">EL ORDEN CORRECTO</div>
+      <div class="hl">PRIMERO ORDENAS.<br/>LUEGO AUTOMATIZAS.</div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/toon-rig.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s6-orden"]') || document;
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      const SCENE_START = 27.85;
+      const SCENE_DUR = 10.4;
+
+      q('#s6-stage').innerHTML = ToonRig.buildStageSVG('s6', { accent: ToonRig.JADE, wallTop: '#12201A', wallBot: '#09100D', beamCol: '#182C23', coneCol: '#55D099', coneOp: 0.12, lampX: 430 });
+      q('#s6-overlay').innerHTML = ToonRig.buildFilmOverlay('s6');
+      q('#s6-don-anchor').innerHTML = ToonRig.buildDonSVG('s6-don', { tie: ToonRig.JADE, hatBand: ToonRig.JADE, flip: true });
+
+      const don = ToonRig.rig(tl, root, 's6-don');
+      const fxSvg = FX.ensureLayer(root.querySelector('#root'), 'fx-s6', 1080, 1920);
+
+      // Z-push arrival rule: composed, zero shrinking scale intro in first 0.5s!
+      don.face(0, 'happy', 'set');
+      tl.set('#s6-lever', { rotation: -22, svgOrigin: '0 -210' }, 0);
+
+      // Anchor 1: "proceso" (28.877 -> 1.03s local) -> Check 1 draws on!
+      tl.to('#s6-chk-1', { strokeDashoffset: 0, duration: 0.34, ease: MotionKit.curve('kit.reveal') }, 1.02);
+      FX.burst(tl, fxSvg, 234, 682, 1.15, { count: 9, radius: 95, colors: ['#55D099', '#A4CEBB', '#F3E7CE'], seed: 101 });
+      don.armSwing('l', 0.95, 55, 0.24, 'back.out(1.5)');
+
+      // Anchor 2: "reglas" (31.790 -> 3.94s local) -> Check 2 draws on + team happy jump!
+      tl.to('#s6-chk-2', { strokeDashoffset: 0, duration: 0.34, ease: MotionKit.curve('kit.reveal') }, 3.92);
+      FX.burst(tl, fxSvg, 234, 789, 4.05, { count: 10, radius: 105, colors: ['#55D099', '#F4B83A', '#F3E7CE'], seed: 102 });
+      FX.shockwave(tl, fxSvg, 360, 789, 4.05, { rings: 1, toR: 185, color: '#55D099', strokeWidth: 6 });
+      don.jump(4.95, 85);
+
+      // Anchor 3: "sistema" (36.168 -> 8.32s local) -> Check 3 + smooth jade lever pull!
+      tl.to('#s6-chk-3', { strokeDashoffset: 0, duration: 0.34, ease: MotionKit.curve('kit.reveal') }, 7.85);
+      tl.to('#s6-lever', { rotation: 38, duration: 0.38, ease: MotionKit.curve('kit.heavy'), svgOrigin: '0 -210' }, 8.15);
+      don.armSwing('r', 8.12, -32, 0.32, MotionKit.curve('kit.heavy'));
+      FX.burst(tl, fxSvg, 665, 855, 8.32, { count: 12, radius: 145, colors: ['#55D099', '#A4CEBB', '#F3E7CE'], seed: 103 });
+      FX.shockwave(tl, fxSvg, 665, 855, 8.32, { rings: 2, toR: 210, color: '#55D099', strokeWidth: 8 });
+      FX.sparkTrail(tl, fxSvg, [{ x: 40, y: 992 }, { x: 320, y: 992 }, { x: 590, y: 992 }], 8.4, { count: 18, color: '#55D099', spread: 24, duration: 0.9, seed: 104 });
+
+      // Smooth aligned jade parcels glide effortlessly inside 10.4s duration!
+      tl.to('#s6-p1', { x: 640, duration: 2.0, ease: 'none' }, 8.2);
+      tl.to('#s6-p2', { x: 640, duration: 1.7, ease: 'none' }, 8.55);
+      tl.to('#s6-p3', { x: 640, duration: 1.4, ease: 'none' }, 8.85);
+
+      don.idle(0, SCENE_DUR, 1.2);
+      don.blinks(0, SCENE_DUR);
+      don.talk((window.TIMELINE && window.TIMELINE.palabras) || [], SCENE_START, SCENE_START + SCENE_DUR, 'smile');
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s6-orden'] = tl;
+    })();
+  </script>
+</template>

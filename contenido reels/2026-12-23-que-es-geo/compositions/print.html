@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #print-root { position: relative; width: 100%; height: 100%; background: transparent; pointer-events: none; }
+    #print-wipe { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="print-root" data-composition-id="print" data-width="1080" data-height="1920">
+    <canvas id="print-wipe" width="1080" height="1920" data-layout-ignore="true"></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const g = document.getElementById('print-wipe').getContext('2d');
+      const W = [[6.38, '#E23D28'], [14.75, '#17203A'], [18.2, '#2F5BD7'], [27.3, '#17937F'], [34.25, '#17203A'], [40.52, '#E23D28'], [49.28, '#FFC629'], [56.72, '#17203A'], [60.6, '#2F5BD7']];
+      const H = 0.2, c = 108;
+      function draw(T) {
+        g.clearRect(0, 0, 1080, 1920);
+        const r = FX.rand(1 + Math.floor(T * 15));
+        for (let i = 0; i < 110; i++) { g.fillStyle = i % 4 ? 'rgba(251,244,226,.75)' : 'rgba(23,32,58,.6)'; g.fillRect(r() * 1080, r() * 1920, 1.5 + r() * 3, 1.5 + r() * 3); }
+        for (const [t, col] of W) {
+          const u = (T - t) / H; if (u < -1.6 || u > 1.6) continue;
+          g.fillStyle = col; g.beginPath();
+          for (let x = 0; x <= 10; x++) for (let y = 0; y <= 18; y++) {
+            const d = ((x + y) / 28 - 0.5) * 0.9, v = u - d, k = Math.max(0, Math.min(1, (1.05 - Math.abs(v)) / 0.58)), R = k * c * 0.76;
+            if (R > 0.5) { const px = x * c + (y % 2) * 0, py = y * c; g.moveTo(px + R, py); g.arc(px, py, R, 0, 6.2832); }
+          }
+          g.fill();
+        }
+      }
+      const k = { t: 0 }, tl = gsap.timeline({ paused: true });
+      tl.to(k, { t: 62.75, duration: 62.75, ease: 'none', onUpdate: () => draw(k.t) }, 0); draw(0);
+      window.__timelines = window.__timelines || {}; window.__timelines['print'] = tl;
+    })();
+  </script>
+</template>

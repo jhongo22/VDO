@@ -1,0 +1,72 @@
+<template>
+  <style>
+    @font-face { font-family: 'AlfaSlab'; src: url('assets/fonts/alfa-slab-one-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: block; }
+    @font-face { font-family: 'PlexMono'; src: url('assets/fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'InterTight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; }
+    #act4-root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #F0E3C6; }
+    #act4-bg, #act4-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #act4-stage .dz-shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    #act4-stage svg { display: block; overflow: visible; }
+  </style>
+  <div id="act4-root" data-composition-id="act4" data-width="1080" data-height="1920">
+    <canvas id="act4-bg" width="1080" height="1920"></canvas>
+    <div id="act4-stage"></div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/dossier.js"></script>
+  <script>
+    (function () {
+      const { C, S, slab, mono, sans, at, shop, bot, hand, lens, stamp, fridge, rays, act, F } = DZ;
+
+      const slot = (id, x, y, w, arr, col) => `<rect x="${x}" y="${y}" width="${w}" height="160" fill="${col}" ${S}/>` + arr.map((t, i) => `<g id="${id}${i}">${slab(x + w / 2, y + 116, 96, t, { shadow: null })}</g>`).join('');
+      const row = (i, y, k, t, w) => `<g id="d2r${i}"><rect x="90" y="${y}" width="870" height="380" fill="${C.white}" ${S}/>${mono(140, y + 100, 56, k, { fill: C.blue })}<rect id="d2m${i}" x="124" y="${y + 170}" width="${w}" height="130" fill="${C.yellow}"/>${sans(140, y + 268, 88, t)}</g>`;
+      let l = ''; for (let i = 0; i < 9; i++) l += `<path d="M-200 ${1300 - i * 96} H1280" stroke="${C.ink}" stroke-width="${i % 2 ? 3 : 7}" opacity="${i % 2 ? .35 : .6}"/>`;
+      const K = act('act4', 49.28, Object.assign([
+        { id: 'd1', at: 49.28, bg: { base: C.blue, dots: [{ col: C.ink, f: F.edge(1.2), angle: .4 }, { col: C.sky, f: F.glow(520, 700, 700, .8), angle: .1 }] },
+          svg: at('d1ph', 520, 800, `<rect x="-420" y="-430" width="840" height="900" fill="${C.white}" ${S}/><rect x="-370" y="-380" width="740" height="680" fill="${C.sky}" ${S}/><g transform="translate(120 296) scale(.72)">${shop('d1sh', 520, 780, C.blue, 'TU NEGOCIO', { fs: 68 })}</g><rect x="-366" y="-376" width="732" height="672" fill="url(#dz-dot-soft)"/><g id="d1rip" opacity="0"><path d="M-330 -80 L-260 -130 L-180 -64 L-90 -140 L0 -70 L110 -134 L200 -70 L320 -110 L300 40 L210 86 L110 30 L10 96 L-100 36 L-220 84 L-320 50 Z" fill="${C.blue}" ${S}/></g>${mono(0, 400, 52, 'foto.jpg', { a: 'middle' })}`, { r: 3 })
+            + `<g id="d1tw">${at('d1t', 500, 820, `<text font-family="AlfaSlab" font-size="160" text-anchor="middle" y="0" dx="12" dy="12" fill="${C.ink}" data-layout-ignore="true">20 años</text><text font-family="AlfaSlab" font-size="160" text-anchor="middle" y="0" fill="${C.yellow}">20 años</text>`)}</g><g id="d1hw" transform="translate(500 670)">${hand('d1hand')}</g>` },
+        { id: 'd2', at: 52.14, bg: { base: C.paper, dots: [{ col: C.green, f: F.diag(.8), angle: .4, op: .7 }, { col: C.blue, f: F.edge(.8), angle: .1 }] },
+          svg: row(0, 480, 'QUÉ HACES', 'Reparo neveras', 720) + row(1, 1000, 'DÓNDE', 'En Medellín', 580) + row(2, 1520, 'A QUÉ PRECIO', 'Revisión $50.000', 780) + row(3, 2040, 'QUIÉN LO CONFIRMA', '312 reseñas', 590) + `<g id="d2pen"><path d="M0 0 L34 -92 L230 -370 L318 -310 L128 -30 Z" fill="${C.red}" ${S}/><path d="M0 0 L34 -92 L128 -30 Z" fill="${C.white}" ${S}/><path d="M0 0 L12 -34 L46 -12 Z" fill="${C.ink}"/></g>` },
+        { id: 'd2b', at: 55.74, bg: { base: C.green, dots: [{ col: C.yellow, f: F.halo(520, 560, 260, 1.1, 260), angle: .4 }, { col: C.ink, f: F.edge(1.1), angle: .1 }] },
+          svg: `<rect x="110" y="170" width="820" height="640" fill="${C.white}" ${S}/><rect x="110" y="170" width="820" height="66" fill="${C.blue}" ${S}/>` + ['Reparo neveras', 'En Medellín', 'Revisión $50.000', '312 reseñas'].map((t, i) => `<rect x="146" y="${276 + i * 128}" width="${[600, 470, 660, 480][i]}" height="98" fill="${C.yellow}"/>${sans(162, 349 + i * 128, 72, t)}`).join('')
+            + at('d2bs', 330, 1320, shop('d2bsh', 380, 450, C.blue, 'TU NEGOCIO', { fs: 50 }), { filter: 'boil' }) + stamp('d2bst', 720, 960, 460, ['SE PUEDE', 'CITAR'], { fs: 78, r: 7, col: C.blue }) },
+        { id: 'd3', at: 56.72, bg: { base: C.yellow, dots: [{ col: C.red, f: F.edge(1.1), angle: .4 }, { col: C.white, f: F.halo(520, 760, 420, .9, 60), angle: .1 }] },
+          svg: at('d3ph', 520, 725, `<rect x="-300" y="-600" width="600" height="1180" rx="80" fill="${C.ink}" ${S}/><rect x="-262" y="-560" width="524" height="1100" rx="50" fill="${C.white}"/><g transform="translate(0 -290) scale(.62)">${bot('d3bot', { body: false })}</g>${slab(0, -60, 60, '¿Qué buscas?', { shadow: null })}<rect x="-232" y="380" width="464" height="120" rx="60" fill="${C.sky}" ${S}/><circle cx="168" cy="440" r="42" fill="${C.red}" ${S}/><path d="M168 462 v-42 m-18 18 l18 -18 l18 18" fill="none" stroke="${C.white}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>${mono(-200, 456, 44, '¿Quién…', { id: 'd3q' })}`, { r: -3 })
+            + at('d3b1', 560, 830, `<path d="M-190 -70 H230 V80 H-190 Z" fill="${C.blue}" ${S}/>${sans(20, 30, 74, '¿Quién…?', { a: 'middle', fill: C.white })}`) },
+        { id: 'd4', at: 58.62, bg: { base: C.green, dots: [{ col: C.ink, f: F.edge(1.2), angle: .4 }, { col: C.white, f: F.diag(.5), angle: .15, op: .5 }] },
+          svg: slab(110, 380, 130, '¿Quién', { a: 'start', fill: C.white, shadow: C.ink, off: 10 }) + slot('d4a', 100, 450, 840, ['pinta casas', 'hace tortas', 'tu servicio'], C.yellow) + slab(110, 770, 130, 'en', { a: 'start', fill: C.white, shadow: C.ink, off: 10 }) + slot('d4b', 100, 840, 840, ['Cali', 'Bogotá', 'tu ciudad'], C.sky) + `<g id="d4q">${slab(520, 1240, 260, '?', { fill: C.white, shadow: C.red, off: 14 })}</g>` },
+        { id: 'd5', at: 60.6, bg: { base: C.paper, dots: [{ col: C.sky, f: F.halo(540, 900, 420, .9, 30), angle: .5 }, { col: C.red, f: F.edge(.7), angle: .2, op: .55 }] },
+          svg: l + `<rect x="-300" y="1300" width="1700" height="900" fill="${C.ink}"/>` + at('d5tallw', 318, 1300, shop('d5tall', 400, 600, C.blue, 'TU NEGOCIO', { fs: 52 }), { filter: 'boil' }) + at('d5smallw', 790, 1300, shop('d5small', 290, 400, C.green, 'EL VECINO', { fs: 44, n: 5 }), { filter: 'boil' })
+            + at('d5handw', 790, 840, hand('d5hand')) + `<g id="d5h"><rect x="90" y="140" width="860" height="262" fill="${C.white}" ${S}/>${slab(520, 258, 104, '¿A quién', {})}${slab(520, 366, 104, 'nombra?', {})}</g>` }
+      ], { end: 62.75 }));
+      const { tl, L } = K, whip = MotionKit.curve('kit.whip');
+      // 24 · sacar los 20 años
+      K.rise('#d1ph', 49.28, { y: 1000, r: -12 }, { d: .36 }); K.rise('#d1tw', 49.28, { y: 1000 }, { d: .36 });
+      tl.fromTo('#d1hand', { y: -800 }, { y: 20, duration: .3, ease: 'power3.in' }, L(49.4)); K.squash('#d1t', 49.7, .88); K.shake('d1', 49.7, 14);
+      [[50.0, -26], [50.22, 0], [50.42, -48], [50.66, -8], [50.9, -78]].forEach(([t, y]) => { tl.to(['#d1hand', '#d1t'], { y, duration: .18, ease: 'power2.inOut' }, L(t)); tl.to('#d1ph', { y: y * .4, duration: .18, ease: 'power2.inOut' }, L(t)); });
+      K.show('#d1rip', 51.4); tl.to('#d1ph', { y: 40, rotation: 4, duration: .4, ease: 'back.out(2)', transformOrigin: '50% 50%' }, L(51.4)); tl.to('#d1t', { y: -440, scale: 1.12, rotation: -5, duration: .3, ease: 'back.out(1.8)', transformOrigin: '50% 50%' }, L(51.4)); tl.to('#d1hand', { y: -520, duration: .3, ease: 'back.out(1.8)' }, L(51.4)); K.shake('d1', 51.42, 34);
+      K.cam('d1', 49.28, {}, { scale: 1.08 }, 2.0);
+      // 25 · página reescrita (la cámara baja con cada dato)
+      tl.set('#d2pen', { x: 1300, y: 700 }, 0); K.rise('#d2r0', 52.14, { x: 1100 }, { d: .34 });
+      tl.set('#d2-cam', { y: 150 }, 0);
+      const ry = [150, -300, -820, -1340], tt = [52.72, 53.44, 54.34, 55.2];
+      tt.forEach((t, i) => { if (i) { tl.to('#d2-cam', { y: ry[i], duration: .34, ease: whip }, L(t - .22)); tl.fromTo('#d2r' + i, { x: 1200 }, { x: 0, duration: .32, ease: 'back.out(1.2)' }, L(t - .2)); } K.wipe('#d2m' + i, t + .1, .3); tl.to('#d2pen', { x: 130, y: 480 + i * 520 + 290, duration: .2, ease: 'power2.out' }, L(t - .12)); tl.to('#d2pen', { x: [830, 690, 890, 700][i], duration: .3, ease: MotionKit.curve('kit.heavy') }, L(t + .1)); K.shake('d2', t + .1, 10); });
+      K.cam('d2b', 55.74, { scale: 1.2 }, { scale: 1.03 }, .32, 'expo.out'); K.rise('#d2bs', 55.74, { y: 700 }, { d: .34 }); K.slam('d2b', '#d2bst', 56.04, 26); K.hop('#d2bs', 56.06, 60, .26);
+      // 26a · teléfono
+      K.rise('#d3ph', 56.72, { y: 1300, r: 16 }, { d: .42 }); K.look('d3bot', 57.0, 0, 22); K.squash('#d3ph', 57.72, .97); tl.set('#d3q', { opacity: 0 }, L(57.74)); tl.set('#d3b1', { opacity: 0 }, 0); K.show('#d3b1', 57.74); tl.fromTo('#d3b1', { y: 400, scale: .7 }, { y: 0, scale: 1, duration: .32, ease: 'back.out(1.8)', transformOrigin: '50% 50%', immediateRender: false }, L(57.74)); K.look('d3bot', 58.1, 6, 10); K.hop('#d3ph', 58.15, 24, .3);
+      K.cam('d3', 56.72, {}, { scale: 1.1 }, 1.9);
+      // 26b · plantilla
+      const roll = (p, ts) => ts.forEach((t, i) => { const s = '#' + p + i; if (i) tl.set(s, { opacity: 0 }, 0); if (i) { K.show(s, t); tl.fromTo(s, { y: 46 }, { y: 0, duration: .16, ease: 'back.out(2)' }, L(t)); } if (ts[i + 1]) K.hide(s, ts[i + 1]); });
+      roll('d4a', [58.62, 58.8, 58.98]); roll('d4b', [58.62, 59.3, 59.56]); K.shake('d4', 59.0, 14); K.shake('d4', 59.58, 16); K.pop('#d4q', 59.72, { d: .3, b: 2.6 }); K.cam('d4', 58.62, { scale: 1.1 }, { scale: 1 }, .4, 'expo.out'); K.camTo('d4', 59.1, { scale: 1.06 }, 1.45, 'none');
+      // 26c · rueda final → frame 0
+      K.pop('#d5h', 60.6, { d: .28, from: .5 }); K.cam('d5', 60.6, { scale: 1.14 }, { scale: 1 }, .45, 'expo.out');
+      tl.fromTo('#d5hand', { x: 0, y: -90 }, { x: -455, y: -180, duration: .42, ease: 'power2.inOut' }, L(60.68)); tl.to('#d5hand', { x: 0, y: -90, duration: .42, ease: 'power2.inOut' }, L(61.14)); tl.to('#d5hand', { x: -455, y: -180, duration: .42, ease: 'power2.inOut' }, L(61.6)); tl.to('#d5hand', { x: -150, y: -30, duration: .6, ease: 'power2.inOut' }, L(62.1));
+      [[60.8, -14], [61.3, 14], [61.75, -14], [62.3, 4]].forEach(([t, x]) => { K.look('d5tall', t, -x, -10); K.look('d5small', t, x, -12); }); K.hop('#d5tallw', 60.95, 40, .3); K.hop('#d5smallw', 61.45, 60, .3); K.hop('#d5tallw', 61.95, 50, .32);
+      K.camTo('d5', 62.0, { scale: 1.1 }, .75, 'sine.in');
+
+      K.done();
+    })();
+  </script>
+</template>

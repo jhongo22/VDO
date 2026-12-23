@@ -1,0 +1,203 @@
+<template>
+  <style>
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: block; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: block; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0D100F; }
+    .scene-title {
+      position: absolute;
+      left: 96px;
+      right: 196px;
+      top: 295px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .scene-title .l1 {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 76px;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: #F3E7CE;
+      -webkit-text-stroke: 11px #1A1512;
+      paint-order: stroke fill;
+    }
+    .scene-title .l2 {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 88px;
+      line-height: 0.95;
+      letter-spacing: -0.02em;
+      color: #F2543D;
+      -webkit-text-stroke: 11px #1A1512;
+      paint-order: stroke fill;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-hook" data-start="0" data-duration="9.2" data-width="1080" data-height="1920">
+    <svg id="s1-svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <g id="s1-cam">
+        <g id="s1-stage"></g>
+        <g id="s1-world">
+          <!-- Three brass signal rings on back wall (hidden until 'tres señales') -->
+          <g id="s1-rings">
+            <g transform="translate(260,615)">
+              <g id="s1-ring-1">
+                <circle cx="0" cy="0" r="64" fill="#2A2522" stroke="#1A1512" stroke-width="9"/>
+                <circle cx="0" cy="0" r="48" fill="#F2543D" stroke="#1A1512" stroke-width="6"/>
+                <text x="0" y="21" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="62" fill="#F3E7CE" stroke="#1A1512" stroke-width="3">1</text>
+              </g>
+            </g>
+            <g transform="translate(505,575)">
+              <g id="s1-ring-2">
+                <circle cx="0" cy="0" r="64" fill="#2A2522" stroke="#1A1512" stroke-width="9"/>
+                <circle cx="0" cy="0" r="48" fill="#F4B83A" stroke="#1A1512" stroke-width="6"/>
+                <text x="0" y="21" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="62" fill="#1A1512">2</text>
+              </g>
+            </g>
+            <g transform="translate(750,615)">
+              <g id="s1-ring-3">
+                <circle cx="0" cy="0" r="64" fill="#2A2522" stroke="#1A1512" stroke-width="9"/>
+                <circle cx="0" cy="0" r="48" fill="#F2543D" stroke="#1A1512" stroke-width="6"/>
+                <text x="0" y="21" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="62" fill="#F3E7CE" stroke="#1A1512" stroke-width="3">3</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- Giant 1930s Tolva Turbo lever pedestal on right -->
+          <g id="s1-machine" transform="translate(745,1210)">
+            <!-- Riveted pedestal base -->
+            <path d="M-125 0 L-100 -240 L100 -240 L125 0 Z" fill="#303936" stroke="#1A1512" stroke-width="9" stroke-linejoin="round"/>
+            <rect x="-82" y="-198" width="164" height="106" rx="14" fill="#1B211F" stroke="#1A1512" stroke-width="6"/>
+            <!-- Rivets -->
+            <circle cx="-86" cy="-28" r="8" fill="#F4B83A" stroke="#1A1512" stroke-width="3"/>
+            <circle cx="86" cy="-28" r="8" fill="#F4B83A" stroke="#1A1512" stroke-width="3"/>
+            <circle cx="-72" cy="-220" r="7" fill="#F4B83A" stroke="#1A1512" stroke-width="3"/>
+            <circle cx="72" cy="-220" r="7" fill="#F4B83A" stroke="#1A1512" stroke-width="3"/>
+            <!-- Warning meter -->
+            <path d="M-56 -126 A56 56 0 0 1 56 -126 Z" fill="#F3E7CE" stroke="#1A1512" stroke-width="5"/>
+            <path d="M0 -126 L44 -158 A56 56 0 0 1 56 -126 Z" fill="#F2543D"/>
+            <line id="s1-needle" x1="0" y1="-126" x2="36" y2="-160" stroke="#1A1512" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="0" cy="-126" r="10" fill="#1A1512"/>
+            <!-- Lever plate -->
+            <rect x="-112" y="-268" width="224" height="36" rx="10" fill="#262D2A" stroke="#1A1512" stroke-width="7"/>
+            <text x="0" y="-242" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="22" fill="#F4B83A">TURBO</text>
+            <!-- Pivoting Red Lever -->
+            <g id="s1-lever">
+              <line x1="0" y1="-266" x2="-35" y2="-470" stroke="#F3E7CE" stroke-width="18" stroke-linecap="round"/>
+              <line x1="0" y1="-266" x2="-35" y2="-470" stroke="#1A1512" stroke-width="26" stroke-linecap="round" opacity="0.25"/>
+              <line x1="0" y1="-266" x2="-35" y2="-470" stroke="#1A1512" stroke-width="7" stroke-linecap="round" stroke-dasharray="0"/>
+              <circle cx="-35" cy="-476" r="46" fill="#F2543D" stroke="#1A1512" stroke-width="8"/>
+              <path d="M-54 -494 A24 24 0 0 1 -22 -504" fill="none" stroke="#F3E7CE" stroke-width="7" stroke-linecap="round" opacity="0.72"/>
+            </g>
+          </g>
+
+          <!-- Giant Brake Wheel Stamp ('FRENA') that slams onto the lever -->
+          <g transform="translate(705,830)">
+            <g id="s1-brake" opacity="0">
+              <circle cx="0" cy="0" r="112" fill="#F2543D" stroke="#1A1512" stroke-width="11"/>
+              <circle cx="0" cy="0" r="90" fill="none" stroke="#F3E7CE" stroke-width="7" stroke-dasharray="22 14"/>
+              <text x="0" y="18" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="52" fill="#F3E7CE" stroke="#1A1512" stroke-width="3">¡FRENA!</text>
+            </g>
+          </g>
+
+          <!-- Don Turbo grounded on left-center -->
+          <g id="s1-don-anchor" transform="translate(405,1210)"></g>
+          <g id="s1-marks"></g>
+        </g>
+        <g id="s1-overlay"></g>
+      </g>
+    </svg>
+
+    <div id="s1-title" class="scene-title">
+      <div class="l1">NO AUTOMATICES</div>
+      <div class="l2">TODAVÍA</div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/toon-rig.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s1-hook"]') || document;
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      const SCENE_START = 0.0;
+      const SCENE_DUR = 9.2;
+
+      q('#s1-stage').innerHTML = ToonRig.buildStageSVG('s1', { accent: ToonRig.AMBER, coneCol: '#F4B83A', coneOp: 0.12, lampX: 540 });
+      q('#s1-overlay').innerHTML = ToonRig.buildFilmOverlay('s1');
+      q('#s1-don-anchor').innerHTML = ToonRig.buildDonSVG('s1-don', { tie: ToonRig.AMBER, hatBand: ToonRig.RED });
+
+      const don = ToonRig.rig(tl, root, 's1-don');
+      const fxSvg = FX.ensureLayer(root.querySelector('#root'), 'fx-s1', 1080, 1920);
+      const marks = q('#s1-marks');
+
+      // Initial states — frame 0 is FULL HOOK (no black, no slow fade!)
+      don.face(0, 'worried', 'set');
+      don.armSwing('r', 0, -68, 0.01, 'none');
+      don.armSwing('l', 0, 28, 0.01, 'none');
+      tl.set(['#s1-ring-1', '#s1-ring-2', '#s1-ring-3'], { scale: 0, opacity: 0, transformOrigin: '50% 50%' }, 0);
+      tl.set('#s1-lever', { rotation: -6, svgOrigin: '0 -266' }, 0);
+      tl.set('#s1-needle', { rotation: 16, svgOrigin: '0 -126' }, 0);
+
+      // Frame 0 punch + speed lines + jittering lever tension
+      FX.speedLines(tl, fxSvg, 0.0, { mode: 'radial', count: 16, color: '#F4B83A', opacity: 0.3, duration: 0.38, cx: 710, cy: 740, seed: 4 });
+      FX.cameraPunch(tl, '#s1-cam', 0.0, { scale: 1.07, returnScale: 1.0, intensity: 9, duration: 0.32, seed: 2 });
+      don.sweat(marks, 410, 820, 0.12, 4, 15);
+
+      // Lever shakes eagerly during hook (0.1 → 2.9s)
+      for (let i = 0; i < 14; i++) {
+        const ang = i % 2 === 0 ? -10 : 4;
+        tl.to('#s1-lever', { rotation: ang, duration: 0.14, ease: 'sine.inOut', svgOrigin: '0 -266' }, 0.25 + i * 0.18);
+        tl.to('#s1-needle', { rotation: i % 2 === 0 ? 28 : 4, duration: 0.14, ease: 'sine.inOut', svgOrigin: '0 -126' }, 0.25 + i * 0.18);
+      }
+
+      // Anchor: "automatizar." (3.158s) -> Don jerks hand back, hat pops!
+      don.face(3.05, 'shocked');
+      don.hatPop(3.08, 52);
+      don.armSwing('r', 3.05, 16, 0.24, MotionKit.curve('kit.whip'));
+      FX.burst(tl, fxSvg, 710, 740, 3.15, { count: 10, radius: 135, colors: ['#F2543D', '#F4B83A', '#F3E7CE'], seed: 9 });
+      FX.shockwave(tl, fxSvg, 710, 740, 3.15, { rings: 2, toR: 185, color: '#F2543D', strokeWidth: 7 });
+      don.dustPuff(marks, 405, 1205, 3.18, 5, '#F3E7CE', 22);
+
+      // Anchor: "tres señales" (4.95s → 5.60s) -> 3 brass rings pop with uneven rhythm!
+      const tRings = 4.92;
+      tl.fromTo('#s1-ring-1', { scale: 0.2, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.34, ease: 'back.out(2.1)', immediateRender: false }, tRings);
+      tl.fromTo('#s1-ring-2', { scale: 0.2, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.34, ease: 'back.out(2.1)', immediateRender: false }, tRings + 0.16);
+      tl.fromTo('#s1-ring-3', { scale: 0.2, opacity: 0, y: 40 }, { scale: 1, opacity: 1, y: 0, duration: 0.34, ease: 'back.out(2.1)', immediateRender: false }, tRings + 0.38);
+      don.face(4.95, 'thinking', 'ease');
+      don.armSwing('l', 4.95, 92, 0.26, 'back.out(1.6)');
+      don.jump(5.15, 95);
+      FX.burst(tl, fxSvg, 260, 615, tRings + 0.08, { count: 7, radius: 95, colors: ['#F2543D', '#F4B83A'], seed: 21 });
+      FX.burst(tl, fxSvg, 505, 575, tRings + 0.24, { count: 7, radius: 95, colors: ['#F4B83A', '#F3E7CE'], seed: 22 });
+      FX.burst(tl, fxSvg, 750, 615, tRings + 0.46, { count: 7, radius: 95, colors: ['#F2543D', '#F4B83A'], seed: 23 });
+
+      // Anchor: "frena" (6.868s) -> Giant ¡FRENA! wheel slams onto the red lever!
+      tl.set('#s1-brake', { opacity: 1, scale: 2.0, rotation: -45, transformOrigin: '50% 50%' }, 6.72);
+      tl.to('#s1-brake', { scale: 1.0, rotation: -8, duration: 0.24, ease: MotionKit.curve('kit.heavy') }, 6.72);
+      FX.squashImpact(tl, '#s1-brake', 6.92, { dropY: 0, scaleX: 1.16, scaleY: 0.86, duration: 0.28, transformOrigin: '50% 50%' });
+      FX.burst(tl, fxSvg, 715, 820, 6.87, { count: 14, radius: 195, colors: ['#F2543D', '#F4B83A', '#F3E7CE'], seed: 31 });
+      FX.shockwave(tl, fxSvg, 715, 820, 6.87, { rings: 2, toR: 250, color: '#F4B83A', strokeWidth: 9 });
+      FX.cameraPunch(tl, '#s1-cam', 6.87, { scale: 1.08, returnScale: 1.0, intensity: 12, duration: 0.34, seed: 11 });
+      don.face(6.87, 'angry');
+      don.armSwing('r', 6.82, -108, 0.22, MotionKit.curve('kit.whip'));
+
+      // Camera push dive toward Ring #1 right before seam @9.200 (axis: z, dir: +1)
+      tl.to('#s1-world', { scale: 1.18, svgOrigin: '260 615', duration: 0.65, ease: 'power3.in' }, 8.55);
+
+      // Idle, blinks, lip-sync & subtle gate weave
+      don.idle(0, SCENE_DUR, 1.05);
+      don.blinks(0, SCENE_DUR);
+      don.talk((window.TIMELINE && window.TIMELINE.palabras) || [], SCENE_START, SCENE_START + SCENE_DUR, 'frown');
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s1-hook'] = tl;
+    })();
+  </script>
+</template>

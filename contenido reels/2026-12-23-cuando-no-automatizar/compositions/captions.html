@@ -1,0 +1,130 @@
+<template>
+  <style>
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: block; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: block; }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: transparent;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .cap-stage {
+      position: absolute;
+      top: 1272px;
+      left: 96px;
+      right: 196px;
+      height: 118px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .cap-page {
+      position: absolute;
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 18px;
+      opacity: 0;
+    }
+    .cap-word {
+      display: inline-block;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 62px;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: #F3E7CE;
+      -webkit-text-stroke: 12px #1A1512;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.72));
+      transform-origin: 50% 65%;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-start="0" data-duration="45.431" data-width="1080" data-height="1920">
+    <div id="cap-stage" class="cap-stage"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="captions"]') || document;
+      const stage = root.querySelector('#cap-stage');
+      const tl = gsap.timeline({ paused: true });
+
+      const raw = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      const tokens = raw.map((w) => ({
+        text: String(w.w || '').trim(),
+        start: Number(w.s || 0),
+        end: Number(w.e || 0)
+      })).filter((w) => w.text.length > 0);
+
+      const pages = [];
+      let cur = [];
+      tokens.forEach((tok) => {
+        const prev = cur[cur.length - 1];
+        const gap = prev ? tok.start - prev.end : 0;
+        const endsSentence = prev && /[.?!…]$/.test(prev.text);
+        if (cur.length >= 3 || (cur.length > 0 && (gap > 0.34 || endsSentence))) {
+          pages.push(cur);
+          cur = [];
+        }
+        cur.push(tok);
+      });
+      if (cur.length) pages.push(cur);
+
+      const BASE = '#F3E7CE';
+
+      pages.forEach((page, pIdx) => {
+        const nextPage = pages[pIdx + 1];
+        const prevPage = pages[pIdx - 1];
+        const rawStart = Math.max(0, page[0].start - 0.02);
+        const pageStart = prevPage ? Math.max(rawStart, prevPage[prevPage.length - 1].end + 0.01) : rawStart;
+        const pageEnd = nextPage
+          ? Math.min(nextPage[0].start - 0.03, page[page.length - 1].end + 0.28)
+          : page[page.length - 1].end + 0.45;
+        const safeEnd = Math.max(pageStart + 0.05, pageEnd);
+        const accent = pageStart >= 27.85 ? '#55D099' : '#F4B83A';
+
+        const pageEl = document.createElement('div');
+        pageEl.className = 'cap-page';
+        stage.appendChild(pageEl);
+
+        if (pageStart > 0) tl.set(pageEl, { autoAlpha: 0 }, 0);
+        tl.set(pageEl, { autoAlpha: 1 }, pageStart);
+        tl.set(pageEl, { autoAlpha: 0 }, safeEnd);
+
+        page.forEach((w) => {
+          const span = document.createElement('span');
+          span.className = 'cap-word';
+          span.textContent = w.text;
+          pageEl.appendChild(span);
+
+          const wStart = Math.max(pageStart, Math.min(w.start, safeEnd - 0.08));
+          const wEnd = Math.min(safeEnd - 0.01, Math.max(wStart + 0.08, w.end));
+          tl.fromTo(
+            span,
+            { scale: 0.84, y: 8, opacity: 0.25, color: BASE },
+            { scale: 1.07, y: 0, opacity: 1, color: accent, duration: 0.09, ease: 'back.out(1.7)', immediateRender: false },
+            wStart
+          );
+          tl.to(
+            span,
+            { scale: 1.0, color: BASE, duration: 0.1, ease: 'power2.out' },
+            wEnd
+          );
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

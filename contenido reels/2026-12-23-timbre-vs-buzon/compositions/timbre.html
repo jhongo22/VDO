@@ -1,0 +1,15 @@
+<template>
+  <style>
+    @font-face { font-family: 'Lilita'; src: url('assets/fonts/lilita-one-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: block; }
+    #timbre-root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #1B2430; font-family: 'Lilita', sans-serif; }
+    #timbre-c { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="timbre-root" data-composition-id="timbre" data-width="1080" data-height="1920">
+    <canvas id="timbre-c" width="1080" height="1920"></canvas>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/logo.js"></script>
+  <script src="assets/beto.js"></script>
+  <script src="assets/planos.js"></script>
+  <script>window.BETO_MOUNT('timbre', 35.34, 42.92);</script>
+</template>

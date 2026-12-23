@@ -1,0 +1,33 @@
+<template>
+  <style>
+    @font-face { font-family: 'InterTight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; }
+    #captions-root { position: relative; width: 100%; height: 100%; background: transparent; pointer-events: none; }
+    #captions-stage { position: absolute; left: 90px; top: 1345px; width: 870px; height: 170px; }
+    #captions-stage .cp { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; opacity: 0; }
+    #captions-stage .pill { display: flex; gap: 16px; padding: 20px 36px 24px; background: #17203A; border-radius: 26px; border: 5px solid #FBF4E2; box-shadow: 10px 10px 0 #2F5BD7; white-space: nowrap; font: 800 62px/1.1 'InterTight', sans-serif; letter-spacing: -0.01em; color: #FBF4E2; }
+    #captions-stage .pill span { display: block; }
+  </style>
+  <div id="captions-root" data-composition-id="captions" data-width="1080" data-height="1920"><div id="captions-stage"></div></div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const stage = document.getElementById('captions-stage'), tl = gsap.timeline({ paused: true });
+      const W = window.TIMELINE.palabras, pages = []; let cur = [], len = 0;
+      W.forEach((w) => {
+        const p = cur[cur.length - 1];
+        if (p && (/[.?!:,]$/.test(p.w) || w.s - p.e > 0.34 || cur.length >= 4 || len + w.w.length > 19)) { pages.push(cur); cur = []; len = 0; }
+        cur.push(w); len += w.w.length + 1;
+      });
+      pages.push(cur);
+      pages.forEach((pg, i) => {
+        const a = Math.max(0, pg[0].s - 0.06), nx = pages[i + 1], b = nx ? Math.max(a + 0.1, Math.min(nx[0].s - 0.06, pg[pg.length - 1].e + 0.55)) : 62.75;
+        const el = document.createElement('div'); el.className = 'cp'; const pill = document.createElement('div'); pill.className = 'pill'; el.appendChild(pill); stage.appendChild(el);
+        tl.set(el, { opacity: 1 }, a); tl.set(el, { opacity: 0 }, b);
+        tl.fromTo(pill, { scale: 0.88, y: 14 }, { scale: 1, y: 0, duration: 0.16, ease: 'back.out(2)' }, a);
+        pg.forEach((w) => { const s = document.createElement('span'); s.textContent = w.w.replace(/[.,:]$/, ''); pill.appendChild(s); tl.set(s, { color: '#FFC629' }, w.s); tl.set(s, { color: '#FBF4E2' }, w.e + 0.02); });
+      });
+      window.__timelines = window.__timelines || {}; window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,130 @@
+<template>
+  <style>
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: block; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: block; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #050706; }
+    .closing {
+      position: absolute;
+      left: 96px;
+      right: 196px;
+      top: 300px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .closing .l1 {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 64px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #F3E7CE;
+    }
+    .closing .l2 {
+      margin-top: 4px;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 66px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #55D099;
+    }
+    .logo-wrap {
+      position: absolute;
+      left: 0;
+      right: 90px;
+      top: 560px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+    }
+    .logo-wrap img {
+      width: 560px;
+      height: auto;
+      display: block;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s7-cierre" data-start="0" data-duration="7.181" data-width="1080" data-height="1920">
+    <svg id="s7-svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <g id="s7-cam">
+        <g id="s7-stage"></g>
+        <g id="s7-world">
+          <g transform="translate(540,565)">
+            <g id="s7-rings" opacity="0.24">
+              <circle cx="0" cy="0" r="240" fill="none" stroke="#55D099" stroke-width="3" stroke-dasharray="12 16"/>
+              <circle cx="0" cy="0" r="340" fill="none" stroke="#A4CEBB" stroke-width="2"/>
+            </g>
+          </g>
+          <!-- Don Turbo waving & tipping bowler hat -->
+          <g id="s7-don-anchor" transform="translate(540,1210)"></g>
+        </g>
+        <g id="s7-overlay"></g>
+      </g>
+    </svg>
+
+    <div class="closing">
+      <div class="l1">ORDENA PRIMERO.</div>
+      <div class="l2">AUTOMATIZA DESPUÉS.</div>
+    </div>
+
+    <div id="s7-logo" class="logo-wrap" style="opacity:0;">
+      <img src="assets/brand/horizontal-oscuro.png" alt="Autonomek" />
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/toon-rig.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s7-cierre"]') || document;
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      const SCENE_START = 38.25;
+      const SCENE_DUR = 7.181;
+
+      q('#s7-stage').innerHTML = ToonRig.buildStageSVG('s7', { accent: ToonRig.JADE, wallTop: '#0B100E', wallBot: '#050706', beamCol: '#121B17', coneCol: '#55D099', coneOp: 0.09, lampX: 540 });
+      q('#s7-overlay').innerHTML = ToonRig.buildFilmOverlay('s7');
+      q('#s7-don-anchor').innerHTML = ToonRig.buildDonSVG('s7-don', { tie: ToonRig.JADE, hatBand: ToonRig.JADE });
+
+      const don = ToonRig.rig(tl, root, 's7-don');
+      const fxSvg = FX.ensureLayer(root.querySelector('#root'), 'fx-s7', 1080, 1920);
+
+      don.face(0, 'happy', 'set');
+
+      // Subtle architectural ring drift
+      tl.to('#s7-rings', { rotation: 24, duration: SCENE_DUR, ease: 'none', svgOrigin: '0 0' }, 0);
+
+      // Anchor: "ordenar" (0.71s local) -> energetic jade underline
+      FX.accentUnderline(tl, fxSvg, 165, 472, 825, 472, 0.72, { color: '#55D099', strokeWidth: 9, curve: 8, duration: 0.42 });
+
+      // Friendly wave
+      don.armSwing('r', 1.4, -72, 0.28, 'back.out(1.6)');
+      don.armSwing('r', 1.9, -45, 0.22, 'sine.inOut');
+      don.armSwing('r', 2.2, -74, 0.22, 'sine.inOut');
+      don.armSwing('r', 2.55, -18, 0.3, 'power2.out');
+
+      // Anchor: "Autonomek." (43.518 -> 5.268s local) -> Official logo lands crisp + hat tip!
+      tl.fromTo('#s7-logo',
+        { opacity: 0, y: 28, scale: 0.92 },
+        { opacity: 1, y: 0, scale: 1.0, duration: 0.45, ease: MotionKit.curve('kit.land'), immediateRender: false },
+        4.65
+      );
+      FX.shockwave(tl, fxSvg, 540, 585, 5.24, { rings: 2, toR: 290, color: '#55D099', strokeWidth: 6 });
+      FX.burst(tl, fxSvg, 540, 585, 5.24, { count: 12, radius: 220, colors: ['#55D099', '#A4CEBB', '#F3E7CE'], seed: 121 });
+      don.hatPop(5.22, 48);
+      don.face(5.22, 'smug');
+
+      don.idle(0, SCENE_DUR, 1.3);
+      don.blinks(0, SCENE_DUR);
+      don.talk((window.TIMELINE && window.TIMELINE.palabras) || [], SCENE_START, SCENE_START + SCENE_DUR, 'smile');
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s7-cierre'] = tl;
+    })();
+  </script>
+</template>

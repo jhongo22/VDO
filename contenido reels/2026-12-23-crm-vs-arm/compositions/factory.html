@@ -1,0 +1,768 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Poppins';
+      src: url('assets/fonts/poppins-latin-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F2ECE0;
+    }
+    #punch {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 50%;
+    }
+    #cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 2160px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+    #grain {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      opacity: 0.22;
+      mix-blend-mode: multiply;
+    }
+    /* Screen-space legend pills during pull-back */
+    #legend-strip {
+      position: absolute;
+      left: 120px;
+      top: 126px;
+      width: 840px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      opacity: 0;
+    }
+    .leg-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #FBF7EE;
+      border: 4px solid #1D2030;
+      border-radius: 6px;
+      padding: 10px 22px;
+      box-shadow: 6px 6px 0 #1D2030;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 26px;
+      color: #1D2030;
+      letter-spacing: 0.02em;
+    }
+    .leg-dot {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 3px solid #1D2030;
+    }
+    /* Hook top banner (only active 0..3.6s then leaves cleanly) */
+    #hook-tag {
+      position: absolute;
+      left: 90px;
+      top: 132px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: #E04A2F;
+      color: #FBF7EE;
+      border: 4px solid #1D2030;
+      border-radius: 6px;
+      padding: 12px 24px;
+      box-shadow: 8px 8px 0 #1D2030;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      letter-spacing: 0.01em;
+    }
+    /* Autonomek commercial nameplate (03-mineral-jade) */
+    #brand-plate {
+      position: absolute;
+      left: 90px;
+      top: 1348px;
+      width: 900px;
+      box-sizing: border-box;
+      background: #0B100E;
+      border: 4px solid #55D099;
+      border-radius: 14px;
+      box-shadow: 12px 12px 0 #1D2030;
+      padding: 24px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      opacity: 0;
+    }
+    #brand-plate img {
+      height: 52px;
+      width: auto;
+      display: block;
+    }
+    .bp-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 500;
+      color: #A4CEBB;
+      margin-top: 8px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .bp-cta {
+      background: #55D099;
+      color: #050706;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 28px;
+      padding: 14px 26px;
+      border-radius: 8px;
+      border: 3px solid #050706;
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="factory" data-start="0" data-duration="47.6" data-width="1080" data-height="1920">
+    <div id="punch">
+      <div id="cam">
+        <svg id="world" width="1080" height="2160" viewBox="0 0 1080 2160" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="paper-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+              <circle cx="4" cy="6" r="1" fill="#1D2030" fill-opacity="0.06"/>
+              <circle cx="17" cy="18" r="0.8" fill="#1D2030" fill-opacity="0.05"/>
+            </pattern>
+          </defs>
+
+          <!-- Cream paper overscan backdrop -->
+          <rect x="-500" y="-500" width="2080" height="3160" fill="#F2ECE0"/>
+          <rect x="-500" y="-500" width="2080" height="3160" fill="url(#paper-dots)"/>
+
+          <!-- Ground line -->
+          <line x1="40" y1="1936" x2="1040" y2="1936" stroke="#1D2030" stroke-width="7" stroke-linecap="round"/>
+
+          <!-- Holmes flat offset shadow of the tower -->
+          <g fill="#D6CABC">
+            <rect x="128" y="228" width="860" height="1700" rx="44"/>
+            <rect x="292" y="152" width="204" height="82" rx="8"/>
+            <rect x="798" y="138" width="76" height="100" rx="10"/>
+          </g>
+
+          <!-- ARM Exterior Agentic Bypass Rail (right side, awakens in Station 4 / Pull-Back!) -->
+          <g id="arm-rail">
+            <path d="M 940 1650 L 1018 1650 Q 1044 1650 1044 1624 L 1044 480 Q 1044 454 1018 454 L 940 454" fill="none" stroke="#1D2030" stroke-width="34" stroke-linejoin="round"/>
+            <path id="arm-rail-fill" d="M 940 1650 L 1018 1650 Q 1044 1650 1044 1624 L 1044 480 Q 1044 454 1018 454 L 940 454" fill="none" stroke="#6E7A84" stroke-width="20" stroke-linejoin="round"/>
+            <path id="arm-rail-flow" d="M 940 1650 L 1018 1650 Q 1044 1650 1044 1624 L 1044 480 Q 1044 454 1018 454 L 940 454" fill="none" stroke="#E4FFF2" stroke-width="6" stroke-dasharray="22 28" stroke-linecap="round" opacity="0.25"/>
+            <!-- branch stubs into floors 2 & 3 -->
+            <line x1="940" y1="868" x2="1032" y2="868" stroke="#1D2030" stroke-width="28"/>
+            <line id="arm-branch-2" x1="940" y1="868" x2="1032" y2="868" stroke="#6E7A84" stroke-width="14"/>
+            <line x1="940" y1="1260" x2="1032" y2="1260" stroke="#1D2030" stroke-width="28"/>
+            <line id="arm-branch-3" x1="940" y1="1260" x2="1032" y2="1260" stroke="#6E7A84" stroke-width="14"/>
+          </g>
+
+          <!-- Top vent chimney -->
+          <rect x="780" y="122" width="74" height="102" rx="8" fill="#EE9F87" stroke="#1D2030" stroke-width="7"/>
+          <rect x="766" y="114" width="102" height="24" rx="6" fill="#2E8D87" stroke="#1D2030" stroke-width="6"/>
+          <g transform="translate(817,108)">
+            <g id="steam-a"><circle cx="0" cy="-16" r="14" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/></g>
+            <g id="steam-b"><circle cx="12" cy="-36" r="18" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/></g>
+          </g>
+
+          <!-- Outer body wall (#EE9F87) & Dark indigo ground (#24345A) -->
+          <rect x="110" y="210" width="860" height="1700" rx="44" fill="#EE9F87" stroke="#1D2030" stroke-width="8"/>
+          <rect x="154" y="254" width="772" height="1612" rx="26" fill="#24345A" stroke="#1D2030" stroke-width="7"/>
+
+          <!-- Steel feet -->
+          <rect x="180" y="1910" width="90" height="26" rx="4" fill="#1D2030"/>
+          <rect x="810" y="1910" width="90" height="26" rx="4" fill="#1D2030"/>
+
+          <!-- Intake hopper (incoming leads!) -->
+          <path d="M 272 136 L 484 136 L 434 268 L 322 268 Z" fill="#FBF7EE" stroke="#1D2030" stroke-width="7" stroke-linejoin="round"/>
+          <rect x="292" y="128" width="172" height="18" rx="4" fill="#F3B23A" stroke="#1D2030" stroke-width="5"/>
+          <rect x="294" y="206" width="22" height="52" fill="#EE9F87" stroke="#1D2030" stroke-width="5"/>
+          <rect x="440" y="206" width="22" height="52" fill="#EE9F87" stroke="#1D2030" stroke-width="5"/>
+          <path d="M 326 254 L 430 254 L 416 322 L 340 322 Z" fill="#24345A"/>
+
+          <!-- Riveted floor slabs -->
+          <g>
+            <rect x="160" y="654" width="760" height="24" fill="#EE9F87" stroke="#1D2030" stroke-width="5"/>
+            <rect x="160" y="1044" width="760" height="24" fill="#EE9F87" stroke="#1D2030" stroke-width="5"/>
+            <rect x="160" y="1442" width="760" height="24" fill="#EE9F87" stroke="#1D2030" stroke-width="5"/>
+            <g fill="#1D2030">
+              <circle cx="195" cy="666" r="4"/><circle cx="265" cy="666" r="4"/><circle cx="815" cy="666" r="4"/><circle cx="885" cy="666" r="4"/>
+              <circle cx="195" cy="1056" r="4"/><circle cx="265" cy="1056" r="4"/><circle cx="815" cy="1056" r="4"/><circle cx="885" cy="1056" r="4"/>
+              <circle cx="195" cy="1454" r="4"/><circle cx="265" cy="1454" r="4"/><circle cx="815" cy="1454" r="4"/><circle cx="885" cy="1454" r="4"/>
+            </g>
+          </g>
+
+          <!-- ========================================================== -->
+          <!-- FLOOR 1 · OPERATIVO (Ochre #F3B23A)                         -->
+          <!-- ========================================================== -->
+          <g id="floor-1">
+            <rect x="210" y="332" width="684" height="320" rx="8" fill="#18233E"/>
+            <rect x="198" y="320" width="684" height="320" rx="8" fill="#F3B23A" stroke="#1D2030" stroke-width="6"/>
+            <rect x="214" y="336" width="652" height="288" rx="4" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+            <rect x="214" y="604" width="652" height="20" fill="#E8DFCE" stroke="#1D2030" stroke-width="3"/>
+
+            <!-- Inside funnel throat -->
+            <path d="M 332 336 L 424 336 L 404 416 L 352 416 Z" fill="#D6CABC" stroke="#1D2030" stroke-width="5"/>
+
+            <!-- Metal filing cabinet (memory storage!) -->
+            <g transform="translate(242,428)">
+              <rect x="0" y="0" width="110" height="176" rx="6" fill="#24345A" stroke="#1D2030" stroke-width="5"/>
+              <rect x="10" y="12" width="90" height="44" rx="3" fill="#E8DFCE" stroke="#1D2030" stroke-width="3.5"/>
+              <rect x="10" y="66" width="90" height="44" rx="3" fill="#E8DFCE" stroke="#1D2030" stroke-width="3.5"/>
+              <rect x="10" y="120" width="90" height="44" rx="3" fill="#E8DFCE" stroke="#1D2030" stroke-width="3.5"/>
+              <rect x="42" y="29" width="26" height="8" rx="3" fill="#1D2030"/>
+              <rect x="42" y="83" width="26" height="8" rx="3" fill="#1D2030"/>
+              <rect x="42" y="137" width="26" height="8" rx="3" fill="#1D2030"/>
+            </g>
+
+            <!-- Hanging gantry sign on chains (CRM VS. ARM) -->
+            <g transform="translate(454,336)">
+              <g id="gantry-sign">
+                <line x1="28" y1="0" x2="28" y2="20" stroke="#1D2030" stroke-width="5"/>
+                <line x1="224" y1="0" x2="224" y2="20" stroke="#1D2030" stroke-width="5"/>
+                <rect x="6" y="26" width="252" height="68" rx="6" fill="#D6CABC"/>
+                <rect x="0" y="20" width="252" height="68" rx="6" fill="#FBF7EE" stroke="#1D2030" stroke-width="5"/>
+                <rect x="8" y="28" width="236" height="52" rx="3" fill="#24345A"/>
+                <text x="126" y="54" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="28" fill="#F3B23A" letter-spacing="0.03em">CRM VS. ARM</text>
+                <text x="126" y="73" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="13" fill="#FBF7EE">4 ESTACIONES REALES</text>
+              </g>
+            </g>
+
+            <!-- Conveyor belt -->
+            <path d="M 358 552 L 358 604 M 646 552 L 646 604" stroke="#1D2030" stroke-width="7"/>
+            <rect x="352" y="514" width="320" height="44" rx="22" fill="#24345A" stroke="#1D2030" stroke-width="5"/>
+            <g id="belt-1-slats" stroke="#F3B23A" stroke-width="4" stroke-linecap="round">
+              <line x1="382" y1="526" x2="382" y2="546"/>
+              <line x1="432" y1="526" x2="432" y2="546"/>
+              <line x1="482" y1="526" x2="482" y2="546"/>
+              <line x1="532" y1="526" x2="532" y2="546"/>
+              <line x1="582" y1="526" x2="582" y2="546"/>
+              <line x1="632" y1="526" x2="632" y2="546"/>
+            </g>
+
+            <!-- Hero Client Folder (DÍA 7!) -->
+            <g transform="translate(465,478)">
+              <g id="folder-1">
+                <path d="M -52 -24 L -14 -24 L -6 -14 L 52 -14 L 52 34 L -52 34 Z" fill="#F3B23A" stroke="#1D2030" stroke-width="4.5" stroke-linejoin="round"/>
+                <text x="0" y="14" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="22" fill="#1D2030">DÍA 7</text>
+              </g>
+              <!-- Red SIN LLAMADA stamp -->
+              <g id="stamp-stall" transform="translate(0,-34)">
+                <rect x="-66" y="-22" width="132" height="36" rx="5" fill="#E04A2F" stroke="#1D2030" stroke-width="4"/>
+                <text x="0" y="3" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="18" fill="#FBF7EE">SIN LLAMADA</text>
+              </g>
+            </g>
+
+            <!-- Cold frost overlay when "la venta se enfría" -->
+            <g id="frost-1" opacity="0">
+              <rect x="214" y="336" width="652" height="288" fill="#63B3ED" opacity="0.22"/>
+              <text x="642" y="476" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="27" fill="#1D2030">SE ENFRÍA</text>
+            </g>
+
+            <!-- Worker #1 (dozes next to desk!) -->
+            <g transform="translate(736,604)">
+              <g id="worker-1">
+                <rect x="-13" y="-34" width="10" height="34" rx="4" fill="#24345A" stroke="#1D2030" stroke-width="3.5"/>
+                <rect x="3" y="-34" width="10" height="34" rx="4" fill="#24345A" stroke="#1D2030" stroke-width="3.5"/>
+                <path d="M -20 -32 L -16 -78 L 16 -78 L 20 -32 Z" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+                <circle cx="0" cy="-96" r="15" fill="#EE9F87" stroke="#1D2030" stroke-width="4"/>
+                <path d="M -16 -100 Q 0 -119 16 -100 Z" fill="#F3B23A" stroke="#1D2030" stroke-width="4"/>
+              </g>
+              <g id="zzz-1" opacity="0" transform="translate(22,-116)">
+                <text x="0" y="0" font-family="Inter Tight, sans-serif" font-weight="800" font-size="22" fill="#24345A">Zzz</text>
+              </g>
+            </g>
+
+            <!-- Output chute down to Floor 2 -->
+            <path d="M 672 536 L 788 536 Q 812 536 812 560 L 812 742" fill="none" stroke="#1D2030" stroke-width="44" stroke-linejoin="round"/>
+            <path d="M 672 536 L 788 536 Q 812 536 812 560 L 812 742" fill="none" stroke="#F3B23A" stroke-width="30" stroke-linejoin="round"/>
+            <path d="M 672 529 L 784 529 Q 805 529 805 552 L 805 742" fill="none" stroke="#FAD47C" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="782" y="616" width="60" height="14" rx="3" fill="#24345A" stroke="#1D2030" stroke-width="4"/>
+
+            <!-- Dim spotlight veil BEFORE plaque -->
+            <rect id="dim-1" x="198" y="320" width="684" height="320" rx="8" fill="#18233E" opacity="0"/>
+
+            <!-- Plaque 1 -->
+            <g transform="translate(222,292)">
+              <rect x="6" y="6" width="234" height="50" rx="5" fill="#18233E"/>
+              <rect x="0" y="0" width="234" height="50" rx="5" fill="#FBF7EE" stroke="#1D2030" stroke-width="4.5"/>
+              <g transform="translate(28,25)">
+                <g id="num-1">
+                  <circle cx="0" cy="0" r="17" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+                  <text x="0" y="7" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="22" fill="#1D2030">1</text>
+                </g>
+              </g>
+              <text x="58" y="33" font-family="Inter Tight, sans-serif" font-weight="800" font-size="25" fill="#1D2030">OPERATIVO</text>
+            </g>
+          </g>
+
+          <!-- ========================================================== -->
+          <!-- FLOOR 2 · AUTOMATIZADO (Vermilion #E04A2F)                  -->
+          <!-- ========================================================== -->
+          <g id="floor-2">
+            <rect x="210" y="720" width="684" height="320" rx="8" fill="#18233E"/>
+            <rect x="198" y="708" width="684" height="320" rx="8" fill="#E04A2F" stroke="#1D2030" stroke-width="6"/>
+            <rect x="214" y="724" width="652" height="288" rx="4" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+            <rect x="214" y="992" width="652" height="20" fill="#E8DFCE" stroke="#1D2030" stroke-width="3"/>
+
+            <!-- Input chute elbow -->
+            <path d="M 812 742 L 812 778 L 620 778" fill="none" stroke="#1D2030" stroke-width="44" stroke-linejoin="round"/>
+            <path d="M 812 742 L 812 778 L 620 778" fill="none" stroke="#F3B23A" stroke-width="30" stroke-linejoin="round"/>
+            <path d="M 805 742 L 805 771 L 620 771" fill="none" stroke="#FAD47C" stroke-width="7" stroke-linejoin="round"/>
+
+            <!-- Giant 7-day clock (LUN -> LUN) -->
+            <g transform="translate(362,864)">
+              <circle cx="6" cy="6" r="96" fill="#D6CABC"/>
+              <circle cx="0" cy="0" r="96" fill="#FBF7EE" stroke="#1D2030" stroke-width="6"/>
+              <circle cx="0" cy="0" r="80" fill="none" stroke="#E04A2F" stroke-width="10" stroke-dasharray="18 14"/>
+              <text x="0" y="-52" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="18" fill="#1D2030">LUN</text>
+              <g id="clock-hand-h"><line x1="0" y1="8" x2="0" y2="-46" stroke="#1D2030" stroke-width="8" stroke-linecap="round"/></g>
+              <g id="clock-hand-m"><line x1="0" y1="8" x2="0" y2="-66" stroke="#E04A2F" stroke-width="5" stroke-linecap="round"/></g>
+              <circle cx="0" cy="0" r="10" fill="#1D2030"/>
+            </g>
+
+            <!-- Alarm bell box -->
+            <g transform="translate(598,872)">
+              <g id="bell-box">
+                <path d="M -42 32 A 42 42 0 0 1 42 32 Z" fill="#E04A2F" stroke="#1D2030" stroke-width="5"/>
+                <rect x="-48" y="30" width="96" height="14" rx="4" fill="#1D2030"/>
+                <circle cx="0" cy="-16" r="10" fill="#F3B23A" stroke="#1D2030" stroke-width="4"/>
+              </g>
+              <rect x="-88" y="54" width="176" height="36" rx="5" fill="#24345A" stroke="#1D2030" stroke-width="4"/>
+              <text x="0" y="79" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="20" fill="#F3B23A">RECORDATORIO</text>
+            </g>
+
+            <!-- Worker #2 checking clipboard -->
+            <g transform="translate(756,992)">
+              <rect x="-13" y="-34" width="10" height="34" rx="4" fill="#24345A" stroke="#1D2030" stroke-width="3.5"/>
+              <rect x="3" y="-34" width="10" height="34" rx="4" fill="#24345A" stroke="#1D2030" stroke-width="3.5"/>
+              <path d="M -20 -32 L -16 -78 L 16 -78 L 20 -32 Z" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+              <circle cx="0" cy="-96" r="15" fill="#EE9F87" stroke="#1D2030" stroke-width="4"/>
+              <path d="M -16 -100 Q 0 -119 16 -100 Z" fill="#E04A2F" stroke="#1D2030" stroke-width="4"/>
+              <rect x="-38" y="-66" width="22" height="30" rx="3" fill="#F3B23A" stroke="#1D2030" stroke-width="3.5"/>
+            </g>
+
+            <!-- Output chute down to Floor 3 -->
+            <path d="M 332 964 L 332 1152" fill="none" stroke="#1D2030" stroke-width="44"/>
+            <path d="M 332 964 L 332 1152" fill="none" stroke="#E04A2F" stroke-width="30"/>
+            <path d="M 325 964 L 325 1152" fill="none" stroke="#F18670" stroke-width="7"/>
+            <rect x="302" y="1028" width="60" height="14" rx="3" fill="#24345A" stroke="#1D2030" stroke-width="4"/>
+
+            <rect id="dim-2" x="198" y="708" width="684" height="320" rx="8" fill="#18233E" opacity="0.28"/>
+
+            <!-- Plaque 2 -->
+            <g transform="translate(222,680)">
+              <rect x="6" y="6" width="278" height="50" rx="5" fill="#18233E"/>
+              <rect x="0" y="0" width="278" height="50" rx="5" fill="#FBF7EE" stroke="#1D2030" stroke-width="4.5"/>
+              <g transform="translate(28,25)">
+                <g id="num-2">
+                  <circle cx="0" cy="0" r="17" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+                  <text x="0" y="7" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="22" fill="#1D2030">2</text>
+                </g>
+              </g>
+              <text x="58" y="33" font-family="Inter Tight, sans-serif" font-weight="800" font-size="25" fill="#1D2030">AUTOMATIZADO</text>
+            </g>
+          </g>
+
+          <!-- ========================================================== -->
+          <!-- FLOOR 3 · CON IA (Teal #2E8D87)                             -->
+          <!-- ========================================================== -->
+          <g id="floor-3">
+            <rect x="210" y="1108" width="684" height="330" rx="8" fill="#18233E"/>
+            <rect x="198" y="1096" width="684" height="330" rx="8" fill="#2E8D87" stroke="#1D2030" stroke-width="6"/>
+            <rect x="214" y="1112" width="652" height="298" rx="4" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+            <rect x="214" y="1390" width="652" height="20" fill="#E8DFCE" stroke="#1D2030" stroke-width="3"/>
+
+            <!-- Chat scanner bay -->
+            <rect x="256" y="1166" width="214" height="162" rx="10" fill="#24345A" stroke="#1D2030" stroke-width="5"/>
+            <!-- Mini chat lines -->
+            <rect x="276" y="1192" width="120" height="20" rx="6" fill="#FBF7EE"/>
+            <rect x="330" y="1226" width="120" height="20" rx="6" fill="#A4CEBB"/>
+            <rect x="276" y="1260" width="136" height="20" rx="6" fill="#FBF7EE"/>
+            <rect x="310" y="1294" width="140" height="16" rx="5" fill="#F3B23A"/>
+            <!-- Sweeping optical laser line -->
+            <g transform="translate(260,1172)">
+              <rect id="scan-beam" x="0" y="0" width="206" height="8" rx="4" fill="#55D099"/>
+            </g>
+
+            <!-- Output sheet: BORRADOR -->
+            <g transform="translate(558,1244)">
+              <g id="draft-sheet">
+                <rect x="-56" y="-68" width="112" height="136" rx="6" fill="#D6CABC"/>
+                <rect x="-60" y="-72" width="112" height="136" rx="6" fill="#FBF7EE" stroke="#1D2030" stroke-width="4.5"/>
+                <rect x="-46" y="-54" width="84" height="22" rx="3" fill="#2E8D87"/>
+                <text x="-4" y="-38" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="14" fill="#FBF7EE">BORRADOR</text>
+                <line x1="-44" y1="-14" x2="36" y2="-14" stroke="#1D2030" stroke-width="5" stroke-linecap="round"/>
+                <line x1="-44" y1="8" x2="28" y2="8" stroke="#1D2030" stroke-width="5" stroke-linecap="round"/>
+                <line x1="-44" y1="30" x2="14" y2="30" stroke="#1D2030" stroke-width="5" stroke-linecap="round"/>
+              </g>
+            </g>
+
+            <!-- Big manual ENVIAR button -->
+            <g transform="translate(722,1262)">
+              <rect x="-68" y="24" width="136" height="24" rx="5" fill="#24345A" stroke="#1D2030" stroke-width="4"/>
+              <g id="send-btn">
+                <rect x="-58" y="-22" width="116" height="48" rx="10" fill="#E04A2F" stroke="#1D2030" stroke-width="4.5"/>
+                <text x="0" y="10" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="24" fill="#FBF7EE">ENVIAR</text>
+              </g>
+            </g>
+
+            <!-- Worker #3 reaching button -->
+            <g transform="translate(722,1390)">
+              <g id="worker-3">
+                <rect x="-12" y="-30" width="9" height="30" rx="3" fill="#24345A" stroke="#1D2030" stroke-width="3"/>
+                <rect x="3" y="-30" width="9" height="30" rx="3" fill="#24345A" stroke="#1D2030" stroke-width="3"/>
+                <path d="M -18 -28 L -14 -70 L 14 -70 L 18 -28 Z" fill="#FBF7EE" stroke="#1D2030" stroke-width="3.5"/>
+                <circle cx="0" cy="-86" r="13" fill="#EE9F87" stroke="#1D2030" stroke-width="3.5"/>
+                <path d="M -14 -90 Q 0 -106 14 -90 Z" fill="#2E8D87" stroke="#1D2030" stroke-width="3.5"/>
+              </g>
+            </g>
+
+            <!-- Output pipe dropping to Floor 4 -->
+            <path d="M 558 1316 L 558 1536" fill="none" stroke="#1D2030" stroke-width="38"/>
+            <path d="M 558 1316 L 558 1536" fill="none" stroke="#2E8D87" stroke-width="24"/>
+            <path d="M 552 1316 L 552 1536" fill="none" stroke="#A6EFE9" stroke-width="6"/>
+
+            <rect id="dim-3" x="198" y="1096" width="684" height="330" rx="8" fill="#18233E" opacity="0.28"/>
+
+            <!-- Plaque 3 -->
+            <g transform="translate(222,1068)">
+              <rect x="6" y="6" width="212" height="50" rx="5" fill="#18233E"/>
+              <rect x="0" y="0" width="212" height="50" rx="5" fill="#FBF7EE" stroke="#1D2030" stroke-width="4.5"/>
+              <g transform="translate(28,25)">
+                <g id="num-3">
+                  <circle cx="0" cy="0" r="17" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+                  <text x="0" y="7" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="22" fill="#1D2030">3</text>
+                </g>
+              </g>
+              <text x="58" y="33" font-family="Inter Tight, sans-serif" font-weight="800" font-size="25" fill="#1D2030">CON IA</text>
+            </g>
+          </g>
+
+          <!-- ========================================================== -->
+          <!-- FLOOR 4 · AGÉNTICO (Hero Mineral Jade #55D099!)             -->
+          <!-- ========================================================== -->
+          <g id="floor-4">
+            <rect x="210" y="1506" width="684" height="328" rx="8" fill="#18233E"/>
+            <rect x="198" y="1494" width="684" height="328" rx="8" fill="#55D099" stroke="#1D2030" stroke-width="6"/>
+            <rect x="214" y="1510" width="652" height="296" rx="4" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+            <rect x="214" y="1786" width="652" height="20" fill="#E8DFCE" stroke="#1D2030" stroke-width="3"/>
+
+            <!-- 3 colour-coded context pipes feeding the Agent Core! -->
+            <path d="M 224 1574 L 468 1574" fill="none" stroke="#1D2030" stroke-width="28"/>
+            <path d="M 224 1574 L 468 1574" fill="none" stroke="#F3B23A" stroke-width="18"/>
+            <path id="p4-flow-a" d="M 224 1574 L 468 1574" fill="none" stroke="#FFF2C2" stroke-width="6" stroke-dasharray="18 22" stroke-linecap="round"/>
+
+            <path d="M 224 1636 L 468 1636" fill="none" stroke="#1D2030" stroke-width="28"/>
+            <path d="M 224 1636 L 468 1636" fill="none" stroke="#E04A2F" stroke-width="18"/>
+            <path id="p4-flow-b" d="M 224 1636 L 468 1636" fill="none" stroke="#FFB8AA" stroke-width="6" stroke-dasharray="18 22" stroke-linecap="round"/>
+
+            <path d="M 224 1698 L 468 1698" fill="none" stroke="#1D2030" stroke-width="28"/>
+            <path d="M 224 1698 L 468 1698" fill="none" stroke="#2E8D87" stroke-width="18"/>
+            <path id="p4-flow-c" d="M 224 1698 L 468 1698" fill="none" stroke="#A6EFE9" stroke-width="6" stroke-dasharray="18 22" stroke-linecap="round"/>
+
+            <!-- Legend chips above the 3 context pipes -->
+            <g transform="translate(238,1532)">
+              <g id="t4-hist" opacity="0">
+                <rect x="0" y="0" width="142" height="28" rx="4" fill="#FBF7EE" stroke="#1D2030" stroke-width="3"/>
+                <text x="71" y="20" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="16" fill="#1D2030">HISTORIAL</text>
+              </g>
+            </g>
+            <g transform="translate(238,1594)">
+              <g id="t4-reglas" opacity="0">
+                <rect x="0" y="0" width="142" height="28" rx="4" fill="#FBF7EE" stroke="#1D2030" stroke-width="3"/>
+                <text x="71" y="20" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="16" fill="#1D2030">REGLAS</text>
+              </g>
+            </g>
+            <g transform="translate(238,1656)">
+              <g id="t4-canal" opacity="0">
+                <rect x="0" y="0" width="142" height="28" rx="4" fill="#FBF7EE" stroke="#1D2030" stroke-width="3"/>
+                <text x="71" y="20" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="16" fill="#1D2030">CANAL</text>
+              </g>
+            </g>
+
+            <!-- Agent Core Box (Mineral Jade!) -->
+            <rect x="466" y="1548" width="168" height="174" rx="12" fill="#0B100E" stroke="#1D2030" stroke-width="6"/>
+            <text x="550" y="1584" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="500" font-size="16" fill="#A4CEBB">AGENTE IA</text>
+            <!-- Permission status badge -->
+            <g transform="translate(550,1626)">
+              <rect id="perm-bg" x="-64" y="-22" width="128" height="44" rx="6" fill="#F3B23A" stroke="#1D2030" stroke-width="3.5"/>
+              <text id="perm-txt" x="0" y="7" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="19" fill="#1D2030">¿PERMISO?</text>
+            </g>
+            <text x="550" y="1688" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="18" fill="#55D099">CON LÍMITES</text>
+
+            <!-- Output pipe feeding exterior ARM bypass rail! -->
+            <path d="M 634 1650 L 890 1650" fill="none" stroke="#1D2030" stroke-width="34"/>
+            <path d="M 634 1650 L 890 1650" fill="none" stroke="#55D099" stroke-width="20"/>
+            <path id="p4-out-flow" d="M 634 1650 L 890 1650" fill="none" stroke="#E4FFF2" stroke-width="6" stroke-dasharray="18 22" stroke-linecap="round"/>
+
+            <!-- Stamp ACTUALIZADO onto moving folder -->
+            <g transform="translate(736,1748)">
+              <rect x="-68" y="-22" width="136" height="46" rx="5" fill="#F3B23A" stroke="#1D2030" stroke-width="4"/>
+              <text x="0" y="7" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="20" fill="#1D2030">FICHA</text>
+              <g transform="translate(0,-48)">
+                <g id="stamp-ok" opacity="0">
+                  <rect x="-78" y="-18" width="156" height="36" rx="5" fill="#55D099" stroke="#1D2030" stroke-width="4"/>
+                  <text x="0" y="6" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="18" fill="#050706">ACTUALIZADA ✓</text>
+                </g>
+              </g>
+            </g>
+
+            <!-- Worker #4 waving jade flag (clear of CANAL label, pipes, and Agent box!) -->
+            <g transform="translate(616,1786) scale(0.76)">
+              <rect x="-12" y="-34" width="10" height="34" rx="4" fill="#24345A" stroke="#1D2030" stroke-width="3.5"/>
+              <rect x="2" y="-34" width="10" height="34" rx="4" fill="#24345A" stroke="#1D2030" stroke-width="3.5"/>
+              <path d="M -19 -32 L -15 -78 L 15 -78 L 19 -32 Z" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+              <circle cx="0" cy="-96" r="14" fill="#EE9F87" stroke="#1D2030" stroke-width="4"/>
+              <path d="M -15 -100 Q 0 -118 15 -100 Z" fill="#55D099" stroke="#1D2030" stroke-width="4"/>
+              <g transform="translate(14,-68)">
+                <g id="w4-flag">
+                  <line x1="0" y1="0" x2="28" y2="-40" stroke="#1D2030" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M 28 -40 L 72 -30 L 46 -12 Z" fill="#55D099" stroke="#1D2030" stroke-width="3.5" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </g>
+
+            <rect id="dim-4" x="198" y="1494" width="684" height="328" rx="8" fill="#18233E" opacity="0.28"/>
+
+            <!-- Plaque 4 -->
+            <g transform="translate(222,1466)">
+              <rect x="6" y="6" width="234" height="50" rx="5" fill="#18233E"/>
+              <rect x="0" y="0" width="234" height="50" rx="5" fill="#FBF7EE" stroke="#1D2030" stroke-width="4.5"/>
+              <g transform="translate(28,25)">
+                <g id="num-4">
+                  <circle cx="0" cy="0" r="17" fill="#FBF7EE" stroke="#1D2030" stroke-width="4"/>
+                  <text x="0" y="7" text-anchor="middle" font-family="Inter Tight, sans-serif" font-weight="800" font-size="22" fill="#1D2030">4</text>
+                </g>
+              </g>
+              <text x="58" y="33" font-family="Inter Tight, sans-serif" font-weight="800" font-size="25" fill="#1D2030">AGÉNTICO</text>
+            </g>
+          </g>
+
+          <!-- World FX layer -->
+          <g id="world-fx"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Hook badge (top safe area, leaves cleanly after intro) -->
+    <div id="hook-tag">
+      <span>TU CRM GUARDA. NO MUEVE.</span>
+    </div>
+
+    <!-- Legend strip (top safe area during Great Pull-Back!) -->
+    <div id="legend-strip">
+      <div class="leg-pill"><span class="leg-dot" style="background:#F3B23A;"></span>CRM = MEMORIA</div>
+      <div class="leg-pill"><span class="leg-dot" style="background:#55D099;"></span>ARM = ACCIÓN</div>
+    </div>
+
+    <!-- Autonomek Commercial Nameplate (official PNG logo, Mineral Jade!) -->
+    <div id="brand-plate">
+      <div>
+        <img src="assets/brand/horizontal-oscuro.png" alt="Autonomek" />
+        <div class="bp-sub">DIAGNÓSTICO GRATIS · SOBRE TUS SISTEMAS</div>
+      </div>
+      <div class="bp-cta">autonomek.com</div>
+    </div>
+
+    <!-- Paper grain -->
+    <svg id="grain" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+      <filter id="noise">
+        <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <rect width="1080" height="1920" filter="url(#noise)"/>
+    </svg>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const worldFx = document.getElementById('world-fx');
+
+      function popPlaque(id, color, t) {
+        const g = document.querySelector('#' + id);
+        const circ = g.querySelector('circle');
+        tl.to(circ, { attr: { fill: color }, duration: 0.08 }, t);
+        tl.fromTo(g, { scale: 0.82, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.34, ease: 'back.out(2.2)', immediateRender: false }, t);
+      }
+
+      // Initial state (Frame 0 ALREADY ALIVE — zero black screen!)
+      gsap.set('#cam', { x: -86, y: 277, scale: 1.16 });
+      gsap.set('#dim-1', { opacity: 0 });
+      gsap.set('#dim-2, #dim-3, #dim-4', { opacity: 0.30 });
+      gsap.set('#stamp-stall', { scale: 0.85, opacity: 0, transformOrigin: '50% 50%' });
+      gsap.set('#brand-plate', { y: 36, opacity: 0 });
+      gsap.set('#legend-strip', { y: -26, opacity: 0 });
+
+      // Continuous subtle background life (belt slats, chimney steam, pipe streams)
+      tl.fromTo('#belt-1-slats', { x: 0 }, { x: 50, duration: 0.8, ease: 'none', repeat: 58 }, 0);
+      tl.fromTo('#steam-a', { y: 0, scale: 0.6, opacity: 0.88, transformOrigin: '50% 50%' }, { y: -56, scale: 1.3, opacity: 0, duration: 2.2, ease: 'none', repeat: 20 }, 0);
+      tl.fromTo('#steam-b', { y: 0, scale: 0.5, opacity: 0.85, transformOrigin: '50% 50%' }, { y: -70, scale: 1.4, opacity: 0, duration: 2.6, ease: 'none', repeat: 17 }, 0.4);
+      tl.fromTo('#p4-flow-a, #p4-flow-b, #p4-flow-c, #p4-out-flow', { strokeDashoffset: 0 }, { strokeDashoffset: -1900, duration: 47.6, ease: 'none' }, 0);
+      tl.fromTo('#arm-rail-flow', { strokeDashoffset: 0 }, { strokeDashoffset: -2100, duration: 47.6, ease: 'none' }, 0);
+
+      // ================================================================
+      // BEAT 0 (0.00 - 10.22 s) · HOOK + INTRO
+      // ================================================================
+      tl.fromTo('#gantry-sign', { rotation: -5, y: -12, transformOrigin: '50% 0%' }, { rotation: 0, y: 0, duration: 0.68, ease: 'back.out(2.0)' }, 0);
+      tl.fromTo('#folder-1', { x: -46 }, { x: 26, duration: 1.6, ease: 'power1.out' }, 0.1);
+
+      // "pero nadie llama después" (~1.98s) → red stamp hits!
+      tl.to('#stamp-stall', { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2.2)' }, 1.96);
+      FX.cameraPunch(tl, '#punch', 1.98, { scale: 1.05, returnScale: 1.0, intensity: 9, duration: 0.26 });
+      FX.burst(tl, worldFx, 465, 444, 1.98, { count: 10, radius: 75, colors: ['#E04A2F', '#F3B23A', '#1D2030'], duration: 0.40 });
+
+      // Hook tag leaves gracefully at 3.85s
+      tl.to('#hook-tag', { y: -28, opacity: 0, duration: 0.26, ease: curve('kit.leave') }, 3.85);
+
+      // Quick overview pull-out at 8.15s ("Sigue un cliente por cuatro estaciones")
+      tl.to('#dim-2, #dim-3, #dim-4', { opacity: 0.08, duration: 0.35 }, 8.15);
+      tl.to('#cam', { x: 170, y: 165, scale: 0.68, duration: 0.68, ease: curve('kit.heavy') }, 8.15);
+
+      // ================================================================
+      // BEAT 1 (10.22 - 14.98 s) · ESTACIÓN 1: OPERATIVO
+      // ================================================================
+      tl.to('#dim-1', { opacity: 0, duration: 0.30 }, 10.22);
+      tl.to('#dim-2, #dim-3, #dim-4', { opacity: 0.30, duration: 0.30 }, 10.22);
+      tl.to('#cam', { x: -86, y: 277, scale: 1.16, duration: 0.52, ease: curve('kit.whip') }, 10.22);
+
+      // Folder stalls & freezes on "la venta se enfría" (14.20s)
+      tl.to('#folder-1', { x: 0, duration: 0.8, ease: curve('kit.land') }, 11.40);
+      tl.to('#frost-1', { opacity: 1, duration: 0.42 }, 14.08);
+      tl.to('#zzz-1', { opacity: 1, y: -12, duration: 0.55, yoyo: true, repeat: 1 }, 13.80);
+      popPlaque('num-1', '#F3B23A', 14.52);
+
+      // ================================================================
+      // BEAT 2 (14.98 - 20.08 s) · ESTACIÓN 2: AUTOMATIZADO
+      // ================================================================
+      tl.to('#dim-1', { opacity: 0.30, duration: 0.32 }, 14.98);
+      tl.to('#dim-2', { opacity: 0, duration: 0.32 }, 14.98);
+      tl.to('#cam', { x: -86, y: -173, scale: 1.16, duration: 0.54, ease: curve('kit.whip') }, 14.98);
+
+      // 7-day clock spins LUN -> LUN
+      tl.to('#clock-hand-m', { rotation: 2520, transformOrigin: '0% 88%', duration: 2.2, ease: 'power1.inOut' }, 16.50);
+      tl.to('#clock-hand-h', { rotation: 360, transformOrigin: '0% 85%', duration: 2.2, ease: 'power1.inOut' }, 16.50);
+
+      // Alarm bell rings on "te avisa el próximo" (18.75s)
+      tl.to('#bell-box', { rotation: 14, transformOrigin: '50% 0%', duration: 0.08, yoyo: true, repeat: 9, ease: 'sine.inOut' }, 18.72);
+      FX.shockwave(tl, worldFx, 598, 868, 18.75, { rings: 2, toR: 118, color: '#E04A2F', duration: 0.48 });
+      popPlaque('num-2', '#F3B23A', 19.55);
+
+      // ================================================================
+      // BEAT 3 (20.08 - 25.38 s) · ESTACIÓN 3: CON IA
+      // ================================================================
+      tl.to('#dim-2', { opacity: 0.30, duration: 0.32 }, 20.08);
+      tl.to('#dim-3', { opacity: 0, duration: 0.32 }, 20.08);
+      tl.to('#cam', { x: -86, y: -629, scale: 1.16, duration: 0.54, ease: curve('kit.whip') }, 20.08);
+
+      // Laser scanner sweeps chat lines twice
+      tl.fromTo('#scan-beam', { y: 0 }, { y: 142, duration: 0.65, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 21.85);
+      // Draft sheet pops out
+      tl.fromTo('#draft-sheet', { scale: 0.65, y: -20, transformOrigin: '50% 50%' }, { scale: 1, y: 0, duration: 0.42, ease: 'back.out(1.9)', immediateRender: false }, 23.25);
+
+      // "Pero tú envías" (~24.55s) → button presses down!
+      tl.to('#send-btn', { y: 14, scaleY: 0.86, transformOrigin: '50% 100%', duration: 0.12, ease: 'power3.in' }, 24.48);
+      tl.to('#send-btn rect', { attr: { fill: '#55D099' }, duration: 0.10 }, 24.60);
+      tl.to('#send-btn', { y: 0, scaleY: 1, duration: 0.24, ease: 'back.out(2.0)' }, 24.62);
+      FX.burst(tl, worldFx, 722, 1260, 24.60, { count: 10, radius: 78, colors: ['#55D099', '#F3B23A', '#1D2030'], duration: 0.40 });
+      popPlaque('num-3', '#F3B23A', 24.85);
+
+      // ================================================================
+      // BEAT 4 (25.38 - 34.08 s) · HERO ESTACIÓN 4: AGÉNTICO
+      // ================================================================
+      tl.to('#dim-3', { opacity: 0.30, duration: 0.32 }, 25.38);
+      tl.to('#dim-4', { opacity: 0, duration: 0.32 }, 25.38);
+      tl.to('#cam', { x: -86, y: -905, scale: 1.16, duration: 0.56, ease: curve('kit.whip') }, 25.38);
+
+      // 3 context labels pop in rhythm with "Lee el historial, prepara el seguimiento..."
+      tl.to('#t4-hist', { opacity: 1, duration: 0.28 }, 28.40);
+      tl.to('#t4-reglas', { opacity: 1, duration: 0.28 }, 29.30);
+      tl.to('#t4-canal', { opacity: 1, duration: 0.28 }, 30.20);
+
+      // Permission dial switches amber -> Mineral Jade OK!
+      tl.to('#perm-bg', { attr: { fill: '#55D099' }, duration: 0.16 }, 31.10);
+      tl.call(() => { document.getElementById('perm-txt').textContent = 'PERMISO OK'; }, null, 31.12);
+      FX.shockwave(tl, worldFx, 550, 1626, 31.12, { rings: 2, toR: 130, color: '#55D099', duration: 0.45 });
+
+      // Light up exterior ARM bypass rail!
+      tl.to('#arm-rail-fill, #arm-branch-2, #arm-branch-3', { attr: { stroke: '#55D099' }, duration: 0.38 }, 31.40);
+      tl.to('#arm-rail-flow', { opacity: 1, duration: 0.30 }, 31.40);
+
+      // "Luego actualiza la ficha" (~32.75s) → stamp impact!
+      tl.fromTo('#stamp-ok', { scale: 1.5, y: -22, opacity: 0, transformOrigin: '50% 50%' }, { scale: 1, y: 0, opacity: 1, duration: 0.26, ease: 'back.out(2.2)', immediateRender: false }, 32.72);
+      FX.cameraPunch(tl, '#punch', 32.74, { scale: 1.06, returnScale: 1.0, intensity: 10, duration: 0.28 });
+      FX.burst(tl, worldFx, 736, 1720, 32.74, { count: 14, radius: 105, colors: ['#55D099', '#F3B23A', '#1D2030'], duration: 0.48 });
+
+      // Worker #4 waves jade flag!
+      tl.to('#w4-flag', { rotation: -22, transformOrigin: '0% 100%', duration: 0.22, yoyo: true, repeat: 8, ease: 'sine.inOut' }, 32.80);
+      popPlaque('num-4', '#55D099', 33.15);
+
+      // ================================================================
+      // BEAT 5 (34.08 - 40.25 s) · GREAT PULL-BACK (CRM=MEMORIA / ARM=ACCIÓN)
+      // ================================================================
+      tl.to('#dim-1, #dim-2, #dim-3, #dim-4', { opacity: 0, duration: 0.42 }, 34.08);
+      tl.to('#cam', { x: 170, y: 165, scale: 0.68, duration: 0.80, ease: curve('kit.heavy') }, 34.08);
+      tl.to('#legend-strip', { y: 0, opacity: 1, duration: 0.45, ease: curve('kit.land') }, 36.20);
+
+      // Sequential light-up ripple across all 4 stations!
+      ['num-1', 'num-2', 'num-3', 'num-4'].forEach((id, idx) => {
+        tl.fromTo('#' + id, { scale: 1, transformOrigin: '50% 50%' }, { scale: 1.38, duration: 0.16, yoyo: true, repeat: 1, ease: curve('kit.whip'), immediateRender: false }, 38.20 + idx * 0.15);
+      });
+
+      // ================================================================
+      // BEAT 6 (40.25 - 47.60 s) · AUTONOMEK COMMERCIAL CLOSE
+      // ================================================================
+      tl.to('#legend-strip', { y: -20, opacity: 0, duration: 0.26, ease: curve('kit.leave') }, 40.10);
+      tl.to('#cam', { x: 252, y: 122, scale: 0.53, duration: 0.72, ease: curve('kit.heavy') }, 40.20);
+      tl.to('#brand-plate', { y: 0, opacity: 1, duration: 0.52, ease: 'back.out(1.6)' }, 40.48);
+
+      // Subtle living pulse on CTA button at "autonomek punto com" (~45.0s)
+      tl.to('.bp-cta', { scale: 1.06, duration: 0.26, yoyo: true, repeat: 1, ease: curve('kit.land') }, 45.00);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['factory'] = tl;
+    })();
+  </script>
+</template>

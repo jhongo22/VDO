@@ -1,0 +1,3039 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter Tight";
+      src: url("assets/fonts/inter-tight-latin-700-normal.woff2")
+        format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Inter Tight";
+      src: url("assets/fonts/inter-tight-latin-800-normal.woff2")
+        format("woff2");
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Poppins";
+      src: url("assets/fonts/poppins-latin-500-normal.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Poppins";
+      src: url("assets/fonts/poppins-latin-600-normal.woff2") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2")
+        format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #f2ece0;
+    }
+    #cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 2160px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+    #punch {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 50%;
+    }
+    #overlay-layer {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+    #ticket {
+      position: absolute;
+      left: 92px;
+      top: 1385px;
+      display: flex;
+      align-items: stretch;
+      background: #fbf7ee;
+      border: 4px solid #1d2030;
+      border-radius: 6px;
+      box-shadow: 9px 9px 0 #1d2030;
+      overflow: hidden;
+    }
+    #ticket-stub {
+      width: 82px;
+      background: #f3b23a;
+      border-right: 4px solid #1d2030;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 44px;
+      color: #1d2030;
+    }
+    #ticket-body {
+      padding: 14px 26px 14px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 470px;
+    }
+    #ticket-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 500;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      color: #e04a2f;
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+    #ticket-text {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      letter-spacing: -0.01em;
+      color: #1d2030;
+      line-height: 1.05;
+    }
+    #grain {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      opacity: 0.24;
+      mix-blend-mode: multiply;
+    }
+    #end-plate {
+      position: absolute;
+      left: 50%;
+      top: 1510px;
+      width: 720px;
+      margin-left: -360px;
+      background: #fbf7ee;
+      border: 4px solid #1d2030;
+      border-radius: 6px;
+      box-shadow: 10px 10px 0 #1d2030;
+      padding: 12px 26px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      opacity: 0;
+    }
+    #end-plate .ep-title {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 34px;
+      color: #1d2030;
+      letter-spacing: -0.01em;
+    }
+    #end-plate .ep-sub {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      color: #2e8d87;
+      font-weight: 500;
+    }
+    #legend-strip {
+      position: absolute;
+      left: 150px;
+      top: 135px;
+      width: 780px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      opacity: 0;
+    }
+    .leg-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #fbf7ee;
+      border: 3.5px solid #1d2030;
+      border-radius: 5px;
+      padding: 8px 16px;
+      box-shadow: 5px 5px 0 #1d2030;
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      color: #1d2030;
+      letter-spacing: 0.02em;
+    }
+    .leg-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 4px;
+      border: 3px solid #1d2030;
+    }
+  </style>
+
+  <div
+    id="root"
+    data-composition-id="factory"
+    data-start="0"
+    data-duration="12"
+    data-width="1080"
+    data-height="1920"
+  >
+    <div id="punch">
+      <div id="cam">
+        <svg
+          id="world"
+          width="1080"
+          height="2160"
+          viewBox="0 0 1080 2160"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <pattern
+              id="paper-dots"
+              width="24"
+              height="24"
+              patternUnits="userSpaceOnUse"
+            >
+              <circle cx="4" cy="6" r="1" fill="#1D2030" fill-opacity="0.06" />
+              <circle
+                cx="17"
+                cy="18"
+                r="0.8"
+                fill="#1D2030"
+                fill-opacity="0.05"
+              />
+            </pattern>
+            <pattern
+              id="hatch-dark"
+              width="18"
+              height="18"
+              patternUnits="userSpaceOnUse"
+              patternTransform="rotate(45)"
+            >
+              <line
+                x1="0"
+                y1="0"
+                x2="0"
+                y2="18"
+                stroke="#1D2030"
+                stroke-width="2"
+                stroke-opacity="0.18"
+              />
+            </pattern>
+          </defs>
+
+          <!-- Cream paper overscan backdrop -->
+          <rect x="-500" y="-500" width="2080" height="3160" fill="#F2ECE0" />
+          <rect
+            x="-500"
+            y="-500"
+            width="2080"
+            height="3160"
+            fill="url(#paper-dots)"
+          />
+
+          <!-- Ground line + plinth shadows -->
+          <line
+            x1="50"
+            y1="1936"
+            x2="1030"
+            y2="1936"
+            stroke="#1D2030"
+            stroke-width="7"
+            stroke-linecap="round"
+          />
+
+          <!-- Holmes flat offset shadow of the whole coffee tower silhouette -->
+          <g fill="#D6CABC">
+            <rect x="128" y="228" width="860" height="1700" rx="44" />
+            <rect x="798" y="138" width="76" height="100" rx="10" />
+            <rect x="292" y="152" width="204" height="82" rx="8" />
+            <!-- decorative side handle shadow -->
+            <path
+              d="M 970 500 L 1030 500 Q 1068 500 1068 545 L 1068 910 Q 1068 955 1030 955 L 970 955 Z"
+            />
+          </g>
+
+          <!-- Decorative coffee-tower side handle -->
+          <path
+            d="M 952 482 L 1012 482 Q 1052 482 1052 528 L 1052 894 Q 1052 940 1012 940 L 952 940"
+            fill="none"
+            stroke="#1D2030"
+            stroke-width="34"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M 952 482 L 1012 482 Q 1052 482 1052 528 L 1052 894 Q 1052 940 1012 940 L 952 940"
+            fill="none"
+            stroke="#24345A"
+            stroke-width="20"
+            stroke-linejoin="round"
+          />
+
+          <!-- Top right chimney / pressure relief vent -->
+          <g id="chimney">
+            <rect
+              x="780"
+              y="122"
+              width="74"
+              height="102"
+              rx="8"
+              fill="#EE9F87"
+              stroke="#1D2030"
+              stroke-width="7"
+            />
+            <rect
+              x="766"
+              y="114"
+              width="102"
+              height="24"
+              rx="6"
+              fill="#2E8D87"
+              stroke="#1D2030"
+              stroke-width="6"
+            />
+            <g transform="translate(817,108)">
+              <g id="chimney-steam-1">
+                <circle
+                  cx="0"
+                  cy="-16"
+                  r="15"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+              </g>
+              <g id="chimney-steam-2">
+                <circle
+                  cx="14"
+                  cy="-38"
+                  r="20"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+              </g>
+            </g>
+          </g>
+
+          <!-- Outer body wall (#EE9F87 coral band) + Dark indigo interior ground (#24345A) -->
+          <rect
+            x="110"
+            y="210"
+            width="860"
+            height="1700"
+            rx="44"
+            fill="#EE9F87"
+            stroke="#1D2030"
+            stroke-width="8"
+          />
+          <rect
+            x="154"
+            y="254"
+            width="772"
+            height="1612"
+            rx="26"
+            fill="#24345A"
+            stroke="#1D2030"
+            stroke-width="7"
+          />
+
+          <!-- Steel feet under tower -->
+          <rect x="180" y="1910" width="90" height="26" rx="4" fill="#1D2030" />
+          <rect x="810" y="1910" width="90" height="26" rx="4" fill="#1D2030" />
+
+          <!-- Intake hopper break through top body wall (x: 280..476) -->
+          <path
+            d="M 272 136 L 484 136 L 434 268 L 322 268 Z"
+            fill="#FBF7EE"
+            stroke="#1D2030"
+            stroke-width="7"
+            stroke-linejoin="round"
+          />
+          <!-- Open top cavity strip -->
+          <rect
+            x="292"
+            y="128"
+            width="172"
+            height="18"
+            rx="4"
+            fill="#F3B23A"
+            stroke="#1D2030"
+            stroke-width="5"
+          />
+          <!-- Ink caps at body wall break -->
+          <rect
+            x="294"
+            y="206"
+            width="22"
+            height="52"
+            fill="#EE9F87"
+            stroke="#1D2030"
+            stroke-width="5"
+          />
+          <rect
+            x="440"
+            y="206"
+            width="22"
+            height="52"
+            fill="#EE9F87"
+            stroke="#1D2030"
+            stroke-width="5"
+          />
+          <!-- Dark hopper throat -->
+          <path d="M 326 254 L 430 254 L 416 322 L 340 322 Z" fill="#24345A" />
+
+          <!-- Inter-floor riveted steel slabs -->
+          <g id="slabs">
+            <rect
+              x="160"
+              y="654"
+              width="760"
+              height="24"
+              fill="#EE9F87"
+              stroke="#1D2030"
+              stroke-width="5"
+            />
+            <rect
+              x="160"
+              y="1044"
+              width="760"
+              height="24"
+              fill="#EE9F87"
+              stroke="#1D2030"
+              stroke-width="5"
+            />
+            <rect
+              x="160"
+              y="1442"
+              width="760"
+              height="24"
+              fill="#EE9F87"
+              stroke="#1D2030"
+              stroke-width="5"
+            />
+            <!-- rivets -->
+            <g fill="#1D2030">
+              <circle cx="195" cy="666" r="4" />
+              <circle cx="265" cy="666" r="4" />
+              <circle cx="815" cy="666" r="4" />
+              <circle cx="885" cy="666" r="4" />
+              <circle cx="195" cy="1056" r="4" />
+              <circle cx="265" cy="1056" r="4" />
+              <circle cx="815" cy="1056" r="4" />
+              <circle cx="885" cy="1056" r="4" />
+              <circle cx="195" cy="1454" r="4" />
+              <circle cx="265" cy="1454" r="4" />
+              <circle cx="620" cy="1454" r="4" />
+              <circle cx="715" cy="1454" r="4" />
+            </g>
+          </g>
+
+          <!-- ========================================================== -->
+          <!-- FLOOR 1 · TOLVA / RECEPCIÓN (Ochre #F3B23A)                 -->
+          <!-- ========================================================== -->
+          <g id="floor-1">
+            <!-- Holmes shadow -->
+            <rect
+              x="210"
+              y="332"
+              width="684"
+              height="320"
+              rx="8"
+              fill="#18233E"
+            />
+            <!-- Room frame & pale wall -->
+            <rect
+              x="198"
+              y="320"
+              width="684"
+              height="320"
+              rx="8"
+              fill="#F3B23A"
+              stroke="#1D2030"
+              stroke-width="6"
+            />
+            <rect
+              x="214"
+              y="336"
+              width="652"
+              height="288"
+              rx="4"
+              fill="#FBF7EE"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+            <!-- Floor strip -->
+            <rect
+              x="214"
+              y="604"
+              width="652"
+              height="20"
+              fill="#E8DFCE"
+              stroke="#1D2030"
+              stroke-width="3"
+            />
+
+            <!-- Inside funnel throat -->
+            <path
+              d="M 332 336 L 424 336 L 404 424 L 352 424 Z"
+              fill="#D6CABC"
+              stroke="#1D2030"
+              stroke-width="5"
+            />
+            <rect
+              x="336"
+              y="420"
+              width="84"
+              height="14"
+              rx="3"
+              fill="#2E8D87"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+
+            <!-- Falling feed beans into hopper -->
+            <g transform="translate(378,240)">
+              <g id="drop-bean-a">
+                <ellipse
+                  cx="-14"
+                  cy="0"
+                  rx="14"
+                  ry="10"
+                  fill="#82B378"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+              </g>
+              <g id="drop-bean-b">
+                <ellipse
+                  cx="12"
+                  cy="-26"
+                  rx="14"
+                  ry="10"
+                  fill="#82B378"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+              </g>
+            </g>
+
+            <!-- Trestle legs under belt -->
+            <path
+              d="M 278 548 L 278 604 M 580 548 L 580 604 M 278 576 L 315 604 M 580 576 L 543 604"
+              stroke="#1D2030"
+              stroke-width="7"
+              stroke-linecap="round"
+            />
+
+            <!-- Conveyor belt -->
+            <g id="belt-1">
+              <rect
+                x="238"
+                y="498"
+                width="440"
+                height="48"
+                rx="24"
+                fill="#24345A"
+                stroke="#1D2030"
+                stroke-width="6"
+              />
+              <rect
+                x="252"
+                y="510"
+                width="412"
+                height="24"
+                rx="12"
+                fill="#2E8D87"
+                stroke="#1D2030"
+                stroke-width="3"
+              />
+              <!-- Moving belt slats -->
+              <g
+                id="belt-slats"
+                stroke="#FBF7EE"
+                stroke-width="4"
+                stroke-linecap="round"
+              >
+                <line x1="278" y1="511" x2="278" y2="533" />
+                <line x1="330" y1="511" x2="330" y2="533" />
+                <line x1="382" y1="511" x2="382" y2="533" />
+                <line x1="434" y1="511" x2="434" y2="533" />
+                <line x1="486" y1="511" x2="486" y2="533" />
+                <line x1="538" y1="511" x2="538" y2="533" />
+                <line x1="590" y1="511" x2="590" y2="533" />
+                <line x1="642" y1="511" x2="642" y2="533" />
+              </g>
+              <!-- End rollers -->
+              <circle
+                cx="264"
+                cy="522"
+                r="14"
+                fill="#F3B23A"
+                stroke="#1D2030"
+                stroke-width="4"
+              />
+              <circle
+                cx="652"
+                cy="522"
+                r="14"
+                fill="#F3B23A"
+                stroke="#1D2030"
+                stroke-width="4"
+              />
+            </g>
+
+            <!-- Companion & Hero beans riding belt -->
+            <g transform="translate(300,482)">
+              <g id="bean-companion">
+                <ellipse
+                  cx="0"
+                  cy="0"
+                  rx="18"
+                  ry="13"
+                  fill="#82B378"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <path
+                  d="M -8 -1 Q 0 -6 9 2"
+                  fill="none"
+                  stroke="#1D2030"
+                  stroke-width="2.5"
+                  stroke-linecap="round"
+                />
+              </g>
+            </g>
+            <g transform="translate(378,480)">
+              <g id="hero-bean-1">
+                <ellipse
+                  cx="0"
+                  cy="0"
+                  rx="22"
+                  ry="16"
+                  fill="#82B378"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <path
+                  d="M -11 -2 Q 0 -8 11 3"
+                  fill="none"
+                  stroke="#1D2030"
+                  stroke-width="3"
+                  stroke-linecap="round"
+                />
+              </g>
+            </g>
+
+            <!-- Hanging gantry nameplate sign on chains (Title is an OBJECT in the picture!) -->
+            <g transform="translate(442,336)">
+              <g id="gantry-sign">
+                <line
+                  x1="30"
+                  y1="0"
+                  x2="30"
+                  y2="20"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <line
+                  x1="226"
+                  y1="0"
+                  x2="226"
+                  y2="20"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <rect
+                  x="6"
+                  y="26"
+                  width="256"
+                  height="68"
+                  rx="6"
+                  fill="#D6CABC"
+                />
+                <rect
+                  x="0"
+                  y="20"
+                  width="256"
+                  height="68"
+                  rx="6"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <rect
+                  x="8"
+                  y="28"
+                  width="240"
+                  height="52"
+                  rx="3"
+                  fill="#24345A"
+                />
+                <text
+                  x="128"
+                  y="53"
+                  text-anchor="middle"
+                  font-family="Inter Tight, sans-serif"
+                  font-weight="800"
+                  font-size="23"
+                  fill="#F3B23A"
+                  letter-spacing="0.03em"
+                >
+                  CAFÉ EN 4 PASOS
+                </text>
+                <text
+                  x="128"
+                  y="72"
+                  text-anchor="middle"
+                  font-family="JetBrains Mono, monospace"
+                  font-weight="500"
+                  font-size="13"
+                  fill="#FBF7EE"
+                >
+                  PLANTA ESQUEMÁTICA
+                </text>
+              </g>
+            </g>
+
+            <!-- Worker #1 (Gatekeeper with ALTO sign) -->
+            <g transform="translate(756,604)">
+              <g id="worker-1">
+                <!-- legs -->
+                <rect
+                  x="-13"
+                  y="-34"
+                  width="10"
+                  height="34"
+                  rx="4"
+                  fill="#24345A"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <rect
+                  x="3"
+                  y="-34"
+                  width="10"
+                  height="34"
+                  rx="4"
+                  fill="#24345A"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <!-- white coat torso -->
+                <path
+                  d="M -20 -32 L -16 -78 L 16 -78 L 20 -32 Z"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+                <!-- faceless head -->
+                <circle
+                  cx="0"
+                  cy="-96"
+                  r="15"
+                  fill="#EE9F87"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <!-- ochre cap -->
+                <path
+                  d="M -16 -100 Q 0 -119 16 -100 Z"
+                  fill="#F3B23A"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <line
+                  x1="-22"
+                  y1="-99"
+                  x2="10"
+                  y2="-99"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                />
+                <!-- arm + ALTO paddle (lowered clear of gantry sign!) -->
+                <g transform="translate(-14,-66)">
+                  <g id="w1-arm">
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="-34"
+                      y2="-16"
+                      stroke="#FBF7EE"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                    />
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="-34"
+                      y2="-16"
+                      stroke="#1D2030"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                    <line
+                      x1="-34"
+                      y1="-16"
+                      x2="-34"
+                      y2="-56"
+                      stroke="#1D2030"
+                      stroke-width="5"
+                    />
+                    <rect
+                      x="-70"
+                      y="-92"
+                      width="72"
+                      height="36"
+                      rx="6"
+                      fill="#E04A2F"
+                      stroke="#1D2030"
+                      stroke-width="4"
+                    />
+                    <text
+                      x="-34"
+                      y="-67"
+                      text-anchor="middle"
+                      font-family="Inter Tight, sans-serif"
+                      font-weight="800"
+                      font-size="22"
+                      fill="#FBF7EE"
+                    >
+                      ALTO
+                    </text>
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Output chute going right-down through floor slab -->
+            <path
+              d="M 678 522 L 778 522 Q 802 522 802 546 L 802 742"
+              fill="none"
+              stroke="#1D2030"
+              stroke-width="46"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 678 522 L 778 522 Q 802 522 802 546 L 802 742"
+              fill="none"
+              stroke="#F3B23A"
+              stroke-width="32"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 678 515 L 774 515 Q 795 515 795 538 L 795 742"
+              fill="none"
+              stroke="#FAD47C"
+              stroke-width="7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <!-- Pipe flanges -->
+            <rect
+              x="772"
+              y="616"
+              width="60"
+              height="14"
+              rx="3"
+              fill="#24345A"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+            <rect
+              x="772"
+              y="688"
+              width="60"
+              height="14"
+              rx="3"
+              fill="#24345A"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+
+            <!-- Dim spotlight veil BEFORE plaque so plaque ALWAYS reads razor sharp! -->
+            <rect
+              id="dim-1"
+              x="198"
+              y="320"
+              width="684"
+              height="320"
+              rx="8"
+              fill="#18233E"
+              opacity="0"
+            />
+
+            <!-- Station Plaque 1 -->
+            <g transform="translate(222,292)">
+              <rect x="6" y="6" width="248" height="50" rx="5" fill="#18233E" />
+              <rect
+                x="0"
+                y="0"
+                width="248"
+                height="50"
+                rx="5"
+                fill="#FBF7EE"
+                stroke="#1D2030"
+                stroke-width="4.5"
+              />
+              <g transform="translate(28,25)">
+                <g id="num-1">
+                  <circle
+                    cx="0"
+                    cy="0"
+                    r="17"
+                    fill="#FBF7EE"
+                    stroke="#1D2030"
+                    stroke-width="4"
+                  />
+                  <text
+                    x="0"
+                    y="7"
+                    text-anchor="middle"
+                    font-family="Inter Tight, sans-serif"
+                    font-weight="800"
+                    font-size="22"
+                    fill="#1D2030"
+                  >
+                    1
+                  </text>
+                </g>
+              </g>
+              <text
+                x="58"
+                y="33"
+                font-family="Inter Tight, sans-serif"
+                font-weight="800"
+                font-size="25"
+                fill="#1D2030"
+              >
+                TOLVA · INICIO
+              </text>
+            </g>
+          </g>
+
+          <!-- ========================================================== -->
+          <!-- FLOOR 2 · TOSTADOR / 200 °C (Vermilion #E04A2F)             -->
+          <!-- ========================================================== -->
+          <g id="floor-2">
+            <rect
+              x="210"
+              y="720"
+              width="684"
+              height="320"
+              rx="8"
+              fill="#18233E"
+            />
+            <rect
+              x="198"
+              y="708"
+              width="684"
+              height="320"
+              rx="8"
+              fill="#E04A2F"
+              stroke="#1D2030"
+              stroke-width="6"
+            />
+            <rect
+              x="214"
+              y="724"
+              width="652"
+              height="288"
+              rx="4"
+              fill="#FBF7EE"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+            <rect
+              x="214"
+              y="992"
+              width="652"
+              height="20"
+              fill="#E8DFCE"
+              stroke="#1D2030"
+              stroke-width="3"
+            />
+
+            <!-- Input chute connector into drum -->
+            <path
+              d="M 802 742 L 802 770 L 560 770"
+              fill="none"
+              stroke="#1D2030"
+              stroke-width="46"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 802 742 L 802 770 L 560 770"
+              fill="none"
+              stroke="#F3B23A"
+              stroke-width="32"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 795 742 L 795 763 L 560 763"
+              fill="none"
+              stroke="#FAD47C"
+              stroke-width="7"
+              stroke-linejoin="round"
+            />
+
+            <!-- Roasting drum support stand -->
+            <path
+              d="M 320 890 L 302 992 M 586 890 L 604 992"
+              stroke="#1D2030"
+              stroke-width="11"
+              stroke-linecap="round"
+            />
+
+            <!-- 3 Burner flames under drum -->
+            <g transform="translate(453,990)">
+              <g id="flame-1">
+                <path
+                  d="M -52 0 Q -62 -28 -44 -42 Q -32 -22 -36 0 Z"
+                  fill="#E04A2F"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+              </g>
+              <g id="flame-2">
+                <path
+                  d="M -10 0 Q -22 -34 0 -52 Q 20 -30 12 0 Z"
+                  fill="#F3B23A"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+              </g>
+              <g id="flame-3">
+                <path
+                  d="M 36 0 Q 26 -26 44 -40 Q 60 -24 52 0 Z"
+                  fill="#E04A2F"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+              </g>
+            </g>
+
+            <!-- Rotating roasting drum -->
+            <g transform="translate(453,864)">
+              <circle
+                cx="0"
+                cy="0"
+                r="102"
+                fill="#24345A"
+                stroke="#1D2030"
+                stroke-width="7"
+              />
+              <g id="roast-drum">
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="82"
+                  fill="#E04A2F"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <!-- drum paddles -->
+                <line
+                  x1="0"
+                  y1="-80"
+                  x2="0"
+                  y2="80"
+                  stroke="#1D2030"
+                  stroke-width="6"
+                />
+                <line
+                  x1="-80"
+                  y1="0"
+                  x2="80"
+                  y2="0"
+                  stroke="#1D2030"
+                  stroke-width="6"
+                />
+                <line
+                  x1="-56"
+                  y1="-56"
+                  x2="56"
+                  y2="56"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <line
+                  x1="-56"
+                  y1="56"
+                  x2="56"
+                  y2="-56"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="50"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+              </g>
+              <!-- Bean roasting inside viewing porthole -->
+              <g id="hero-bean-2">
+                <ellipse
+                  id="bean-roast-body"
+                  cx="0"
+                  cy="0"
+                  rx="25"
+                  ry="18"
+                  fill="#82B378"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <path
+                  d="M -12 -2 Q 0 -9 12 3"
+                  fill="none"
+                  stroke="#1D2030"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+              </g>
+              <!-- Porthole rivets -->
+              <circle cx="0" cy="-91" r="4" fill="#FBF7EE" />
+              <circle cx="91" cy="0" r="4" fill="#FBF7EE" />
+              <circle cx="0" cy="91" r="4" fill="#FBF7EE" />
+              <circle cx="-91" cy="0" r="4" fill="#FBF7EE" />
+            </g>
+
+            <!-- Heat gauge dial -->
+            <g transform="translate(752,832)">
+              <rect x="-4" y="42" width="16" height="32" fill="#1D2030" />
+              <circle cx="4" cy="4" r="56" fill="#D6CABC" />
+              <circle
+                cx="0"
+                cy="0"
+                r="56"
+                fill="#FBF7EE"
+                stroke="#1D2030"
+                stroke-width="6"
+              />
+              <path
+                d="M -38 22 A 44 44 0 1 1 38 22"
+                fill="none"
+                stroke="#E04A2F"
+                stroke-width="9"
+                stroke-linecap="round"
+              />
+              <g id="gauge-needle">
+                <line
+                  x1="0"
+                  y1="6"
+                  x2="0"
+                  y2="-36"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                />
+              </g>
+              <circle cx="0" cy="0" r="9" fill="#1D2030" />
+              <text
+                id="gauge-readout"
+                x="0"
+                y="34"
+                text-anchor="middle"
+                font-family="JetBrains Mono, monospace"
+                font-weight="500"
+                font-size="18"
+                fill="#1D2030"
+              >
+                20°C
+              </text>
+            </g>
+
+            <!-- Red handwheel valve -->
+            <g transform="translate(658,926)">
+              <rect
+                x="-7"
+                y="0"
+                width="14"
+                height="66"
+                fill="#24345A"
+                stroke="#1D2030"
+                stroke-width="4"
+              />
+              <g id="valve-wheel">
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="30"
+                  fill="none"
+                  stroke="#E04A2F"
+                  stroke-width="10"
+                />
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="30"
+                  fill="none"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <line
+                  x1="-28"
+                  y1="0"
+                  x2="28"
+                  y2="0"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <line
+                  x1="0"
+                  y1="-28"
+                  x2="0"
+                  y2="28"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+              </g>
+            </g>
+
+            <!-- Worker #2 -->
+            <g transform="translate(736,992)">
+              <g id="worker-2">
+                <rect
+                  x="-13"
+                  y="-34"
+                  width="10"
+                  height="34"
+                  rx="4"
+                  fill="#24345A"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <rect
+                  x="3"
+                  y="-34"
+                  width="10"
+                  height="34"
+                  rx="4"
+                  fill="#24345A"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <path
+                  d="M -20 -32 L -16 -78 L 16 -78 L 20 -32 Z"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="0"
+                  cy="-96"
+                  r="15"
+                  fill="#EE9F87"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <path
+                  d="M -16 -100 Q 0 -119 16 -100 Z"
+                  fill="#E04A2F"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <g transform="translate(-14,-66)">
+                  <g id="w2-arm">
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="-48"
+                      y2="4"
+                      stroke="#FBF7EE"
+                      stroke-width="11"
+                      stroke-linecap="round"
+                    />
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="-48"
+                      y2="4"
+                      stroke="#1D2030"
+                      stroke-width="4"
+                      stroke-linecap="round"
+                    />
+                    <circle
+                      cx="-50"
+                      cy="4"
+                      r="6"
+                      fill="#EE9F87"
+                      stroke="#1D2030"
+                      stroke-width="3"
+                    />
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <!-- Output pipe dropping through slab to Floor 3 grinder -->
+            <path
+              d="M 332 964 L 332 1152"
+              fill="none"
+              stroke="#1D2030"
+              stroke-width="46"
+            />
+            <path
+              d="M 332 964 L 332 1152"
+              fill="none"
+              stroke="#E04A2F"
+              stroke-width="32"
+            />
+            <path
+              d="M 325 964 L 325 1152"
+              fill="none"
+              stroke="#F18670"
+              stroke-width="7"
+            />
+            <rect
+              x="302"
+              y="1028"
+              width="60"
+              height="14"
+              rx="3"
+              fill="#24345A"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+
+            <rect
+              id="dim-2"
+              x="198"
+              y="708"
+              width="684"
+              height="320"
+              rx="8"
+              fill="#18233E"
+              opacity="0.28"
+            />
+
+            <!-- Station Plaque 2 -->
+            <g transform="translate(222,680)">
+              <rect x="6" y="6" width="320" height="50" rx="5" fill="#18233E" />
+              <rect
+                x="0"
+                y="0"
+                width="320"
+                height="50"
+                rx="5"
+                fill="#FBF7EE"
+                stroke="#1D2030"
+                stroke-width="4.5"
+              />
+              <g transform="translate(28,25)">
+                <g id="num-2">
+                  <circle
+                    cx="0"
+                    cy="0"
+                    r="17"
+                    fill="#FBF7EE"
+                    stroke="#1D2030"
+                    stroke-width="4"
+                  />
+                  <text
+                    x="0"
+                    y="7"
+                    text-anchor="middle"
+                    font-family="Inter Tight, sans-serif"
+                    font-weight="800"
+                    font-size="22"
+                    fill="#1D2030"
+                  >
+                    2
+                  </text>
+                </g>
+              </g>
+              <text
+                x="58"
+                y="33"
+                font-family="Inter Tight, sans-serif"
+                font-weight="800"
+                font-size="25"
+                fill="#1D2030"
+              >
+                TOSTADOR · 200 °C
+              </text>
+            </g>
+          </g>
+
+          <!-- ========================================================== -->
+          <!-- FLOOR 3 · SEPARADOR (Teal #2E8D87) — 3 Colour Pipes!        -->
+          <!-- ========================================================== -->
+          <g id="floor-3">
+            <rect
+              x="210"
+              y="1108"
+              width="684"
+              height="330"
+              rx="8"
+              fill="#18233E"
+            />
+            <rect
+              x="198"
+              y="1096"
+              width="684"
+              height="330"
+              rx="8"
+              fill="#2E8D87"
+              stroke="#1D2030"
+              stroke-width="6"
+            />
+            <rect
+              x="214"
+              y="1112"
+              width="652"
+              height="298"
+              rx="4"
+              fill="#FBF7EE"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+            <rect
+              x="214"
+              y="1390"
+              width="652"
+              height="20"
+              fill="#E8DFCE"
+              stroke="#1D2030"
+              stroke-width="3"
+            />
+
+            <!-- Grinder housing -->
+            <rect
+              x="242"
+              y="1156"
+              width="212"
+              height="208"
+              rx="14"
+              fill="#24345A"
+              stroke="#1D2030"
+              stroke-width="6"
+            />
+            <rect
+              x="256"
+              y="1170"
+              width="184"
+              height="180"
+              rx="8"
+              fill="#FBF7EE"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+
+            <!-- Meshing gears inside grinder -->
+            <g transform="translate(310,1260)">
+              <g id="gear-a">
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="42"
+                  fill="#F3B23A"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <rect
+                  x="-10"
+                  y="-54"
+                  width="20"
+                  height="14"
+                  rx="2"
+                  fill="#F3B23A"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <rect
+                  x="-10"
+                  y="40"
+                  width="20"
+                  height="14"
+                  rx="2"
+                  fill="#F3B23A"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <rect
+                  x="-54"
+                  y="-10"
+                  width="14"
+                  height="20"
+                  rx="2"
+                  fill="#F3B23A"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <rect
+                  x="40"
+                  y="-10"
+                  width="14"
+                  height="20"
+                  rx="2"
+                  fill="#F3B23A"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <circle cx="0" cy="0" r="14" fill="#1D2030" />
+              </g>
+            </g>
+            <g transform="translate(392,1260)">
+              <g id="gear-b">
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="34"
+                  fill="#2E8D87"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <rect
+                  x="-9"
+                  y="-46"
+                  width="18"
+                  height="12"
+                  rx="2"
+                  fill="#2E8D87"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <rect
+                  x="-9"
+                  y="34"
+                  width="18"
+                  height="12"
+                  rx="2"
+                  fill="#2E8D87"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <rect
+                  x="-46"
+                  y="-9"
+                  width="12"
+                  height="18"
+                  rx="2"
+                  fill="#2E8D87"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <rect
+                  x="34"
+                  y="-9"
+                  width="12"
+                  height="18"
+                  rx="2"
+                  fill="#2E8D87"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <circle cx="0" cy="0" r="12" fill="#1D2030" />
+              </g>
+            </g>
+
+            <!-- 3 COLOUR-CODED OUTPUT PIPES (Colour IS the legend!) -->
+            <!-- Top: AROMA (Ochre #F3B23A) -->
+            <path
+              d="M 454 1192 L 758 1192 Q 778 1192 778 1212 L 778 1564 Q 778 1584 758 1584 L 584 1584"
+              fill="none"
+              stroke="#1D2030"
+              stroke-width="34"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 454 1192 L 758 1192 Q 778 1192 778 1212 L 778 1564 Q 778 1584 758 1584 L 584 1584"
+              fill="none"
+              stroke="#F3B23A"
+              stroke-width="22"
+              stroke-linejoin="round"
+            />
+            <path
+              id="flow-aroma"
+              d="M 454 1192 L 758 1192 Q 778 1192 778 1212 L 778 1564 Q 778 1584 758 1584 L 584 1584"
+              fill="none"
+              stroke="#FFF2C2"
+              stroke-width="7"
+              stroke-dasharray="22 28"
+              stroke-linecap="round"
+            />
+
+            <!-- Mid: CAFEÍNA (Vermilion #E04A2F) -->
+            <path
+              d="M 454 1266 L 792 1266 Q 812 1266 812 1286 L 812 1598 Q 812 1618 792 1618 L 584 1618"
+              fill="none"
+              stroke="#1D2030"
+              stroke-width="34"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 454 1266 L 792 1266 Q 812 1266 812 1286 L 812 1598 Q 812 1618 792 1618 L 584 1618"
+              fill="none"
+              stroke="#E04A2F"
+              stroke-width="22"
+              stroke-linejoin="round"
+            />
+            <path
+              id="flow-cafeina"
+              d="M 454 1266 L 792 1266 Q 812 1266 812 1286 L 812 1598 Q 812 1618 792 1618 L 584 1618"
+              fill="none"
+              stroke="#FFB8AA"
+              stroke-width="7"
+              stroke-dasharray="22 28"
+              stroke-linecap="round"
+            />
+
+            <!-- Bot: CUERPO (Teal #2E8D87) -->
+            <path
+              d="M 454 1340 L 826 1340 Q 846 1340 846 1360 L 846 1632 Q 846 1652 826 1652 L 584 1652"
+              fill="none"
+              stroke="#1D2030"
+              stroke-width="34"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 454 1340 L 826 1340 Q 846 1340 846 1360 L 846 1632 Q 846 1652 826 1652 L 584 1652"
+              fill="none"
+              stroke="#2E8D87"
+              stroke-width="22"
+              stroke-linejoin="round"
+            />
+            <path
+              id="flow-cuerpo"
+              d="M 454 1340 L 826 1340 Q 846 1340 846 1360 L 846 1632 Q 846 1652 826 1652 L 584 1652"
+              fill="none"
+              stroke="#A6EFE9"
+              stroke-width="7"
+              stroke-dasharray="22 28"
+              stroke-linecap="round"
+            />
+
+            <!-- Flanges at slab entry -->
+            <rect
+              x="760"
+              y="1434"
+              width="104"
+              height="14"
+              rx="3"
+              fill="#24345A"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+
+            <!-- Hanging Legend Tags above each coloured pipe -->
+            <g transform="translate(520,1136)">
+              <g id="tag-aroma">
+                <rect
+                  x="4"
+                  y="4"
+                  width="136"
+                  height="36"
+                  rx="4"
+                  fill="#D6CABC"
+                />
+                <rect
+                  x="0"
+                  y="0"
+                  width="136"
+                  height="36"
+                  rx="4"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <rect
+                  x="8"
+                  y="8"
+                  width="20"
+                  height="20"
+                  rx="3"
+                  fill="#F3B23A"
+                  stroke="#1D2030"
+                  stroke-width="3"
+                />
+                <text
+                  x="38"
+                  y="25"
+                  font-family="Inter Tight, sans-serif"
+                  font-weight="800"
+                  font-size="20"
+                  fill="#1D2030"
+                >
+                  AROMA
+                </text>
+              </g>
+            </g>
+            <g transform="translate(520,1210)">
+              <g id="tag-cafeina">
+                <rect
+                  x="4"
+                  y="4"
+                  width="150"
+                  height="36"
+                  rx="4"
+                  fill="#D6CABC"
+                />
+                <rect
+                  x="0"
+                  y="0"
+                  width="150"
+                  height="36"
+                  rx="4"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <rect
+                  x="8"
+                  y="8"
+                  width="20"
+                  height="20"
+                  rx="3"
+                  fill="#E04A2F"
+                  stroke="#1D2030"
+                  stroke-width="3"
+                />
+                <text
+                  x="38"
+                  y="25"
+                  font-family="Inter Tight, sans-serif"
+                  font-weight="800"
+                  font-size="20"
+                  fill="#1D2030"
+                >
+                  CAFEÍNA
+                </text>
+              </g>
+            </g>
+            <g transform="translate(520,1284)">
+              <g id="tag-cuerpo">
+                <rect
+                  x="4"
+                  y="4"
+                  width="142"
+                  height="36"
+                  rx="4"
+                  fill="#D6CABC"
+                />
+                <rect
+                  x="0"
+                  y="0"
+                  width="142"
+                  height="36"
+                  rx="4"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <rect
+                  x="8"
+                  y="8"
+                  width="20"
+                  height="20"
+                  rx="3"
+                  fill="#2E8D87"
+                  stroke="#1D2030"
+                  stroke-width="3"
+                />
+                <text
+                  x="38"
+                  y="25"
+                  font-family="Inter Tight, sans-serif"
+                  font-weight="800"
+                  font-size="20"
+                  fill="#1D2030"
+                >
+                  CUERPO
+                </text>
+              </g>
+            </g>
+
+            <!-- Worker #3 pulling lever -->
+            <g transform="translate(290,1390)">
+              <g id="worker-3">
+                <rect
+                  x="-12"
+                  y="-26"
+                  width="9"
+                  height="26"
+                  rx="3"
+                  fill="#24345A"
+                  stroke="#1D2030"
+                  stroke-width="3"
+                />
+                <rect
+                  x="3"
+                  y="-26"
+                  width="9"
+                  height="26"
+                  rx="3"
+                  fill="#24345A"
+                  stroke="#1D2030"
+                  stroke-width="3"
+                />
+                <path
+                  d="M -18 -24 L -14 -64 L 14 -64 L 18 -24 Z"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <circle
+                  cx="0"
+                  cy="-80"
+                  r="13"
+                  fill="#EE9F87"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <path
+                  d="M -14 -84 Q 0 -100 14 -84 Z"
+                  fill="#2E8D87"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+              </g>
+            </g>
+            <g transform="translate(332,1390)">
+              <g id="lever-3">
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="18"
+                  y2="-48"
+                  stroke="#1D2030"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                />
+                <circle
+                  cx="20"
+                  cy="-52"
+                  r="9"
+                  fill="#E04A2F"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+              </g>
+            </g>
+
+            <rect
+              id="dim-3"
+              x="198"
+              y="1096"
+              width="684"
+              height="330"
+              rx="8"
+              fill="#18233E"
+              opacity="0.28"
+            />
+
+            <!-- Station Plaque 3 -->
+            <g transform="translate(222,1068)">
+              <rect x="6" y="6" width="352" height="50" rx="5" fill="#18233E" />
+              <rect
+                x="0"
+                y="0"
+                width="352"
+                height="50"
+                rx="5"
+                fill="#FBF7EE"
+                stroke="#1D2030"
+                stroke-width="4.5"
+              />
+              <g transform="translate(28,25)">
+                <g id="num-3">
+                  <circle
+                    cx="0"
+                    cy="0"
+                    r="17"
+                    fill="#FBF7EE"
+                    stroke="#1D2030"
+                    stroke-width="4"
+                  />
+                  <text
+                    x="0"
+                    y="7"
+                    text-anchor="middle"
+                    font-family="Inter Tight, sans-serif"
+                    font-weight="800"
+                    font-size="22"
+                    fill="#1D2030"
+                  >
+                    3
+                  </text>
+                </g>
+              </g>
+              <text
+                x="58"
+                y="33"
+                font-family="Inter Tight, sans-serif"
+                font-weight="800"
+                font-size="25"
+                fill="#1D2030"
+              >
+                SEPARADOR · 3 NOTAS
+              </text>
+            </g>
+          </g>
+
+          <!-- ========================================================== -->
+          <!-- FLOOR 4 · PRENSA / EXTRACCIÓN (Ochre #F3B23A)               -->
+          <!-- ========================================================== -->
+          <g id="floor-4">
+            <rect
+              x="210"
+              y="1506"
+              width="684"
+              height="328"
+              rx="8"
+              fill="#18233E"
+            />
+            <rect
+              x="198"
+              y="1494"
+              width="684"
+              height="328"
+              rx="8"
+              fill="#F3B23A"
+              stroke="#1D2030"
+              stroke-width="6"
+            />
+            <rect
+              x="214"
+              y="1510"
+              width="652"
+              height="296"
+              rx="4"
+              fill="#FBF7EE"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+            <rect
+              x="214"
+              y="1786"
+              width="652"
+              height="20"
+              fill="#E8DFCE"
+              stroke="#1D2030"
+              stroke-width="3"
+            />
+
+            <!-- Redraw vertical-to-horizontal elbows cleanly on top of Floor 4 wall -->
+            <path
+              d="M 778 1480 L 778 1564 Q 778 1584 758 1584 L 584 1584"
+              fill="none"
+              stroke="#1D2030"
+              stroke-width="34"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 778 1480 L 778 1564 Q 778 1584 758 1584 L 584 1584"
+              fill="none"
+              stroke="#F3B23A"
+              stroke-width="22"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 812 1480 L 812 1598 Q 812 1618 792 1618 L 584 1618"
+              fill="none"
+              stroke="#1D2030"
+              stroke-width="34"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 812 1480 L 812 1598 Q 812 1618 792 1618 L 584 1618"
+              fill="none"
+              stroke="#E04A2F"
+              stroke-width="22"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 846 1480 L 846 1632 Q 846 1652 826 1652 L 584 1652"
+              fill="none"
+              stroke="#1D2030"
+              stroke-width="34"
+              stroke-linejoin="round"
+            />
+            <path
+              d="M 846 1480 L 846 1632 Q 846 1652 826 1652 L 584 1652"
+              fill="none"
+              stroke="#2E8D87"
+              stroke-width="22"
+              stroke-linejoin="round"
+            />
+
+            <!-- Animated flow stripes inside Floor 4 elbows -->
+            <path
+              id="flow-4-a"
+              d="M 778 1480 L 778 1564 Q 778 1584 758 1584 L 584 1584"
+              fill="none"
+              stroke="#FFF2C2"
+              stroke-width="7"
+              stroke-dasharray="22 28"
+              stroke-linecap="round"
+            />
+            <path
+              id="flow-4-b"
+              d="M 812 1480 L 812 1598 Q 812 1618 792 1618 L 584 1618"
+              fill="none"
+              stroke="#FFB8AA"
+              stroke-width="7"
+              stroke-dasharray="22 28"
+              stroke-linecap="round"
+            />
+            <path
+              id="flow-4-c"
+              d="M 846 1480 L 846 1632 Q 846 1652 826 1652 L 584 1652"
+              fill="none"
+              stroke="#A6EFE9"
+              stroke-width="7"
+              stroke-dasharray="22 28"
+              stroke-linecap="round"
+            />
+
+            <!-- Extraction press chamber -->
+            <rect
+              x="424"
+              y="1560"
+              width="166"
+              height="114"
+              rx="10"
+              fill="#24345A"
+              stroke="#1D2030"
+              stroke-width="6"
+            />
+            <rect
+              x="488"
+              y="1674"
+              width="38"
+              height="22"
+              rx="4"
+              fill="#2E8D87"
+              stroke="#1D2030"
+              stroke-width="4"
+            />
+
+            <!-- Hydraulic piston plunging downward -->
+            <g transform="translate(507,1510)">
+              <g id="press-piston">
+                <rect
+                  x="-16"
+                  y="-44"
+                  width="32"
+                  height="92"
+                  fill="#EE9F87"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <rect
+                  x="-64"
+                  y="42"
+                  width="128"
+                  height="28"
+                  rx="5"
+                  fill="#F3B23A"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+              </g>
+            </g>
+
+            <!-- Espresso stream pouring into cup -->
+            <rect
+              id="espresso-stream"
+              x="498"
+              y="1696"
+              width="18"
+              height="0"
+              fill="#4A2516"
+              stroke="#1D2030"
+              stroke-width="3"
+            />
+
+            <!-- White porcelain espresso cup & saucer -->
+            <g transform="translate(507,1786)">
+              <g id="coffee-cup">
+                <!-- saucer -->
+                <ellipse
+                  cx="0"
+                  cy="-6"
+                  rx="70"
+                  ry="12"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="5"
+                />
+                <!-- handle -->
+                <path
+                  d="M 46 -58 Q 76 -58 76 -36 Q 76 -18 46 -18"
+                  fill="none"
+                  stroke="#1D2030"
+                  stroke-width="11"
+                />
+                <path
+                  d="M 46 -58 Q 76 -58 76 -36 Q 76 -18 46 -18"
+                  fill="none"
+                  stroke="#FBF7EE"
+                  stroke-width="5"
+                />
+                <!-- cup body -->
+                <path
+                  d="M -52 -68 L 52 -68 L 42 -12 Q 0 -2 -42 -12 Z"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="5.5"
+                  stroke-linejoin="round"
+                />
+                <!-- dark espresso liquid rising -->
+                <rect
+                  id="coffee-fill"
+                  x="-42"
+                  y="-22"
+                  width="84"
+                  height="0"
+                  rx="4"
+                  fill="#4A2516"
+                />
+                <ellipse
+                  id="coffee-crema"
+                  cx="0"
+                  cy="-64"
+                  rx="44"
+                  ry="8"
+                  fill="#E5A952"
+                  stroke="#1D2030"
+                  stroke-width="3"
+                  opacity="0"
+                />
+              </g>
+              <!-- Rising flat steam curls -->
+              <g transform="translate(0,-76)">
+                <path
+                  id="cup-steam-1"
+                  d="M -20 0 Q -28 -22 -12 -40"
+                  fill="none"
+                  stroke="#2E8D87"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  opacity="0"
+                />
+                <path
+                  id="cup-steam-2"
+                  d="M 4 0 Q 14 -24 -2 -46"
+                  fill="none"
+                  stroke="#F3B23A"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  opacity="0"
+                />
+                <path
+                  id="cup-steam-3"
+                  d="M 26 0 Q 34 -20 20 -36"
+                  fill="none"
+                  stroke="#E04A2F"
+                  stroke-width="6"
+                  stroke-linecap="round"
+                  opacity="0"
+                />
+              </g>
+            </g>
+
+            <!-- Worker #4 waving teal flag -->
+            <g transform="translate(308,1786)">
+              <g id="worker-4">
+                <rect
+                  x="-13"
+                  y="-34"
+                  width="10"
+                  height="34"
+                  rx="4"
+                  fill="#24345A"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <rect
+                  x="3"
+                  y="-34"
+                  width="10"
+                  height="34"
+                  rx="4"
+                  fill="#24345A"
+                  stroke="#1D2030"
+                  stroke-width="3.5"
+                />
+                <path
+                  d="M -20 -32 L -16 -78 L 16 -78 L 20 -32 Z"
+                  fill="#FBF7EE"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                  stroke-linejoin="round"
+                />
+                <circle
+                  cx="0"
+                  cy="-96"
+                  r="15"
+                  fill="#EE9F87"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <path
+                  d="M -16 -100 Q 0 -119 16 -100 Z"
+                  fill="#F3B23A"
+                  stroke="#1D2030"
+                  stroke-width="4"
+                />
+                <g transform="translate(14,-70)">
+                  <g id="w4-flag">
+                    <line
+                      x1="0"
+                      y1="0"
+                      x2="28"
+                      y2="-44"
+                      stroke="#1D2030"
+                      stroke-width="5"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M 28 -44 L 74 -34 L 48 -14 Z"
+                      fill="#2E8D87"
+                      stroke="#1D2030"
+                      stroke-width="4"
+                      stroke-linejoin="round"
+                    />
+                  </g>
+                </g>
+              </g>
+            </g>
+
+            <rect
+              id="dim-4"
+              x="198"
+              y="1494"
+              width="684"
+              height="328"
+              rx="8"
+              fill="#18233E"
+              opacity="0.28"
+            />
+
+            <!-- Station Plaque 4 -->
+            <g transform="translate(222,1466)">
+              <rect x="6" y="6" width="356" height="50" rx="5" fill="#18233E" />
+              <rect
+                x="0"
+                y="0"
+                width="356"
+                height="50"
+                rx="5"
+                fill="#FBF7EE"
+                stroke="#1D2030"
+                stroke-width="4.5"
+              />
+              <g transform="translate(28,25)">
+                <g id="num-4">
+                  <circle
+                    cx="0"
+                    cy="0"
+                    r="17"
+                    fill="#FBF7EE"
+                    stroke="#1D2030"
+                    stroke-width="4"
+                  />
+                  <text
+                    x="0"
+                    y="7"
+                    text-anchor="middle"
+                    font-family="Inter Tight, sans-serif"
+                    font-weight="800"
+                    font-size="22"
+                    fill="#1D2030"
+                  >
+                    4
+                  </text>
+                </g>
+              </g>
+              <text
+                x="58"
+                y="33"
+                font-family="Inter Tight, sans-serif"
+                font-weight="800"
+                font-size="25"
+                fill="#1D2030"
+              >
+                PRENSA · EXTRACCIÓN
+              </text>
+            </g>
+          </g>
+
+          <!-- World FX layer for bursts & shockwaves synced to machines -->
+          <g id="world-fx"></g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Screen-space Legend Strip (appears during Great Pull-Back) -->
+    <div id="legend-strip">
+      <div class="leg-pill">
+        <span class="leg-dot" style="background: #f3b23a"></span>AROMA
+      </div>
+      <div class="leg-pill">
+        <span class="leg-dot" style="background: #e04a2f"></span>CAFEÍNA
+      </div>
+      <div class="leg-pill">
+        <span class="leg-dot" style="background: #2e8d87"></span>CUERPO
+      </div>
+    </div>
+
+    <!-- Screen-space Work-Ticket Subtitle (safe area bottom-left y=1385..1520) -->
+    <div id="overlay-layer">
+      <div id="ticket">
+        <div id="ticket-stub">1</div>
+        <div id="ticket-body">
+          <div id="ticket-kicker">ESTACIÓN 01 · RECEPCIÓN</div>
+          <div id="ticket-text">El portero mide cada grano</div>
+        </div>
+      </div>
+
+      <!-- Grounded End Nameplate (replaces ticket during pull-back) -->
+      <div id="end-plate">
+        <div>
+          <div class="ep-title">DEL GRANO A LA TAZA</div>
+          <div class="ep-sub">MUESTRA · ASSEMBLY-LINE DIAGRAM</div>
+        </div>
+        <div
+          style="
+            font-family: &quot;Inter Tight&quot;, sans-serif;
+            font-weight: 800;
+            font-size: 28px;
+            color: #1d2030;
+            background: #f3b23a;
+            border: 3.5px solid #1d2030;
+            border-radius: 4px;
+            padding: 8px 16px;
+          "
+        >
+          4 / 4
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle paper fibre grain -->
+    <svg
+      id="grain"
+      width="1080"
+      height="1920"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <filter id="noise">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.82"
+          numOctaves="2"
+          stitchTiles="stitch"
+        />
+        <feColorMatrix type="saturate" values="0" />
+      </filter>
+      <rect width="1080" height="1920" filter="url(#noise)" />
+    </svg>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const worldFx = document.getElementById("world-fx");
+
+      function setStationPlaque(numId, t) {
+        const g = document.querySelector("#" + numId);
+        const circ = g.querySelector("circle");
+        tl.to(circ, { attr: { fill: "#F3B23A" }, duration: 0.08 }, t);
+        tl.fromTo(
+          g,
+          { scale: 0.84, transformOrigin: "50% 50%" },
+          {
+            scale: 1,
+            duration: 0.34,
+            ease: "back.out(2.2)",
+            immediateRender: false,
+          },
+          t,
+        );
+      }
+
+      function swapTicket(stub, kicker, text, t) {
+        tl.to(
+          "#ticket",
+          { y: 12, duration: 0.14, ease: curve("kit.leave") },
+          t - 0.14,
+        );
+        tl.call(
+          () => {
+            document.getElementById("ticket-stub").textContent = stub;
+            document.getElementById("ticket-kicker").textContent = kicker;
+            document.getElementById("ticket-text").textContent = text;
+          },
+          null,
+          t,
+        );
+        tl.fromTo(
+          "#ticket",
+          { y: -8 },
+          {
+            y: 0,
+            duration: 0.28,
+            ease: curve("kit.land"),
+            immediateRender: false,
+          },
+          t,
+        );
+      }
+
+      // ================================================================
+      // INITIAL STATES (Frame 0 already composed & alive — NO black screen!)
+      // ================================================================
+      gsap.set("#cam", { x: -86, y: 277, scale: 1.16 });
+      gsap.set("#dim-1", { opacity: 0 });
+      gsap.set("#dim-2, #dim-3, #dim-4", { opacity: 0.3 });
+      gsap.set("#hero-bean-2", {
+        scale: 0.2,
+        opacity: 0,
+        transformOrigin: "50% 50%",
+      });
+      gsap.set("#tag-aroma, #tag-cafeina, #tag-cuerpo", { y: -26, opacity: 0 });
+      gsap.set("#legend-strip", { y: -24, opacity: 0 });
+      gsap.set("#end-plate", { y: 24, opacity: 0 });
+
+      // Continuous belt slats & coloured pipe streams running the whole 12s!
+      tl.fromTo(
+        "#belt-slats",
+        { x: 0 },
+        { x: 52, duration: 0.52, ease: "none", repeat: 22 },
+        0,
+      );
+      tl.fromTo(
+        "#flow-aroma, #flow-4-a",
+        { strokeDashoffset: 0 },
+        { strokeDashoffset: -600, duration: 12, ease: "none" },
+        0,
+      );
+      tl.fromTo(
+        "#flow-cafeina, #flow-4-b",
+        { strokeDashoffset: 0 },
+        { strokeDashoffset: -600, duration: 12, ease: "none" },
+        0,
+      );
+      tl.fromTo(
+        "#flow-cuerpo, #flow-4-c",
+        { strokeDashoffset: 0 },
+        { strokeDashoffset: -600, duration: 12, ease: "none" },
+        0,
+      );
+
+      // Chimney steam puffs (continuous subtle factory life)
+      tl.fromTo(
+        "#chimney-steam-1",
+        { y: 0, scale: 0.6, opacity: 0.9, transformOrigin: "50% 50%" },
+        {
+          y: -56,
+          scale: 1.3,
+          opacity: 0,
+          duration: 2.0,
+          ease: "none",
+          repeat: 5,
+        },
+        0,
+      );
+      tl.fromTo(
+        "#chimney-steam-2",
+        { y: 0, scale: 0.5, opacity: 0.85, transformOrigin: "50% 50%" },
+        {
+          y: -74,
+          scale: 1.4,
+          opacity: 0,
+          duration: 2.4,
+          ease: "none",
+          repeat: 3,
+        },
+        0.4,
+      );
+
+      // Continuous gentle gear rotation on Floor 3
+      tl.to(
+        "#gear-a",
+        {
+          rotation: 1080,
+          transformOrigin: "50% 50%",
+          duration: 12,
+          ease: "none",
+        },
+        0,
+      );
+      tl.to(
+        "#gear-b",
+        {
+          rotation: -1080,
+          transformOrigin: "50% 50%",
+          duration: 12,
+          ease: "none",
+        },
+        0,
+      );
+
+      // ================================================================
+      // BEAT 1 (0.00 - 2.40 s) · FLOOR 1: TOLVA / RECEPCIÓN
+      // ================================================================
+      // Title sign drops on chains and bounces once right on Frame 0!
+      tl.fromTo(
+        "#gantry-sign",
+        { rotation: -5, y: -14, transformOrigin: "50% 0%" },
+        { rotation: 0, y: 0, duration: 0.68, ease: "back.out(2.0)" },
+        0,
+      );
+
+      // Feeding beans drop into hopper
+      tl.fromTo(
+        "#drop-bean-a",
+        { y: -40 },
+        { y: 120, duration: 0.45, ease: "power2.in" },
+        0.05,
+      );
+      tl.fromTo(
+        "#drop-bean-b",
+        { y: -55 },
+        { y: 118, duration: 0.48, ease: "power2.in" },
+        0.35,
+      );
+
+      // Hero bean rides conveyor right toward ALTO gate
+      tl.to("#bean-companion", { x: 260, duration: 2.1, ease: "none" }, 0.0);
+      tl.fromTo(
+        "#hero-bean-1",
+        { x: 0, y: -22 },
+        { x: 0, y: 0, duration: 0.24, ease: curve("kit.land") },
+        0.32,
+      );
+      tl.to("#hero-bean-1", { x: 240, duration: 0.78, ease: "none" }, 0.56);
+
+      // Worker #1 raises ALTO sign to hold the bean, then opens!
+      tl.to(
+        "#w1-arm",
+        {
+          rotation: -18,
+          transformOrigin: "0% 0%",
+          duration: 0.22,
+          ease: curve("kit.whip"),
+        },
+        1.05,
+      );
+      tl.to(
+        "#hero-bean-1",
+        {
+          scaleX: 0.9,
+          scaleY: 1.1,
+          transformOrigin: "50% 100%",
+          duration: 0.14,
+          ease: curve("kit.land"),
+        },
+        1.32,
+      );
+      tl.to(
+        "#hero-bean-1",
+        { scaleX: 1, scaleY: 1, duration: 0.16, ease: curve("kit.land") },
+        1.46,
+      );
+
+      // Station 1 lights up!
+      setStationPlaque("num-1", 1.56);
+      FX.burst(tl, worldFx, 250, 317, 1.56, {
+        count: 9,
+        radius: 52,
+        colors: ["#F3B23A", "#1D2030", "#FBF7EE"],
+        duration: 0.42,
+      });
+
+      // Gate opens → bean drops into Floor 2 chute!
+      tl.to(
+        "#w1-arm",
+        {
+          rotation: 24,
+          transformOrigin: "0% 0%",
+          duration: 0.22,
+          ease: curve("kit.whip"),
+        },
+        1.82,
+      );
+      tl.to(
+        "#hero-bean-1",
+        { x: 424, y: 42, duration: 0.4, ease: curve("kit.leave") },
+        1.88,
+      );
+      tl.to(
+        "#hero-bean-1",
+        { y: 210, opacity: 0, duration: 0.26, ease: "power2.in" },
+        2.3,
+      );
+
+      // ================================================================
+      // BEAT 2 (2.40 - 5.00 s) · FLOOR 2: TOSTADOR (200 °C)
+      // ================================================================
+      tl.to("#dim-1", { opacity: 0.3, duration: 0.35 }, 2.4);
+      tl.to("#dim-2", { opacity: 0, duration: 0.35 }, 2.4);
+      tl.to(
+        "#cam",
+        {
+          x: -86,
+          y: -173,
+          scale: 1.16,
+          duration: 0.56,
+          ease: curve("kit.whip"),
+        },
+        2.38,
+      );
+      swapTicket(
+        "2",
+        "ESTACIÓN 02 · TOSTADOR",
+        "El tambor gira a 200 °C",
+        2.65,
+      );
+
+      // Hero bean lands inside roasting porthole
+      tl.fromTo(
+        "#hero-bean-2",
+        { scale: 0.3, opacity: 0, y: -50 },
+        {
+          scale: 1,
+          opacity: 1,
+          y: 0,
+          duration: 0.36,
+          ease: "back.out(1.8)",
+          immediateRender: false,
+        },
+        2.86,
+      );
+
+      // Drum spins up!
+      tl.to(
+        "#roast-drum",
+        {
+          rotation: 720,
+          transformOrigin: "50% 50%",
+          duration: 2.2,
+          ease: "power1.inOut",
+        },
+        2.86,
+      );
+
+      // Burner flames flicker deterministically
+      tl.to(
+        "#flame-1",
+        {
+          scaleY: 1.32,
+          transformOrigin: "50% 100%",
+          duration: 0.18,
+          yoyo: true,
+          repeat: 9,
+          ease: "sine.inOut",
+        },
+        2.86,
+      );
+      tl.to(
+        "#flame-2",
+        {
+          scaleY: 1.42,
+          transformOrigin: "50% 100%",
+          duration: 0.15,
+          yoyo: true,
+          repeat: 11,
+          ease: "sine.inOut",
+        },
+        2.9,
+      );
+      tl.to(
+        "#flame-3",
+        {
+          scaleY: 1.28,
+          transformOrigin: "50% 100%",
+          duration: 0.2,
+          yoyo: true,
+          repeat: 8,
+          ease: "sine.inOut",
+        },
+        2.88,
+      );
+
+      // Bean visibly roasts from green → golden → rich brown!
+      tl.to(
+        "#bean-roast-body",
+        { attr: { fill: "#C9934E" }, duration: 0.65 },
+        3.15,
+      );
+      tl.to(
+        "#bean-roast-body",
+        { attr: { fill: "#6A3921" }, duration: 0.7 },
+        3.8,
+      );
+
+      // Temperature gauge needle climbs 20°C → 200°C
+      tl.fromTo(
+        "#gauge-needle",
+        { rotation: -120, transformOrigin: "0% 85%" },
+        { rotation: 112, duration: 1.15, ease: curve("kit.land") },
+        3.05,
+      );
+      const readoutObj = { v: 20 };
+      const readoutEl = document.getElementById("gauge-readout");
+      tl.to(
+        readoutObj,
+        {
+          v: 200,
+          duration: 1.15,
+          ease: curve("kit.land"),
+          onUpdate: () => {
+            readoutEl.textContent = Math.round(readoutObj.v) + "°C";
+          },
+        },
+        3.05,
+      );
+
+      // Station 2 plaque fills + Worker #2 cranks handwheel valve!
+      setStationPlaque("num-2", 4.08);
+      FX.burst(tl, worldFx, 250, 705, 4.08, {
+        count: 9,
+        radius: 52,
+        colors: ["#E04A2F", "#F3B23A", "#1D2030"],
+        duration: 0.42,
+      });
+      tl.to(
+        "#valve-wheel",
+        {
+          rotation: 180,
+          transformOrigin: "50% 50%",
+          duration: 0.62,
+          ease: curve("kit.land"),
+        },
+        4.28,
+      );
+      tl.to("#w2-arm", { y: -10, duration: 0.16, yoyo: true, repeat: 3 }, 4.28);
+
+      // Roasted bean drops out bottom chute
+      tl.to(
+        "#hero-bean-2",
+        { y: 120, opacity: 0, duration: 0.34, ease: curve("kit.leave") },
+        4.62,
+      );
+
+      // ================================================================
+      // BEAT 3 (5.00 - 7.60 s) · FLOOR 3: SEPARADOR (3 COLOUR PIPES!)
+      // ================================================================
+      tl.to("#dim-2", { opacity: 0.3, duration: 0.35 }, 5.0);
+      tl.to("#dim-3", { opacity: 0, duration: 0.35 }, 5.0);
+      tl.to(
+        "#cam",
+        {
+          x: -86,
+          y: -629,
+          scale: 1.16,
+          duration: 0.56,
+          ease: curve("kit.whip"),
+        },
+        4.98,
+      );
+      swapTicket(
+        "3",
+        "ESTACIÓN 03 · SEPARADOR",
+        "Un color por cada componente",
+        5.25,
+      );
+
+      // Worker #3 pulls lever!
+      tl.to(
+        "#lever-3",
+        {
+          rotation: -42,
+          transformOrigin: "0% 100%",
+          duration: 0.24,
+          ease: curve("kit.whip"),
+        },
+        5.42,
+      );
+      FX.shockwave(tl, worldFx, 351, 1260, 5.56, {
+        rings: 2,
+        toR: 135,
+        color: "#2E8D87",
+        duration: 0.48,
+      });
+
+      // 3 Colour-coded legend tags drop into place with uneven organic rhythm!
+      tl.to(
+        "#tag-aroma",
+        { y: 0, opacity: 1, duration: 0.36, ease: "back.out(1.8)" },
+        5.72,
+      );
+      tl.to(
+        "#tag-cafeina",
+        { y: 0, opacity: 1, duration: 0.36, ease: "back.out(1.8)" },
+        5.94,
+      );
+      tl.to(
+        "#tag-cuerpo",
+        { y: 0, opacity: 1, duration: 0.36, ease: "back.out(1.8)" },
+        6.18,
+      );
+
+      FX.burst(tl, worldFx, 466, 1192, 5.82, {
+        count: 8,
+        radius: 55,
+        colors: ["#F3B23A", "#FFF2C2"],
+        duration: 0.38,
+      });
+      FX.burst(tl, worldFx, 466, 1266, 6.04, {
+        count: 8,
+        radius: 55,
+        colors: ["#E04A2F", "#FFB8AA"],
+        duration: 0.38,
+      });
+      FX.burst(tl, worldFx, 466, 1340, 6.26, {
+        count: 8,
+        radius: 55,
+        colors: ["#2E8D87", "#A6EFE9"],
+        duration: 0.38,
+      });
+
+      setStationPlaque("num-3", 6.82);
+      FX.burst(tl, worldFx, 250, 1093, 6.82, {
+        count: 9,
+        radius: 52,
+        colors: ["#2E8D87", "#F3B23A", "#1D2030"],
+        duration: 0.42,
+      });
+
+      // ================================================================
+      // BEAT 4 (7.60 - 9.80 s) · FLOOR 4: PRENSA / EXTRACCIÓN
+      // ================================================================
+      tl.to("#dim-3", { opacity: 0.3, duration: 0.35 }, 7.6);
+      tl.to("#dim-4", { opacity: 0, duration: 0.35 }, 7.6);
+      tl.to(
+        "#cam",
+        {
+          x: -86,
+          y: -905,
+          scale: 1.16,
+          duration: 0.56,
+          ease: curve("kit.whip"),
+        },
+        7.58,
+      );
+      swapTicket("4", "ESTACIÓN 04 · PRENSA", "Todo se junta en la taza", 7.82);
+
+      // Hydraulic piston stamps DOWN with real impact!
+      tl.to(
+        "#press-piston",
+        { y: 84, duration: 0.16, ease: "power4.in" },
+        8.06,
+      );
+      FX.cameraPunch(tl, "#punch", 8.22, {
+        scale: 1.06,
+        returnScale: 1.0,
+        intensity: 11,
+        duration: 0.3,
+      });
+      FX.shockwave(tl, worldFx, 507, 1650, 8.22, {
+        rings: 2,
+        toR: 150,
+        color: "#F3B23A",
+        duration: 0.45,
+      });
+      FX.burst(tl, worldFx, 507, 1672, 8.22, {
+        count: 14,
+        radius: 110,
+        colors: ["#F3B23A", "#E04A2F", "#2E8D87", "#1D2030"],
+        duration: 0.48,
+      });
+
+      // Espresso stream pours into porcelain cup!
+      tl.to(
+        "#espresso-stream",
+        { attr: { height: 76 }, duration: 0.18, ease: "power2.out" },
+        8.26,
+      );
+      tl.to(
+        "#coffee-fill",
+        {
+          attr: { y: -64, height: 48 },
+          duration: 0.58,
+          ease: curve("kit.land"),
+        },
+        8.34,
+      );
+      tl.to("#coffee-crema", { opacity: 1, duration: 0.24 }, 8.7);
+      tl.to("#espresso-stream", { attr: { height: 0 }, duration: 0.18 }, 8.92);
+
+      // Piston retracts gently
+      tl.to(
+        "#press-piston",
+        { y: 12, duration: 0.45, ease: curve("kit.land") },
+        8.94,
+      );
+
+      // Cup squash bounce & steam curls!
+      tl.fromTo(
+        "#coffee-cup",
+        { scaleY: 0.9, scaleX: 1.08, transformOrigin: "50% 100%" },
+        {
+          scaleY: 1,
+          scaleX: 1,
+          duration: 0.38,
+          ease: "back.out(2.2)",
+          immediateRender: false,
+        },
+        8.88,
+      );
+      tl.fromTo(
+        "#cup-steam-1",
+        { y: 8, opacity: 0 },
+        {
+          y: -22,
+          opacity: 1,
+          duration: 0.85,
+          ease: "sine.out",
+          repeat: 2,
+          yoyo: false,
+        },
+        8.88,
+      );
+      tl.fromTo(
+        "#cup-steam-2",
+        { y: 8, opacity: 0 },
+        {
+          y: -28,
+          opacity: 1,
+          duration: 0.92,
+          ease: "sine.out",
+          repeat: 2,
+          yoyo: false,
+        },
+        8.98,
+      );
+      tl.fromTo(
+        "#cup-steam-3",
+        { y: 8, opacity: 0 },
+        {
+          y: -20,
+          opacity: 1,
+          duration: 0.8,
+          ease: "sine.out",
+          repeat: 2,
+          yoyo: false,
+        },
+        9.08,
+      );
+
+      // Worker #4 waves teal flag!
+      tl.to(
+        "#w4-flag",
+        {
+          rotation: -24,
+          transformOrigin: "0% 100%",
+          duration: 0.22,
+          yoyo: true,
+          repeat: 6,
+          ease: "sine.inOut",
+        },
+        8.9,
+      );
+
+      setStationPlaque("num-4", 8.96);
+      FX.burst(tl, worldFx, 250, 1491, 8.96, {
+        count: 9,
+        radius: 52,
+        colors: ["#F3B23A", "#2E8D87", "#1D2030"],
+        duration: 0.42,
+      });
+
+      // ================================================================
+      // BEAT 5 (9.80 - 12.00 s) · THE GREAT PULL-BACK (Whole Line Lit!)
+      // ================================================================
+      tl.to(
+        "#ticket",
+        { y: 40, opacity: 0, duration: 0.24, ease: curve("kit.leave") },
+        9.72,
+      );
+      tl.to(
+        "#dim-1, #dim-2, #dim-3, #dim-4",
+        { opacity: 0, duration: 0.42 },
+        9.8,
+      );
+      tl.to(
+        "#cam",
+        {
+          x: 170,
+          y: 172,
+          scale: 0.68,
+          duration: 0.82,
+          ease: curve("kit.heavy"),
+        },
+        9.76,
+      );
+
+      // Legend pills drop along top safe zone (y = 120 px)
+      tl.to(
+        "#legend-strip",
+        { y: 0, opacity: 1, duration: 0.42, ease: curve("kit.land") },
+        10.22,
+      );
+
+      // Wave light-up across all 4 numbered station badges in order!
+      ["num-1", "num-2", "num-3", "num-4"].forEach((id, i) => {
+        tl.fromTo(
+          "#" + id,
+          { scale: 1, transformOrigin: "50% 50%" },
+          {
+            scale: 1.38,
+            duration: 0.16,
+            yoyo: true,
+            repeat: 1,
+            ease: curve("kit.whip"),
+            immediateRender: false,
+          },
+          10.2 + i * 0.15,
+        );
+      });
+
+      // Nameplate card lands on ground line inside safe zone
+      tl.to(
+        "#end-plate",
+        { y: 0, opacity: 1, duration: 0.48, ease: "back.out(1.6)" },
+        10.45,
+      );
+
+      // Keep subtle live motion right through t=12.0s (steams, belts, gears, pipe dashes!)
+      window.__timelines = window.__timelines || {};
+      window.__timelines["factory"] = tl;
+    })();
+  </script>
+</template>

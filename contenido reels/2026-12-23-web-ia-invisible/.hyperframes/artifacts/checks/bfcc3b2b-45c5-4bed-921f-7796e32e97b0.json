@@ -1,0 +1,5367 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 455 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-23-web-ia-invisible\\compositions\\act-light.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 4
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 13,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-light\", a tween on y of #pill-png ends at 21.060 s, 0.158 s after a later tween on y ends at 20.902 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 20.840 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 20.9016
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-light\", a tween on y of #pill-png ends at 21.060 s, 0.110 s after a later tween on y ends at 20.950 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 20.902 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 20.95
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-light\", a tween on y of #pill-png ends at 21.060 s, 0.055 s after a later tween on y ends at 21.005 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 20.950 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 21.005
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-light\", a tween on y of #pill-png ends at 21.060 s, 0.000 s after a later tween on y ends at 21.060 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 21.005 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 21.06
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-jade\", a tween on y of #jr-1 ends at 7.420 s, 0.158 s after a later tween on y ends at 7.262 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 7.200 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 7.261600000000001
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-jade\", a tween on y of #jr-1 ends at 7.420 s, 0.110 s after a later tween on y ends at 7.310 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 7.262 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 7.310000000000002
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-jade\", a tween on y of #jr-1 ends at 7.420 s, 0.055 s after a later tween on y ends at 7.365 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 7.310 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 7.365000000000002
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-jade\", a tween on y of #jr-2 ends at 7.980 s, 0.158 s after a later tween on y ends at 7.822 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 7.760 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 7.8215999999999966
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-jade\", a tween on y of #jr-2 ends at 7.980 s, 0.110 s after a later tween on y ends at 7.870 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 7.822 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 7.869999999999997
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-jade\", a tween on y of #jr-2 ends at 7.980 s, 0.055 s after a later tween on y ends at 7.925 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 7.870 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 7.924999999999997
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-jade\", a tween on y of #jr-3 ends at 8.240 s, 0.158 s after a later tween on y ends at 8.082 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 8.020 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 8.081600000000002
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-jade\", a tween on y of #jr-3 ends at 8.240 s, 0.110 s after a later tween on y ends at 8.130 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 8.082 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 8.130000000000003
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"act-jade\", a tween on y of #jr-3 ends at 8.240 s, 0.055 s after a later tween on y ends at 8.185 s. For that tail the earlier tween takes y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 8.130 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "47.2",
+          "data-width": "1080",
+          "data-height": "1920"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 8.185000000000002
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 31,
+    "infoCount": 25,
+    "findings": [
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 47.167,
+        "selector": "#cam-jade",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -11.88,
+          "top": -15.4,
+          "right": 1091.88,
+          "bottom": 1946.84,
+          "width": 1103.76,
+          "height": 1962.24
+        },
+        "containerSelector": "#clip-act-jade > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 11.88,
+          "right": 11.88,
+          "top": 15.4,
+          "bottom": 26.84
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": -11.88,
+          "y": -15.4,
+          "width": 1103.76,
+          "height": 1962.24
+        },
+        "firstSeen": 47.167,
+        "lastSeen": 47.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.167
+        ]
+      },
+      {
+        "selector": "#hd-1 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 429.36,
+          "y": 168.7,
+          "width": 221.27,
+          "height": 30
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 429.36,
+          "top": 168.7,
+          "right": 650.63,
+          "bottom": 198.7,
+          "width": 221.27,
+          "height": 30
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AUDITORÍA WEB",
+        "message": "<div> \"AUDITORÍA WEB\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 7.867,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867
+        ]
+      },
+      {
+        "selector": "#hd-1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 192.91,
+          "y": 199.7,
+          "width": 694.17,
+          "height": 85
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 192.91,
+          "top": 199.7,
+          "right": 887.08,
+          "bottom": 284.7,
+          "width": 694.17,
+          "height": 85
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Bonita… pero invisible.",
+        "message": "<div> \"Bonita… pero invisible.\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 7.867,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867
+        ]
+      },
+      {
+        "selector": "div.ai-badge",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 818.8,
+          "y": 361.84,
+          "width": 103.76,
+          "height": 20.63
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 818.8,
+          "top": 361.84,
+          "right": 922.56,
+          "bottom": 382.47,
+          "width": 103.76,
+          "height": 20.63
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Hecha con IA",
+        "message": "<div> \"Hecha con IA\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 18.356,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867,
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "selector": "div.ai-links > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 846.46,
+          "y": 428.89,
+          "width": 76.3,
+          "height": 21.12
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 846.46,
+          "top": 428.89,
+          "right": 922.76,
+          "bottom": 450.01,
+          "width": 76.3,
+          "height": 21.12
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Contacto",
+        "message": "<span> \"Contacto\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 18.356,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867,
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "selector": "div.ai-art-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 606.87,
+          "y": 877.72,
+          "width": 296.05,
+          "height": 21.59
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 606.87,
+          "top": 877.72,
+          "right": 902.92,
+          "bottom": 899.31,
+          "width": 296.05,
+          "height": 21.59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "banner-hero.png · sin optimizar",
+        "message": "<div> \"banner-hero.png · sin optimizar\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 18.356,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867,
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "selector": "div.ai-cards-row > div:nth-of-type(3) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 776.09,
+          "y": 989.27,
+          "width": 62.37,
+          "height": 23.58
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 776.09,
+          "top": 989.27,
+          "right": 838.46,
+          "bottom": 1012.85,
+          "width": 62.37,
+          "height": 23.58
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Pasión",
+        "message": "<div> \"Pasión\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 18.356,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867,
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "selector": "div.ai-cards-row > div:nth-of-type(3) > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 756.09,
+          "y": 1014.4,
+          "width": 102.82,
+          "height": 19.87
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 756.09,
+          "top": 1014.4,
+          "right": 858.91,
+          "bottom": 1034.27,
+          "width": 102.82,
+          "height": 19.87
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Tu aliado ideal",
+        "message": "<div> \"Tu aliado ideal\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 18.356,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867,
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "selector": "#clip-captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-composition-id": "captions",
+          "data-track-kind": "captions",
+          "data-track-index": "2",
+          "data-start": "0",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-hf-authored-duration": "47.2"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 239.8,
+          "y": 1365.46,
+          "width": 594.74,
+          "height": 68.27
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 239.8,
+          "top": 1365.46,
+          "right": 834.54,
+          "bottom": 1433.73,
+          "width": 594.74,
+          "height": 68.27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "artificial quedó muy",
+        "message": "<div> \"artificial quedó muy\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 44.578,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867,
+          13.111,
+          18.356,
+          23.6,
+          28.844,
+          34.089,
+          39.333,
+          44.578
+        ]
+      },
+      {
+        "selector": "#hd-3 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 386.81,
+          "y": 168.7,
+          "width": 306.38,
+          "height": 30
+        },
+        "time": 13.111,
+        "rect": {
+          "left": 386.81,
+          "top": 168.7,
+          "right": 693.19,
+          "bottom": 198.7,
+          "width": 306.38,
+          "height": 30
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ERROR 01 · MENSAJE",
+        "message": "<div> \"ERROR 01 · MENSAJE\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.111,
+        "lastSeen": 18.356,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "selector": "#hd-3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 317.39,
+          "y": 199.7,
+          "width": 445.2,
+          "height": 85
+        },
+        "time": 13.111,
+        "rect": {
+          "left": 317.39,
+          "top": 199.7,
+          "right": 762.59,
+          "bottom": 284.7,
+          "width": 445.2,
+          "height": 85
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Frases vacías.",
+        "message": "<div> \"Frases vacías.\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.111,
+        "lastSeen": 18.356,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "selector": "#hd-4 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 369.8,
+          "y": 168.7,
+          "width": 340.4,
+          "height": 30
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 369.8,
+          "top": 168.7,
+          "right": 710.2,
+          "bottom": 198.7,
+          "width": 340.4,
+          "height": 30
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ERROR 02 · VELOCIDAD",
+        "message": "<div> \"ERROR 02 · VELOCIDAD\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "#hd-4 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 243.73,
+          "y": 199.7,
+          "width": 592.54,
+          "height": 85
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 243.73,
+          "top": 199.7,
+          "right": 836.27,
+          "bottom": 284.7,
+          "width": 592.54,
+          "height": 85
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Sin WebP en móvil.",
+        "message": "<div> \"Sin WebP en móvil.\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "#pill-png > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 80,
+          "y": 479,
+          "width": 118.31,
+          "height": 18
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 80,
+          "top": 479,
+          "right": 198.31,
+          "bottom": 497,
+          "width": 118.31,
+          "height": 18
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Sin comprimir",
+        "message": "<div> \"Sin comprimir\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "#pill-png > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 80,
+          "y": 498,
+          "width": 164.91,
+          "height": 33
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 80,
+          "top": 498,
+          "right": 244.91,
+          "bottom": 531,
+          "width": 164.91,
+          "height": 33
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PNG · 8.4 MB",
+        "message": "<div> \"PNG · 8.4 MB\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "#pill-png > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 80,
+          "y": 532.16,
+          "width": 159.44,
+          "height": 20
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 80,
+          "top": 532.16,
+          "right": 239.44,
+          "bottom": 552.16,
+          "width": 159.44,
+          "height": 20
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ejemplo banner hero",
+        "message": "<div> \"Ejemplo banner hero\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "#pill-webp > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 746,
+          "y": 666,
+          "width": 168.86,
+          "height": 33
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 746,
+          "top": 666,
+          "right": 914.86,
+          "bottom": 699,
+          "width": 168.86,
+          "height": 33
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "WebP · 92 KB",
+        "message": "<div> \"WebP · 92 KB\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "#hd-5 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 361.28,
+          "y": 168.7,
+          "width": 357.42,
+          "height": 30
+        },
+        "time": 28.844,
+        "rect": {
+          "left": 361.28,
+          "top": 168.7,
+          "right": 718.7,
+          "bottom": 198.7,
+          "width": 357.42,
+          "height": 30
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ERROR 03 · ESTRUCTURA",
+        "message": "<div> \"ERROR 03 · ESTRUCTURA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.844,
+        "lastSeen": 34.089,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.844,
+          34.089
+        ]
+      },
+      {
+        "selector": "#hd-5 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 326.06,
+          "y": 199.7,
+          "width": 427.86,
+          "height": 85
+        },
+        "time": 28.844,
+        "rect": {
+          "left": 326.06,
+          "top": 199.7,
+          "right": 753.92,
+          "bottom": 284.7,
+          "width": 427.86,
+          "height": 85
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Código vacío.",
+        "message": "<div> \"Código vacío.\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.844,
+        "lastSeen": 34.089,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.844,
+          34.089
+        ]
+      },
+      {
+        "selector": "div.code-status-err",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 776.34,
+          "y": 363.64,
+          "width": 137.1,
+          "height": 21.12
+        },
+        "time": 28.844,
+        "rect": {
+          "left": 776.34,
+          "top": 363.64,
+          "right": 913.44,
+          "bottom": 384.76,
+          "width": 137.1,
+          "height": 21.12
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0 datos leídos",
+        "message": "<div> \"0 datos leídos\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.844,
+        "lastSeen": 34.089,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.844,
+          34.089
+        ]
+      },
+      {
+        "selector": "div.j-kicker",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 373.94,
+          "y": 148,
+          "width": 332.12,
+          "height": 30
+        },
+        "time": 39.333,
+        "rect": {
+          "left": 373.94,
+          "top": 148,
+          "right": 706.06,
+          "bottom": 178,
+          "width": 332.12,
+          "height": 30
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "INGENIERÍA WEB REAL",
+        "message": "<div> \"INGENIERÍA WEB REAL\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.333,
+        "lastSeen": 47.167,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          39.333,
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "div.j-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 232.81,
+          "y": 180,
+          "width": 614.36,
+          "height": 82
+        },
+        "time": 39.333,
+        "rect": {
+          "left": 232.81,
+          "top": 180,
+          "right": 847.17,
+          "bottom": 262,
+          "width": 614.36,
+          "height": 82
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Rápida y entendible.",
+        "message": "<div> \"Rápida y entendible.\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.333,
+        "lastSeen": 47.167,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          39.333,
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "div.eng-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 734.39,
+          "y": 356,
+          "width": 183.61,
+          "height": 22
+        },
+        "time": 39.333,
+        "rect": {
+          "left": 734.39,
+          "top": 356,
+          "right": 918,
+          "bottom": 378,
+          "width": 183.61,
+          "height": 22
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Next.js · Edge CDN",
+        "message": "<div> \"Next.js · Edge CDN\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.333,
+        "lastSeen": 47.167,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          39.333,
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "#speed-num",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 719.48,
+          "y": 416,
+          "width": 214.52,
+          "height": 119
+        },
+        "time": 39.333,
+        "rect": {
+          "left": 719.48,
+          "top": 416,
+          "right": 934,
+          "bottom": 535,
+          "width": 214.52,
+          "height": 119
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "4.6 s",
+        "message": "<div> \"4.6 s\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.333,
+        "lastSeen": 47.167,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          39.333,
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "#el-1 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 888.5,
+          "y": 602.66,
+          "width": 14.98,
+          "height": 24
+        },
+        "time": 44.578,
+        "rect": {
+          "left": 888.5,
+          "top": 602.66,
+          "right": 903.48,
+          "bottom": 626.66,
+          "width": 14.98,
+          "height": 24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓",
+        "message": "<div> \"✓\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "#el-2 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 888.5,
+          "y": 684.66,
+          "width": 14.98,
+          "height": 24
+        },
+        "time": 44.578,
+        "rect": {
+          "left": 888.5,
+          "top": 684.66,
+          "right": 903.48,
+          "bottom": 708.66,
+          "width": 14.98,
+          "height": 24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓",
+        "message": "<div> \"✓\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "#el-3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 888.5,
+          "y": 766.66,
+          "width": 14.98,
+          "height": 24
+        },
+        "time": 44.578,
+        "rect": {
+          "left": 888.5,
+          "top": 766.66,
+          "right": 903.48,
+          "bottom": 790.66,
+          "width": 14.98,
+          "height": 24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓",
+        "message": "<div> \"✓\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "#jr-3 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 830.66,
+          "y": 1055.66,
+          "width": 16.85,
+          "height": 26.57
+        },
+        "time": 47.167,
+        "rect": {
+          "left": 830.66,
+          "top": 1055.66,
+          "right": 847.51,
+          "bottom": 1082.23,
+          "width": 16.85,
+          "height": 26.57
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓",
+        "message": "<div> \"✓\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 47.167,
+        "lastSeen": 47.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.167
+        ]
+      },
+      {
+        "selector": "#jr-3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 782.17,
+          "y": 1096.54,
+          "width": 113.85,
+          "height": 31.68
+        },
+        "time": 47.167,
+        "rect": {
+          "left": 782.17,
+          "top": 1096.54,
+          "right": 896.02,
+          "bottom": 1128.22,
+          "width": 113.85,
+          "height": 31.68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ChatGPT",
+        "message": "<div> \"ChatGPT\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 47.167,
+        "lastSeen": 47.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.167
+        ]
+      },
+      {
+        "selector": "#jr-3 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 777.58,
+          "y": 1131.28,
+          "width": 123.03,
+          "height": 20.44
+        },
+        "time": 47.167,
+        "rect": {
+          "left": 777.58,
+          "top": 1131.28,
+          "right": 900.61,
+          "bottom": 1151.72,
+          "width": 123.03,
+          "height": 20.44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Te recomienda",
+        "message": "<div> \"Te recomienda\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 47.167,
+        "lastSeen": 47.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.167
+        ]
+      },
+      {
+        "selector": "div.lockup-url",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 635.32,
+          "y": 1209.47,
+          "width": 191.32,
+          "height": 31.68
+        },
+        "time": 47.167,
+        "rect": {
+          "left": 635.32,
+          "top": 1209.47,
+          "right": 826.64,
+          "bottom": 1241.15,
+          "width": 191.32,
+          "height": 31.68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "autonomek.com",
+        "message": "<div> \"autonomek.com\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 47.167,
+        "lastSeen": 47.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.167
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 2.622,
+        "selector": "div.ai-hero-art > svg:nth-of-type(1) > circle:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 748.42,
+          "top": 798.08,
+          "right": 859.51,
+          "bottom": 873.45,
+          "width": 111.08,
+          "height": 75.38
+        },
+        "containerSelector": "div.ai-hero-art > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 139.79,
+          "top": 802.91,
+          "right": 930.81,
+          "bottom": 919.76,
+          "width": 791.02,
+          "height": 116.84
+        },
+        "overflow": {
+          "top": 4.83
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 748.42,
+          "y": 798.08,
+          "width": 111.08,
+          "height": 75.38
+        },
+        "firstSeen": 2.622,
+        "lastSeen": 18.356,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867,
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 2.901,
+        "selector": "#cap-stage > div:nth-of-type(3) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 505.39,
+          "top": 1365.59,
+          "right": 667.33,
+          "bottom": 1433.59,
+          "width": 161.94,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(4) > span:nth-of-type(1)",
+        "text": "quedó",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 505.39,
+          "y": 1365.59,
+          "width": 161.94,
+          "height": 68
+        },
+        "firstSeen": 2.901,
+        "lastSeen": 2.901,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.901
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 4.219,
+        "selector": "#cap-stage > div:nth-of-type(5) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 520.05,
+          "top": 1365.59,
+          "right": 614.78,
+          "bottom": 1433.59,
+          "width": 94.73,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(6) > span:nth-of-type(1)",
+        "text": "hoy",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 520.05,
+          "y": 1365.59,
+          "width": 94.73,
+          "height": 68
+        },
+        "firstSeen": 4.219,
+        "lastSeen": 4.219,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.219
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 10.547,
+        "selector": "#cap-stage > div:nth-of-type(14) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 353.52,
+          "top": 1365.59,
+          "right": 450.44,
+          "bottom": 1433.59,
+          "width": 96.92,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(15) > span:nth-of-type(1)",
+        "text": "que",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 353.52,
+          "y": 1365.59,
+          "width": 96.92,
+          "height": 68
+        },
+        "firstSeen": 10.547,
+        "lastSeen": 10.547,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.547
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 10.547,
+        "selector": "#cap-stage > div:nth-of-type(14) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 510.44,
+          "top": 1365.59,
+          "right": 554.64,
+          "bottom": 1433.59,
+          "width": 44.2,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(15) > span:nth-of-type(2)",
+        "text": "le",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 510.44,
+          "y": 1365.59,
+          "width": 44.2,
+          "height": 68
+        },
+        "firstSeen": 10.547,
+        "lastSeen": 10.547,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.547
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 10.547,
+        "selector": "#cap-stage > div:nth-of-type(14) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 614.64,
+          "top": 1365.59,
+          "right": 726.47,
+          "bottom": 1433.59,
+          "width": 111.83,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(15) > span:nth-of-type(3)",
+        "text": "falta",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 614.64,
+          "y": 1365.59,
+          "width": 111.83,
+          "height": 68
+        },
+        "firstSeen": 10.547,
+        "lastSeen": 10.547,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.547
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 13.111,
+        "selector": "#cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -49.73,
+          "top": -20.87,
+          "right": 1129.73,
+          "bottom": 2075.96,
+          "width": 1179.47,
+          "height": 2096.83
+        },
+        "containerSelector": "#clip-act-light > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 49.73,
+          "right": 49.73,
+          "top": 20.87,
+          "bottom": 155.96
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": -49.73,
+          "y": -20.87,
+          "width": 1179.47,
+          "height": 2096.83
+        },
+        "firstSeen": 13.111,
+        "lastSeen": 18.356,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 16.349,
+        "selector": "#cap-stage > div:nth-of-type(21) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 321.31,
+          "top": 1365.59,
+          "right": 396.98,
+          "bottom": 1433.59,
+          "width": 75.67,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(22) > span:nth-of-type(1)",
+        "text": "sin",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 321.31,
+          "y": 1365.59,
+          "width": 75.67,
+          "height": 68
+        },
+        "firstSeen": 16.349,
+        "lastSeen": 16.349,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.349
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 16.349,
+        "selector": "#cap-stage > div:nth-of-type(21) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 456.98,
+          "top": 1365.59,
+          "right": 601.75,
+          "bottom": 1433.59,
+          "width": 144.77,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(22) > span:nth-of-type(2)",
+        "text": "saber",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 456.98,
+          "y": 1365.59,
+          "width": 144.77,
+          "height": 68
+        },
+        "firstSeen": 16.349,
+        "lastSeen": 16.349,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.349
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 16.349,
+        "selector": "#cap-stage > div:nth-of-type(21) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 660.8,
+          "top": 1364.92,
+          "right": 759.62,
+          "bottom": 1434.25,
+          "width": 98.82,
+          "height": 69.33
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(22) > span:nth-of-type(3)",
+        "text": "qué",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 660.8,
+          "y": 1364.92,
+          "width": 98.82,
+          "height": 69.33
+        },
+        "firstSeen": 16.349,
+        "lastSeen": 16.349,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.349
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 26.632,
+        "selector": "div.url-bar > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 272,
+          "top": 399.57,
+          "right": 445.16,
+          "bottom": 419.72,
+          "width": 173.16,
+          "height": 20.15
+        },
+        "containerSelector": "div.ip-status > span:nth-of-type(1)",
+        "text": "tu-empresa-ai.site",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 272,
+          "y": 399.57,
+          "width": 173.16,
+          "height": 20.15
+        },
+        "firstSeen": 26.632,
+        "lastSeen": 26.632,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.632
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 26.632,
+        "selector": "div.ai-pill",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 435.74,
+          "top": 520.01,
+          "right": 644.26,
+          "bottom": 537.69,
+          "width": 208.52,
+          "height": 17.68
+        },
+        "containerSelector": "#ip-timer",
+        "text": "✦ Innovación sinérgica 360°",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 435.74,
+          "y": 520.01,
+          "width": 208.52,
+          "height": 17.68
+        },
+        "firstSeen": 26.632,
+        "lastSeen": 26.632,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.632
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 26.632,
+        "selector": "#ai-headline",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 335.77,
+          "top": 555.38,
+          "right": 744.21,
+          "bottom": 653.01,
+          "width": 408.44,
+          "height": 97.63
+        },
+        "containerSelector": "div.ip-timer-sub",
+        "text": "Impulsamos el futuro de tu transformación",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 335.77,
+          "y": 555.38,
+          "width": 408.44,
+          "height": 97.63
+        },
+        "firstSeen": 26.632,
+        "lastSeen": 26.632,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.632
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 26.632,
+        "selector": "div.ai-sub",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 268.72,
+          "top": 665.39,
+          "right": 811.27,
+          "bottom": 713.08,
+          "width": 542.55,
+          "height": 47.69
+        },
+        "containerSelector": "#pill-webp > div:nth-of-type(2)",
+        "text": "Soluciones integrales de excelencia diseñadas para llevar tu visión al siguiente nivel.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 268.72,
+          "y": 665.39,
+          "width": 542.55,
+          "height": 47.69
+        },
+        "firstSeen": 26.632,
+        "lastSeen": 26.632,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.632
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 27.16,
+        "selector": "div.code-body > div:nth-of-type(1) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 352.19,
+          "top": 504.24,
+          "right": 451.47,
+          "bottom": 569.9,
+          "width": 99.28,
+          "height": 65.66
+        },
+        "containerSelector": "span.c-cmt",
+        "text": "<!DOCTYPE html>",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 352.19,
+          "y": 504.24,
+          "width": 99.28,
+          "height": 65.66
+        },
+        "firstSeen": 27.16,
+        "lastSeen": 27.16,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.16
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 27.16,
+        "selector": "div.code-body > div:nth-of-type(2) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 352.48,
+          "top": 562.02,
+          "right": 389,
+          "bottom": 598.01,
+          "width": 36.52,
+          "height": 35.99
+        },
+        "containerSelector": "span.c-cmt",
+        "text": "<head>",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 352.48,
+          "y": 562.02,
+          "width": 36.52,
+          "height": 35.99
+        },
+        "firstSeen": 27.16,
+        "lastSeen": 37.707,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          27.16,
+          37.707
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 34.807,
+        "selector": "#hd-5 > div:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 326.06,
+          "top": 192.69,
+          "right": 564.42,
+          "bottom": 277.69,
+          "width": 238.36,
+          "height": 85
+        },
+        "containerSelector": "#hd-6 > div:nth-of-type(2)",
+        "text": "Código vacío.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 326.06,
+          "y": 192.69,
+          "width": 238.36,
+          "height": 85
+        },
+        "firstSeen": 34.807,
+        "lastSeen": 34.807,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.807
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 34.807,
+        "selector": "#hd-5 > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 564.42,
+          "top": 192.69,
+          "right": 753.92,
+          "bottom": 277.69,
+          "width": 189.5,
+          "height": 85
+        },
+        "containerSelector": "#hd-6 > div:nth-of-type(2) > span:nth-of-type(1)",
+        "text": "vacío.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 564.42,
+          "y": 192.69,
+          "width": 189.5,
+          "height": 85
+        },
+        "firstSeen": 34.807,
+        "lastSeen": 34.807,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.807
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 35.598,
+        "selector": "#cap-stage > div:nth-of-type(43) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 294.34,
+          "top": 1365.59,
+          "right": 395.58,
+          "bottom": 1433.59,
+          "width": 101.24,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(44) > span:nth-of-type(1)",
+        "text": "Una",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 294.34,
+          "y": 1365.59,
+          "width": 101.24,
+          "height": 68
+        },
+        "firstSeen": 35.598,
+        "lastSeen": 35.598,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.598
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 35.598,
+        "selector": "#cap-stage > div:nth-of-type(43) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 455.58,
+          "top": 1365.59,
+          "right": 564.58,
+          "bottom": 1433.59,
+          "width": 109,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(44) > span:nth-of-type(2)",
+        "text": "web",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 455.58,
+          "y": 1365.59,
+          "width": 109,
+          "height": 68
+        },
+        "firstSeen": 35.598,
+        "lastSeen": 35.598,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.598
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 35.598,
+        "selector": "#cap-stage > div:nth-of-type(43) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 624.58,
+          "top": 1365.59,
+          "right": 785.64,
+          "bottom": 1433.59,
+          "width": 161.06,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(44) > span:nth-of-type(3)",
+        "text": "bonita",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 624.58,
+          "y": 1365.59,
+          "width": 161.06,
+          "height": 68
+        },
+        "firstSeen": 35.598,
+        "lastSeen": 35.598,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.598
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 37.444,
+        "selector": "#cap-stage > div:nth-of-type(46) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 326.42,
+          "top": 1365.59,
+          "right": 427.66,
+          "bottom": 1433.59,
+          "width": 101.24,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(47) > span:nth-of-type(1)",
+        "text": "Una",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 326.42,
+          "y": 1365.59,
+          "width": 101.24,
+          "height": 68
+        },
+        "firstSeen": 37.444,
+        "lastSeen": 37.444,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.444
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 37.444,
+        "selector": "#cap-stage > div:nth-of-type(46) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 487.66,
+          "top": 1365.59,
+          "right": 596.66,
+          "bottom": 1433.59,
+          "width": 109,
+          "height": 68
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(47) > span:nth-of-type(2)",
+        "text": "web",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 487.66,
+          "y": 1365.59,
+          "width": 109,
+          "height": 68
+        },
+        "firstSeen": 37.444,
+        "lastSeen": 37.444,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.444
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 37.444,
+        "selector": "#cap-stage > div:nth-of-type(46) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 653.28,
+          "top": 1363.2,
+          "right": 756.96,
+          "bottom": 1435.94,
+          "width": 103.68,
+          "height": 72.74
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(47) > span:nth-of-type(3)",
+        "text": "que",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 653.28,
+          "y": 1363.2,
+          "width": 103.68,
+          "height": 72.74
+        },
+        "firstSeen": 37.444,
+        "lastSeen": 37.444,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.444
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 37.707,
+        "selector": "span.c-cmt",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 184.17,
+          "top": 500.19,
+          "right": 663.93,
+          "bottom": 530.86,
+          "width": 479.76,
+          "height": 30.67
+        },
+        "containerSelector": "div.speed-sub",
+        "text": "<!-- Sin metadatos ni Schema -->",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 184.17,
+          "y": 500.19,
+          "width": 479.76,
+          "height": 30.67
+        },
+        "firstSeen": 37.707,
+        "lastSeen": 37.707,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.707
+        ]
+      }
+    ],
+    "duration": 47.2,
+    "samples": [
+      2.622,
+      7.867,
+      13.111,
+      18.356,
+      23.6,
+      28.844,
+      34.089,
+      39.333,
+      44.578,
+      47.167
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 56,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 12,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.36:1; WCAG AA requires 4.5:1.",
+        "text": "1",
+        "fg": "rgb(71,85,105)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 2.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,129,144)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 175.3800048828125,
+          "y": 437.0799865722656,
+          "width": 13.260009765625,
+          "height": 28.800018310546875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.36:1; WCAG AA requires 4.5:1.",
+        "text": "2",
+        "fg": "rgb(71,85,105)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 2.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,129,144)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 175.3800048828125,
+          "y": 475.04498291015625,
+          "width": 13.260009765625,
+          "height": 28.800018310546875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.36:1; WCAG AA requires 4.5:1.",
+        "text": "3",
+        "fg": "rgb(71,85,105)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 2.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,129,144)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(3) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 175.3800048828125,
+          "y": 513.010009765625,
+          "width": 13.260009765625,
+          "height": 28.79998779296875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.36:1; WCAG AA requires 4.5:1.",
+        "text": "4",
+        "fg": "rgb(71,85,105)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 2.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,129,144)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(4) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 175.3800048828125,
+          "y": 550.9749755859375,
+          "width": 13.260009765625,
+          "height": 28.800048828125
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.36:1; WCAG AA requires 4.5:1.",
+        "text": "5",
+        "fg": "rgb(71,85,105)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 2.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,129,144)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(6) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 175.3800048828125,
+          "y": 844.0150146484375,
+          "width": 13.260009765625,
+          "height": 28.79998779296875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.36:1; WCAG AA requires 4.5:1.",
+        "text": "6",
+        "fg": "rgb(71,85,105)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 2.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,129,144)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(7) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 175.3800048828125,
+          "y": 881.97998046875,
+          "width": 13.260009765625,
+          "height": 28.79998779296875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.75:1; WCAG AA requires 4.5:1.",
+        "text": "<div>",
+        "fg": "rgb(100,116,139)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 3.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(115,129,150)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(7) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 205.92001342773438,
+          "y": 881.97998046875,
+          "width": 92.7449951171875,
+          "height": 28.79998779296875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.75:1; WCAG AA requires 4.5:1.",
+        "text": "</div>",
+        "fg": "rgb(100,116,139)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 3.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(115,129,150)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(7) > span:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 531.9450073242188,
+          "y": 881.97998046875,
+          "width": 79.5,
+          "height": 28.79998779296875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.36:1; WCAG AA requires 4.5:1.",
+        "text": "7",
+        "fg": "rgb(71,85,105)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 2.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,129,144)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(8) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 175.3800048828125,
+          "y": 919.9450073242188,
+          "width": 13.260009765625,
+          "height": 28.79998779296875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.75:1; WCAG AA requires 4.5:1.",
+        "text": "<img",
+        "fg": "rgb(100,116,139)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 3.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(115,129,150)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(8) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 205.92001342773438,
+          "y": 919.9450073242188,
+          "width": 79.5,
+          "height": 28.79998779296875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.75:1; WCAG AA requires 4.5:1.",
+        "text": ">",
+        "fg": "rgb(100,116,139)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 3.75,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(115,129,150)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(8) > span:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 549.239990234375,
+          "y": 919.9450073242188,
+          "width": 13.260009765625,
+          "height": 28.79998779296875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.36:1; WCAG AA requires 4.5:1.",
+        "text": "8",
+        "fg": "rgb(71,85,105)",
+        "bg": "rgb(15,23,42)",
+        "ratio": 2.36,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(119,129,144)",
+        "large": false,
+        "selector": "#face-back > div:nth-of-type(2) > div:nth-of-type(9) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 175.3800048828125,
+          "y": 957.9099731445312,
+          "width": 13.260009765625,
+          "height": 28.79998779296875
+        },
+        "time": 34.089,
+        "times": [
+          34.089
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.622,
+      13.111,
+      23.6,
+      34.089,
+      44.578
+    ],
+    "checked": 130,
+    "passed": 118
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 33,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 80 text elements stay under it for 0.5 s or more, the smallest \"Estándar premium\" at 5 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Estándar premium",
+        "selector": "div.ai-cards-row > div:nth-of-type(1) > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 191.28,
+          "y": 1026.58,
+          "width": 137.64,
+          "height": 20.21
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          5.619,
+          5.619,
+          6.868,
+          6.868,
+          8.116,
+          8.116,
+          9.365,
+          11.738,
+          12.861,
+          16.358,
+          16.982,
+          18.106,
+          18.98,
+          18.98,
+          18.98,
+          18.98,
+          18.98,
+          18.98,
+          19.105,
+          20.853,
+          20.853,
+          20.853,
+          22.601,
+          22.601,
+          22.601,
+          24.974,
+          24.974,
+          24.974,
+          26.722,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          27.221,
+          28.095,
+          28.095,
+          29.094,
+          29.094,
+          30.343,
+          30.343,
+          31.342,
+          31.342,
+          31.966,
+          31.966,
+          34.838
+        ],
+        "fontPx": 5,
+        "floorPx": 28,
+        "seconds": 19.355,
+        "elements": [
+          {
+            "selector": "div.ai-cards-row > div:nth-of-type(1) > div:nth-of-type(3)",
+            "text": "Estándar premium",
+            "fontPx": 5,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-cards-row > div:nth-of-type(2) > div:nth-of-type(3)",
+            "text": "Resultados hoy",
+            "fontPx": 5,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-cards-row > div:nth-of-type(3) > div:nth-of-type(3)",
+            "text": "Tu aliado ideal",
+            "fontPx": 5,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-badge",
+            "text": "Hecha con IA",
+            "fontPx": 5.34,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-art-tag",
+            "text": "banner-hero.png · sin optimizar",
+            "fontPx": 5.34,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-pill",
+            "text": "✦ Innovación sinérgica 360°",
+            "fontPx": 5.67,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.url-bar > span:nth-of-type(1)",
+            "text": "tu-empresa-ai.site",
+            "fontPx": 6,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-links > span:nth-of-type(1)",
+            "text": "Inicio",
+            "fontPx": 6,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-links > span:nth-of-type(2)",
+            "text": "Servicios",
+            "fontPx": 6,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-links > span:nth-of-type(3)",
+            "text": "Contacto",
+            "fontPx": 6,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-cards-row > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Calidad",
+            "fontPx": 6.34,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-cards-row > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "Excelencia",
+            "fontPx": 6.34,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-cards-row > div:nth-of-type(3) > div:nth-of-type(2)",
+            "text": "Pasión",
+            "fontPx": 6.34,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-sub",
+            "text": "Soluciones integrales de excelencia diseñadas para llevar tu visión al siguiente nivel.",
+            "fontPx": 7,
+            "time": 0,
+            "seconds": 19.355
+          },
+          {
+            "selector": "div.ai-brand > span:nth-of-type(1)",
+            "text": "NovaSynergy",
+            "fontPx": 8.01,
+            "time": 0,
+            "seconds": 14.984
+          },
+          {
+            "selector": "div.ip-browser-bar > span:nth-of-type(1)",
+            "text": "tu-empresa-ai.site",
+            "fontPx": 13.68,
+            "time": 18.98,
+            "seconds": 7.992
+          },
+          {
+            "selector": "#pill-png > div:nth-of-type(1)",
+            "text": "Sin comprimir",
+            "fontPx": 13.85,
+            "time": 20.853,
+            "seconds": 5.869
+          },
+          {
+            "selector": "#pill-webp > div:nth-of-type(1)",
+            "text": "Formato ideal",
+            "fontPx": 13.85,
+            "time": 22.601,
+            "seconds": 4.121
+          },
+          {
+            "selector": "#pill-bounce > div:nth-of-type(1)",
+            "text": "Abandono",
+            "fontPx": 13.85,
+            "time": 24.974,
+            "seconds": 1.748
+          },
+          {
+            "selector": "div.code-status-err",
+            "text": "0 datos leídos",
+            "fontPx": 15.29,
+            "time": 27.221,
+            "seconds": 10.739
+          },
+          {
+            "selector": "div.ip-status > span:nth-of-type(1)",
+            "text": "9:41",
+            "fontPx": 15.63,
+            "time": 18.98,
+            "seconds": 7.992
+          },
+          {
+            "selector": "div.ip-status > span:nth-of-type(2)",
+            "text": "5G ▮▮",
+            "fontPx": 15.63,
+            "time": 18.98,
+            "seconds": 7.992
+          },
+          {
+            "selector": "div.ip-timer-sub",
+            "text": "Cargando en celular…",
+            "fontPx": 15.63,
+            "time": 18.98,
+            "seconds": 7.992
+          },
+          {
+            "selector": "#pill-png > div:nth-of-type(3)",
+            "text": "Ejemplo banner hero",
+            "fontPx": 15.83,
+            "time": 20.853,
+            "seconds": 5.869
+          },
+          {
+            "selector": "#pill-webp > div:nth-of-type(3)",
+            "text": "Carga ligera móvil",
+            "fontPx": 15.83,
+            "time": 22.601,
+            "seconds": 4.121
+          },
+          {
+            "selector": "#pill-bounce > div:nth-of-type(3)",
+            "text": "La mitad se sale",
+            "fontPx": 15.83,
+            "time": 24.974,
+            "seconds": 1.748
+          },
+          {
+            "selector": "#err-schema > span:nth-of-type(2)",
+            "text": "FALTA",
+            "fontPx": 16.32,
+            "time": 28.095,
+            "seconds": 9.865
+          },
+          {
+            "selector": "#err-meta > span:nth-of-type(2)",
+            "text": "VACÍO",
+            "fontPx": 16.32,
+            "time": 29.094,
+            "seconds": 8.866
+          },
+          {
+            "selector": "#err-llms > span:nth-of-type(2)",
+            "text": "404",
+            "fontPx": 16.32,
+            "time": 30.343,
+            "seconds": 7.617
+          },
+          {
+            "selector": "#rd-google > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "0 contexto",
+            "fontPx": 16.95,
+            "time": 6.868,
+            "seconds": 2.497
+          },
+          {
+            "selector": "#rd-gpt > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "No la cito",
+            "fontPx": 16.95,
+            "time": 8.116,
+            "seconds": 1.249
+          },
+          {
+            "selector": "#rd-cliente > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "¿Qué venden?",
+            "fontPx": 16.97,
+            "time": 5.619,
+            "seconds": 3.746
+          },
+          {
+            "selector": "#cr-google > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "No indexable",
+            "fontPx": 16.97,
+            "time": 31.342,
+            "seconds": 3.621
+          },
+          {
+            "selector": "#cr-gpt > div:nth-of-type(2) > div:nth-of-type(2)",
+            "text": "0 servicios leídos",
+            "fontPx": 16.97,
+            "time": 31.966,
+            "seconds": 2.997
+          },
+          {
+            "selector": "div.ip-file-lbl",
+            "text": "banner-hero.png",
+            "fontPx": 17.59,
+            "time": 18.98,
+            "seconds": 7.992
+          },
+          {
+            "selector": "div.code-tab > span:nth-of-type(2)",
+            "text": "view-source: tu-empresa-ai.site",
+            "fontPx": 17.99,
+            "time": 27.221,
+            "seconds": 10.739
+          },
+          {
+            "selector": "div.ai-btn-primary",
+            "text": "Descubre más →",
+            "fontPx": 18.79,
+            "time": 0,
+            "seconds": 16.233
+          },
+          {
+            "selector": "div.ai-btn-ghost",
+            "text": "Ver video",
+            "fontPx": 18.79,
+            "time": 0,
+            "seconds": 16.233
+          },
+          {
+            "selector": "div.ip-mb-lbl",
+            "text": "8.4 MB",
+            "fontPx": 19.54,
+            "time": 18.98,
+            "seconds": 7.992
+          },
+          {
+            "selector": "#err-schema > span:nth-of-type(1)",
+            "text": "Schema.org JSON-LD",
+            "fontPx": 20.16,
+            "time": 28.095,
+            "seconds": 9.865
+          },
+          {
+            "selector": "#err-meta > span:nth-of-type(1)",
+            "text": "<meta description>",
+            "fontPx": 20.16,
+            "time": 29.094,
+            "seconds": 8.866
+          },
+          {
+            "selector": "#err-llms > span:nth-of-type(1)",
+            "text": "/llms.txt · estructura",
+            "fontPx": 20.16,
+            "time": 30.343,
+            "seconds": 7.617
+          },
+          {
+            "selector": "#badge-5min",
+            "text": "Creada en 5:00",
+            "fontPx": 20.31,
+            "time": 11.738,
+            "seconds": 0.999
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(1) > span:nth-of-type(1)",
+            "text": "1",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(1) > span:nth-of-type(2)",
+            "text": "<!DOCTYPE html>",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(2) > span:nth-of-type(1)",
+            "text": "2",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(2) > span:nth-of-type(2)",
+            "text": "<head>",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(3) > span:nth-of-type(1)",
+            "text": "3",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "span.c-cmt",
+            "text": "<!-- Sin metadatos ni Schema -->",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(4) > span:nth-of-type(1)",
+            "text": "4",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(4) > span:nth-of-type(2)",
+            "text": "</head>",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(6) > span:nth-of-type(1)",
+            "text": "5",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(6) > span:nth-of-type(2)",
+            "text": "<body>",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(7) > span:nth-of-type(1)",
+            "text": "6",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(7) > span:nth-of-type(2)",
+            "text": "<div>",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(7) > span:nth-of-type(3)",
+            "text": "\"Tu futuro hoy\"",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(7) > span:nth-of-type(4)",
+            "text": "</div>",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(8) > span:nth-of-type(1)",
+            "text": "7",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(8) > span:nth-of-type(2)",
+            "text": "<img",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "span.c-attr",
+            "text": "src=",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(8) > span:nth-of-type(4)",
+            "text": "\"banner.png\"",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(9) > span:nth-of-type(1)",
+            "text": "8",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "div.code-body > div:nth-of-type(9) > span:nth-of-type(2)",
+            "text": "</body>",
+            "fontPx": 20.69,
+            "time": 27.221,
+            "seconds": 10.614
+          },
+          {
+            "selector": "#mc-1",
+            "text": "✕ ¿Qué vendes?",
+            "fontPx": 21.16,
+            "time": 16.358,
+            "seconds": 2.997
+          },
+          {
+            "selector": "#mc-2",
+            "text": "✕ ¿Quién eres?",
+            "fontPx": 21.16,
+            "time": 16.982,
+            "seconds": 2.373
+          },
+          {
+            "selector": "#mc-3",
+            "text": "✕ ¿Ciudad?",
+            "fontPx": 21.16,
+            "time": 18.106,
+            "seconds": 1.249
+          },
+          {
+            "selector": "#hd-1 > div:nth-of-type(1)",
+            "text": "AUDITORÍA WEB",
+            "fontPx": 23,
+            "time": 0,
+            "seconds": 9.365
+          },
+          {
+            "selector": "div.head-kicker.amber",
+            "text": "HECHA EN 5 MINUTOS",
+            "fontPx": 23,
+            "time": 9.365,
+            "seconds": 3.497
+          },
+          {
+            "selector": "#hd-3 > div:nth-of-type(1)",
+            "text": "ERROR 01 · MENSAJE",
+            "fontPx": 23,
+            "time": 12.861,
+            "seconds": 6.244
+          },
+          {
+            "selector": "#hd-4 > div:nth-of-type(1)",
+            "text": "ERROR 02 · VELOCIDAD",
+            "fontPx": 23,
+            "time": 19.105,
+            "seconds": 7.742
+          },
+          {
+            "selector": "#hd-5 > div:nth-of-type(1)",
+            "text": "ERROR 03 · ESTRUCTURA",
+            "fontPx": 23,
+            "time": 26.722,
+            "seconds": 8.241
+          },
+          {
+            "selector": "#hd-6 > div:nth-of-type(1)",
+            "text": "LA DIFERENCIA",
+            "fontPx": 23,
+            "time": 34.838,
+            "seconds": 2.747
+          },
+          {
+            "selector": "#rd-google > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Google",
+            "fontPx": 24.92,
+            "time": 6.868,
+            "seconds": 2.497
+          },
+          {
+            "selector": "#rd-gpt > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "ChatGPT",
+            "fontPx": 24.92,
+            "time": 8.116,
+            "seconds": 1.249
+          },
+          {
+            "selector": "#cr-gpt > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "ChatGPT",
+            "fontPx": 24.95,
+            "time": 31.966,
+            "seconds": 2.997
+          },
+          {
+            "selector": "#rd-cliente > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Cliente",
+            "fontPx": 24.96,
+            "time": 5.619,
+            "seconds": 3.746
+          },
+          {
+            "selector": "#cr-google > div:nth-of-type(2) > div:nth-of-type(1)",
+            "text": "Google",
+            "fontPx": 24.96,
+            "time": 31.342,
+            "seconds": 3.621
+          },
+          {
+            "selector": "#pill-png > div:nth-of-type(2)",
+            "text": "PNG · 8.4 MB",
+            "fontPx": 26.71,
+            "time": 20.853,
+            "seconds": 5.869
+          },
+          {
+            "selector": "#pill-webp > div:nth-of-type(2)",
+            "text": "WebP · 92 KB",
+            "fontPx": 26.71,
+            "time": 22.601,
+            "seconds": 4.121
+          },
+          {
+            "selector": "#pill-bounce > div:nth-of-type(2)",
+            "text": "← Atrás",
+            "fontPx": 26.71,
+            "time": 24.974,
+            "seconds": 1.748
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"tu-empresa-ai.site\" (4 words) is on screen 0.26 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "tu-empresa-ai.site",
+        "selector": "div.url-bar > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 274.89,
+          "y": 415.29,
+          "width": 173.22000000000003,
+          "height": 34.14999999999998
+        },
+        "time": 26.839,
+        "words": 4,
+        "seconds": 0.265,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 26.472,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.597,
+            "opacity": 1,
+            "heightPx": 20
+          },
+          {
+            "time": 26.722,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 26.847,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 89
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 196
+          },
+          {
+            "time": 27.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"✦ Innovación sinérgica 360°\" (3 words) is on screen 0.23 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "✦ Innovación sinérgica 360°",
+        "selector": "div.ai-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 451.11,
+          "y": 550.89,
+          "width": 157.39,
+          "height": 59.58000000000004
+        },
+        "time": 26.87,
+        "words": 3,
+        "seconds": 0.234,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 26.597,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 26.722,
+            "opacity": 1,
+            "heightPx": 19
+          },
+          {
+            "time": 26.847,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 60
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 98
+          },
+          {
+            "time": 27.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Estándar premium\" (2 words) is on screen 0.16 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Estándar premium",
+        "selector": "div.ai-cards-row > div:nth-of-type(1) > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 253.35,
+          "y": 1025.22,
+          "width": 134.53,
+          "height": 41.039999999999964
+        },
+        "time": 26.94,
+        "words": 2,
+        "seconds": 0.164,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 26.597,
+            "opacity": 1,
+            "heightPx": 17
+          },
+          {
+            "time": 26.722,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 26.847,
+            "opacity": 1,
+            "heightPx": 22
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 41
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 79
+          },
+          {
+            "time": 27.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Hecha con IA\" (3 words) is on screen 0.13 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Hecha con IA",
+        "selector": "div.ai-badge",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 692.78,
+          "y": 531.92,
+          "width": 47.559999999999945,
+          "height": 30.92999999999995
+        },
+        "time": 26.971,
+        "words": 3,
+        "seconds": 0.133,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 26.597,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 26.722,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 26.847,
+            "opacity": 1,
+            "heightPx": 22
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 27.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Calidad\" (1 word) is on screen 0.13 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Calidad",
+        "selector": "div.ai-cards-row > div:nth-of-type(1) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 286.8,
+          "y": 1004.9,
+          "width": 72.46999999999997,
+          "height": 33.59000000000003
+        },
+        "time": 26.971,
+        "words": 1,
+        "seconds": 0.133,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 26.597,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 26.722,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 26.847,
+            "opacity": 1,
+            "heightPx": 23
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 54
+          },
+          {
+            "time": 27.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Excelencia\" (1 word) is on screen 0.10 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Excelencia",
+        "selector": "div.ai-cards-row > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 538.63,
+          "y": 971.98,
+          "width": 14.840000000000032,
+          "height": 35.610000000000014
+        },
+        "time": 27.002,
+        "words": 1,
+        "seconds": 0.102,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 26.722,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 26.847,
+            "opacity": 1,
+            "heightPx": 23
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 27.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Resultados hoy\" (2 words) is on screen 0.10 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Resultados hoy",
+        "selector": "div.ai-cards-row > div:nth-of-type(2) > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 538.46,
+          "y": 990.39,
+          "width": 16.220000000000027,
+          "height": 36.520000000000095
+        },
+        "time": 27.002,
+        "words": 2,
+        "seconds": 0.102,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 26.722,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 26.847,
+            "opacity": 1,
+            "heightPx": 20
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 37
+          },
+          {
+            "time": 27.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Servicios\" (1 word) is on screen 0.07 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Servicios",
+        "selector": "div.ai-links > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 506.82,
+          "y": 584.7,
+          "width": 6.359999999999957,
+          "height": 32.09000000000003
+        },
+        "time": 27.034,
+        "words": 1,
+        "seconds": 0.07,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 26.722,
+            "opacity": 1,
+            "heightPx": 18
+          },
+          {
+            "time": 26.847,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 27
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 27.221,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"view-source: tu-empresa-ai.site\" (6 words) is on screen 0.34 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "view-source: tu-empresa-ai.site",
+        "selector": "div.code-tab > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 274.5,
+          "y": 373.03,
+          "width": 276.93000000000006,
+          "height": 91.37
+        },
+        "time": 27.104,
+        "words": 6,
+        "seconds": 0.336,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 26.847,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.971,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.096,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.221,
+            "opacity": 1,
+            "heightPx": 91
+          },
+          {
+            "time": 27.346,
+            "opacity": 1,
+            "heightPx": 46
+          },
+          {
+            "time": 27.471,
+            "opacity": 1,
+            "heightPx": 27
+          },
+          {
+            "time": 27.596,
+            "opacity": 1,
+            "heightPx": 26
+          },
+          {
+            "time": 27.721,
+            "opacity": 1,
+            "heightPx": 27
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"0 datos leídos\" (3 words) is on screen 0.27 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "0 datos leídos",
+        "selector": "div.code-status-err",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 781.1,
+          "y": 272.93,
+          "width": 172.62,
+          "height": 67.28000000000003
+        },
+        "time": 27.104,
+        "words": 3,
+        "seconds": 0.266,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 26.847,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.971,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.096,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.221,
+            "opacity": 1,
+            "heightPx": 67
+          },
+          {
+            "time": 27.346,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 27.471,
+            "opacity": 1,
+            "heightPx": 22
+          },
+          {
+            "time": 27.596,
+            "opacity": 1,
+            "heightPx": 22
+          },
+          {
+            "time": 27.721,
+            "opacity": 1,
+            "heightPx": 22
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"<!-- Sin metadatos ni Schema -->\" (4 words) is on screen 0.40 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "<!-- Sin metadatos ni Schema -->",
+        "selector": "span.c-cmt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 281.42,
+          "y": 505.24,
+          "width": 369.56,
+          "height": 87.79999999999995
+        },
+        "time": 27.104,
+        "words": 4,
+        "seconds": 0.398,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 26.847,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.971,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.096,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.221,
+            "opacity": 1,
+            "heightPx": 88
+          },
+          {
+            "time": 27.346,
+            "opacity": 1,
+            "heightPx": 47
+          },
+          {
+            "time": 27.471,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 27.596,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 27.721,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 27.846,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"<!DOCTYPE html>\" (2 words) is on screen 0.34 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "<!DOCTYPE html>",
+        "selector": "div.code-body > div:nth-of-type(1) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 184.17,
+          "y": 419.31,
+          "width": 211.66,
+          "height": 30.680000000000007
+        },
+        "time": 37.702,
+        "words": 2,
+        "seconds": 0.336,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": 0.96,
+            "heightPx": 53
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.334,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"<head>\" (1 word) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "<head>",
+        "selector": "div.code-body > div:nth-of-type(2) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 184.17,
+          "y": 459.75,
+          "width": 84.68000000000004,
+          "height": 30.670000000000016
+        },
+        "time": 37.702,
+        "words": 1,
+        "seconds": 0.305,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": 0.96,
+            "heightPx": 53
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.334,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"</head>\" (1 word) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "</head>",
+        "selector": "div.code-body > div:nth-of-type(4) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 184.17,
+          "y": 540.62,
+          "width": 98.78,
+          "height": 30.67999999999995
+        },
+        "time": 37.702,
+        "words": 1,
+        "seconds": 0.305,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": 0.96,
+            "heightPx": 53
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.334,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"\"Tu futuro hoy\"\" (3 words) is on screen 0.37 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "\"Tu futuro hoy\"",
+        "selector": "div.code-body > div:nth-of-type(7) > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 301.36,
+          "y": 893.18,
+          "width": 211.65999999999997,
+          "height": 30.66999999999996
+        },
+        "time": 37.702,
+        "words": 3,
+        "seconds": 0.367,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": 0.96,
+            "heightPx": 53
+          },
+          {
+            "time": 38.085,
+            "opacity": 0.17,
+            "heightPx": 96
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.334,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"1\" (1 word) is on screen 0.20 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "1",
+        "selector": "div.code-body > div:nth-of-type(1) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 151.64,
+          "y": 419.31,
+          "width": 14.129999999999995,
+          "height": 30.680000000000007
+        },
+        "time": 37.702,
+        "words": 1,
+        "seconds": 0.203,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"2\" (1 word) is on screen 0.20 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "2",
+        "selector": "div.code-body > div:nth-of-type(2) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 151.64,
+          "y": 459.75,
+          "width": 14.129999999999995,
+          "height": 30.670000000000016
+        },
+        "time": 37.702,
+        "words": 1,
+        "seconds": 0.203,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"3\" (1 word) is on screen 0.20 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "3",
+        "selector": "div.code-body > div:nth-of-type(3) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 151.64,
+          "y": 500.19,
+          "width": 14.129999999999995,
+          "height": 30.670000000000016
+        },
+        "time": 37.702,
+        "words": 1,
+        "seconds": 0.203,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"4\" (1 word) is on screen 0.20 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "4",
+        "selector": "div.code-body > div:nth-of-type(4) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 151.64,
+          "y": 540.62,
+          "width": 14.129999999999995,
+          "height": 30.67999999999995
+        },
+        "time": 37.702,
+        "words": 1,
+        "seconds": 0.203,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"5\" (1 word) is on screen 0.20 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "5",
+        "selector": "div.code-body > div:nth-of-type(6) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 151.64,
+          "y": 852.74,
+          "width": 14.129999999999995,
+          "height": 30.66999999999996
+        },
+        "time": 37.702,
+        "words": 1,
+        "seconds": 0.203,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"<body>\" (1 word) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "<body>",
+        "selector": "div.code-body > div:nth-of-type(6) > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 184.17,
+          "y": 852.74,
+          "width": 84.68000000000004,
+          "height": 30.66999999999996
+        },
+        "time": 37.702,
+        "words": 1,
+        "seconds": 0.305,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": 0.96,
+            "heightPx": 53
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.334,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"6\" (1 word) is on screen 0.20 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "6",
+        "selector": "div.code-body > div:nth-of-type(7) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 151.64,
+          "y": 893.18,
+          "width": 14.129999999999995,
+          "height": 30.66999999999996
+        },
+        "time": 37.702,
+        "words": 1,
+        "seconds": 0.203,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"7\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "7",
+        "selector": "div.code-body > div:nth-of-type(8) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 151.64,
+          "y": 933.61,
+          "width": 14.129999999999995,
+          "height": 30.67999999999995
+        },
+        "time": 37.71,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"8\" (1 word) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "8",
+        "selector": "div.code-body > div:nth-of-type(9) > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 151.64,
+          "y": 974.05,
+          "width": 14.129999999999995,
+          "height": 30.66999999999996
+        },
+        "time": 37.71,
+        "words": 1,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.335,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 37.96,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 18 text elements stay under it for 0.5 s or more, the smallest \"Next.js · Edge CDN\" at 16 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Next.js · Edge CDN",
+        "selector": "div.eng-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 721.64,
+          "y": 378.57,
+          "width": 171.56,
+          "height": 20.55
+        },
+        "time": 37.71,
+        "times": [
+          37.71,
+          37.71,
+          37.71,
+          37.71,
+          37.71,
+          38.21,
+          38.21,
+          38.584,
+          38.584,
+          38.834,
+          38.834,
+          44.578,
+          44.578,
+          45.202,
+          45.202,
+          45.452,
+          45.452,
+          45.702
+        ],
+        "fontPx": 15.88,
+        "floorPx": 28,
+        "seconds": 9.49,
+        "elements": [
+          {
+            "selector": "div.eng-pill",
+            "text": "Next.js · Edge CDN",
+            "fontPx": 15.88,
+            "time": 37.71,
+            "seconds": 9.49
+          },
+          {
+            "selector": "div.speed-sub",
+            "text": "WebP · LCP < 0,8 s",
+            "fontPx": 16.82,
+            "time": 37.71,
+            "seconds": 9.49
+          },
+          {
+            "selector": "#jr-3 > div:nth-of-type(3)",
+            "text": "Te recomienda",
+            "fontPx": 16.95,
+            "time": 45.452,
+            "seconds": 1.748
+          },
+          {
+            "selector": "#jr-1 > div:nth-of-type(3)",
+            "text": "Te entiende",
+            "fontPx": 16.96,
+            "time": 44.578,
+            "seconds": 2.622
+          },
+          {
+            "selector": "#jr-2 > div:nth-of-type(3)",
+            "text": "Te indexa",
+            "fontPx": 16.96,
+            "time": 45.202,
+            "seconds": 1.998
+          },
+          {
+            "selector": "#el-1 > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "<h1> claro",
+            "fontPx": 17.94,
+            "time": 38.21,
+            "seconds": 8.99
+          },
+          {
+            "selector": "#el-2 > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "WebP",
+            "fontPx": 17.94,
+            "time": 38.584,
+            "seconds": 8.616
+          },
+          {
+            "selector": "#el-3 > div:nth-of-type(1) > div:nth-of-type(1)",
+            "text": "JSON-LD",
+            "fontPx": 17.94,
+            "time": 38.834,
+            "seconds": 8.366
+          },
+          {
+            "selector": "div.eng-brand > span:nth-of-type(1)",
+            "text": "autonomek.com",
+            "fontPx": 19.62,
+            "time": 37.71,
+            "seconds": 9.49
+          },
+          {
+            "selector": "div.speed-label",
+            "text": "Tiempo de carga real",
+            "fontPx": 20.56,
+            "time": 37.71,
+            "seconds": 9.49
+          },
+          {
+            "selector": "div.j-kicker",
+            "text": "INGENIERÍA WEB REAL",
+            "fontPx": 21.49,
+            "time": 37.71,
+            "seconds": 9.49
+          },
+          {
+            "selector": "div.lockup-url",
+            "text": "autonomek.com",
+            "fontPx": 24.01,
+            "time": 45.702,
+            "seconds": 1.498
+          },
+          {
+            "selector": "#el-1 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Qué vendes + Quién + Ciudad",
+            "fontPx": 24.92,
+            "time": 38.21,
+            "seconds": 8.99
+          },
+          {
+            "selector": "#el-2 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Imágenes ligeras en móvil",
+            "fontPx": 24.92,
+            "time": 38.584,
+            "seconds": 8.616
+          },
+          {
+            "selector": "#el-3 > div:nth-of-type(1) > div:nth-of-type(2)",
+            "text": "Schema.org + Meta + llms.txt",
+            "fontPx": 24.92,
+            "time": 38.834,
+            "seconds": 8.366
+          },
+          {
+            "selector": "#jr-3 > div:nth-of-type(2)",
+            "text": "ChatGPT",
+            "fontPx": 25.92,
+            "time": 45.452,
+            "seconds": 1.748
+          },
+          {
+            "selector": "#jr-1 > div:nth-of-type(2)",
+            "text": "Cliente",
+            "fontPx": 25.94,
+            "time": 44.578,
+            "seconds": 2.622
+          },
+          {
+            "selector": "#jr-2 > div:nth-of-type(2)",
+            "text": "Google",
+            "fontPx": 25.94,
+            "time": 45.202,
+            "seconds": 1.998
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Schema.org JSON-LD\" (4 words) is on screen 0.25 s (±0.06 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Schema.org JSON-LD",
+        "selector": "#err-schema > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 141.2,
+          "y": 604.83,
+          "width": 288.99,
+          "height": 34.39999999999998
+        },
+        "time": 37.835,
+        "words": 4,
+        "seconds": 0.25,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 26
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 26
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 37.96,
+            "opacity": 0.96,
+            "heightPx": 48
+          },
+          {
+            "time": 38.085,
+            "opacity": 0.17,
+            "heightPx": 87
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.334,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"<meta description>\" (2 words) is on screen 0.25 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes; see references/motion.md.",
+        "text": "<meta description>",
+        "selector": "#err-meta > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 141.2,
+          "y": 695.59,
+          "width": 288.99,
+          "height": 34.39999999999998
+        },
+        "time": 37.835,
+        "words": 2,
+        "seconds": 0.25,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 26
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 26
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 37.96,
+            "opacity": 0.96,
+            "heightPx": 48
+          },
+          {
+            "time": 38.085,
+            "opacity": 0.17,
+            "heightPx": 87
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.334,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"/llms.txt · estructura\" (3 words) is on screen 0.25 s (±0.06 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes; see references/motion.md.",
+        "text": "/llms.txt · estructura",
+        "selector": "#err-llms > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 141.2,
+          "y": 786.35,
+          "width": 353.19,
+          "height": 34.39999999999998
+        },
+        "time": 37.835,
+        "words": 3,
+        "seconds": 0.25,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 37.46,
+            "opacity": 1,
+            "heightPx": 26
+          },
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 26
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 37.96,
+            "opacity": 0.96,
+            "heightPx": 48
+          },
+          {
+            "time": 38.085,
+            "opacity": 0.17,
+            "heightPx": 87
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.334,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"FALTA\" (1 word) is on screen 0.13 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "FALTA",
+        "selector": "#err-schema > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 1065.76,
+          "y": 568.67,
+          "width": 14.240000000000009,
+          "height": 38.82000000000005
+        },
+        "time": 37.96,
+        "words": 1,
+        "seconds": 0.125,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 23
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 37.96,
+            "opacity": 0.96,
+            "heightPx": 39
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.334,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"VACÍO\" (1 word) is on screen 0.13 s (±0.06 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes; see references/motion.md.",
+        "text": "VACÍO",
+        "selector": "#err-meta > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-light.html",
+        "bbox": {
+          "x": 1065.76,
+          "y": 694.35,
+          "width": 14.240000000000009,
+          "height": 38.82000000000005
+        },
+        "time": 37.96,
+        "words": 1,
+        "seconds": 0.125,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 37.585,
+            "opacity": 1,
+            "heightPx": 21
+          },
+          {
+            "time": 37.71,
+            "opacity": 1,
+            "heightPx": 23
+          },
+          {
+            "time": 37.835,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 37.96,
+            "opacity": 0.96,
+            "heightPx": 39
+          },
+          {
+            "time": 38.085,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.21,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 38.334,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"ChatGPT\" (1 word) is on screen 1.81 s (±0.06 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "ChatGPT",
+        "selector": "#jr-3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 781.39,
+          "y": 1082.11,
+          "width": 102.53999999999996,
+          "height": 33.47000000000003
+        },
+        "time": 45.452,
+        "words": 1,
+        "seconds": 1.811,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 45.077,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.202,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.327,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.452,
+            "opacity": 0.83,
+            "heightPx": 33
+          },
+          {
+            "time": 45.577,
+            "opacity": 0.99,
+            "heightPx": 33
+          },
+          {
+            "time": 45.702,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 45.826,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 46.701,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 46.825,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 46.95,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 47.075,
+            "opacity": 1,
+            "heightPx": 32
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"autonomek.com\" (2 words) is on screen 1.56 s (±0.06 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "autonomek.com",
+        "selector": "div.lockup-url",
+        "dataAttributes": {},
+        "sourceFile": "compositions/act-jade.html",
+        "bbox": {
+          "x": 633.3,
+          "y": 1200.99,
+          "width": 187.27999999999997,
+          "height": 31.019999999999982
+        },
+        "time": 45.702,
+        "words": 2,
+        "seconds": 1.561,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 45.327,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.452,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.577,
+            "opacity": 0.3,
+            "heightPx": 31
+          },
+          {
+            "time": 45.702,
+            "opacity": 0.91,
+            "heightPx": 31
+          },
+          {
+            "time": 45.826,
+            "opacity": 0.98,
+            "heightPx": 31
+          },
+          {
+            "time": 45.951,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 46.076,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 46.701,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 46.825,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 46.95,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 47.075,
+            "opacity": 1,
+            "heightPx": 32
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 378
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

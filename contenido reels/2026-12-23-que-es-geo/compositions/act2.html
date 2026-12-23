@@ -1,0 +1,103 @@
+<template>
+  <style>
+    @font-face { font-family: 'AlfaSlab'; src: url('assets/fonts/alfa-slab-one-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: block; }
+    @font-face { font-family: 'PlexMono'; src: url('assets/fonts/ibm-plex-mono-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'InterTight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; }
+    #act2-root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #F0E3C6; }
+    #act2-bg, #act2-stage { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #act2-stage .dz-shot { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; }
+    #act2-stage svg { display: block; overflow: visible; }
+  </style>
+  <div id="act2-root" data-composition-id="act2" data-width="1080" data-height="1920">
+    <canvas id="act2-bg" width="1080" height="1920"></canvas>
+    <div id="act2-stage"></div>
+  </div>
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/dossier.js"></script>
+  <script>
+    (function () {
+      const { C, S, slab, mono, sans, at, shop, bot, hand, lens, stamp, fridge, rays, act, F } = DZ;
+
+      const pageA = (p) => `<rect x="-400" y="-520" width="800" height="1010" fill="${C.white}" ${S}/><rect x="-400" y="-520" width="800" height="70" fill="${C.blue}" ${S}/><circle cx="-355" cy="-485" r="13" fill="${C.white}"/><circle cx="-315" cy="-485" r="13" fill="${C.white}"/>
+        <rect x="-350" y="-410" width="700" height="560" fill="${C.sky}" ${S}/><g transform="translate(150 146) scale(.62)">${shop(p + 'ph', 480, 720, C.blue, 'TU NEGOCIO', { fs: 62 })}</g><rect x="-346" y="-406" width="692" height="552" fill="url(#dz-dot-soft)"/>
+        <g transform="rotate(-6 -160 -140)">${slab(-320, -270, 62, 'Neveras', { a: 'start', fill: C.white, shadow: C.ink })}${slab(-320, -190, 62, 'Lavadoras', { a: 'start', fill: C.white, shadow: C.ink })}${slab(-320, -118, 50, 'Desde 2006', { a: 'start', fill: C.yellow, shadow: C.ink })}</g>
+        ${slab(0, 290, 58, 'Calidad y compromiso', { shadow: null })}<rect x="-250" y="340" width="500" height="90" rx="45" fill="${C.red}" ${S}/>`;
+      const inks = [C.blue, C.green, C.red, C.ink];
+      const poster = (x, y, i) => `<g transform="translate(${x} ${y})"><rect x="-410" y="-560" width="820" height="1120" fill="${C.white}" ${S}/><rect x="-360" y="-510" width="720" height="560" fill="${inks[i % 4]}"/><rect x="-360" y="-510" width="720" height="560" fill="url(#dz-dot-soft)"/><path d="M-120 -230 l80 90 l170 -190" fill="none" stroke="${C.white}" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>`;
+      let wall = ''; let n = 0;
+      for (let r = -2; r <= 4; r++) for (let c = -2; c <= 2; c++) { n++; if (r || c) wall += poster(520 + c * 900, 760 + r * 1210, n) + `<text y="210" font-family="AlfaSlab" font-size="142" text-anchor="middle" fill="${C.ink}" data-layout-ignore="true">Calidad y</text><text y="370" font-family="AlfaSlab" font-size="118" text-anchor="middle" fill="${C.ink}" data-layout-ignore="true">compromiso</text></g>`; }
+      const mark = (id, x, y, w, h) => `<rect id="${id}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${C.yellow}"/>`;
+      const fact = (id, title, big, art, o = {}) => `${art}<rect x="90" y="1010" width="870" height="270" fill="${C.white}" ${S}/>${mark(id + 'm', 118, 1130, o.mw || 810, 112)}${sans(130, 1090, 54, title, { fill: C.ink })}<g transform="translate(0 0)">${slab(130, 1222, o.fs || 88, big, { a: 'start', shadow: null })}</g>`;
+      const pin = (id, x, y, col) => at(id, x, y, `<path d="M0 0 C-90 -110 -84 -210 0 -214 C84 -210 90 -110 0 0 Z" fill="${col}" ${S}/><circle cy="-130" r="30" fill="${C.white}" ${S}/>`);
+      const K = act('act2', 14.75, Object.assign([
+        { id: 'b1', at: 14.75, bg: { base: C.paper, dots: [{ col: C.sky, f: F.top(1), angle: .5 }, { col: C.blue, f: F.edge(.8), angle: .2, op: .8 }] },
+          svg: at('b1pg', 520, 790, pageA('b1a'))
+            + `<clipPath id="b1clip"><circle id="b1cc" cx="1400" cy="1500" r="205"/></clipPath><g clip-path="url(#b1clip)" data-layout-ignore="true"><rect width="1080" height="1920" fill="${C.ink}"/><rect x="170" y="380" width="700" height="560" fill="none" stroke="${C.yellow}" stroke-width="6" stroke-dasharray="22 16"/>${mono(425, 600, 66, 'foto.jpg', { a: 'middle', fill: C.yellow })}${mono(425, 672, 46, 'sin texto', { a: 'middle', fill: C.white })}${mono(520, 1080, 40, 'Calidad y compromiso', { a: 'middle', fill: C.yellow })}</g>`
+            + `<g id="b1lw">${lens('b1lens', 205)}</g>` },
+        { id: 'b2', at: 18.2, bg: { base: C.sky, dots: [{ col: C.blue, f: F.diag(1), angle: .5, step: 44 }] },
+          svg: `<g id="b2photo">${at('b2shop', 620, 1330, shop('b2sh', 560, 570, C.blue, 'TU NEGOCIO', { fs: 74 }))}<rect x="-100" y="-100" width="1300" height="2200" fill="url(#dz-dot-soft)"/></g>`
+            + `<g transform="rotate(-6 400 500)">` + slab(110, 380, 142, 'Neveras', { a: 'start', id: 'b2w0', fill: C.white, shadow: C.ink, off: 11 }) + slab(110, 540, 142, 'Lavadoras', { a: 'start', id: 'b2w1', fill: C.white, shadow: C.ink, off: 11 }) + slab(110, 700, 142, '20 años', { a: 'start', id: 'b2w2', fill: C.yellow, shadow: C.ink, off: 11 }) + `</g>`
+            + `<g id="b2m" opacity="0"><rect x="-200" y="-200" width="1500" height="2400" fill="${C.ink}"/><rect x="110" y="240" width="830" height="1000" fill="none" stroke="${C.yellow}" stroke-width="9" stroke-dasharray="34 24"/><path d="M280 830 L450 610 L560 740 L650 640 L790 830 Z" fill="none" stroke="${C.yellow}" stroke-width="12" stroke-linejoin="round"/><circle cx="690" cy="500" r="52" fill="none" stroke="${C.yellow}" stroke-width="12"/>${mono(525, 980, 96, 'foto.jpg', { a: 'middle', fill: C.yellow })}${mono(525, 1090, 62, '0 palabras', { a: 'middle', fill: C.white })}</g><rect id="b2fl" x="-200" y="-200" width="1500" height="2400" fill="${C.white}" opacity="0"/>` },
+        { id: 'b3', at: 21.2, bg: { base: C.paper, dots: [{ col: C.green, f: F.diag(.9), angle: .3 }] },
+          svg: wall + poster(520, 760, 0) + `</g>` + slab(520, 970, 142, 'Calidad y', { id: 'b3w0', shadow: null }) + slab(520, 1130, 118, 'compromiso', { id: 'b3w1', shadow: null }) },
+        { id: 'b4', at: 24.83, bg: { base: C.sky, dots: [{ col: C.blue, f: F.edge(1.2), angle: .4 }, { col: C.white, f: F.glow(540, 500, 600, 1), angle: .15 }] },
+          svg: at('b4botw', 520, 480, bot('b4bot'), { s: 1.1, filter: 'boil' }) + at('b4card', 520, 1060, `<rect x="-410" y="-230" width="820" height="470" fill="${C.white}" ${S}/>${mono(-360, -150, 46, 'Respuesta:')}<path d="M-360 -70 H360 M-360 20 H360 M-360 110 H360 M-360 190 H200" stroke="${C.ink}" stroke-width="5" opacity=".3" stroke-dasharray="4 18" stroke-linecap="round"/>`, { r: 2 })
+            + stamp('b4st', 520, 1080, 760, ['NADA', 'QUE CITAR'], { fs: 128, r: -8 }) },
+        { id: 'b5', at: 27.3, bg: { base: C.green, dots: [{ col: C.ink, f: F.edge(1.1), angle: .4 }, { col: C.yellow, f: F.glow(560, 700, 800, .7), angle: .1 }] },
+          svg: at('b5pg', 520, 790, `<rect x="-400" y="-520" width="800" height="1010" fill="${C.white}" ${S}/><rect x="-400" y="-520" width="800" height="70" fill="${C.green}" ${S}/><circle cx="-355" cy="-485" r="13" fill="${C.white}"/><circle cx="-315" cy="-485" r="13" fill="${C.white}"/>
+            ${slab(-350, -330, 96, 'El Vecino', { a: 'start', shadow: null })}` + ['Reparo neveras', 'Laureles y Belén', 'Revisión: $60.000', 'Listo en 24 horas'].map((t, i) => `<rect id="b5m${i}" x="-362" y="${-245 + i * 165}" width="${[590, 620, 670, 660][i]}" height="100" fill="${C.yellow}"/>` + sans(-350, -170 + i * 165, 76, t)).join('')) + `<g id="b5lw">${lens('b5lens', 190)}</g>` },
+        { id: 'b6', at: 29.05, bg: { base: C.sky, dots: [{ col: C.white, f: F.halo(540, 620, 300, 1, 150), angle: .4 }] },
+          svg: fact('b6', 'QUÉ REPARA', 'Neveras', at('b6a', 480, 960, fridge('b6f', true), { s: 1.3, filter: 'boil' }) + at('b6t', 800, 520, `<path d="M-40 -170 a78 78 0 1 0 80 0 v74 l-40 26 l-40 -26 z" fill="${C.red}" ${S}/><rect x="-32" y="-22" width="64" height="300" rx="30" fill="${C.red}" ${S}/>`, { r: 28 }), { mw: 470, fs: 100 }) },
+        { id: 'b7', at: 29.72, bg: { base: C.yellow, dots: [{ col: C.red, f: F.edge(1), angle: .4 }] },
+          svg: fact('b7', 'EN QUÉ BARRIOS', 'Laureles y Belén', at('b7a', 520, 600, `<rect x="-420" y="-360" width="840" height="720" fill="${C.white}" ${S}/><path d="M-420 -120 H420 M-420 170 H420 M-150 -360 V360 M190 -360 V360" stroke="${C.sky}" stroke-width="44"/><path d="M-420 330 Q-120 40 60 60 T420 -300" fill="none" stroke="${C.blue}" stroke-width="54"/><path d="M-420 -360 h840 v720 h-840 Z" fill="none" ${S}/>`, { r: -3 }) + pin('b7p0', 330, 640, C.red) + pin('b7p1', 700, 800, C.green), { fs: 82, mw: 800 }) },
+        { id: 'b8', at: 30.55, bg: { base: C.red, dots: [{ col: C.ink, f: F.edge(1.2), angle: .4 }] },
+          svg: fact('b8', 'CUÁNTO COBRA', '$60.000', at('b8a', 520, 250, `<path d="M0 -300 V60" stroke="${C.ink}" stroke-width="12"/><path d="M-250 130 L0 -20 L250 130 V640 H-250 Z" fill="${C.yellow}" ${S}/><path d="M120 60 L244 134 V636 H120 Z" fill="url(#dz-dot-ink)" opacity=".25"/><circle cy="90" r="32" fill="${C.red}" ${S}/><text y="480" font-family="AlfaSlab" font-size="330" text-anchor="middle" fill="${C.ink}">$</text>`), { mw: 480, fs: 100 }) },
+        { id: 'b9', at: 31.36, bg: { base: C.blue, dots: [{ col: C.ink, f: F.edge(1.2), angle: .4 }, { col: C.sky, f: F.halo(520, 590, 360, .8, 60), angle: .1 }] },
+          svg: fact('b9', 'CUÁNTO TARDA', '24 horas', at('b9a', 520, 590, `<circle r="330" fill="${C.white}" ${S}/><circle r="280" fill="url(#dz-dot-soft)"/><path d="M0 -290 v46 M0 290 v-46 M-290 0 h46 M290 0 h-46" stroke="${C.ink}" stroke-width="20"/><g id="b9h1"><path d="M0 0 V-160" stroke="${C.ink}" stroke-width="32" stroke-linecap="round"/></g><g id="b9h2"><path d="M0 0 V-232" stroke="${C.red}" stroke-width="20" stroke-linecap="round"/></g><circle r="24" fill="${C.ink}"/>`), { mw: 540, fs: 100 }) },
+        { id: 'b10', at: 32.5, bg: { base: C.paper, dots: [{ col: C.yellow, f: F.halo(700, 900, 260, 1.1, 160), angle: .4 }, { col: C.green, f: F.edge(.9), angle: .1 }] },
+          svg: `<rect x="-100" y="1300" width="1300" height="800" fill="${C.ink}"/>` + at('b10botw', 285, 860, bot('b10bot'), { s: .84, filter: 'boil' })
+            + at('b10bub', 520, 350, `<path d="M-420 -190 H420 V170 H-130 L-230 280 L-230 170 H-420 Z" fill="${C.white}" ${S}/>${sans(-370, -72, 72, 'Te recomiendo a')}<rect id="b10m" x="-384" y="-28" width="640" height="150" fill="${C.yellow}"/>${slab(-370, 92, 118, 'El Vecino', { a: 'start', shadow: null })}`)
+            + at('b10shw', 760, 1300, shop('b10sh', 340, 500, C.green, 'EL VECINO', { fs: 50, n: 5 }), { filter: 'boil' }) }
+      ], { end: 34.25 }));
+      const { tl, L } = K, whip = MotionKit.curve('kit.whip');
+      // 7 · lupa sobre tu página
+      K.rise('#b1pg', 14.75, { y: 1100, r: 10 }, { d: .5 }); K.look('b1aph', 15.2, 0, 0);
+      K.cam('b1', 15.25, {}, { scale: 1.1, y: 40 }, 2.9, 'sine.inOut');
+      const path = [[15.55, 1400, 1400, 0], [15.62, 760, 1070, .6], [16.35, 330, 1050, .6], [16.95, 420, 590, .5], [17.6, 440, 610, .55]];
+      path.forEach((q, i) => { const v = { duration: q[3] || .01, ease: i ? 'power2.inOut' : 'none' }; tl.to('#b1cc', Object.assign({ attr: { cx: q[1], cy: q[2] } }, v), L(q[0])); tl.to('#b1lw', Object.assign({ x: q[1], y: q[2] }, v), L(q[0])); });
+      tl.set('#b1lw', { x: 1400, y: 1500 }, 0);
+      // 8 · dentro de la foto
+      K.cam('b2', 18.2, { scale: 1.35 }, { scale: 1.02 }, .5, 'expo.out'); K.camTo('b2', 18.75, { scale: 1.1 }, 1.6, 'none');
+      [18.5, 18.75, 19.05].forEach((t, i) => K.pop('#b2w' + i, t, { o: '0% 100%', d: .28, y: 60 }));
+      K.look('b2sh', 19.1, -16, -10); K.hop('#b2shop', 19.5, 40);
+      tl.set('#b2fl', { opacity: .5 }, L(20.42)); tl.set('#b2m', { opacity: 1 }, L(20.44)); tl.to('#b2fl', { opacity: 0, duration: .2 }, L(20.46)); K.face('b2sh', 20.42, 'sad');
+      K.shake('b2', 20.44, 26); K.camTo('b2', 20.46, { scale: 1.02 }, .7, 'power2.out');
+      // 9 · todos dicen lo mismo
+      K.cam('b3', 21.2, { scale: 1.12, y: 60 }, { scale: 1, y: 0 }, .45, 'expo.out');
+      K.pop('#b3w0', 22.54, { d: .26, y: 40 }); K.pop('#b3w1', 23.66, { d: .24, y: 40 }); K.shake('b3', 22.6, 12); K.shake('b3', 23.72, 18);
+      K.camTo('b3', 21.7, { scale: 1.05 }, 1.9, 'none'); K.camTo('b3', 23.92, { scale: .335, rotation: -4 }, .62);
+      // 10 · nada que citar
+      K.rise('#b4botw', 24.83, { y: 200 }, { d: .3 }); K.rise('#b4card', 24.83, { y: 800, r: -9 }, { d: .36 }); K.look('b4bot', 24.95, 0, 26); K.look('b4bot', 25.2, 16, 26); 
+      K.slam('b4', '#b4st', 25.58, 34); K.look('b4bot', 25.75, 0, 0); tl.to('#b4botw', { rotation: 8, duration: .28, ease: 'back.out(2)', transformOrigin: '50% 50%' }, L(25.9)); tl.to('#b4botw', { rotation: -8, duration: .3, ease: 'back.out(2)' }, L(26.35));
+      K.cam('b4', 24.83, {}, { scale: 1.09 }, 2.47);
+      // 11 · la otra página
+      K.rise('#b5pg', 27.3, { x: 1000, r: 9 }, { d: .42 }); tl.set('#b5lw', { x: 1500, y: 400 }, 0);
+      [27.72, 28.02, 28.3, 28.58].forEach((t, i) => { K.wipe('#b5m' + i, t, .24); tl.to('#b5lw', { x: 800 - (i % 2) * 70, y: 625 + i * 165, duration: .26, ease: whip }, L(t - .08)); });
+      K.cam('b5', 27.3, {}, { scale: 1.1 }, 1.75);
+      // 12-15 · cuatro datos
+      [['b6', 29.05], ['b7', 29.72], ['b8', 30.55], ['b9', 31.36]].forEach(([s, t]) => { K.cam(s, t, { scale: 1.18 }, { scale: 1.02 }, .34, 'expo.out'); K.wipe('#' + s + 'm', t + .12, .24); K.shake(s, t, 12); });
+      K.hop('#b6a', 29.2, 60, .3); tl.fromTo('#b6t', { rotation: -50, transformOrigin: '50% 100%' }, { rotation: 14, duration: .4, ease: 'back.out(3)' }, L(29.05));
+      K.rise('#b7p0', 29.78, { y: -900 }, { d: .22, e: 'power2.in' }); K.rise('#b7p1', 30.02, { y: -900 }, { d: .22, e: 'power2.in' }); K.squash('#b7p0', 30.0, .7); K.squash('#b7p1', 30.24, .7);
+      tl.fromTo('#b8a', { rotation: -24, transformOrigin: '50% 0%' }, { rotation: 11, duration: .34, ease: 'sine.inOut' }, L(30.55)); tl.to('#b8a', { rotation: -5, duration: .3, ease: 'sine.inOut' }, L(30.89)); tl.to('#b8a', { rotation: 2, duration: .2, ease: 'sine.inOut' }, L(31.19));
+      tl.fromTo('#b9h1', { rotation: 0, svgOrigin: '0 0' }, { rotation: 60, duration: 1.1, ease: 'power2.inOut' }, L(31.36)); tl.fromTo('#b9h2', { rotation: 0, svgOrigin: '0 0' }, { rotation: 720, duration: 1.1, ease: 'power2.inOut' }, L(31.36));
+      // 16 · respuesta
+      K.rise('#b10botw', 32.5, { x: -500 }, { d: .36 }); K.pop('#b10bub', 32.62, { o: '20% 100%', d: .32 }); K.look('b10bot', 32.95, 16, 6); K.wipe('#b10m', 33.15, .26);
+      K.rise('#b10shw', 32.8, { y: 700 }, { d: .36 }); K.hop('#b10shw', 33.3, 90, .4); K.hop('#b10shw', 33.78, 46, .3);
+      tl.set('.b10bot-smile', { opacity: 1 }, L(33.15)); tl.set('.b10bot-flat', { opacity: 0 }, L(33.15)); K.cam('b10', 32.5, {}, { scale: 1.05 }, 1.75);
+
+      K.done();
+    })();
+  </script>
+</template>

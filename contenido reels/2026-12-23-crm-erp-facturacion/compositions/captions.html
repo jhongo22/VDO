@@ -1,0 +1,155 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+    }
+    #cap-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    /* Positioned safely in y=1260..1470 (above Reels bottom 320px UI, below title block at y=1196) */
+    #cap-box {
+      position: absolute;
+      left: 76px;
+      width: 874px;
+      top: 1264px;
+      height: 190px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cap-page {
+      position: absolute;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px 22px;
+      max-width: 860px;
+      padding: 16px 28px;
+      background: #25282D;
+      border-radius: 14px;
+      border: 2.5px solid #15171A;
+      box-shadow: 0 8px 0 rgba(37, 40, 45, 0.14);
+      opacity: 0;
+    }
+    .cap-word {
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 52px;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: #F3F0EA;
+      display: inline-block;
+      transform-origin: 50% 60%;
+    }
+  </style>
+
+  <div id="cap-root" data-composition-id="captions" data-width="1080" data-height="1920" data-start="0" data-duration="44.10">
+    <div id="cap-box"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const box = document.getElementById('cap-box');
+      const raw = (window.__TIMELINE && window.__TIMELINE.palabras) ? window.__TIMELINE.palabras : [];
+
+      // Merge spelled acronyms ("C R M" -> "CRM", "E R P" -> "ERP")
+      const words = [];
+      for (let i = 0; i < raw.length; i++) {
+        const cur = raw[i];
+        const next1 = raw[i + 1];
+        const next2 = raw[i + 2];
+        if (next1 && next2) {
+          const clean = (s) => s.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '').toUpperCase();
+          if (clean(cur.w) === 'C' && clean(next1.w) === 'R' && clean(next2.w) === 'M') {
+            const punct = (next2.w.match(/[.,;:?!]+$/) || [''])[0];
+            words.push({ w: 'CRM' + punct, s: cur.s, e: next2.e });
+            i += 2;
+            continue;
+          }
+          if (clean(cur.w) === 'E' && clean(next1.w) === 'R' && clean(next2.w) === 'P') {
+            const punct = (next2.w.match(/[.,;:?!]+$/) || [''])[0];
+            words.push({ w: 'ERP' + punct, s: cur.s, e: next2.e });
+            i += 2;
+            continue;
+          }
+        }
+        words.push({ w: cur.w, s: cur.s, e: cur.e });
+      }
+
+      // Color highlight per concept (matches exact mechanism coding!)
+      function activeColor(txt) {
+        const t = txt.toLowerCase();
+        if (t.includes('crm') || t.includes('antes')) return '#6CB4DF';
+        if (t.includes('erp') || t.includes('durante') || t.includes('inventario') || t.includes('costos') || t.includes('operación')) return '#F5C463';
+        if (t.includes('facturación') || t.includes('facturas') || t.includes('después') || t.includes('cobro') || t.includes('engran')) return '#55D099';
+        if (t.includes('stock') || t.includes('quita') || t.includes('doble') || t.includes('recomprar') || t.includes('mezclas')) return '#FF7A61';
+        return '#F5C463';
+      }
+
+      // Group into crisp 2-4 word pages (break on sentence punctuation or max 4 words / 22 chars)
+      const pages = [];
+      let buf = [];
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        buf.push(w);
+        const chars = buf.reduce((a, x) => a + x.w.length + 1, 0);
+        const endsClause = /[.,;:?!]$/.test(w.w);
+        if (buf.length >= 4 || chars >= 24 || (endsClause && buf.length >= 2) || i === words.length - 1) {
+          pages.push(buf);
+          buf = [];
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      pages.forEach((pg, pi) => {
+        const div = document.createElement('div');
+        div.className = 'cap-page';
+        const spans = pg.map((w) => {
+          const sp = document.createElement('span');
+          sp.className = 'cap-word';
+          sp.textContent = w.w;
+          div.appendChild(sp);
+          return sp;
+        });
+        box.appendChild(div);
+
+        const pStart = Math.max(0, pg[0].s - 0.04);
+        const nextStart = (pi < pages.length - 1) ? Math.max(pStart + 0.12, pages[pi + 1][0].s - 0.05) : 44.08;
+        const pEnd = Math.min(nextStart, pg[pg.length - 1].e + 0.38);
+
+        tl.set(div, { opacity: 1 }, pStart);
+        tl.set(div, { opacity: 0 }, pEnd);
+
+        pg.forEach((w, wi) => {
+          const sp = spans[wi];
+          const col = activeColor(w.w);
+          const ws = Math.max(pStart, w.s);
+          const we = Math.min(pEnd, Math.max(ws + 0.08, w.e));
+          tl.fromTo(sp,
+            { scale: 1.0, color: '#F3F0EA' },
+            { scale: 1.045, color: col, duration: 0.09, ease: 'power2.out' },
+            ws
+          );
+          tl.to(sp,
+            { scale: 1.0, color: '#F3F0EA', duration: 0.10, ease: 'power2.in' },
+            we
+          );
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

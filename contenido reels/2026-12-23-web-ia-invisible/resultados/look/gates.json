@@ -1,0 +1,98 @@
+{
+ "film": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-23-web-ia-invisible\\resultados\\video-final.mp4",
+ "duration": 47.2,
+ "fps": 60.0,
+ "gates": [
+  {
+   "id": "G0",
+   "name": "render exists",
+   "status": "PASS",
+   "detail": "duration 47.20 s matches --expect 47.20 s; audio stream present"
+  },
+  {
+   "id": "G2",
+   "name": "no empty frame",
+   "status": "PASS",
+   "detail": "no run of > 3 flat frames"
+  },
+  {
+   "id": "G3",
+   "name": "end card hold, CTA share",
+   "status": "FAIL",
+   "detail": "end hold 0.50 s: ends mid-motion (NOTE: fine when intended); final shot 20.12 s = 43 % of the film (> 25 %)"
+  }
+ ],
+ "motion_mean_luma_diff": 0.34,
+ "human_band": {
+  "median": 6.8,
+  "q1": 4.4,
+  "q3": 9.8
+ },
+ "audio": {
+  "dur": 47.2,
+  "audible": [
+   0.0,
+   47.17
+  ],
+  "lead": 0.0,
+  "tail": 0.030000000000001137,
+  "dropouts": [],
+  "onsets": [
+   0.1,
+   0.21,
+   1.82,
+   3.67,
+   6.25,
+   7.22,
+   8.55,
+   12.52,
+   14.93,
+   15.4,
+   15.75,
+   15.92,
+   16.2,
+   16.69,
+   18.12,
+   19.94,
+   20.7,
+   23.11,
+   23.580000000000002,
+   23.78,
+   24.09,
+   26.01,
+   26.95,
+   27.45,
+   28.94,
+   29.32,
+   29.85,
+   30.36,
+   31.240000000000002,
+   32.15,
+   32.24,
+   32.47,
+   33.12,
+   33.44,
+   33.660000000000004,
+   33.980000000000004,
+   34.7,
+   36.6,
+   36.96,
+   40.33,
+   45.75,
+   46.230000000000004,
+   46.6
+  ],
+  "silent": false,
+  "cut_offsets": [
+   [
+    27.083333333333332,
+    -0.13333333333333286
+   ]
+  ]
+ },
+ "loudness": {
+  "integrated_lufs": "-14.1",
+  "lra_lu": "1.5",
+  "true_peak_dbfs": "-1.4"
+ }
+}

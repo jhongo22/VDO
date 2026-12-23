@@ -1,0 +1,1248 @@
+<template>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    #act-light-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 700px at 50% 24%, rgba(124, 58, 237, 0.08), transparent 65%),
+        radial-gradient(850px 750px at 72% 76%, rgba(56, 189, 248, 0.09), transparent 65%),
+        #EEF2F7;
+      font-family: 'Inter', sans-serif;
+      color: #0F172A;
+    }
+    .dot-grid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(15, 23, 42, 0.09) 1.5px, transparent 1.5px);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    /* Editorial kinetic headline block OUTSIDE #cam (always legible, safe zone y>=140) */
+    #stage-head {
+      position: absolute;
+      left: 90px;
+      top: 148px;
+      width: 900px;
+      height: 150px;
+      z-index: 30;
+      pointer-events: none;
+    }
+    .head-slot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .head-kicker {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4338CA;
+      margin-bottom: 10px;
+    }
+    .head-kicker.red { color: #BE123C; }
+    .head-kicker.amber { color: #B45309; }
+    .head-title {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 70px;
+      line-height: 0.98;
+      letter-spacing: -0.025em;
+      color: #0F172A;
+      white-space: nowrap;
+    }
+    .head-title .red { color: #E11D48; }
+    .head-title .indigo { color: #4F46E5; }
+    .head-title .amber { color: #D97706; }
+
+    /* Spatial 3D camera wrapper */
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1600px;
+      transform-origin: 540px 710px;
+      will-change: transform;
+    }
+
+    /* 3D Browser Flip Stage */
+    #browser-stage {
+      position: absolute;
+      left: 110px;
+      top: 328px;
+      width: 860px;
+      height: 750px;
+      transform-style: preserve-3d;
+      perspective: 1600px;
+    }
+    #flip-card {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      box-shadow:
+        0 34px 70px -22px rgba(15, 23, 42, 0.24),
+        0 10px 24px -8px rgba(15, 23, 42, 0.12);
+    }
+
+    /* FRONT FACE: Emulated "AI-generated pretty website" */
+    #face-front {
+      background: #FFFFFF;
+      border: 2px solid rgba(15, 23, 42, 0.08);
+    }
+    .browser-chrome {
+      height: 62px;
+      background: #F1F5F9;
+      border-bottom: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      padding: 0 22px;
+      gap: 14px;
+    }
+    .dots { display: flex; gap: 9px; flex-shrink: 0; }
+    .dot { width: 13px; height: 13px; border-radius: 50%; }
+    .dot.r { background: #FF5F57; }
+    .dot.y { background: #FEBC2E; }
+    .dot.g { background: #28C840; }
+    .url-bar {
+      flex: 1;
+      height: 36px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      gap: 8px;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 18px;
+      color: #64748B;
+    }
+    .url-lock { width: 11px; height: 11px; border-radius: 50%; background: #94A3B8; flex-shrink: 0; }
+    .ai-badge {
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7C3AED, #2563EB);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Fake AI website content inside browser */
+    .ai-site-body {
+      position: relative;
+      height: calc(100% - 62px);
+      background:
+        radial-gradient(600px 360px at 85% 15%, rgba(56, 189, 248, 0.22), transparent 60%),
+        radial-gradient(560px 340px at 12% 28%, rgba(124, 58, 237, 0.16), transparent 60%),
+        #FFFFFF;
+      padding: 24px 36px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .ai-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .ai-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      color: #1E293B;
+    }
+    .ai-brand-mark {
+      width: 28px; height: 28px; border-radius: 9px;
+      background: linear-gradient(135deg, #7C3AED, #06B6D4);
+    }
+    .ai-links {
+      display: flex;
+      gap: 22px;
+      font-size: 18px;
+      font-weight: 500;
+      color: #475569;
+    }
+    .ai-hero-wrap {
+      position: relative;
+      text-align: center;
+      padding: 12px 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .ai-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.10);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      color: #6D28D9;
+      font-size: 17px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    #ai-headline {
+      position: relative;
+      display: inline-block;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 48px;
+      line-height: 1.06;
+      letter-spacing: -0.02em;
+      color: #0F172A;
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+    #hl-bg {
+      position: absolute;
+      inset: 0;
+      background: rgba(244, 63, 94, 0.15);
+      border: 2px dashed rgba(225, 29, 72, 0.65);
+      border-radius: 12px;
+      opacity: 0;
+      pointer-events: none;
+    }
+    #hl-strike {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      top: 52%;
+      height: 5px;
+      border-radius: 3px;
+      background: #E11D48;
+      transform-origin: left center;
+      opacity: 0;
+    }
+    .ai-sub {
+      margin-top: 10px;
+      font-size: 21px;
+      line-height: 1.35;
+      color: #64748B;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .ai-cta-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    .ai-btn-primary {
+      padding: 13px 28px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #6366F1, #0EA5E9);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 20px;
+      box-shadow: 0 10px 24px -10px rgba(99, 102, 241, 0.6);
+    }
+    .ai-btn-ghost {
+      padding: 13px 24px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      color: #334155;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    /* Missing info chips for Beat 4 (overlay cleanly inside browser) */
+    #missing-chips {
+      position: absolute;
+      left: 28px;
+      right: 28px;
+      top: 312px;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      z-index: 16;
+      pointer-events: none;
+    }
+    .miss-chip {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: #FFF1F2;
+      border: 2px solid #E11D48;
+      color: #BE123C;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 21px;
+      box-shadow: 0 16px 32px -12px rgba(225, 29, 72, 0.45);
+      white-space: nowrap;
+    }
+
+    /* Faux pretty hero illustration banner */
+    .ai-hero-art {
+      position: relative;
+      height: 170px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #312E81 0%, #6366F1 48%, #38BDF8 100%);
+      margin-top: auto;
+    }
+    .ai-hero-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .ai-art-tag {
+      position: absolute;
+      right: 16px;
+      bottom: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.55);
+      color: #E2E8F0;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 16px;
+    }
+
+    .ai-cards-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .ai-mini-card {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      text-align: center;
+    }
+    .ai-mini-dot {
+      width: 28px; height: 28px; border-radius: 9px;
+      margin: 0 auto 8px;
+      background: linear-gradient(135deg, rgba(124,58,237,0.22), rgba(56,189,248,0.25));
+    }
+    .ai-mini-title { font-weight: 700; font-size: 19px; color: #1E293B; }
+    .ai-mini-sub { font-size: 15px; color: #475569; margin-top: 2px; }
+
+    /* Audit scanline inside front browser */
+    #audit-scan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 62px;
+      height: 6px;
+      background: linear-gradient(90deg, transparent, #F59E0B, #EF4444, transparent);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    /* Rubber stamp INVISIBLE */
+    #stamp-invisible {
+      position: absolute;
+      left: 50%;
+      top: 41%;
+      margin-left: -250px;
+      width: 500px;
+      padding: 16px 0;
+      text-align: center;
+      border: 9px solid #E11D48;
+      border-radius: 18px;
+      color: #E11D48;
+      background: rgba(255, 241, 242, 0.92);
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 74px;
+      letter-spacing: 0.09em;
+      transform-origin: center center;
+      box-shadow: 0 22px 48px -14px rgba(225, 29, 72, 0.40);
+      z-index: 25;
+      pointer-events: none;
+    }
+
+    /* 5:00 badge for Beat 3 (floats cleanly above hero corner, never covers nav) */
+    #badge-5min {
+      position: absolute;
+      right: 26px;
+      top: 122px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      background: #FEF3C7;
+      border: 2px solid #F59E0B;
+      color: #92400E;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 21px;
+      font-weight: 500;
+      z-index: 22;
+      box-shadow: 0 14px 28px -10px rgba(217, 119, 6, 0.38);
+    }
+
+    /* Oversized cursor */
+    #cursor-ui {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 48px;
+      height: 48px;
+      z-index: 35;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 10px rgba(15, 23, 42, 0.35));
+    }
+
+    /* BACK FACE: Empty Raw Source Code / DOM */
+    #face-back {
+      transform: rotateY(180deg);
+      background: #0F172A;
+      border: 2px solid #334155;
+      color: #E2E8F0;
+      font-family: 'JetBrainsMono', monospace;
+    }
+    .code-chrome {
+      height: 62px;
+      background: #1E293B;
+      border-bottom: 1px solid #334155;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+    }
+    .code-tab {
+      font-size: 20px;
+      color: #94A3B8;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .code-status-err {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(244, 63, 94, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.55);
+      color: #FDA4AF;
+      font-size: 17px;
+      font-weight: 500;
+    }
+    .code-body {
+      padding: 30px 30px 26px;
+      font-size: 23px;
+      line-height: 1.72;
+      position: relative;
+    }
+    .c-line { display: flex; gap: 18px; align-items: center; }
+    .c-num { width: 32px; color: #475569; text-align: right; user-select: none; }
+    .c-tag { color: #7DD3FC; }
+    .c-attr { color: #C4B5FD; }
+    .c-str { color: #FDE68A; }
+    .c-cmt { color: #F87171; }
+    .c-dim { color: #64748B; }
+    .c-gap {
+      margin: 14px 0 14px 48px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: 2px dashed rgba(244, 63, 94, 0.6);
+      background: rgba(244, 63, 94, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .audit-err-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 21px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+    }
+    .err-pill {
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: #E11D48;
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    /* Portal aperture on back face for zoom-through */
+    #code-portal {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 340px;
+      height: 118px;
+      margin-left: -170px;
+      margin-top: -59px;
+      border-radius: 22px;
+      border: 3px solid #55d099;
+      background: radial-gradient(circle, rgba(20, 48, 36, 0.98), rgba(5, 7, 6, 0.99) 76%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 30px;
+      color: #55d099;
+      letter-spacing: 0.05em;
+      box-shadow: 0 0 65px rgba(85, 208, 153, 0.60);
+      opacity: 0;
+    }
+
+    /* 3 Reader pills row (Cliente, Google, ChatGPT) */
+    #readers-row {
+      position: absolute;
+      left: 90px;
+      top: 1110px;
+      width: 900px;
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      z-index: 26;
+    }
+    .reader-pill {
+      flex: 1;
+      max-width: 280px;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background: #FFFFFF;
+      border: 2px solid #E2E8F0;
+      box-shadow: 0 18px 34px -16px rgba(15, 23, 42, 0.22);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .reader-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #FFF1F2;
+      border: 2px solid #FB7185;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 24px;
+      color: #E11D48;
+      flex-shrink: 0;
+    }
+    .reader-name {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 25px;
+      color: #0F172A;
+      line-height: 1.05;
+    }
+    .reader-sub {
+      font-size: 17px;
+      color: #E11D48;
+      font-weight: 600;
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+
+    /* BEAT 5: Realistic iPhone 9:19.5 stage (368x798 centered at x=334..702, pure air for side pills) */
+    #phone-stage {
+      position: absolute;
+      left: 0;
+      top: 342px;
+      width: 1080px;
+      height: 860px;
+      perspective: 1400px;
+      z-index: 28;
+      pointer-events: none;
+    }
+    #iphone-chassis {
+      position: absolute;
+      left: 334px;
+      top: 12px;
+      width: 368px;
+      height: 798px;
+      border-radius: 56px;
+      background: linear-gradient(145deg, #475569 0%, #1E293B 42%, #334155 100%);
+      padding: 9px;
+      box-shadow:
+        0 40px 80px -20px rgba(15, 23, 42, 0.36),
+        inset 0 2px 3px rgba(255, 255, 255, 0.38);
+      transform-style: preserve-3d;
+    }
+    /* Physical side buttons */
+    .ip-btn-l1 { position: absolute; left: -5px; top: 158px; width: 5px; height: 50px; border-radius: 3px 0 0 3px; background: #475569; }
+    .ip-btn-l2 { position: absolute; left: -5px; top: 224px; width: 5px; height: 50px; border-radius: 3px 0 0 3px; background: #475569; }
+    .ip-btn-r  { position: absolute; right: -5px; top: 196px; width: 5px; height: 78px; border-radius: 0 3px 3px 0; background: #475569; }
+    .ip-bezel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 52px;
+      background: #0F172A;
+      padding: 8px;
+      overflow: hidden;
+    }
+    .ip-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 44px;
+      background: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Status bar + Dynamic Island */
+    .ip-status {
+      height: 52px;
+      padding: 14px 26px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0F172A;
+      position: relative;
+      flex-shrink: 0;
+    }
+    .dynamic-island {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      width: 112px;
+      height: 30px;
+      margin-left: -56px;
+      border-radius: 999px;
+      background: #050706;
+    }
+    .ip-browser-bar {
+      margin: 6px 16px 10px;
+      height: 40px;
+      border-radius: 12px;
+      background: #F1F5F9;
+      display: flex;
+      align-items: center;
+      padding: 0 12px;
+      gap: 8px;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 14px;
+      color: #475569;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    #ip-back-btn {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: #E2E8F0; color: #0F172A;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Inter', sans-serif; font-weight: 800; font-size: 18px;
+      flex-shrink: 0;
+    }
+    #ip-load-track {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      height: 4px;
+      background: #E2E8F0;
+    }
+    #ip-load-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #F59E0B, #E11D48);
+    }
+    .ip-page-body {
+      flex: 1;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    #ip-hero-slot {
+      position: relative;
+      height: 290px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #E2E8F0, #F1F5F9);
+      border: 2px dashed #CBD5E1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      overflow: hidden;
+    }
+    .ip-spinner {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 6px solid #CBD5E1;
+      border-top-color: #E11D48;
+    }
+    .ip-file-lbl {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 18px;
+      color: #334155;
+      font-weight: 500;
+    }
+    .ip-mb-lbl {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #E11D48;
+      color: #FFFFFF;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    #ip-timer {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 46px;
+      color: #E11D48;
+      text-align: center;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .ip-timer-sub {
+      text-align: center;
+      font-size: 16px;
+      color: #64748B;
+      font-weight: 600;
+      margin-top: -8px;
+    }
+    .ip-skel {
+      height: 22px;
+      border-radius: 8px;
+      background: #E2E8F0;
+    }
+    .ip-skel.short { width: 65%; }
+    .ip-skel.med { width: 84%; }
+    .ip-home-ind {
+      width: 130px;
+      height: 5px;
+      border-radius: 999px;
+      background: #0F172A;
+      margin: 8px auto 12px;
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+    /* Floating comparison pills beside the iPhone (100% safe zone x: 60..960, zero overlap) */
+    .phone-callout {
+      position: absolute;
+      padding: 15px 18px;
+      border-radius: 18px;
+      box-shadow: 0 20px 40px -16px rgba(15, 23, 42, 0.24);
+      font-family: 'InterTight', sans-serif;
+      pointer-events: none;
+    }
+    #pill-png {
+      left: 60px;
+      top: 120px;
+      width: 248px;
+      background: #FFF1F2;
+      border: 2px solid #FB7185;
+      color: #9F1239;
+    }
+    #pill-webp {
+      left: 726px;
+      top: 288px;
+      width: 234px;
+      background: #ECFDF5;
+      border: 2px solid #34D399;
+      color: #065F46;
+    }
+    #pill-bounce {
+      left: 60px;
+      top: 492px;
+      width: 248px;
+      background: #0F172A;
+      border: 2px solid #E11D48;
+      color: #FFFFFF;
+    }
+    .pc-kicker {
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 14px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+    .pc-val {
+      font-size: 27px;
+      font-weight: 800;
+      line-height: 1.08;
+      margin-top: 3px;
+      white-space: nowrap;
+    }
+    .pc-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      margin-top: 3px;
+      opacity: 0.85;
+    }
+  </style>
+
+  <div id="act-light-root" data-composition-id="act-light" data-start="0" data-duration="38.10" data-width="1080" data-height="1920">
+    <div class="dot-grid"></div>
+
+    <!-- Editorial kinetic headlines (outside #cam, safe zone y>=148) -->
+    <div id="stage-head">
+      <div id="hd-1" class="head-slot">
+        <div class="head-kicker red">AUDITORÍA WEB</div>
+        <div class="head-title">Bonita… pero <span class="red">invisible.</span></div>
+      </div>
+      <div id="hd-2" class="head-slot">
+        <div class="head-kicker amber">HECHA EN 5 MINUTOS</div>
+        <div class="head-title">Lo básico que le <span class="amber">falta.</span></div>
+      </div>
+      <div id="hd-3" class="head-slot">
+        <div class="head-kicker red">ERROR 01 · MENSAJE</div>
+        <div class="head-title">Frases <span class="red">vacías.</span></div>
+      </div>
+      <div id="hd-4" class="head-slot">
+        <div class="head-kicker red">ERROR 02 · VELOCIDAD</div>
+        <div class="head-title">Sin <span class="indigo">WebP</span> en móvil.</div>
+      </div>
+      <div id="hd-5" class="head-slot">
+        <div class="head-kicker red">ERROR 03 · ESTRUCTURA</div>
+        <div class="head-title">Código <span class="red">vacío.</span></div>
+      </div>
+      <div id="hd-6" class="head-slot">
+        <div class="head-kicker">LA DIFERENCIA</div>
+        <div class="head-title">Diseño ≠ <span class="indigo">Ingeniería</span></div>
+      </div>
+    </div>
+
+    <!-- Spatial 3D Camera -->
+    <div id="cam">
+      <!-- 3D Flip Browser (Front = AI Website, Back = Empty DOM Code) -->
+      <div id="browser-stage">
+        <div id="flip-card">
+          <!-- FRONT -->
+          <div id="face-front" class="flip-face">
+            <div class="browser-chrome">
+              <div class="dots">
+                <div class="dot r"></div>
+                <div class="dot y"></div>
+                <div class="dot g"></div>
+              </div>
+              <div class="url-bar">
+                <div class="url-lock"></div>
+                <span>tu-empresa-ai.site</span>
+              </div>
+              <div class="ai-badge">Hecha con IA</div>
+            </div>
+
+            <div class="ai-site-body">
+              <div class="ai-nav">
+                <div class="ai-brand">
+                  <div class="ai-brand-mark"></div>
+                  <span>NovaSynergy</span>
+                </div>
+                <div class="ai-links">
+                  <span>Inicio</span>
+                  <span>Servicios</span>
+                  <span>Contacto</span>
+                </div>
+              </div>
+
+              <div class="ai-hero-wrap">
+                <div class="ai-pill">✦ Innovación sinérgica 360°</div>
+                <div id="ai-headline">
+                  <div id="hl-bg"></div>
+                  <div id="hl-strike"></div>
+                  Impulsamos el futuro<br />de tu transformación
+                </div>
+                <div class="ai-sub">Soluciones integrales de excelencia diseñadas para llevar tu visión al siguiente nivel.</div>
+              </div>
+
+              <div class="ai-cta-row">
+                <div class="ai-btn-primary">Descubre más →</div>
+                <div class="ai-btn-ghost">Ver video</div>
+              </div>
+
+              <!-- Faux pretty AI artwork banner -->
+              <div class="ai-hero-art">
+                <svg viewBox="0 0 788 170" preserveAspectRatio="none">
+                  <circle cx="660" cy="48" r="56" fill="rgba(255,255,255,0.20)" />
+                  <circle cx="660" cy="48" r="28" fill="rgba(255,255,255,0.34)" />
+                  <path d="M0 170 L180 78 L340 132 L520 58 L788 148 L788 170 Z" fill="rgba(15,23,42,0.24)" />
+                  <path d="M0 170 L120 112 L290 148 L470 96 L700 156 L788 134 L788 170 Z" fill="rgba(255,255,255,0.16)" />
+                </svg>
+                <div class="ai-art-tag">banner-hero.png · sin optimizar</div>
+              </div>
+
+              <div class="ai-cards-row">
+                <div class="ai-mini-card">
+                  <div class="ai-mini-dot"></div>
+                  <div class="ai-mini-title">Calidad</div>
+                  <div class="ai-mini-sub">Estándar premium</div>
+                </div>
+                <div class="ai-mini-card">
+                  <div class="ai-mini-dot"></div>
+                  <div class="ai-mini-title">Excelencia</div>
+                  <div class="ai-mini-sub">Resultados hoy</div>
+                </div>
+                <div class="ai-mini-card">
+                  <div class="ai-mini-dot"></div>
+                  <div class="ai-mini-title">Pasión</div>
+                  <div class="ai-mini-sub">Tu aliado ideal</div>
+                </div>
+              </div>
+
+              <!-- Beat 4 missing-info warning chips -->
+              <div id="missing-chips">
+                <div id="mc-1" class="miss-chip">✕ ¿Qué vendes?</div>
+                <div id="mc-2" class="miss-chip">✕ ¿Quién eres?</div>
+                <div id="mc-3" class="miss-chip">✕ ¿Ciudad?</div>
+              </div>
+            </div>
+
+            <div id="audit-scan"></div>
+            <div id="badge-5min">Creada en 5:00</div>
+            <div id="stamp-invisible" data-layout-ignore="true">INVISIBLE</div>
+          </div>
+
+          <!-- BACK (Raw Empty Source Code) -->
+          <div id="face-back" class="flip-face">
+            <div class="code-chrome">
+              <div class="code-tab">
+                <span>&lt;/&gt;</span>
+                <span>view-source: tu-empresa-ai.site</span>
+              </div>
+              <div class="code-status-err">0 datos leídos</div>
+            </div>
+            <div class="code-body">
+              <div class="c-line"><span class="c-num">1</span><span class="c-tag">&lt;!DOCTYPE html&gt;</span></div>
+              <div class="c-line"><span class="c-num">2</span><span class="c-tag">&lt;head&gt;</span></div>
+              <div class="c-line"><span class="c-num">3</span><span class="c-cmt">&nbsp;&nbsp;&lt;!-- Sin metadatos ni Schema --&gt;</span></div>
+              <div class="c-line"><span class="c-num">4</span><span class="c-tag">&lt;/head&gt;</span></div>
+
+              <div class="c-gap">
+                <div id="err-schema" class="audit-err-row">
+                  <span>Schema.org JSON-LD</span>
+                  <span class="err-pill">FALTA</span>
+                </div>
+                <div id="err-meta" class="audit-err-row">
+                  <span>&lt;meta description&gt;</span>
+                  <span class="err-pill">VACÍO</span>
+                </div>
+                <div id="err-llms" class="audit-err-row">
+                  <span>/llms.txt · estructura</span>
+                  <span class="err-pill">404</span>
+                </div>
+              </div>
+
+              <div class="c-line"><span class="c-num">5</span><span class="c-tag">&lt;body&gt;</span></div>
+              <div class="c-line"><span class="c-num">6</span><span class="c-dim">&nbsp;&nbsp;&lt;div&gt;</span><span class="c-str">"Tu futuro hoy"</span><span class="c-dim">&lt;/div&gt;</span></div>
+              <div class="c-line"><span class="c-num">7</span><span class="c-dim">&nbsp;&nbsp;&lt;img </span><span class="c-attr">src=</span><span class="c-str">"banner.png"</span><span class="c-dim">&gt;</span></div>
+              <div class="c-line"><span class="c-num">8</span><span class="c-tag">&lt;/body&gt;</span></div>
+
+              <div id="code-portal">INGENIERÍA →</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Reader Pills (Beat 2) -->
+      <div id="readers-row">
+        <div id="rd-cliente" class="reader-pill">
+          <div class="reader-icon">?</div>
+          <div>
+            <div class="reader-name">Cliente</div>
+            <div class="reader-sub">¿Qué venden?</div>
+          </div>
+        </div>
+        <div id="rd-google" class="reader-pill">
+          <div class="reader-icon">?</div>
+          <div>
+            <div class="reader-name">Google</div>
+            <div class="reader-sub">0 contexto</div>
+          </div>
+        </div>
+        <div id="rd-gpt" class="reader-pill">
+          <div class="reader-icon">?</div>
+          <div>
+            <div class="reader-name">ChatGPT</div>
+            <div class="reader-sub">No la cito</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Beat 6 Crawler Verdict Row (100% seek-safe separate nodes) -->
+      <div id="crawlers-row" style="position:absolute;left:110px;top:1108px;width:860px;display:flex;justify-content:center;gap:24px;z-index:26;">
+        <div id="cr-google" class="reader-pill" style="max-width:340px;">
+          <div class="reader-icon">✕</div>
+          <div>
+            <div class="reader-name">Google</div>
+            <div class="reader-sub">No indexable</div>
+          </div>
+        </div>
+        <div id="cr-gpt" class="reader-pill" style="max-width:340px;">
+          <div class="reader-icon">✕</div>
+          <div>
+            <div class="reader-name">ChatGPT</div>
+            <div class="reader-sub">0 servicios leídos</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BEAT 5: Realistic iPhone 9:19.5 -->
+      <div id="phone-stage">
+        <div id="iphone-chassis">
+          <div class="ip-btn-l1"></div>
+          <div class="ip-btn-l2"></div>
+          <div class="ip-btn-r"></div>
+          <div class="ip-bezel">
+            <div class="ip-screen">
+              <div class="ip-status">
+                <span>9:41</span>
+                <div class="dynamic-island"></div>
+                <span>5G ▮▮</span>
+              </div>
+              <div class="ip-browser-bar">
+                <div id="ip-back-btn">‹</div>
+                <span>tu-empresa-ai.site</span>
+                <div id="ip-load-track"><div id="ip-load-fill"></div></div>
+              </div>
+              <div class="ip-page-body">
+                <div id="ip-timer">0.0 s</div>
+                <div class="ip-timer-sub">Cargando en celular…</div>
+                <div id="ip-hero-slot">
+                  <div id="ip-spinner" class="ip-spinner"></div>
+                  <div class="ip-file-lbl">banner-hero.png</div>
+                  <div class="ip-mb-lbl">8.4 MB</div>
+                </div>
+                <div class="ip-skel med"></div>
+                <div class="ip-skel short"></div>
+                <div class="ip-skel med"></div>
+                <div class="ip-skel" style="width: 48%;"></div>
+              </div>
+              <div class="ip-home-ind"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="pill-png" class="phone-callout">
+          <div class="pc-kicker">Sin comprimir</div>
+          <div class="pc-val">PNG · 8.4 MB</div>
+          <div class="pc-sub">Ejemplo banner hero</div>
+        </div>
+
+        <div id="pill-webp" class="phone-callout">
+          <div class="pc-kicker">Formato ideal</div>
+          <div class="pc-val">WebP · 92 KB</div>
+          <div class="pc-sub">Carga ligera móvil</div>
+        </div>
+
+        <div id="pill-bounce" class="phone-callout">
+          <div class="pc-kicker">Abandono</div>
+          <div class="pc-val">← Atrás</div>
+          <div class="pc-sub">La mitad se sale</div>
+        </div>
+      </div>
+
+      <!-- Oversized pointer cursor -->
+      <svg id="cursor-ui" viewBox="0 0 48 48" data-layout-ignore="true">
+        <path d="M8 6 L40 24 L25 28 L19 42 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3.5" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#act-light-root', 'fx-light', 1080, 1920);
+
+      // Initial deterministic states (never rely on CSS transform conflicts)
+      gsap.set(['#hd-2', '#hd-3', '#hd-4', '#hd-5', '#hd-6'], { opacity: 0, y: 34 });
+      gsap.set('#hd-1', { opacity: 1, y: 0 });
+      gsap.set('#stamp-invisible', { opacity: 0, scale: 2.3, rotation: -12 });
+      gsap.set('#badge-5min', { opacity: 0, scale: 0.7, y: -16 });
+      gsap.set(['#rd-cliente', '#rd-google', '#rd-gpt'], { opacity: 0, y: 60, scale: 0.9 });
+      gsap.set(['#cr-google', '#cr-gpt'], { opacity: 0, y: 60, scale: 0.9 });
+      gsap.set(['#mc-1', '#mc-2', '#mc-3'], { opacity: 0, y: 24, scale: 0.85 });
+      gsap.set('#hl-strike', { opacity: 0, scaleX: 0 });
+      gsap.set('#phone-stage', { opacity: 0 });
+      gsap.set('#iphone-chassis', { x: 420, y: 40, rotateY: -18, rotateX: 6, scale: 0.9 });
+      gsap.set(['#pill-png', '#pill-webp', '#pill-bounce'], { opacity: 0, scale: 0.84, y: 18 });
+      gsap.set(['#err-schema', '#err-meta', '#err-llms'], { opacity: 0, x: 40 });
+      gsap.set('#cursor-ui', { opacity: 0, x: 820, y: 980, scale: 1 });
+      gsap.set('#browser-stage', { opacity: 1, x: 0, y: 0, scale: 1 });
+      gsap.set('#flip-card', { rotateY: -7, rotateX: 4, scale: 1 });
+      gsap.set('#face-front', { visibility: 'visible' });
+      gsap.set('#face-back', { visibility: 'hidden' });
+
+      // Helper to swap headline slot cleanly
+      function swapHead(fromId, toId, t) {
+        tl.to(fromId, { opacity: 0, y: -26, duration: 0.22, ease: curve('kit.leave') }, t);
+        tl.fromTo(toId, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.34, ease: curve('kit.reveal') }, t + 0.08);
+      }
+
+      // ─── BEAT 1 (0.00–4.99 s): FRAME 0 HOOK ACTIVE + "INVISIBLE" STAMP ───
+      // Continuous subtle camera drift from t=0 (never dead!)
+      tl.to('#flip-card', { rotateY: 2, rotateX: 1.5, duration: 4.1, ease: curve('kit.drift') }, 0.0);
+      tl.fromTo('#cam', { scale: 1.03 }, { scale: 1.0, duration: 0.65, ease: curve('kit.land') }, 0.0);
+
+      // Stamp INVISIBLE lands on "invisible.@4.22"
+      tl.to('#stamp-invisible', { opacity: 1, scale: 1, rotation: -10, duration: 0.20, ease: curve('kit.heavy') }, 4.12);
+      FX.cameraPunch(tl, '#cam', 4.18, { scale: 1.06, returnScale: 1.0, intensity: 11, duration: 0.32 });
+      FX.shockwave(tl, fxSvg, 540, 675, 4.18, { rings: 2, fromR: 40, toR: 340, color: '#E11D48', strokeWidth: 7, duration: 0.55 });
+      FX.burst(tl, fxSvg, 540, 675, 4.18, { count: 14, radius: 240, colors: ['#E11D48', '#FB7185', '#0F172A'], duration: 0.5 });
+
+      // ─── BEAT 2 (4.99–9.15 s): 3 READERS BOUNCE OFF ───
+      tl.to('#browser-stage', { y: -12, scale: 0.94, duration: 0.5, ease: curve('kit.land') }, 4.95);
+      tl.to('#stamp-invisible', { opacity: 0.85, scale: 0.92, duration: 0.4, ease: curve('kit.reveal') }, 4.95);
+
+      tl.to('#rd-cliente', { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: curve('kit.land') }, 5.56);
+      FX.squashImpact(tl, '#rd-cliente', 5.82, { dropY: 0, scaleX: 1.08, scaleY: 0.92, duration: 0.20 });
+
+      tl.to('#rd-google', { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: curve('kit.land') }, 6.74);
+      FX.squashImpact(tl, '#rd-google', 7.00, { dropY: 0, scaleX: 1.08, scaleY: 0.92, duration: 0.20 });
+
+      tl.to('#rd-gpt', { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: curve('kit.land') }, 8.06);
+      FX.squashImpact(tl, '#rd-gpt', 8.32, { dropY: 0, scaleX: 1.08, scaleY: 0.92, duration: 0.20 });
+
+      // ─── BEAT 3 (9.15–12.66 s): AUDIT BRIDGE (5:00 min) ───
+      swapHead('#hd-1', '#hd-2', 9.12);
+      tl.to(['#rd-cliente', '#rd-google', '#rd-gpt'], { opacity: 0, y: 40, duration: 0.26, ease: curve('kit.leave') }, 9.10);
+      tl.to('#stamp-invisible', { opacity: 0, scale: 0.8, duration: 0.22, ease: curve('kit.leave') }, 9.10);
+      tl.to('#browser-stage', { y: 18, scale: 1.0, duration: 0.45, ease: curve('kit.land') }, 9.18);
+      tl.to('#flip-card', { rotateY: 0, rotateX: 1.5, duration: 0.55, ease: curve('kit.heavy') }, 9.18);
+
+      // Amber audit scanline sweeps down the page
+      tl.set('#audit-scan', { opacity: 1, y: 0 }, 9.45);
+      tl.to('#audit-scan', { y: 675, duration: 1.9, ease: curve('kit.heavy') }, 9.45);
+      tl.to('#audit-scan', { opacity: 0, duration: 0.2 }, 11.35);
+      tl.to('#badge-5min', { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: curve('kit.land') }, 11.62);
+      FX.burst(tl, fxSvg, 845, 425, 11.68, { count: 8, radius: 75, colors: ['#F59E0B', '#D97706'], duration: 0.4 });
+
+      // ─── BEAT 4 (12.66–18.92 s): Falla 01 · FRASES VACÍAS ───
+      swapHead('#hd-2', '#hd-3', 12.62);
+      tl.to('#badge-5min', { opacity: 0, scale: 0.85, duration: 0.2 }, 12.62);
+      // Zoom smoothly toward hero copy inside browser
+      tl.to('#cam', { scale: 1.12, y: 58, duration: 0.72, ease: curve('kit.heavy') }, 12.70);
+      tl.to('#cursor-ui', { opacity: 1, x: 520, y: 565, duration: 0.65, ease: curve('kit.land') }, 13.45);
+      tl.to('#cursor-ui', { x: 640, y: 552, duration: 0.55, ease: curve('kit.drift') }, 14.15);
+
+      // Highlight & strike through empty headline at "vacías,@14.92"
+      tl.to('#hl-bg', { opacity: 1, duration: 0.22, ease: curve('kit.reveal') }, 14.84);
+      tl.to('#hl-strike', { opacity: 1, scaleX: 1, duration: 0.32, ease: curve('kit.whip') }, 14.90);
+      FX.cameraPunch(tl, '#browser-stage', 14.92, { scale: 1.03, returnScale: 1.0, intensity: 6, duration: 0.24 });
+
+      // 3 missing info chips pop cleanly on anchor words (dim CTA row so zero visual clutter)
+      tl.to('.ai-cta-row', { opacity: 0.14, duration: 0.28, ease: curve('kit.reveal') }, 16.08);
+      tl.to('#mc-1', { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: curve('kit.land') }, 16.24);
+      tl.to('#mc-2', { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: curve('kit.land') }, 16.92);
+      tl.to('#mc-3', { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: curve('kit.land') }, 17.98);
+      tl.to('#cursor-ui', { x: 830, y: 690, duration: 0.65, ease: curve('kit.drift') }, 16.30);
+
+      // ─── BEAT 5 (18.92–26.58 s): Falla 02 · IPHONE 9:19.5 + PNG VS WEBP ───
+      swapHead('#hd-3', '#hd-4', 18.88);
+      tl.to('#cursor-ui', { opacity: 0, duration: 0.18 }, 18.80);
+      tl.to('#cam', { scale: 1.0, y: 0, duration: 0.45, ease: curve('kit.heavy') }, 18.88);
+      // Slide browser off LEFT (Cut-the-Curve current!)
+      tl.to('#browser-stage', { x: -1020, opacity: 0, duration: 0.46, ease: curve('kit.leave') }, 18.90);
+      FX.speedLines(tl, fxSvg, 18.95, { mode: 'horizontal', dir: -1, count: 16, color: '#64748B', opacity: 0.22, duration: 0.28 });
+
+      // Bring realistic iPhone 9:19.5 from RIGHT
+      tl.set('#phone-stage', { opacity: 1 }, 18.96);
+      tl.to('#iphone-chassis', { x: 0, y: 0, rotateY: -6, rotateX: 3, scale: 1, duration: 0.56, ease: curve('kit.land') }, 18.98);
+      tl.to('#iphone-chassis', { rotateY: 5, rotateX: 2, duration: 6.2, ease: curve('kit.drift') }, 19.60);
+
+      // Spinner rotation (seek-safe GSAP tween!)
+      tl.to('#ip-spinner', { rotation: 1080, duration: 6.8, ease: 'none' }, 19.10);
+
+      // Stalled mobile load bar & deterministic stopwatch (0.0 -> 4.6 s)
+      tl.to('#ip-load-fill', { width: '34%', duration: 1.6, ease: curve('kit.land') }, 19.40);
+      tl.to('#ip-load-fill', { width: '56%', duration: 3.1, ease: curve('kit.drift') }, 21.00);
+      tl.to('#ip-load-fill', { width: '61%', duration: 1.2, ease: curve('kit.drift') }, 24.10);
+      const timerProxy = { v: 0.0 };
+      const timerEl = document.getElementById('ip-timer');
+      tl.to(timerProxy, {
+        v: 4.6,
+        duration: 5.5,
+        ease: 'none',
+        onUpdate: function () {
+          timerEl.textContent = timerProxy.v.toFixed(1) + ' s';
+        }
+      }, 19.40);
+
+      // PNG 8.4 MB pill vs WebP 92 KB pill
+      tl.to('#pill-png', { opacity: 1, scale: 1, y: 0, duration: 0.30, ease: curve('kit.land') }, 20.76);
+      FX.squashImpact(tl, '#pill-png', 20.84, { dropY: 0, scaleX: 1.07, scaleY: 0.93, duration: 0.22 });
+
+      tl.to('#pill-webp', { opacity: 1, scale: 1, y: 0, duration: 0.32, ease: curve('kit.land') }, 22.44);
+      FX.burst(tl, fxSvg, 860, 650, 22.50, { count: 8, radius: 90, colors: ['#10B981', '#34D399'], duration: 0.4 });
+
+      // Half the visitors bounce ("mitad@24.84 se sale@25.27")
+      tl.to('#pill-bounce', { opacity: 1, scale: 1, y: 0, duration: 0.28, ease: curve('kit.land') }, 24.84);
+      FX.squashImpact(tl, '#ip-back-btn', 25.18, { dropY: 0, scaleX: 1.28, scaleY: 0.78, duration: 0.24 });
+      FX.cameraPunch(tl, '#iphone-chassis', 25.18, { scale: 0.97, returnScale: 1.0, intensity: 9, duration: 0.28 });
+      FX.shockwave(tl, fxSvg, 385, 455, 25.18, { rings: 2, fromR: 12, toR: 130, color: '#E11D48', strokeWidth: 5, duration: 0.45 });
+
+      // ─── BEAT 6 (26.58–34.65 s): Falla 03 · SIGNATURE 3D CARD FLIP TO EMPTY CODE ───
+      swapHead('#hd-4', '#hd-5', 26.54);
+      tl.to(['#pill-png', '#pill-webp', '#pill-bounce'], { opacity: 0, scale: 0.85, duration: 0.22, ease: curve('kit.leave') }, 26.48);
+      tl.to('#iphone-chassis', { x: -480, opacity: 0, rotateY: -22, duration: 0.42, ease: curve('kit.leave') }, 26.50);
+      tl.set('#phone-stage', { opacity: 0 }, 26.95);
+
+      // Hide Beat 4 overlays on front face before returning browser for flip
+      tl.set(['#mc-1', '#mc-2', '#mc-3', '#hl-bg', '#hl-strike', '#badge-5min'], { opacity: 0 }, 26.52);
+
+      // Return browser & PERFORM 180° 3D Y-AXIS FLIP (dip scale mid-flip + swap visibility at 90deg!)
+      tl.set('#browser-stage', { x: 0, y: 10, scale: 0.90, opacity: 1 }, 26.56);
+      tl.to('#browser-stage', { y: 48, scale: 0.80, duration: 0.44, ease: curve('kit.wind') }, 26.62);
+      tl.to('#browser-stage', { y: 0, scale: 0.96, duration: 0.48, ease: curve('kit.land') }, 27.06);
+      tl.fromTo('#flip-card',
+        { rotateY: 0, rotateX: 3, scale: 1.0 },
+        { rotateY: 180, rotateX: 0, scale: 1.0, duration: 0.92, ease: curve('kit.heavy') },
+        26.62
+      );
+      tl.set('#face-front', { visibility: 'hidden' }, 27.08);
+      tl.set('#face-back', { visibility: 'visible' }, 27.08);
+      FX.cameraPunch(tl, '#cam', 27.54, { scale: 1.04, returnScale: 1.0, intensity: 6, duration: 0.28 });
+
+      // Missing technical rows light up on exact words
+      tl.to('#err-schema', { opacity: 1, x: 0, duration: 0.30, ease: curve('kit.land') }, 28.04);
+      tl.to('#err-meta', { opacity: 1, x: 0, duration: 0.30, ease: curve('kit.land') }, 29.04);
+      tl.to('#err-llms', { opacity: 1, x: 0, duration: 0.30, ease: curve('kit.land') }, 30.20);
+
+      // Separate seek-safe crawler verdict pills below dark code card
+      tl.to('#cr-google', { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: curve('kit.land') }, 31.26);
+      tl.to('#cr-gpt', { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: curve('kit.land') }, 31.84);
+      FX.squashImpact(tl, '#cr-google', 31.52, { dropY: 0, scaleX: 1.06, scaleY: 0.94, duration: 0.2 });
+      FX.squashImpact(tl, '#cr-gpt', 32.10, { dropY: 0, scaleX: 1.06, scaleY: 0.94, duration: 0.2 });
+
+      // ─── BEAT 7 (34.65–38.05 s): TURN ("Diseño ≠ Ingeniería") + ZOOM-THROUGH INTO JADE ───
+      swapHead('#hd-5', '#hd-6', 34.65);
+      tl.to(['#cr-google', '#cr-gpt'], { opacity: 0, y: 36, duration: 0.26, ease: curve('kit.leave') }, 34.65);
+      tl.to('#code-portal', { opacity: 1, scale: 1.0, duration: 0.42, ease: curve('kit.land') }, 36.90);
+      FX.shockwave(tl, fxSvg, 540, 715, 37.05, { rings: 2, fromR: 30, toR: 280, color: '#55d099', strokeWidth: 6, duration: 0.5 });
+
+      // Cut-the-Curve Z-axis ZOOM-THROUGH (d(scale)/dt > 0, accelerating straight into act-jade!)
+      tl.to('#hd-6', { opacity: 0, y: -40, duration: 0.26, ease: curve('kit.leave') }, 37.30);
+      tl.to('#cam', { scale: 3.4, duration: 0.72, ease: 'power4.in' }, 37.35);
+      tl.to('#act-light-root', { opacity: 0, duration: 0.22, ease: 'power2.in' }, 37.86);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['act-light'] = tl;
+    })();
+  </script>
+</template>

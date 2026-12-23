@@ -1,0 +1,174 @@
+<template>
+  <style>
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-style: normal; font-display: block; }
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-style: normal; font-display: block; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-style: normal; font-display: block; }
+    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #0D100F; }
+    .sign {
+      position: absolute;
+      left: 96px;
+      right: 196px;
+      top: 295px;
+      text-align: center;
+      pointer-events: none;
+    }
+    .sign .tag {
+      display: inline-block;
+      padding: 6px 24px;
+      background: #F2543D;
+      border: 6px solid #1A1512;
+      border-radius: 16px;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 36px;
+      letter-spacing: 0.04em;
+      color: #F3E7CE;
+      transform: rotate(-2deg);
+    }
+    .sign .hl {
+      margin-top: 10px;
+      font-family: 'Inter Tight', sans-serif;
+      font-weight: 800;
+      font-size: 74px;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: #F3E7CE;
+      -webkit-text-stroke: 11px #1A1512;
+      paint-order: stroke fill;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-excepcion" data-start="0" data-duration="4.4" data-width="1080" data-height="1920">
+    <svg id="s4-svg" width="1080" height="1920" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+      <g id="s4-cam">
+        <g id="s4-stage"></g>
+        <g id="s4-world">
+          <!-- Boiler of Rules in center-right -->
+          <g transform="translate(570,1210)">
+            <g id="s4-boiler">
+              <rect x="-150" y="-20" width="56" height="20" fill="#1A1512"/>
+              <rect x="94" y="-20" width="56" height="20" fill="#1A1512"/>
+              <rect x="-185" y="-470" width="370" height="450" rx="88" fill="#303936" stroke="#1A1512" stroke-width="11"/>
+              <!-- Rivet band -->
+              <rect x="-195" y="-280" width="390" height="36" rx="10" fill="#242B28" stroke="#1A1512" stroke-width="7"/>
+              <circle cx="-150" cy="-262" r="7" fill="#F4B83A"/>
+              <circle cx="0" cy="-262" r="7" fill="#F4B83A"/>
+              <circle cx="150" cy="-262" r="7" fill="#F4B83A"/>
+              <!-- Pressure gauge -->
+              <circle cx="0" cy="-370" r="64" fill="#F3E7CE" stroke="#1A1512" stroke-width="8"/>
+              <path d="M0 -370 L-44 -404 A54 54 0 0 1 0 -424 Z" fill="#55D099"/>
+              <path d="M0 -370 L0 -424 A54 54 0 0 1 44 -404 Z" fill="#F4B83A"/>
+              <path d="M0 -370 L44 -404 A54 54 0 0 1 54 -370 Z" fill="#F2543D"/>
+              <line id="s4-needle" x1="0" y1="-370" x2="-36" y2="-398" stroke="#1A1512" stroke-width="7" stroke-linecap="round"/>
+              <circle cx="0" cy="-370" r="10" fill="#1A1512"/>
+              <!-- Hatch lid that blows open -->
+              <g transform="translate(0,-470)">
+                <g id="s4-lid">
+                  <rect x="-105" y="-34" width="210" height="38" rx="12" fill="#F2543D" stroke="#1A1512" stroke-width="8"/>
+                  <path d="M-32 -34 V-56 H32 V-34" fill="none" stroke="#1A1512" stroke-width="9" stroke-linejoin="round"/>
+                </g>
+              </g>
+              <text x="0" y="-158" text-anchor="middle" font-family="JetBrains Mono" font-weight="500" font-size="28" fill="#F4B83A">REGLAS</text>
+            </g>
+          </g>
+
+          <!-- Sticky note fountain layer -->
+          <g id="s4-notes"></g>
+
+          <!-- Don Turbo crouched left -->
+          <g id="s4-don-anchor" transform="translate(220,1210)"></g>
+          <g id="s4-marks"></g>
+        </g>
+        <g id="s4-overlay"></g>
+      </g>
+    </svg>
+
+    <div class="sign">
+      <div class="tag">SEÑAL 3</div>
+      <div class="hl">EXCEPCIÓN<br/>CADA SEMANA</div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/toon-rig.js"></script>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="s4-excepcion"]') || document;
+      const q = (s) => root.querySelector(s);
+      const tl = gsap.timeline({ paused: true });
+      const SCENE_START = 18.05;
+      const SCENE_DUR = 4.4;
+
+      q('#s4-stage').innerHTML = ToonRig.buildStageSVG('s4', { accent: ToonRig.RED, coneCol: '#F2543D', coneOp: 0.11, lampX: 570 });
+      q('#s4-overlay').innerHTML = ToonRig.buildFilmOverlay('s4');
+      q('#s4-don-anchor').innerHTML = ToonRig.buildDonSVG('s4-don', { tie: ToonRig.RED, hatBand: ToonRig.AMBER });
+
+      const don = ToonRig.rig(tl, root, 's4-don');
+      const fxSvg = FX.ensureLayer(root.querySelector('#root'), 'fx-s4', 1080, 1920);
+      const notesLayer = q('#s4-notes');
+      const marks = q('#s4-marks');
+      const rand = ToonRig.mulberry32(707);
+
+      const LABELS = ['solo hoy', 'VIP', 'sin IVA', 'otro $', 'urgente', 'jefe dijo', 'lunes', 'excepción', 'ya luego', '¿vale?'];
+      const COLORS = ['#F4B83A', '#F2543D', '#F3E7CE', '#FFD666'];
+      const ns = 'http://www.w3.org/2000/svg';
+
+      // Build sticky note props
+      const notes = LABELS.map((txt, i) => {
+        const g = document.createElementNS(ns, 'g');
+        const col = COLORS[i % COLORS.length];
+        const txtCol = col === '#F2543D' ? '#F3E7CE' : '#1A1512';
+        g.innerHTML = `<rect x="-78" y="-44" width="156" height="88" rx="8" fill="${col}" stroke="#1A1512" stroke-width="6"/>` +
+          `<text x="0" y="10" text-anchor="middle" font-family="Inter Tight" font-weight="800" font-size="30" fill="${txtCol}">${txt}</text>`;
+        g.setAttribute('opacity', '0');
+        notesLayer.appendChild(g);
+        return g;
+      });
+
+      don.face(0, 'worried', 'set');
+
+      // Boiler pressurizes 0.3 → 2.0s
+      tl.to('#s4-needle', { rotation: 118, duration: 1.85, ease: 'power2.in', svgOrigin: '0 -370' }, 0.2);
+      tl.to('#s4-boiler', { scaleX: 1.07, scaleY: 0.96, duration: 0.22, ease: 'sine.inOut', yoyo: true, repeat: 7, transformOrigin: '50% 100%' }, 0.3);
+
+      // Anchor: "excepción" (2.16s local) -> Hatch blows off + sticky-note eruption!
+      tl.to('#s4-lid', { y: -640, x: 140, rotation: 58, duration: 0.42, ease: MotionKit.curve('kit.whip') }, 2.12);
+      FX.burst(tl, fxSvg, 570, 720, 2.14, { count: 14, radius: 220, colors: ['#F4B83A', '#F2543D', '#F3E7CE'], seed: 61 });
+      FX.shockwave(tl, fxSvg, 570, 720, 2.14, { rings: 2, toR: 265, color: '#F4B83A', strokeWidth: 9 });
+      FX.cameraPunch(tl, '#s4-cam', 2.14, { scale: 1.08, returnScale: 1.0, intensity: 11, duration: 0.34, seed: 14 });
+      don.face(2.12, 'shocked');
+      don.hatPop(2.15, 62);
+      don.dustPuff(marks, 570, 710, 2.16, 6, '#F3E7CE', 62);
+
+      // Notes erupt in clean fanned positions BELOW the y=295..500 headline!
+      const SLOTS = [
+        [255, 610], [455, 575], [665, 575], [840, 625],
+        [360, 695], [565, 680], [775, 725], [460, 795],
+        [670, 810], [835, 845]
+      ];
+      notes.forEach((g, i) => {
+        const [tx, ty] = SLOTS[i % SLOTS.length];
+        const start = 2.14 + i * 0.14;
+        tl.fromTo(g,
+          { x: 570, y: 740, scale: 0.2, rotation: -20 + rand() * 40, opacity: 1 },
+          { x: tx, y: ty, scale: 0.92, rotation: -12 + rand() * 24, duration: 0.52, ease: 'back.out(1.6)', immediateRender: false },
+          start
+        );
+      });
+
+      // Anchor: "anotó." (3.66s local) -> Final bounce punch!
+      FX.cameraPunch(tl, '#s4-cam', 3.64, { scale: 1.06, intensity: 8, duration: 0.28, seed: 15 });
+      don.sweat(marks, 225, 830, 3.55, 4, 64);
+
+      don.idle(0, SCENE_DUR, 1.0);
+      don.blinks(0, SCENE_DUR);
+      don.talk((window.TIMELINE && window.TIMELINE.palabras) || [], SCENE_START, SCENE_START + SCENE_DUR, 'frown');
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['s4-excepcion'] = tl;
+    })();
+  </script>
+</template>
