@@ -45,9 +45,10 @@ Reglas acordadas: **sin** `ui-reel`, **sin** `tilt-shift` · **sin** repetir la 
   - **Enfoque:** resolver el miedo real de confidencialidad: tubería pública abierta vs. cámara empresarial cifrada sin entrenamiento de modelos públicos (`Ley 1581` / `RGPD`).
   - **Estilo sugerido:** `/hardcore-info` (corte técnico de tuberías en sección).
 
-- [ ] **Qué es una API y un Webhook (el timbre vs. abrir el buzón 50 veces)**
-  - **Enfoque:** analogía física clara de cómo se hablan los programas sin que una persona copie y pegue.
-  - **Estilo sugerido:** `/assembly-line-diagram` o `/hardcore-info`.
+- [x] **Qué es una API y un Webhook (el timbre vs. abrir el buzón 50 veces)** — [2026-12-23-timbre-vs-buzon.mp4](../videos/2026-12-23-timbre-vs-buzon.mp4) (`stick-explainer` · educativo + mención sutil de Autonomek · `liam` · `58.2 s`)
+  - **Enfoque:** Beto va 50 veces al buzón; en la empresa alguien hace lo mismo con la tienda en línea. La API es la ventanilla donde un programa pregunta (cada 5 min = 288 veces al día) y el webhook es el timbre que avisa una sola vez. Autonomek aparece una vez, instalando timbres; cierra con pregunta, sin CTA.
+  - **Estilo usado:** `/stick-explainer` (muñecos de línea articulados en Canvas, 33 planos, bucle con el primer cuadro).
+  - **Voz:** `liam` (`TX3LPaxmHKxFdv7VOQHJ`, `eleven_multilingual_v2`, velocidad natural con pausas recortadas, `-14.0 LUFS`).
 
 - [ ] **Qué es un "token" (y por qué la IA cobra por bloques y no por horas)**
   - **Enfoque:** explicar por qué atender cientos de mensajes cuesta centavos frente a una nómina fija sin caer en promesas mágicas.
