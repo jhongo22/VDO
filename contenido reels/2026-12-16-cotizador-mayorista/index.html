@@ -1,25 +1,232 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es" data-resolution="portrait">
 <head>
-  <meta charset="utf-8" />
+  <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920" />
   <title>Cotizador Mayorista en 1 Clic · Autonomek</title>
-  <link rel="stylesheet" href="assets/motor/explica.css" />
-  <script src="assets/voz/timeline.js"></script>
-  <script src="assets/motor/explica.js"></script>
-  <script src="assets/motor/materiales.js"></script>
   <style>
-    #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #e6ebea;
+      font-family: 'Inter', sans-serif;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #e6ebea;
+    }
+    #desk-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+      z-index: 1;
+    }
+    /* Soft editorial top hook only while opening stop plays */
+    #hook-banner {
+      position: absolute;
+      left: 84px;
+      right: 140px;
+      top: 300px;
+      z-index: 20;
+      pointer-events: none;
+      text-align: center;
+      transform-origin: 50% 0%;
+    }
+    #hook-title {
+      font-family: 'Inter Tight', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 68px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #131b18;
+      text-shadow: 0 4px 24px rgba(242, 246, 244, 0.96), 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+    #hook-title span {
+      color: #b51f1f;
+    }
+    #hook-sub {
+      margin-top: 14px;
+      display: inline-block;
+      padding: 10px 24px;
+      border-radius: 999px;
+      background: #131b18;
+      color: #f4f7f5;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 500;
+      font-size: 28px;
+      letter-spacing: 0.06em;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #preload {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
   </style>
 </head>
 <body>
-  <div id="root" data-composition-id="main" data-start="0" data-duration="10" data-width="1080" data-height="1920" data-fps="60">
-    <div id="escena" class="clip" data-composition-id="escena" data-composition-src="compositions/escena.html" data-track-kind="graphics" data-start="0" data-duration="10" data-track-index="0" data-width="1080" data-height="1920"></div>
-    <audio id="audio-principal" class="clip" src="assets/voz/voz.wav" data-start="0" data-duration="10" data-volume="1" data-track-index="1"></audio>
+  <div id="root"
+       data-composition-id="main"
+       data-width="1080"
+       data-height="1920"
+       data-fps="60"
+       data-start="0"
+       data-duration="37.376">
+
+    <!-- Hidden brand images so Chromium preloads them before frame 0 -->
+    <div id="preload" data-layout-ignore>
+      <img id="img-isotipo" src="assets/marca/isotipo-claro.png" alt="" />
+      <img id="img-logo-horiz" src="assets/marca/horizontal-oscuro.png" alt="" />
+    </div>
+
+    <!-- 3D Tabletop App Flythrough Canvas -->
+    <canvas id="desk-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+
+    <!-- Single Opening Hook Title (Frame 0 -> leaves when camera whips to Station 2) -->
+    <div id="hook-banner" data-layout-allow-overflow>
+      <div id="hook-title">¿<span>24 horas</span> para cotizar?</div>
+      <div id="hook-sub">PEDIDO MAYORISTA · 500 UDS</div>
+    </div>
+
+    <!-- Dedicated Karaoke Captions Track -->
+    <div id="clip-captions"
+         class="clip"
+         data-composition-id="captions"
+         data-composition-src="compositions/captions.html"
+         data-track-kind="captions"
+         data-track-index="1"
+         data-start="0"
+         data-duration="37.376"
+         style="z-index: 50;"></div>
+
+    <!-- Master Mixed Audio (-14.1 LUFS) -->
+    <audio id="audio-principal"
+           class="clip"
+           src="assets/voz/mezcla.wav"
+           data-start="0"
+           data-duration="37.376"
+           data-volume="1"
+           data-track-index="2"></audio>
   </div>
+
+  <script src="assets/voz/timeline.js"></script>
+  <script src="assets/vendor/gsap.min.js"></script>
   <script>
     window.__timelines = window.__timelines || {};
-    window.__timelines["main"] = X.timelineVacia(10);
+    window.__DESK_LAST_T = 0;
+    const DUR = 37.376;
+
+    const hookEl = document.getElementById('hook-banner');
+    const hookState = { t: 0 };
+    const mainTl = gsap.timeline({ paused: true });
+
+    function updateHook(t) {
+      // Frame 0 already 100% readable! Leaves cleanly as camera whips at t=6.15s
+      if (t < 5.75) {
+        const settle = t < 0.35 ? (1 + 0.03 * (1 - t / 0.35)) : 1.0;
+        hookEl.style.opacity = '1';
+        hookEl.style.transform = `translate3d(0, 0, 0) scale(${settle.toFixed(3)})`;
+      } else if (t < 6.25) {
+        const u = (t - 5.75) / 0.50;
+        const e = u * u * u;
+        hookEl.style.opacity = (1 - e).toFixed(3);
+        hookEl.style.transform = `translate3d(${(-e * 220).toFixed(1)}px, 0, 0)`;
+      } else {
+        hookEl.style.opacity = '0';
+        hookEl.style.transform = 'translate3d(-240px, 0, 0)';
+      }
+    }
+
+    mainTl.to(hookState, {
+      t: DUR,
+      duration: DUR,
+      ease: 'none',
+      onUpdate: () => {
+        window.__DESK_LAST_T = hookState.t;
+        updateHook(hookState.t);
+        if (window.__renderDesk) window.__renderDesk(hookState.t);
+      }
+    }, 0);
+    updateHook(0);
+
+    window.__timelines['main'] = mainTl;
+  </script>
+
+  <script type="module">
+    import { initDeskScene } from './assets/desk-scene.js';
+    async function boot() {
+      try {
+        await document.fonts.ready;
+      } catch (e) {}
+      const imgs = [document.getElementById('img-isotipo'), document.getElementById('img-logo-horiz')];
+      await Promise.all(imgs.map((img) => {
+        if (!img || img.complete) return Promise.resolve();
+        return new Promise((res) => { img.onload = res; img.onerror = res; });
+      }));
+      const canvas = document.getElementById('desk-canvas');
+      const ctrl = initDeskScene(canvas, window.TIMELINE || {});
+      window.__renderDesk = ctrl.render;
+      // Render current sought time immediately (in case seek happened before module settled)
+      ctrl.render(window.__DESK_LAST_T || 0);
+    }
+    boot();
   </script>
 </body>
 </html>

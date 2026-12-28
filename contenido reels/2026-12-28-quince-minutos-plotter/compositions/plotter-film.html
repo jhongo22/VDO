@@ -1,0 +1,1206 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'InterTightHF';
+      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'InterTightHF';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'JetBrainsHF';
+      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'InterHF';
+      src: url('assets/fonts/inter-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'InterHF';
+      src: url('assets/fonts/inter-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-display: block;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #1E1D1A;
+    }
+
+    /* Drafting table surface (visible around sheet edges & full pull-out) */
+    #desk-bg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      background:
+        radial-gradient(ellipse 85% 60% at 50% 42%, #2B2924 0%, #1E1D1A 65%, #151412 100%);
+    }
+    #desk-mat {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0.42;
+      pointer-events: none;
+    }
+
+    /* Main camera rig */
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 680px;
+      will-change: transform;
+    }
+
+    /* Clone sheets behind hero sheet for x5 pull-out */
+    .clone-sheet {
+      position: absolute;
+      width: 900px;
+      height: 1150px;
+      left: 0;
+      top: 0;
+      transform-origin: 0 0;
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.50), 0 4px 10px rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      visibility: hidden;
+      will-change: transform, opacity;
+      background: #F2ECE0;
+    }
+    .clone-sheet canvas {
+      position: absolute;
+      inset: 0;
+      width: 900px;
+      height: 1150px;
+      display: block;
+    }
+    .sheet-tag {
+      position: absolute;
+      top: -64px;
+      left: 2px;
+      font-family: 'JetBrainsHF', monospace;
+      font-size: 46px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #ECE5D6;
+      white-space: nowrap;
+      opacity: 0;
+    }
+
+    /* Hero sheet */
+    #sheet-hero {
+      position: absolute;
+      width: 900px;
+      height: 1150px;
+      left: 0;
+      top: 0;
+      transform-origin: 0 0;
+      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.52), 0 4px 12px rgba(0, 0, 0, 0.26);
+      background: #F2ECE0;
+      will-change: transform;
+    }
+    #paper-canvas,
+    #ink-canvas {
+      position: absolute;
+      inset: 0;
+      width: 900px;
+      height: 1150px;
+      display: block;
+    }
+
+    /* Physical masking tape strips at corners */
+    .tape {
+      position: absolute;
+      width: 82px;
+      height: 22px;
+      background: rgba(226, 214, 186, 0.72);
+      border-top: 1px solid rgba(255, 252, 240, 0.45);
+      border-bottom: 1px solid rgba(155, 138, 108, 0.32);
+      box-shadow: 0 2px 5px rgba(20, 18, 14, 0.14);
+      pointer-events: none;
+    }
+    #tape-tl { top: -8px; left: -16px; transform: rotate(-28deg); }
+    #tape-tr { top: -8px; right: -16px; transform: rotate(28deg); }
+
+    /* Plotter physical gantry & pen carriage */
+    #gantry-layer {
+      position: absolute;
+      inset: 0;
+      width: 900px;
+      height: 1150px;
+      overflow: visible;
+      pointer-events: none;
+    }
+    #gantry-shadow {
+      position: absolute;
+      left: -120px;
+      width: 1140px;
+      height: 16px;
+      background: linear-gradient(180deg, rgba(22, 18, 12, 0.19) 0%, rgba(22, 18, 12, 0) 100%);
+      top: 0;
+    }
+    #gantry-beam {
+      position: absolute;
+      left: -140px;
+      width: 1180px;
+      height: 14px;
+      top: 0;
+      background: linear-gradient(180deg, #E2E0DA 0%, #B7B4AC 42%, #7D7A72 86%, #57554F 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.65);
+      border-bottom: 1px solid rgba(24, 22, 18, 0.55);
+      box-shadow: 0 6px 14px rgba(18, 16, 12, 0.22);
+      opacity: 0.72;
+    }
+    #pen-rack-edge {
+      position: absolute;
+      right: -86px;
+      top: 560px;
+      width: 72px;
+      height: 180px;
+      background: #272522;
+      border: 1px solid #4A463E;
+      border-radius: 4px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-around;
+      padding: 12px 0;
+    }
+    .rack-cap {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #D8D1C2;
+    }
+
+    /* Carriage centered with nib tip at exact (0, 0) */
+    #carriage {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 0;
+      height: 0;
+      will-change: transform;
+    }
+
+    /* Desk pull-out monumental overlay (x5 summary) */
+    #desk-summary {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+    }
+    #summary-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+    #total-block {
+      position: absolute;
+      left: 90px;
+      width: 860px;
+      top: 922px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    #total-kicker {
+      font-family: 'JetBrainsHF', monospace;
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      color: #D7CFC0;
+      margin-bottom: 4px;
+    }
+    #total-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 20px;
+    }
+    #total-num {
+      font-family: 'InterTightHF', sans-serif;
+      font-weight: 800;
+      font-size: 112px;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      color: #F6F1E7;
+      font-variant-numeric: tabular-nums;
+    }
+    #total-unit {
+      font-family: 'InterTightHF', sans-serif;
+      font-weight: 700;
+      font-size: 40px;
+      color: #DFD7C6;
+      letter-spacing: -0.01em;
+    }
+    #total-months {
+      margin-top: 22px;
+      font-family: 'InterTightHF', sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      letter-spacing: 0.02em;
+      color: #F15D4E;
+    }
+    #total-sub {
+      margin-top: 6px;
+      font-family: 'JetBrainsHF', monospace;
+      font-size: 20px;
+      color: #B9B1A0;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    #closing-line {
+      position: absolute;
+      left: 100px;
+      width: 840px;
+      top: 1268px;
+      text-align: center;
+      font-family: 'InterHF', sans-serif;
+      font-weight: 500;
+      font-size: 24px;
+      line-height: 1.3;
+      color: #ECE5D6;
+      letter-spacing: -0.01em;
+      opacity: 0;
+    }
+    /* Slight matte vignette over final frame */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 75% 68% at 50% 44%, rgba(0,0,0,0) 54%, rgba(12,11,9,0.42) 100%);
+    }
+  </style>
+
+  <div id="root" data-composition-id="plotter" data-start="0" data-duration="50.52" data-width="1080" data-height="1920">
+    <div id="desk-bg"></div>
+    <svg id="desk-mat" viewBox="0 0 1080 1920" data-layout-ignore="true">
+      <defs>
+        <pattern id="matGrid" width="60" height="60" patternUnits="userSpaceOnUse">
+          <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(214,205,186,0.12)" stroke-width="1"/>
+        </pattern>
+      </defs>
+      <rect width="1080" height="1920" fill="url(#matGrid)"/>
+      <!-- Subtle drafting mat perimeter ticks -->
+      <line x1="48" y1="88" x2="1032" y2="88" stroke="rgba(214,205,186,0.18)" stroke-width="1"/>
+      <line x1="48" y1="1832" x2="1032" y2="1832" stroke="rgba(214,205,186,0.18)" stroke-width="1"/>
+    </svg>
+
+    <div id="cam" data-layout-allow-overflow="true">
+      <!-- 4 cloned plotted sheets revealed on x5 pull-out -->
+      <div id="sheet-p1" class="clone-sheet"><canvas width="1800" height="2300"></canvas><div class="sheet-tag">P1 · 65 h</div></div>
+      <div id="sheet-p2" class="clone-sheet"><canvas width="1800" height="2300"></canvas><div class="sheet-tag">P3 · 65 h</div></div>
+      <div id="sheet-p4" class="clone-sheet"><canvas width="1800" height="2300"></canvas><div class="sheet-tag">P4 · 65 h</div></div>
+      <div id="sheet-p5" class="clone-sheet"><canvas width="1800" height="2300"></canvas><div class="sheet-tag">P5 · 65 h</div></div>
+
+      <!-- Hero live plotting sheet -->
+      <div id="sheet-hero">
+        <canvas id="paper-canvas" width="1800" height="2300" data-layout-allow-overflow="true"></canvas>
+        <canvas id="ink-canvas" width="1800" height="2300" data-layout-allow-overflow="true"></canvas>
+        <div id="tape-tl" class="tape"></div>
+        <div id="tape-tr" class="tape"></div>
+        <div id="hero-tag" class="sheet-tag" style="top:-64px; left:2px; opacity:0;">P2 · 65 h</div>
+
+        <div id="gantry-layer" data-layout-ignore="true">
+          <div id="pen-rack-edge">
+            <div class="rack-cap" style="background:#6B675E"></div>
+            <div class="rack-cap" style="background:#1C1D21"></div>
+            <div class="rack-cap" style="background:#1C5D85"></div>
+            <div class="rack-cap" style="background:#C53528"></div>
+          </div>
+          <div id="gantry-shadow"></div>
+          <div id="gantry-beam"></div>
+
+          <div id="carriage">
+            <svg id="pen-svg" width="150" height="190" viewBox="-30 -150 150 190" style="position:absolute; left:-30px; top:-150px; overflow:visible;">
+              <!-- Cast shadow on cotton paper -->
+              <ellipse id="nib-shadow" cx="12" cy="8" rx="14" ry="6" fill="rgba(22,18,12,0.22)"/>
+              <!-- Angled drafting technical pen (nib exact tip at 0,0) -->
+              <g id="pen-body" transform="rotate(24)">
+                <!-- Conical stainless nib -->
+                <polygon points="0,0 -4.5,-16 4.5,-16" fill="#C9C7C1" stroke="#302E2A" stroke-width="1"/>
+                <rect x="-1.1" y="-6" width="2.2" height="6.2" fill="#2A2825"/>
+                <!-- Gripping collar -->
+                <rect x="-7.5" y="-34" width="15" height="18" rx="2" fill="#3B3833" stroke="#181715" stroke-width="1"/>
+                <rect x="-8.5" y="-22" width="17" height="4" fill="#B6AFA0"/>
+                <!-- Color-coded ink barrel -->
+                <rect id="pen-barrel" x="-8.5" y="-114" width="17" height="80" rx="2.5" fill="#1C1D21" stroke="#161513" stroke-width="1.2"/>
+                <!-- Barrel highlight -->
+                <rect x="-5.5" y="-110" width="3.5" height="72" rx="1" fill="rgba(255,255,255,0.22)"/>
+                <!-- Metal clip ring & cap -->
+                <rect id="pen-cap" x="-9.5" y="-128" width="19" height="15" rx="3" fill="#262421" stroke="#141311" stroke-width="1"/>
+                <rect x="-6" y="-122" width="12" height="4" fill="#D5CCB9"/>
+                <!-- Carriage clamp bracket -->
+                <rect x="-16" y="-82" width="32" height="24" rx="3" fill="#46433E" stroke="#1B1A17" stroke-width="1.4"/>
+                <circle cx="-10" cy="-70" r="2.6" fill="#C4BFB2"/>
+                <circle cx="10" cy="-70" r="2.6" fill="#C4BFB2"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- x5 pull-out architectural bracket + monumental totals -->
+      <div id="desk-summary">
+        <svg id="summary-svg" viewBox="0 0 1080 1920" data-layout-ignore="true">
+          <!-- Connector bracket uniting all 5 sheets -->
+          <path id="sum-bracket" d="M 110 890 L 110 912 L 520 912 L 520 928 M 930 890 L 930 912 L 520 912" fill="none" stroke="#DF4B3C" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Double underline under 325 h -->
+          <path id="total-rule-1" d="M 240 1068 L 800 1068" fill="none" stroke="#DF4B3C" stroke-width="3.5" stroke-linecap="round"/>
+          <path id="total-rule-2" d="M 240 1077 L 800 1077" fill="none" stroke="#DF4B3C" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- 2-month visual hatched bar diagram -->
+          <g id="month-bars" transform="translate(150, 1184)">
+            <!-- Mes 1 -->
+            <rect x="0" y="0" width="348" height="28" fill="rgba(223,75,60,0.16)" stroke="#DF4B3C" stroke-width="2"/>
+            <g id="mes1-hatch"></g>
+            <text x="174" y="50" text-anchor="middle" font-family="JetBrainsHF, monospace" font-size="16" fill="#D5CCB9">MES 1 · 160 h</text>
+            <!-- Mes 2 -->
+            <rect x="360" y="0" width="348" height="28" fill="rgba(223,75,60,0.16)" stroke="#DF4B3C" stroke-width="2"/>
+            <g id="mes2-hatch" transform="translate(360, 0)"></g>
+            <text x="534" y="50" text-anchor="middle" font-family="JetBrainsHF, monospace" font-size="16" fill="#D5CCB9">MES 2 · 160 h</text>
+            <!-- +5 h overflow -->
+            <rect x="720" y="0" width="18" height="28" fill="#DF4B3C" stroke="#DF4B3C" stroke-width="1.5"/>
+            <text x="729" y="-8" text-anchor="middle" font-family="JetBrainsHF, monospace" font-size="14" fill="#FF8679">+5h</text>
+          </g>
+          <!-- Blue reflection ring highlighting single working-day square cluster on hero sheet (P2 = x:388..652, y:175..512) -->
+          <circle id="closing-ring" cx="416" cy="272" r="19" fill="none" stroke="#4CA3D9" stroke-width="3.6" stroke-dasharray="130" stroke-dashoffset="130"/>
+          <line id="closing-leader" x1="440" y1="260" x2="540" y2="212" stroke="#4CA3D9" stroke-width="2" stroke-dasharray="130" stroke-dashoffset="130" opacity="0"/>
+        </svg>
+
+        <div id="total-block">
+          <div id="total-kicker">5 PERSONAS × 65 h / AÑO</div>
+          <div id="total-row">
+            <span id="total-num">65 h</span>
+            <span id="total-unit">/ AÑO</span>
+          </div>
+          <div id="total-months">&gt; 2 MESES LABORALES</div>
+          <div id="total-sub">40,6 jornadas de 8 h · base 160 h/mes</div>
+        </div>
+        <div id="closing-line">Antes de sumar más manos, revisa qué cuadritos se tachan cada día.</div>
+      </div>
+    </div>
+
+    <div id="vignette" data-layout-ignore="true"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const DUR = 50.52;
+      const W = 900, H = 1150, DPR = 2;
+
+      const PENS = {
+        grey:   { ink: '#6B675E', barrel: '#8E8A80', cap: '#4B4842' },
+        carbon: { ink: '#1C1D21', barrel: '#27292E', cap: '#1A1B1E' },
+        blue:   { ink: '#1C5D85', barrel: '#2271A0', cap: '#144462' },
+        red:    { ink: '#C53528', barrel: '#CE3C2F', cap: '#8D231A' },
+      };
+
+      // Deterministic PRNG (mulberry32)
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+      function easeOutExpo(t) { return t >= 1 ? 1 : 1 - Math.pow(2, -10 * t); }
+
+      // Grid geometry: EXACT 365 cells (20 cols × 19 rows, last row = 5)
+      // Rows 0..12 = 13 × 20 = 260 working days
+      // Rows 13..18 = 5 × 20 + 5 = 105 weekend/holiday days
+      const COLS = 20, ROWS = 19, TOTAL_CELLS = 365, WORK_CELLS = 260;
+      const GX = 54, GY = 282, CELL = 30, GAP = 4, PITCH = CELL + GAP;
+
+      function cellRect(idx) {
+        const col = idx % COLS;
+        const row = Math.floor(idx / COLS);
+        return { x: GX + col * PITCH, y: GY + row * PITCH, w: CELL, h: CELL, row, col };
+      }
+
+      // Bake deterministic cotton paper texture onto offscreen canvas
+      const paperCanvas = document.getElementById('paper-canvas');
+      const pCtx = paperCanvas.getContext('2d');
+      function bakePaper(ctx) {
+        const rng = mulberry32(20261228);
+        ctx.save();
+        ctx.scale(DPR, DPR);
+        ctx.fillStyle = '#F2ECE0';
+        ctx.fillRect(0, 0, W, H);
+
+        // Subtle warm paper lamp falloff (top-left warm light)
+        const grad = ctx.createRadialGradient(340, 260, 40, 450, 580, 780);
+        grad.addColorStop(0, 'rgba(255, 252, 244, 0.32)');
+        grad.addColorStop(1, 'rgba(148, 134, 108, 0.14)');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, W, H);
+
+        // Fine cotton paper tooth speckles
+        for (let i = 0; i < 6500; i++) {
+          const x = rng() * W;
+          const y = rng() * H;
+          const s = 0.6 + rng() * 1.1;
+          ctx.fillStyle = rng() > 0.5 ? 'rgba(120,108,88,0.045)' : 'rgba(255,253,246,0.09)';
+          ctx.fillRect(x, y, s, s);
+        }
+
+        // Delicate cellulose fibers
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 360; i++) {
+          const x = rng() * W;
+          const y = rng() * H;
+          const len = 3 + rng() * 9;
+          const ang = rng() * Math.PI * 2;
+          ctx.strokeStyle = rng() > 0.35 ? 'rgba(166,152,128,0.11)' : 'rgba(255,252,244,0.16)';
+          ctx.lineWidth = 0.55;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+          ctx.stroke();
+        }
+
+        // Faint millimeter corner registration crosshairs (printed sheet stock)
+        ctx.strokeStyle = 'rgba(107, 103, 94, 0.35)';
+        ctx.lineWidth = 1;
+        [[22, 22], [W - 22, 22], [22, H - 22], [W - 22, H - 22]].forEach(([cx, cy]) => {
+          ctx.beginPath();
+          ctx.moveTo(cx - 10, cy); ctx.lineTo(cx + 10, cy);
+          ctx.moveTo(cx, cy - 10); ctx.lineTo(cx, cy + 10);
+          ctx.stroke();
+        });
+
+        ctx.restore();
+      }
+      bakePaper(pCtx);
+
+      // Helper to build SVG hatch inside desk summary 2-month bar
+      function populateBarHatch(groupId, width) {
+        const g = document.getElementById(groupId);
+        let d = '';
+        for (let x = -28; x < width + 28; x += 9) {
+          const x1 = Math.max(0, x);
+          const y1 = x < 0 ? -x : 0;
+          const x2 = Math.min(width, x + 28);
+          const y2 = x + 28 > width ? width - x : 28;
+          if (x2 > x1 && y2 > y1) {
+            d += `M${x1.toFixed(1)},${y2.toFixed(1)} L${x2.toFixed(1)},${y1.toFixed(1)} `;
+          }
+        }
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('stroke', 'rgba(223,75,60,0.68)');
+        path.setAttribute('stroke-width', '2.1');
+        g.appendChild(path);
+      }
+      populateBarHatch('mes1-hatch', 348);
+      populateBarHatch('mes2-hatch', 348);
+
+      // Build deterministic Stroke Program on the 900×1150 sheet
+      const strokes = [];
+      function addLine(pen, x1, y1, x2, y2, t0, t1, width = 1.6, alpha = 0.92, opts = {}) {
+        strokes.push({
+          type: 'line', pen, pts: [[x1, y1], [x2, y2]], t0, t1, width, alpha,
+          dashed: !!opts.dashed,
+        });
+      }
+      function addPoly(pen, pts, t0, t1, width = 1.6, alpha = 0.92, opts = {}) {
+        strokes.push({ type: 'line', pen, pts, t0, t1, width, alpha, dashed: !!opts.dashed });
+      }
+      function addRect(pen, x, y, w, h, t0, t1, width = 1.6, alpha = 0.92) {
+        addPoly(pen, [[x, y], [x + w, y], [x + w, y + h], [x, y + h], [x, y]], t0, t1, width, alpha);
+      }
+      function addHatchCell(pen, idx, t0, t1, density = 4, width = 1.7, alpha = 0.88, cross = false) {
+        const r = cellRect(idx);
+        const pad = 2.6;
+        const x0 = r.x + pad, y0 = r.y + pad, s = r.w - pad * 2;
+        const step = (t1 - t0) / (density + (cross ? 2 : 0));
+        // Diagonal forward slashes (bottom-left to top-right)
+        for (let k = 0; k < density; k++) {
+          const frac = (k + 0.5) / density;
+          const off = (frac * 2 - 0.5) * s; // spread neatly across square
+          let sx1, sy1, sx2, sy2;
+          if (k === 0)      { sx1 = x0;          sy1 = y0 + s * 0.42; sx2 = x0 + s * 0.42; sy2 = y0; }
+          else if (k === 1) { sx1 = x0;          sy1 = y0 + s * 0.82; sx2 = x0 + s * 0.82; sy2 = y0; }
+          else if (k === 2) { sx1 = x0 + s * 0.14; sy1 = y0 + s;      sx2 = x0 + s;        sy2 = y0 + s * 0.14; }
+          else              { sx1 = x0 + s * 0.52; sy1 = y0 + s;      sx2 = x0 + s;        sy2 = y0 + s * 0.52; }
+          addLine(pen, sx1, sy1, sx2, sy2, t0 + k * step, t0 + (k + 0.88) * step, width, alpha);
+        }
+        if (cross) {
+          addLine(pen, x0 + s * 0.12, y0 + s * 0.12, x0 + s * 0.88, y0 + s * 0.88,
+            t0 + density * step, t0 + (density + 0.9) * step, width * 0.82, alpha * 0.65);
+          addLine(pen, x0 + s * 0.10, y0 + s * 0.55, x0 + s * 0.45, y0 + s * 0.90,
+            t0 + (density + 1) * step, t1, width * 0.78, alpha * 0.55);
+        }
+      }
+
+      // ─── 1. HOOK (0.00 -> 2.95 s): Frame 0 ALREADY active! ───
+      // Pre-drawn outer frame + top 3 rows faint guide so Frame 0 immediately reads as a 365-cell grid!
+      addRect('carbon', 32, 32, W - 64, H - 64, -1.0, -0.5, 2.0, 0.88);
+      for (let pre = 0; pre < 60; pre++) {
+        const cr = cellRect(pre);
+        const fade = pre < 20 ? 0.50 : (pre < 40 ? 0.28 : 0.14);
+        addRect('grey', cr.x, cr.y, CELL, CELL, -1.0, -0.5, 1.1, fade);
+      }
+
+      // Active strokes at t = 0.0 -> 2.95 s:
+      addLine('carbon', 54, 128, 415, 128, -0.2, 0.65, 3.0, 0.95); // main header rule 1 (already drawing at t=0!)
+      addLine('carbon', 54, 136, 415, 136, 0.68, 1.25, 1.5, 0.82); // header double rule 2
+      addLine('carbon', 415, 128, 846, 128, 1.28, 1.90, 1.4, 0.55); // carry rule right
+      // Hatch cell #001 in carbon/blue right at start
+      addHatchCell('blue', 0, 1.95, 2.85, 4, 2.0, 0.92);
+
+      // ─── 2. MICRO-TASK BREAKDOWN (3.18 -> 9.68 s) ───
+      // Box 1: 5m ARCHIVO (3.18 -> 4.82)
+      addRect('carbon', 54, 156, 210, 92, 3.18, 3.72, 1.8, 0.90);
+      // Folder icon (single-line)
+      addPoly('carbon', [[74, 184], [74, 174], [89, 174], [94, 179], [108, 179], [108, 200], [74, 200], [74, 184]], 3.75, 4.18, 1.7, 0.92);
+      // 5 tally ticks
+      for (let i = 0; i < 5; i++) {
+        addLine('blue', 74 + i * 11, 226, 74 + i * 11, 236, 4.24 + i * 0.08, 4.31 + i * 0.08, 2.4, 0.88);
+      }
+
+      // Box 2: 6m PAGO (4.98 -> 6.86)
+      addRect('carbon', 278, 156, 210, 92, 4.98, 5.52, 1.8, 0.90);
+      // Receipt + check icon
+      addPoly('carbon', [[298, 173], [326, 173], [326, 201], [320, 196], [314, 201], [308, 196], [302, 201], [298, 196], [298, 173]], 5.56, 6.02, 1.6, 0.92);
+      addPoly('carbon', [[305, 185], [310, 190], [320, 180]], 6.05, 6.26, 1.9, 0.94);
+      // 6 tally ticks
+      for (let i = 0; i < 6; i++) {
+        addLine('blue', 298 + i * 11, 226, 298 + i * 11, 236, 6.32 + i * 0.07, 6.38 + i * 0.07, 2.4, 0.88);
+      }
+
+      // Box 3: 4m COPIA (7.14 -> 8.95)
+      addRect('carbon', 502, 156, 210, 92, 7.14, 7.68, 1.8, 0.90);
+      // Dual page/cell copy icon
+      addRect('carbon', 522, 175, 18, 22, 7.72, 7.98, 1.5, 0.9);
+      addRect('carbon', 534, 181, 18, 22, 8.00, 8.26, 1.5, 0.9);
+      addLine('carbon', 540, 189, 548, 189, 8.28, 8.42, 1.4, 0.85);
+      // 4 tally ticks
+      for (let i = 0; i < 4; i++) {
+        addLine('blue', 522 + i * 11, 226, 522 + i * 11, 236, 8.48 + i * 0.08, 8.55 + i * 0.08, 2.4, 0.88);
+      }
+
+      // Sum box = 15m in BLUE INK (9.08 -> 9.75)
+      addRect('blue', 728, 156, 118, 92, 9.10, 9.52, 2.3, 0.94);
+      addRect('blue', 733, 161, 108, 82, 9.54, 9.78, 1.1, 0.65);
+
+      // ─── 3. FULL 365-CELL GRID DRAFTING (10.10 -> 16.02 s) ───
+      // Outer subtle border retrace
+      addRect('carbon', 40, 40, W - 80, H - 80, 10.10, 11.40, 1.1, 0.50);
+      // Horizontal lines across working + rest grid (drawn fast by grey plotter pen)
+      const hStart = 12.10, hEnd = 13.95;
+      for (let r = 0; r < ROWS; r++) {
+        const y = GY + r * PITCH;
+        const maxCols = (r === ROWS - 1) ? 5 : COLS;
+        const xEnd = GX + maxCols * PITCH - GAP;
+        const t0 = lerp(hStart, hEnd, r / ROWS);
+        const t1 = t0 + (hEnd - hStart) / ROWS * 0.82;
+        addLine('grey', GX, y, xEnd, y, t0, t1, r === 13 ? 1.4 : 0.95, r >= 13 ? 0.45 : 0.72);
+        addLine('grey', GX, y + CELL, xEnd, y + CELL, t0 + 0.02, t1 + 0.02, 0.95, r >= 13 ? 0.45 : 0.72);
+      }
+      // Vertical cell segments
+      const vStart = 14.00, vEnd = 15.85;
+      for (let c = 0; c <= COLS; c++) {
+        const x = GX + c * PITCH;
+        const xL = (c < COLS) ? x : (GX + 19 * PITCH + CELL);
+        const rowsHere = c < 5 ? 19 : 18;
+        const yEnd = GY + rowsHere * PITCH - GAP;
+        const t0 = lerp(vStart, vEnd, c / (COLS + 1));
+        const t1 = t0 + (vEnd - vStart) / (COLS + 1) * 0.85;
+        if (c < COLS) {
+          addLine('grey', x, GY, x, yEnd, t0, t1, 0.9, 0.62);
+          addLine('grey', x + CELL, GY, x + CELL, yEnd, t0 + 0.015, t1 + 0.015, 0.9, 0.56);
+        } else {
+          addLine('grey', xL, GY, xL, yEnd, t0, t1, 1.0, 0.62);
+        }
+      }
+
+      // ─── 4. DIVIDER: 260 WORKING vs 105 REST DAYS (16.24 -> 20.30 s) ───
+      const divY = GY + 13 * PITCH - GAP * 0.5;
+      addLine('carbon', 44, divY, 852, divY, 16.26, 16.92, 2.3, 0.90, { dashed: false });
+      // Light single grey dash across weekend/holiday cells (260..364)
+      for (let idx = WORK_CELLS; idx < TOTAL_CELLS; idx++) {
+        const r = cellRect(idx);
+        const k = idx - WORK_CELLS;
+        const t0 = 17.05 + (k / 105) * 1.45;
+        addLine('grey', r.x + 6, r.y + r.h - 6, r.x + r.w - 6, r.y + 6, t0, t0 + 0.025, 0.85, 0.34);
+      }
+      // Carbon right bracket: 260 HÁBILES
+      addPoly('carbon', [[738, GY], [750, GY], [750, GY + 13 * PITCH - GAP], [738, GY + 13 * PITCH - GAP]], 18.02, 18.62, 2.0, 0.92);
+      // Grey dashed bracket: 105 LIBRES
+      addPoly('grey', [[738, GY + 13 * PITCH], [750, GY + 13 * PITCH], [750, GY + 19 * PITCH - GAP], [738, GY + 19 * PITCH - GAP]], 18.68, 19.22, 1.5, 0.72, { dashed: true });
+      // Footer divider line
+      addLine('carbon', 54, 944, 846, 944, 19.32, 19.92, 1.8, 0.86);
+
+      // ─── 5. SLOW SCATTERED BLUE HATCHES (20.75 -> 24.18 s) ───
+      const slowIndices = [6, 15, 23, 36, 48, 59, 74, 89];
+      const slowTimes   = [20.78, 21.22, 21.68, 22.12, 22.58, 23.02, 23.46, 23.90];
+      slowIndices.forEach((cellIdx, k) => {
+        addHatchCell('blue', cellIdx, slowTimes[k], slowTimes[k] + 0.32, 4, 1.9, 0.88);
+      });
+
+      // ─── 6. SIGNATURE PEN SWITCH -> VERMILION TIME-LAPSE (24.68 -> 29.85 s) ───
+      // Fill all remaining working cells (0..259) accelerating sharply!
+      const alreadyDone = new Set([0, ...slowIndices]);
+      const redQueue = [];
+      for (let i = 0; i < WORK_CELLS; i++) {
+        if (!alreadyDone.has(i)) redQueue.push(i);
+      }
+      const redStart = 24.68, redEnd = 29.85, redSpan = redEnd - redStart;
+      // Non-linear time mapping: starts readable, accelerates to dense sweep
+      redQueue.forEach((cellIdx, qi) => {
+        const u0 = qi / redQueue.length;
+        const u1 = (qi + 1) / redQueue.length;
+        // invert acceleration: t = redStart + redSpan * (u^0.66) => slows early? NO!
+        // Want slow start (large dt per cell at u=0) -> fast end (small dt per cell at u=1):
+        // dt/du decreasing => concave function: u^0.62!
+        const s0 = redStart + redSpan * Math.pow(u0, 0.58);
+        const s1 = redStart + redSpan * Math.pow(u1, 0.58);
+        const durCell = Math.max(0.012, s1 - s0);
+        addHatchCell('red', cellIdx, s0, s0 + durCell * 0.96, 3, 2.05, 0.84, (qi % 3 === 0));
+      });
+      // Re-outline the 260 working-day block in vermilion ink right after fill!
+      addRect('red', GX - 2, GY - 2, COLS * PITCH - GAP + 4, 13 * PITCH - GAP + 4, 29.88, 30.32, 2.4, 0.95);
+
+      // ─── 7. HERO STAMP 65 h / AÑO + 8 JORNADAS (30.35 -> 33.40 s) ───
+      // Double retraced vermilion underline under 65 h
+      addLine('red', 54, 1084, 376, 1084, 30.36, 30.86, 3.6, 0.96);
+      addLine('red', 54, 1094, 376, 1094, 30.90, 31.32, 1.8, 0.82);
+      // Red emphasis bracket next to 8 JORNADAS
+      addLine('red', 760, 560, 850, 560, 32.02, 32.42, 2.4, 0.92);
+      addLine('red', 760, 567, 850, 567, 32.44, 32.78, 1.2, 0.72);
+
+      // Subtle paper border finish stroke on bottom colophon
+      addLine('grey', 54, 1110, 846, 1110, 32.90, 33.35, 0.9, 0.45);
+
+      // ─── Render Static/Dynamic Typography Layer directly onto ink canvas ───
+      function drawTextLayer(ctx, t) {
+        // Header: 15 MIN / DÍA (always visible at Frame 0!)
+        ctx.save();
+        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = PENS.carbon.ink;
+        ctx.font = '800 58px InterTightHF, sans-serif';
+        ctx.fillText('15 MIN / DÍA', 54, 112);
+
+        // Spec right header
+        ctx.textAlign = 'right';
+        ctx.font = '500 17px JetBrainsHF, monospace';
+        ctx.fillStyle = PENS.grey.ink;
+        const specAlpha = clamp01((t - 0.1) / 0.5);
+        ctx.globalAlpha = 0.88 * specAlpha;
+        ctx.fillText('AÑO · 365 DÍAS', 846, 86);
+        ctx.fillText('20 × 19 CASILLAS', 846, 110);
+        ctx.restore();
+
+        // Micro-task labels (appear right as each box finishes drawing!)
+        function drawBoxLabel(x, y, num, label, color, tStart) {
+          const p = clamp01((t - tStart) / 0.18);
+          if (p <= 0) return;
+          ctx.save();
+          ctx.globalAlpha = p;
+          ctx.fillStyle = color;
+          ctx.font = '800 32px InterTightHF, sans-serif';
+          ctx.fillText(num, x + 66, y + 40);
+          ctx.font = '500 15px JetBrainsHF, monospace';
+          ctx.fillStyle = PENS.carbon.ink;
+          ctx.fillText(label, x + 66, y + 62);
+          ctx.restore();
+        }
+        drawBoxLabel(54, 156, '5 min', 'ARCHIVO', PENS.carbon.ink, 3.65);
+        drawBoxLabel(278, 156, '6 min', 'PAGO', PENS.carbon.ink, 5.45);
+        drawBoxLabel(502, 156, '4 min', 'COPIA', PENS.carbon.ink, 7.62);
+
+        // Sum label = 15m in blue
+        const pSum = clamp01((t - 9.35) / 0.22);
+        if (pSum > 0) {
+          ctx.save();
+          ctx.globalAlpha = pSum;
+          ctx.textAlign = 'center';
+          ctx.fillStyle = PENS.blue.ink;
+          ctx.font = '800 32px InterTightHF, sans-serif';
+          ctx.fillText('= 15 m', 787, 206);
+          ctx.font = '500 13px JetBrainsHF, monospace';
+          ctx.fillText('DIARIOS', 787, 228);
+          ctx.restore();
+        }
+
+        // Column index ticks (01, 05, 10, 15, 20)
+        const pTicks = clamp01((t - 12.2) / 0.7);
+        if (pTicks > 0) {
+          ctx.save();
+          ctx.globalAlpha = pTicks * 0.78;
+          ctx.font = '500 13px JetBrainsHF, monospace';
+          ctx.fillStyle = PENS.grey.ink;
+          ctx.textAlign = 'center';
+          [1, 5, 10, 15, 20].forEach((n) => {
+            const cx = GX + (n - 1) * PITCH + CELL / 2;
+            ctx.fillText(String(n).padStart(2, '0'), cx, GY - 10);
+          });
+          // Row ticks left side
+          ctx.textAlign = 'right';
+          [1, 5, 10, 13, 19].forEach((r) => {
+            const cy = GY + (r - 1) * PITCH + CELL / 2 + 4;
+            ctx.fillText(String(r).padStart(2, '0'), GX - 9, cy);
+          });
+          ctx.restore();
+        }
+
+        // Right margin labels: 260 HÁBILES / 105 LIBRES
+        const p260 = clamp01((t - 18.2) / 0.35);
+        if (p260 > 0) {
+          ctx.save();
+          ctx.globalAlpha = p260;
+          ctx.fillStyle = PENS.carbon.ink;
+          ctx.font = '800 36px InterTightHF, sans-serif';
+          ctx.fillText('260', 762, 468);
+          ctx.font = '500 14px JetBrainsHF, monospace';
+          ctx.fillText('DÍAS', 762, 490);
+          ctx.fillText('HÁBILES', 762, 508);
+          ctx.restore();
+        }
+        const p105 = clamp01((t - 18.85) / 0.35);
+        if (p105 > 0) {
+          ctx.save();
+          ctx.globalAlpha = p105 * 0.85;
+          ctx.fillStyle = PENS.grey.ink;
+          ctx.font = '700 29px InterTightHF, sans-serif';
+          ctx.fillText('105', 762, 818);
+          ctx.font = '500 13px JetBrainsHF, monospace';
+          ctx.fillText('LIBRES', 762, 838);
+          ctx.fillText('(FIN. SEM.)', 762, 855);
+          ctx.restore();
+        }
+
+        // 8 JORNADAS annotation under 260 HÁBILES
+        const p8 = clamp01((t - 32.02) / 0.30);
+        if (p8 > 0) {
+          ctx.save();
+          ctx.globalAlpha = p8;
+          ctx.fillStyle = PENS.red.ink;
+          ctx.font = '800 28px InterTightHF, sans-serif';
+          ctx.fillText('8 JORN.', 762, 616);
+          ctx.font = '500 13px JetBrainsHF, monospace';
+          ctx.fillText('DE 8 h', 762, 636);
+          ctx.restore();
+        }
+
+        // Bottom finding readout (live count -> 65 h / AÑO)
+        const pFoot = clamp01((t - 19.6) / 0.35);
+        if (pFoot > 0) {
+          // Compute exact hours filled so far: 0..260 working days * 0.25 h
+          let hatchedCount = 0;
+          if (t >= 1.95) hatchedCount = 1;
+          for (let k = 0; k < slowTimes.length; k++) {
+            if (t >= slowTimes[k] + 0.16) hatchedCount++;
+          }
+          if (t >= redStart) {
+            const u = clamp01((t - redStart) / redSpan);
+            const prog = Math.pow(u, 1 / 0.58);
+            hatchedCount = Math.min(WORK_CELLS, hatchedCount + Math.round(prog * redQueue.length));
+          }
+          const hrs = Math.min(65, Math.round(hatchedCount * 0.25));
+          const isRed = t >= 24.50;
+
+          ctx.save();
+          ctx.globalAlpha = pFoot;
+          ctx.fillStyle = isRed ? PENS.red.ink : PENS.blue.ink;
+          ctx.font = '800 84px InterTightHF, sans-serif';
+          ctx.fillText(`${hrs} h`, 54, 1062);
+
+          ctx.font = '800 84px InterTightHF, sans-serif';
+          const numW = ctx.measureText(`${hrs} h`).width;
+          ctx.font = '700 34px InterTightHF, sans-serif';
+          ctx.fillStyle = PENS.carbon.ink;
+          ctx.fillText('/ AÑO', 54 + numW + 14, 1062);
+
+          // Right side operational spec (reveal 8 JORNADAS right on spoken cue 32.02s!)
+          ctx.textAlign = 'right';
+          ctx.font = '500 19px JetBrainsHF, monospace';
+          ctx.fillStyle = PENS.grey.ink;
+          ctx.fillText('260 días × 15 min = 3.900 min', 846, 1018);
+          if (t >= 32.00) {
+            ctx.globalAlpha = pFoot * clamp01((t - 32.00) / 0.25);
+            ctx.font = '700 22px InterHF, sans-serif';
+            ctx.fillStyle = PENS.red.ink;
+            ctx.fillText('POR PERSONA · 8 JORNADAS COMPLETAS', 846, 1054);
+          } else {
+            ctx.font = '600 19px InterHF, monospace';
+            ctx.fillStyle = PENS.carbon.ink;
+            ctx.fillText('POR PERSONA · ACUMULADO ANUAL', 846, 1054);
+          }
+          ctx.restore();
+        }
+      }
+
+      // ─── Render Ink Canvas deterministically at time t ───
+      const inkCanvas = document.getElementById('ink-canvas');
+      const iCtx = inkCanvas.getContext('2d');
+
+      function drawInkState(ctx, t, includePenOut = true) {
+        ctx.clearRect(0, 0, W * DPR, H * DPR);
+        ctx.save();
+        ctx.scale(DPR, DPR);
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        let activePen = 'carbon';
+        let penX = 54, penY = 128, penDown = false;
+        let lastEnd = -999, lastX = 54, lastY = 128;
+
+        for (let i = 0; i < strokes.length; i++) {
+          const st = strokes[i];
+          if (t < st.t0) {
+            if (!penDown && st.t0 < t + 0.85 && lastEnd > -100 && t > lastEnd) {
+              // Travel interpolation between strokes (pen-up glide!)
+              const gapDur = Math.max(0.01, st.t0 - lastEnd);
+              const u = easeInOutCubic(clamp01((t - lastEnd) / gapDur));
+              penX = lerp(lastX, st.pts[0][0], u);
+              penY = lerp(lastY, st.pts[0][1], u);
+              activePen = u > 0.55 ? st.pen : activePen;
+              penDown = false;
+            }
+            break;
+          }
+          const frac = st.t1 <= st.t0 ? 1 : clamp01((t - st.t0) / (st.t1 - st.t0));
+          const p = PENS[st.pen];
+          ctx.strokeStyle = p.ink;
+          ctx.lineWidth = st.width;
+          ctx.globalAlpha = st.alpha;
+          ctx.setLineDash(st.dashed ? [5, 5] : []);
+
+          // Compute total length of polyline
+          let totalLen = 0;
+          const segs = [];
+          for (let j = 1; j < st.pts.length; j++) {
+            const dx = st.pts[j][0] - st.pts[j - 1][0];
+            const dy = st.pts[j][1] - st.pts[j - 1][1];
+            const l = Math.hypot(dx, dy);
+            segs.push(l);
+            totalLen += l;
+          }
+
+          const targetLen = totalLen * frac;
+          ctx.beginPath();
+          ctx.moveTo(st.pts[0][0], st.pts[0][1]);
+          let acc = 0, endX = st.pts[0][0], endY = st.pts[0][1];
+          for (let j = 0; j < segs.length; j++) {
+            const l = segs[j];
+            if (acc + l <= targetLen) {
+              ctx.lineTo(st.pts[j + 1][0], st.pts[j + 1][1]);
+              endX = st.pts[j + 1][0];
+              endY = st.pts[j + 1][1];
+              acc += l;
+            } else {
+              const rem = l > 0 ? (targetLen - acc) / l : 0;
+              endX = lerp(st.pts[j][0], st.pts[j + 1][0], rem);
+              endY = lerp(st.pts[j][1], st.pts[j + 1][1], rem);
+              ctx.lineTo(endX, endY);
+              break;
+            }
+          }
+          ctx.stroke();
+
+          // Tiny wetter dot on active nib landing!
+          if (frac > 0 && frac < 1 && includePenOut) {
+            ctx.setLineDash([]);
+            ctx.globalAlpha = 0.55;
+            ctx.fillStyle = p.ink;
+            ctx.beginPath();
+            ctx.arc(endX, endY, Math.max(1.6, st.width * 0.9), 0, Math.PI * 2);
+            ctx.fill();
+            penX = endX; penY = endY; penDown = true; activePen = st.pen;
+          } else {
+            lastEnd = st.t1;
+            lastX = st.pts[st.pts.length - 1][0];
+            lastY = st.pts[st.pts.length - 1][1];
+            if (st.t1 >= -0.2) {
+              penX = lastX; penY = lastY; activePen = st.pen; penDown = false;
+            }
+          }
+        }
+
+        ctx.setLineDash([]);
+        ctx.globalAlpha = 1;
+        drawTextLayer(ctx, t);
+        ctx.restore();
+
+        // Explicit Pen Switch Rack Punctuation moments
+        if (t >= 8.95 && t <= 9.10) {
+          const u = Math.sin(clamp01((t - 8.95) / 0.15) * Math.PI);
+          penX = lerp(penX, 922, u);
+          penY = lerp(penY, 645, u * 0.4);
+          activePen = (t > 9.03) ? 'blue' : 'carbon';
+          penDown = false;
+        }
+        if (t >= 24.28 && t <= 24.66) {
+          const u = Math.sin(clamp01((t - 24.28) / 0.38) * Math.PI);
+          penX = lerp(penX, 925, u);
+          penY = lerp(penY, 700, u * 0.85);
+          activePen = (t > 24.46) ? 'red' : 'blue';
+          penDown = false;
+        }
+        // Park carriage gracefully at right side once plotting completes
+        if (t > 33.40) {
+          const u = easeOutCubic(clamp01((t - 33.40) / 0.8));
+          penX = lerp(penX, 955, u);
+          penY = lerp(penY, 1060, u);
+          penDown = false;
+        }
+
+        return { penX, penY, activePen, penDown };
+      }
+
+      // Pre-render the completed sheet once onto the 4 clone canvases (no template literal selector!)
+      const cloneIds = ['sheet-p1', 'sheet-p2', 'sheet-p4', 'sheet-p5'];
+      const cloneEls = cloneIds.map((id) => document.getElementById(id));
+      cloneEls.forEach((el) => {
+        const c = el.querySelector('canvas');
+        const cx = c.getContext('2d');
+        bakePaper(cx);
+        drawInkState(cx, 34.0, false);
+      });
+
+      // DOM refs for camera & rig
+      const camEl = document.getElementById('cam');
+      const heroEl = document.getElementById('sheet-hero');
+      const heroTag = document.getElementById('hero-tag');
+      const gantryLayer = document.getElementById('gantry-layer');
+      const gantryBeam = document.getElementById('gantry-beam');
+      const gantryShadow = document.getElementById('gantry-shadow');
+      const carriageEl = document.getElementById('carriage');
+      const penBarrel = document.getElementById('pen-barrel');
+      const penCap = document.getElementById('pen-cap');
+      const nibShadow = document.getElementById('nib-shadow');
+      const penBody = document.getElementById('pen-body');
+
+      const cloneTags = cloneEls.map((el) => el.querySelector('.sheet-tag'));
+      const summaryEl = document.getElementById('desk-summary');
+      const totalNumEl = document.getElementById('total-num');
+      const sumBracket = document.getElementById('sum-bracket');
+      const rule1 = document.getElementById('total-rule-1');
+      const rule2 = document.getElementById('total-rule-2');
+      const totalMonthsEl = document.getElementById('total-months');
+      const totalSubEl = document.getElementById('total-sub');
+      const monthBars = document.getElementById('month-bars');
+      const closingLine = document.getElementById('closing-line');
+      const closingRing = document.getElementById('closing-ring');
+      const closingLeader = document.getElementById('closing-leader');
+
+      // Pre-measure SVG dash lengths
+      const bracketLen = sumBracket.getTotalLength();
+      sumBracket.style.strokeDasharray = bracketLen;
+      const r1Len = rule1.getTotalLength();
+      rule1.style.strokeDasharray = r1Len;
+      const r2Len = rule2.getTotalLength();
+      rule2.style.strokeDasharray = r2Len;
+
+      // Single-sheet default placement (inside safe zone x: 76..924, y: 145..1227)
+      const SINGLE = { x: 78, y: 145, s: 0.94 };
+      // 3 + 2 architectural spread on pull-out (width 264 each -> s = 264/900 = 0.2933)
+      const CS = 264 / 900; // ~0.2933 (sheet 264 × 337.3 px)
+      const SLOTS = [
+        { x: 100, y: 175, s: CS }, // P1 top-left
+        { x: 388, y: 175, s: CS }, // P2 -> wait Hero is P3 center-top!
+        { x: 676, y: 175, s: CS }, // P4 top-right
+        { x: 244, y: 536, s: CS }, // P2 bottom-left? Order cleanly: P1, P2(Hero=P3), P4, P5 -> let's map P1,P2,P3(Hero),P4,P5!
+      ];
+      // Exact slot mapping for visual left-to-right reading:
+      // Top: P1 (100,175), Hero P2/P3 (388,175), P3 (676,175) -> label Hero P2? Better Hero = P3 center? Actually Hero is top-center, tag P3!
+      const HERO_SLOT  = { x: 388, y: 175, s: CS };
+      const CLONE_SLOTS = [
+        { x: 100, y: 175, s: CS }, // P1 top-left
+        { x: 676, y: 175, s: CS }, // P3 top-right
+        { x: 244, y: 538, s: CS }, // P4 bottom-left
+        { x: 532, y: 538, s: CS }, // P5 bottom-right
+      ];
+
+      // Camera keyframes [t, tx, ty, scale, rot]
+      // Tightly tuned so "15 MIN / DÍA" stays inside frame with crisp margin during macro hook!
+      const CAM_KEYS = [
+        [0.00,   92,  210, 1.38,  0.00], // Frame 0 macro: "15 MIN / DÍA" FULL + top rows of 365 grid + pen active!
+        [2.75,   78,  188, 1.34,  0.00],
+        [3.60,   68,  160, 1.28,  0.00], // Follow onto 5m ARCHIVO box
+        [5.30,    8,  156, 1.26,  0.00], // Glide right to 6m PAGO box
+        [7.25,  -46,  152, 1.24,  0.00], // Glide right to 4m COPIA + =15m
+        [9.85,    0,    0, 1.00,  0.00], // Pull-back revealing FULL 365-cell sheet!
+        [16.20,   0,    0, 1.01,  0.00], // Hold gentle breath for grid & divider
+        [20.60,  46,   62, 1.20,  0.00], // Push into working-day matrix for slow blue dots
+        [24.35,  24,   42, 1.18,  0.00], // Watch pen switch to VERMILION!
+        [29.85,   0,    0, 1.00,  0.00], // Pull out to admire full crimson 260-cell block
+        [32.10,   0,  -16, 1.03,  0.00], // Slight settle onto 65 h / AÑO + 8 JORNADAS
+        [34.35,   0,    0, 1.00,  0.00], // Ready for signature pull-out × 5!
+        [45.10,   0,    0, 1.00,  0.00], // Monumental ×5 spread holds steady
+        [50.52,   2,   20, 1.038, 0.00], // Gentle calm operational creep toward P2 & closing line
+      ];
+
+      function sampleCam(t) {
+        if (t <= CAM_KEYS[0][0]) return CAM_KEYS[0].slice(1);
+        for (let i = 1; i < CAM_KEYS.length; i++) {
+          const a = CAM_KEYS[i - 1], b = CAM_KEYS[i];
+          if (t <= b[0]) {
+            const u = easeInOutCubic((t - a[0]) / (b[0] - a[0]));
+            return [
+              lerp(a[1], b[1], u),
+              lerp(a[2], b[2], u),
+              lerp(a[3], b[3], u),
+              lerp(a[4], b[4], u),
+            ];
+          }
+        }
+        return CAM_KEYS[CAM_KEYS.length - 1].slice(1);
+      }
+
+      // Subtle deterministic micro-punch on key impacts
+      function impactPunch(t, hitT, amp = 0.025, dur = 0.28) {
+        if (t < hitT || t > hitT + dur) return 0;
+        const u = (t - hitT) / dur;
+        return amp * Math.sin(u * Math.PI) * Math.exp(-u * 2.8);
+      }
+
+      function renderAt(t) {
+        // 1. Draw deterministic ink strokes on Hero canvas
+        const { penX, penY, activePen, penDown } = drawInkState(iCtx, t, true);
+
+        // 2. Update gantry beam & pen carriage position (lift when penUp!)
+        const pen = PENS[activePen];
+        penBarrel.setAttribute('fill', pen.barrel);
+        penCap.setAttribute('fill', pen.cap);
+        const lift = penDown ? 0 : -6;
+        gantryBeam.style.transform = `translateY(${(penY - 40).toFixed(1)}px)`;
+        gantryShadow.style.transform = `translateY(${(penY - 26).toFixed(1)}px)`;
+        carriageEl.style.transform = `translate(${penX.toFixed(1)}px, ${(penY + lift).toFixed(1)}px)`;
+        nibShadow.setAttribute('cx', penDown ? '8' : '15');
+        nibShadow.setAttribute('cy', penDown ? '4' : '10');
+        nibShadow.setAttribute('opacity', penDown ? '0.26' : '0.14');
+        penBody.setAttribute('transform', penDown ? 'rotate(24)' : 'rotate(27)');
+
+        // Fade out gantry gently once pull-out starts
+        const gantryVis = 1 - easeOutCubic(clamp01((t - 33.75) / 0.55));
+        gantryLayer.style.opacity = gantryVis.toFixed(3);
+
+        // 3. Camera + hero sheet + x5 pull-out transform
+        const [cx, cy, cs0, rot] = sampleCam(t);
+        const punch =
+          impactPunch(t, 30.36, 0.022, 0.30) + // 65 h/año stamp
+          impactPunch(t, 38.62, 0.028, 0.34) + // 325 h/año hit
+          impactPunch(t, 41.25, 0.018, 0.28);  // > 2 meses hit
+        camEl.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px) scale(${(cs0 + punch).toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+
+        const pullU = easeInOutCubic(clamp01((t - 34.40) / 1.35));
+        const hX = lerp(SINGLE.x, HERO_SLOT.x, pullU);
+        const hY = lerp(SINGLE.y, HERO_SLOT.y, pullU);
+        const hS = lerp(SINGLE.s, HERO_SLOT.s, pullU);
+        heroEl.style.transform = `translate(${hX.toFixed(2)}px, ${hY.toFixed(2)}px) scale(${hS.toFixed(4)})`;
+
+        // 4. Fan out the 4 cloned sheets cleanly from behind Hero Sheet!
+        const tagAlpha = clamp01((t - 35.65) / 0.35);
+        heroTag.style.opacity = tagAlpha.toFixed(3);
+
+        const cloneDelays = [0.06, 0.16, 0.28, 0.38]; // uneven MotionKit-style offsets
+        cloneEls.forEach((el, i) => {
+          const u = easeOutExpo(clamp01((t - (34.62 + cloneDelays[i])) / 0.95));
+          if (u <= 0.001) {
+            el.style.opacity = '0';
+            el.style.visibility = 'hidden';
+            return;
+          }
+          const sl = CLONE_SLOTS[i];
+          const x = lerp(HERO_SLOT.x, sl.x, u);
+          const y = lerp(HERO_SLOT.y, sl.y, u);
+          el.style.visibility = 'visible';
+          el.style.opacity = clamp01(u * 2.4).toFixed(3);
+          el.style.transform = `translate(${x.toFixed(2)}px, ${y.toFixed(2)}px) scale(${sl.s.toFixed(4)})`;
+          cloneTags[i].style.opacity = tagAlpha.toFixed(3);
+        });
+
+        // 5. Desk Monumental Summary (325 h / AÑO -> > 2 MESES LABORALES)
+        const sumVis = clamp01((t - 35.55) / 0.30);
+        if (sumVis > 0) {
+          summaryEl.style.visibility = 'visible';
+          summaryEl.style.opacity = sumVis.toFixed(3);
+
+          const brU = easeOutCubic(clamp01((t - 35.65) / 0.72));
+          sumBracket.style.strokeDashoffset = (bracketLen * (1 - brU)).toFixed(1);
+
+          // Roll 65 -> 325 synced to "trescientas veinticinco horas" (38.59 -> 40.55)
+          const rollU = easeOutCubic(clamp01((t - 38.45) / 1.55));
+          const val = Math.round(lerp(65, 325, rollU));
+          totalNumEl.textContent = `${val} h`;
+
+          const rU = easeOutCubic(clamp01((t - 40.05) / 0.55));
+          rule1.style.strokeDashoffset = (r1Len * (1 - rU)).toFixed(1);
+          rule2.style.strokeDashoffset = (r2Len * (1 - clamp01((t - 40.25) / 0.50))).toFixed(1);
+
+          const mU = easeOutCubic(clamp01((t - 41.15) / 0.42));
+          totalMonthsEl.style.opacity = mU.toFixed(3);
+          totalMonthsEl.style.transform = `translateY(${((1 - mU) * 14).toFixed(1)}px)`;
+
+          const sU = easeOutCubic(clamp01((t - 41.55) / 0.45));
+          totalSubEl.style.opacity = sU.toFixed(3);
+
+          const bU = easeOutCubic(clamp01((t - 42.05) / 0.65));
+          monthBars.style.opacity = bU.toFixed(3);
+          monthBars.style.clipPath = `inset(0 ${((1 - bU) * 100).toFixed(1)}% 0 0)`;
+
+          // Final calm reflection line + blue circle highlighting 1 tiny square on Hero sheet
+          const cU = easeOutCubic(clamp01((t - 46.90) / 0.50));
+          closingLine.style.opacity = cU.toFixed(3);
+          closingLine.style.transform = `translateY(${((1 - cU) * 10).toFixed(1)}px)`;
+
+          const ringU = easeOutCubic(clamp01((t - 47.10) / 0.55));
+          closingRing.style.strokeDashoffset = (130 * (1 - ringU)).toFixed(1);
+          closingLeader.style.opacity = '0';
+        } else {
+          summaryEl.style.visibility = 'hidden';
+          summaryEl.style.opacity = '0';
+        }
+      }
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, {
+        t: DUR,
+        duration: DUR,
+        ease: 'none',
+        onUpdate: () => renderAt(state.t),
+      }, 0);
+
+      // Draw exact Frame 0 synchronously before first paint
+      renderAt(0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['plotter'] = tl;
+    })();
+  </script>
+</template>

@@ -171,11 +171,11 @@ ENTREGABLE FINAL Y VERIFICACIÓN DE MEZCLA (CHECK THE MIX):
 
 <!----------------------------------------------------------------------------------------------------->
 
-/hyperframes Crea un video animado estilo caricatura 2D (cartoon) en formato vertical 9:16 (1080x1920 a 30fps) de ~30 segundos contando la historia de un dueño de negocio con una web "invisible" y cómo el robot de Autonomek la transforma en un imán de clientes. Al finalizar, renderízalo en un archivo MP4 llamado "cartoon-web-autonomek.mp4" listo para reproducir.
+/hyperframes Crea un video animado estilo caricatura 2D (cartoon) en formato vertical 9:16 (1080x1920 a 30fps) de ~30 segundos contando la historia de un dueño de negocio con una web "invisible" y cómo el robot de Autonomek la transforma en un imán de clientes. Al finalizar, renderízalo en un archivo MP4 llamado "2026-11-13-web-autonomek.mp4" listo para reproducir.
 
 ⚠️ REGLA CRÍTICA DE AISLAMIENTO (PROHIBIDO REVISAR CARPETAS ANTERIORES):
 
-- PROHIBIDO leer, listar, inspeccionar o tomar como referencia las carpetas `video-autonomek-intro` ni `video-autonomek-web-invisible` ni ningún proyecto anterior del workspace.
+- PROHIBIDO leer, listar, inspeccionar o tomar como referencia las carpetas `2026-11-12-autonomek-intro` ni `video-autonomek-web-invisible` ni ningún proyecto anterior del workspace.
 - Crea este video en una carpeta nueva e independiente desde cero.
 - PROHIBIDO hacer un video de "cards planas de dashboard" sobre fondo oscuro vacío. Todo el video debe ser una escena ilustrada viva tipo Cartoon 2D con personajes vectoriales SVG completos, expresiones faciales, objetos con peso físico y efectos tipo cómic.
 
@@ -226,18 +226,18 @@ GUION Y TIMELINE POR ESCENAS (~30 SEGUNDOS):
 
 ENTREGABLE FINAL:
 
-1. Confirma antes de escribir código que NO estás leyendo ni copiando nada de `video-autonomek-intro` ni de `video-autonomek-web-invisible`.
+1. Confirma antes de escribir código que NO estás leyendo ni copiando nada de `2026-11-12-autonomek-intro` ni de `video-autonomek-web-invisible`.
 2. Genera toda la composición en HTML/CSS/SVG/GSAP en 1080x1920 asegurando que Carlos, el robot Mek, el escritorio, las telarañas y los efectos cómic estén dibujados en SVG rico y ocupen bien el formato vertical sin espacios muertos.
 3. Verifica visualmente los fotogramas clave (especialmente el Frame 0.0s con Carlos, la factura y las telarañas) y revisa la mezcla de audio (voz de Álvaro clara + música + SFX sincronizados).
-4. Renderiza y entrega el archivo final en "cartoon-web-autonomek.mp4".
+4. Renderiza y entrega el archivo final en "2026-11-13-web-autonomek.mp4".
 
 <!----------------------------------------------------------------------------------------------------->
 
-/hyperframes Crea un video animado estilo caricatura 2D (cartoon) en formato vertical 9:16 (1080x1920 a 30fps) de ~30 segundos contando la historia de cómo un negocio pierde clientes de noche por no contestar WhatsApp y cómo el Agente de IA 24/7 de Autonomek cierra ventas en 1 segundo mientras la dueña duerme. Al finalizar, renderízalo en un archivo MP4 llamado "cartoon-whatsapp-24-7.mp4" listo para reproducir.
+/hyperframes Crea un video animado estilo caricatura 2D (cartoon) en formato vertical 9:16 (1080x1920 a 30fps) de ~30 segundos contando la historia de cómo un negocio pierde clientes de noche por no contestar WhatsApp y cómo el Agente de IA 24/7 de Autonomek cierra ventas en 1 segundo mientras la dueña duerme. Al finalizar, renderízalo en un archivo MP4 llamado "2026-11-13-whatsapp-24-7.mp4" listo para reproducir.
 
 ⚠️ REGLA CRÍTICA DE AISLAMIENTO Y ESCENARIO ÚNICO:
 
-- PROHIBIDO leer, listar, inspeccionar o reutilizar código/SVG de `video-autonomek-intro`, `video-autonomek-web-invisible`, `cartoon-web-autonomek` o cualquier carpeta previa del workspace.
+- PROHIBIDO leer, listar, inspeccionar o reutilizar código/SVG de `2026-11-12-autonomek-intro`, `video-autonomek-web-invisible`, `2026-11-13-web-autonomek` o cualquier carpeta previa del workspace.
 - PROHIBIDO repetir el escenario de oficina con escritorio o el fondo crema del video anterior. Este video ocurre DE NOCHE (ambiente nocturno vibrante estilo cartoon) en un dormitorio acogedor + mostrador de recepción con ventana hacia el cielo estrellado.
 - PROHIBIDO usar "cards planas de dashboard". Todo debe ser ilustración vectorial SVG 2D rica en personajes, objetos físicos animados, expresiones y efectos tipo cómic.
 
@@ -289,18 +289,18 @@ GUION Y TIMELINE POR ESCENAS (~30 SEGUNDOS):
 
 ENTREGABLE FINAL:
 
-1. Confirma antes de empezar que NO estás inspeccionando ni copiando archivos de `video-autonomek-intro`, `video-autonomek-web-invisible` ni `cartoon-web-autonomek`.
+1. Confirma antes de empezar que NO estás inspeccionando ni copiando archivos de `2026-11-12-autonomek-intro`, `video-autonomek-web-invisible` ni `2026-11-13-web-autonomek`.
 2. Genera toda la composición en HTML/CSS/SVG/GSAP en 1080x1920 asegurando que la habitación nocturna, la ventana con la luna, los billetes con alas, Sofía y el robot Neo con auriculares estén dibujados en SVG expresivo.
 3. Verifica el Frame 0.0s (Sofía durmiendo + reloj 11:45 PM + billetes escapando por la ventana + celular vibrando) para asegurar un gancho visual inmediato.
-4. Revisa la mezcla de audio (voz de Álvaro clara + música con voiceover carve + SFX sincronizados) y renderiza el archivo final en "cartoon-whatsapp-24-7.mp4".
+4. Revisa la mezcla de audio (voz de Álvaro clara + música con voiceover carve + SFX sincronizados) y renderiza el archivo final en "2026-11-13-whatsapp-24-7.mp4".
 
 <!----------------------------------------------------------------------------------------------------->
 
-/hyperframes Crea un video animado estilo caricatura 2D (cartoon) en formato vertical 9:16 (1080x1920 a 30fps) de ~30 segundos contando la historia de una empresa atrapada entre el caos de mil hojas de Excel rotas y el cobro eterno de licencias por usuario, y cómo Autonomek lo reemplaza por una máquina automatizada propia. Al finalizar, renderízalo en un archivo MP4 llamado "cartoon-adios-excel-autonomek.mp4" listo para reproducir.
+/hyperframes Crea un video animado estilo caricatura 2D (cartoon) en formato vertical 9:16 (1080x1920 a 30fps) de ~30 segundos contando la historia de una empresa atrapada entre el caos de mil hojas de Excel rotas y el cobro eterno de licencias por usuario, y cómo Autonomek lo reemplaza por una máquina automatizada propia. Al finalizar, renderízalo en un archivo MP4 llamado "2026-11-13-adios-excel-autonomek.mp4" listo para reproducir.
 
 ⚠️ REGLA CRÍTICA DE AISLAMIENTO Y ESCENARIO NUEVO:
 
-- PROHIBIDO leer, listar, inspeccionar o reutilizar código/SVG de `video-autonomek-intro`, `video-autonomek-web-invisible`, `cartoon-web-autonomek`, `cartoon-whatsapp-24-7` o cualquier carpeta previa del workspace.
+- PROHIBIDO leer, listar, inspeccionar o reutilizar código/SVG de `2026-11-12-autonomek-intro`, `video-autonomek-web-invisible`, `2026-11-13-web-autonomek`, `2026-11-13-whatsapp-24-7` o cualquier carpeta previa del workspace.
 - PROHIBIDO usar escenarios de escritorios de oficina tradicionales, camas o tiendas nocturnas. Este video ocurre en una PLANTA DE OPERACIONES / BODEGA INDUSTRIAL CARTOON con cintas transportadoras, cajas, tuberías y grúas.
 - PROHIBIDO hacer un video de "cards planas de dashboard". Todo debe ser ilustración vectorial SVG 2D con personajes, máquinas físicas, engranajes girando, vapor y física animada.
 
@@ -357,15 +357,15 @@ ENTREGABLE FINAL:
 1. Confirma antes de empezar que NO estás leyendo ni copiando código de ninguna carpeta anterior del workspace.
 2. Genera toda la composición en HTML/CSS/SVG/GSAP en 1080x1920 dibujando en SVG rico a Don Martín con su casco, el monstruo de celdas de Excel, el tragamonedas de licencias y la banda transportadora con brazos robóticos.
 3. Verifica que el Frame 0.0s muestre inmediatamente a Don Martín atrapado en las cintas de Excel con el cartel `"ERROR #¡REF!"` para enganchar desde el primer segundo.
-4. Revisa la mezcla de audio (voz de Álvaro clara + música con voiceover carve + SFX industriales sincronizados) y renderiza en "cartoon-adios-excel-autonomek.mp4".
+4. Revisa la mezcla de audio (voz de Álvaro clara + música con voiceover carve + SFX industriales sincronizados) y renderiza en "2026-11-13-adios-excel-autonomek.mp4".
 
 <!----------------------------------------------------------------------------------------------------->
 
-/hyperframes Crea un video animado estilo caricatura 2D (cartoon) en formato vertical 9:16 (1080x1920 a 30fps) de ~30 segundos contando la historia de un gerente que "pilotea su empresa a ciegas" entre tormentas porque no tiene sus números al día, y cómo Autonomek le instala un radar automático que le envía el reporte completo a su WhatsApp cada mañana. Al finalizar, renderízalo en un archivo MP4 llamado "cartoon-piloto-ciegas-autonomek.mp4" listo para reproducir.
+/hyperframes Crea un video animado estilo caricatura 2D (cartoon) en formato vertical 9:16 (1080x1920 a 30fps) de ~30 segundos contando la historia de un gerente que "pilotea su empresa a ciegas" entre tormentas porque no tiene sus números al día, y cómo Autonomek le instala un radar automático que le envía el reporte completo a su WhatsApp cada mañana. Al finalizar, renderízalo en un archivo MP4 llamado "2026-11-29-piloto-ciegas-autonomek.mp4" listo para reproducir.
 
 ⚠️ REGLA CRÍTICA DE AISLAMIENTO Y ESCENARIO COMPLETAMENTE NUEVO:
 
-- PROHIBIDO leer, listar, inspeccionar o reutilizar código/SVG de `video-autonomek-intro`, `video-autonomek-web-invisible`, `cartoon-web-autonomek`, `cartoon-whatsapp-24-7`, `cartoon-adios-excel-autonomek` ni ninguna carpeta previa del workspace.
+- PROHIBIDO leer, listar, inspeccionar o reutilizar código/SVG de `2026-11-12-autonomek-intro`, `video-autonomek-web-invisible`, `2026-11-13-web-autonomek`, `2026-11-13-whatsapp-24-7`, `2026-11-13-adios-excel-autonomek` ni ninguna carpeta previa del workspace.
 - PROHIBIDO repetir oficinas, camas, mostradores o bodegas. Este video ocurre EN EL AIRE, dentro y fuera de la cabina de una avioneta caricaturesca volando entre nubes tormentosas que luego se despejan a un cielo azul soleado.
 - PROHIBIDO hacer "cards planas de dashboard". Todo debe ser ilustración vectorial SVG 2D con personajes expresivos, cabina de avión, palancas, nubes en movimiento parallax, rayos y física animada.
 
@@ -420,7 +420,7 @@ ENTREGABLE FINAL Y VERIFICACIÓN:
 1. Confirma antes de empezar que NO estás leyendo ni copiando código de ninguna carpeta anterior del workspace.
 2. Genera toda la composición en HTML/CSS/SVG/GSAP en 1080x1920 dibujando en SVG rico la cabina, Roberto con su venda/gafas de aviador, el copiloto con las calculadoras humeantes, las nubes en parallax y el tablero de control.
 3. Verifica visualmente el Frame 0.0s (Roberto vendado al timón + `"¿CUÁNTO VENDIMOS AYER?!"` + cabina en turbulencia) para asegurar retención instantánea.
-4. Revisa la mezcla de audio ("check the mix": voz de Álvaro nítida sobre la música con voiceover carve, cada SFX aterrizando en su acción exacta y cierre musical limpio) y renderiza en "cartoon-piloto-ciegas-autonomek.mp4".
+4. Revisa la mezcla de audio ("check the mix": voz de Álvaro nítida sobre la música con voiceover carve, cada SFX aterrizando en su acción exacta y cierre musical limpio) y renderiza en "2026-11-29-piloto-ciegas-autonomek.mp4".
 
 ```[cite: 3, 8, 10]
 
@@ -428,10 +428,10 @@ ENTREGABLE FINAL Y VERIFICACIÓN:
 
 <!----------------------------------------------------------------------------------------------------->
 
-/hyperframes Crea un video animado estilo caricatura 2D (cartoon) en formato vertical 9:16 (1080x1920 a 30fps) de ~30 segundos contando la historia de un dueño de negocio aterrorizado porque un chatbot genérico le inventa precios y regala descuentos a los clientes, y cómo Autonomek instala un Agente IA conectado a su catálogo oficial (0% precios inventados). Al finalizar, renderízalo en un archivo MP4 llamado "cartoon-bot-pinocho-autonomek.mp4" listo para reproducir.
+/hyperframes Crea un video animado estilo caricatura 2D (cartoon) en formato vertical 9:16 (1080x1920 a 30fps) de ~30 segundos contando la historia de un dueño de negocio aterrorizado porque un chatbot genérico le inventa precios y regala descuentos a los clientes, y cómo Autonomek instala un Agente IA conectado a su catálogo oficial (0% precios inventados). Al finalizar, renderízalo en un archivo MP4 llamado "2026-11-30-bot-pinocho-autonomek.mp4" listo para reproducir.
 
 ⚠️ REGLA CRÍTICA DE AISLAMIENTO Y ESCENARIO TOTALMENTE NUEVO:
-- PROHIBIDO leer, listar, inspeccionar o reutilizar código/SVG de `video-autonomek-intro`, `video-autonomek-web-invisible`, `cartoon-web-autonomek`, `cartoon-whatsapp-24-7`, `cartoon-adios-excel-autonomek`, `cartoon-piloto-ciegas-autonomek` ni ninguna carpeta previa del workspace.
+- PROHIBIDO leer, listar, inspeccionar o reutilizar código/SVG de `2026-11-12-autonomek-intro`, `video-autonomek-web-invisible`, `2026-11-13-web-autonomek`, `2026-11-13-whatsapp-24-7`, `2026-11-13-adios-excel-autonomek`, `2026-11-29-piloto-ciegas-autonomek` ni ninguna carpeta previa del workspace.
 - PROHIBIDO repetir oficinas, dormitorios, bodegas o cabinas de avión. Este video ocurre en un SHOWROOM / TIENDA DE EXHIBICIÓN VIBRANTE con piso brillante en perspectiva, reflectores de techo, cordones de terciopelo rojo, podios de productos y etiquetas gigantes de precios.
 - PROHIBIDO hacer "cards planas de dashboard". Todo debe ser ilustración vectorial SVG 2D rica en personajes, física animada, expresiones exageradas y efectos tipo cómic.
 
@@ -480,7 +480,7 @@ ENTREGABLE FINAL Y VERIFICACIÓN:
 1. Confirma antes de empezar que NO estás leyendo ni copiando archivos de ninguna carpeta previa del workspace.
 2. Genera el audio con **ElevenLabs** usando la voz **"Liam"** en español (`eleven_multilingual_v2`) y ajusta los tiempos de cada escena a la duración real de la locución.
 3. Verifica visualmente el Frame 0.0s (Bot Pinocho con nariz larga + cartel `"$50 Y ENVÍO GRATIS"` vs `"PRECIO REAL: $2,000 USD"` + Mateo en pánico) para asegurar impacto instantáneo.
-4. Revisa la mezcla de audio ("check the mix": voz de Liam clara sobre la música con voiceover carve y cada SFX en su cuadro exacto) y renderiza el archivo final en "cartoon-bot-pinocho-autonomek.mp4".
+4. Revisa la mezcla de audio ("check the mix": voz de Liam clara sobre la música con voiceover carve y cada SFX en su cuadro exacto) y renderiza el archivo final en "2026-11-30-bot-pinocho-autonomek.mp4".
 
 <!----------------------------------------------------------------------------------------------------->
 

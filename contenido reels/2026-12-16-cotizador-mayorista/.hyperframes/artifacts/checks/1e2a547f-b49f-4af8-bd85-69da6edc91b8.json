@@ -1,0 +1,197 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "selector": "#hook-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 134.23,
+          "y": 284,
+          "width": 763.54,
+          "height": 90
+        },
+        "time": 2.076,
+        "rect": {
+          "left": 134.23,
+          "top": 284,
+          "right": 897.77,
+          "bottom": 374,
+          "width": 763.54,
+          "height": 90
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿24 horas para cotizar?",
+        "message": "<div> \"¿24 horas para cotizar?\" is outside the safe area: YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.076,
+        "lastSeen": 6.229,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.076,
+          6.229
+        ]
+      },
+      {
+        "selector": "#hook-banner",
+        "dataAttributes": {
+          "data-layout-allow-overflow": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 96.85,
+          "y": 391.47,
+          "width": 480.48,
+          "height": 37
+        },
+        "time": 6.229,
+        "rect": {
+          "left": 96.85,
+          "top": 391.47,
+          "right": 577.33,
+          "bottom": 428.47,
+          "width": 480.48,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PEDIDO MAYORISTA · 500 UDS",
+        "message": "<div> \"PEDIDO MAYORISTA · 500 UDS\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 6.229,
+        "lastSeen": 6.229,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.229
+        ]
+      }
+    ],
+    "duration": 37.376,
+    "samples": [
+      2.076,
+      6.229,
+      10.382,
+      14.535,
+      18.688,
+      22.841,
+      26.994,
+      31.147,
+      35.3,
+      37.343
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 2,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.63:1; WCAG AA requires 3:1.",
+        "text": "24 horas",
+        "fg": "rgb(210,58,58)",
+        "bg": "rgb(200,192,170)",
+        "ratio": 2.63,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(194,53,53)",
+        "large": true,
+        "selector": "#hook-title > span",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 172.921875,
+          "y": 284,
+          "width": 287.640625,
+          "height": 90
+        },
+        "time": 2.076,
+        "times": [
+          2.076
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.076,
+      10.382,
+      18.688,
+      26.994,
+      35.3
+    ],
+    "checked": 15,
+    "passed": 14
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 300
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

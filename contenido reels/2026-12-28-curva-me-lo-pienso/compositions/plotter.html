@@ -1,0 +1,1055 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'PlotMono';
+      src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    #plotter-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #f4efe4;
+      font-family: 'PlotMono', monospace;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+    #paper-canvas {
+      position: absolute;
+      left: -560px;
+      top: -560px;
+      width: 2200px;
+      height: 3040px;
+      pointer-events: none;
+    }
+    #sheet-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: visible;
+    }
+    .ink-graph { stroke: #191d1a; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-red { stroke: #c93326; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-green { stroke: #1a754e; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .lbl-mono { font-family: 'PlotMono', monospace; font-weight: 700; letter-spacing: 0.06em; }
+    .lbl-head { font-family: 'Bricolage', sans-serif; font-weight: 700; letter-spacing: -0.025em; }
+    #cajetin-logo {
+      position: absolute;
+      left: 132px;
+      top: 1219px;
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      pointer-events: none;
+      opacity: 0;
+    }
+  </style>
+
+  <div id="plotter-root" data-composition-id="plotter" data-start="0" data-duration="51.652" data-width="1080" data-height="1920">
+    <div id="cam">
+      <canvas id="paper-canvas" width="2200" height="3040"></canvas>
+
+      <svg id="sheet-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <clipPath id="gap-clip"></clipPath>
+          <clipPath id="win01-clip">
+            <rect x="180" y="427" width="38" height="603" />
+          </clipPath>
+          <linearGradient id="rail-grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e2d1a7" />
+            <stop offset="45%" stop-color="#c3a96b" />
+            <stop offset="100%" stop-color="#7c683b" />
+          </linearGradient>
+          <linearGradient id="carriage-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#2b302c" />
+            <stop offset="50%" stop-color="#1a1e1b" />
+            <stop offset="100%" stop-color="#353b36" />
+          </linearGradient>
+          <filter id="paper-shadow" x="-30%" y="-30%" width="180%" height="180%">
+            <feGaussianBlur in="SourceAlpha" stdDeviation="5" />
+          </filter>
+        </defs>
+
+        <!-- Drafting sheet outer border & corner registration marks -->
+        <g id="sheet-frame" data-layout-ignore="true">
+          <rect x="50" y="108" width="934" height="1510" fill="none" stroke="#191d1a" stroke-opacity="0.22" stroke-width="2" />
+          <rect x="62" y="120" width="910" height="1486" fill="none" stroke="#191d1a" stroke-opacity="0.12" stroke-width="1" />
+          <!-- Registration crosshairs -->
+          <g stroke="#191d1a" stroke-opacity="0.34" stroke-width="1.5">
+            <path d="M40 108 H64 M50 98 V120" />
+            <path d="M970 108 H996 M984 98 V120" />
+            <path d="M40 1618 H64 M50 1606 V1630" />
+            <path d="M970 1618 H996 M984 1606 V1630" />
+          </g>
+          <g id="sheet-rim-ticks" stroke="#191d1a" stroke-opacity="0.18" stroke-width="1"></g>
+        </g>
+
+        <!-- Header stamp & 3-pen rack (no card box, engraved directly onto paper!) -->
+        <g id="header-block">
+          <text x="114" y="168" class="lbl-mono" font-size="19" fill="#59625c">FIG. 01 · DECADENCIA DE RESPUESTA · MIT / HBR</text>
+          <text x="114" y="226" class="lbl-head" font-size="52" fill="#191d1a">La curva del</text>
+          <text x="114" y="294" class="lbl-head" font-size="68" fill="#191d1a">«me lo pienso»</text>
+          <path id="title-underline" class="ink-red" stroke-width="6.5" d="M116 309 C 245 304, 410 313, 566 306" />
+
+          <!-- Subtle drafting legend right under underline -->
+          <g id="mini-legend" opacity="1">
+            <line x1="118" y1="336" x2="152" y2="336" stroke="#c93326" stroke-width="5" stroke-linecap="round" />
+            <text x="162" y="343" class="lbl-mono" font-size="16" fill="#4f5651">SI TARDAS</text>
+            <line x1="298" y1="336" x2="332" y2="336" stroke="#1a754e" stroke-width="5" stroke-linecap="round" />
+            <text x="342" y="343" class="lbl-mono" font-size="16" fill="#4f5651">MIN 0–1</text>
+          </g>
+
+          <!-- Physical 3-Pen Rack -->
+          <g id="pen-rack" transform="translate(708, 162)">
+            <rect x="0" y="0" width="242" height="84" fill="#ebe4d5" stroke="#191d1a" stroke-opacity="0.35" stroke-width="1.5" />
+            <text x="12" y="20" class="lbl-mono" font-size="13" fill="#59625c">ESTILÓGRAFOS</text>
+            <g id="slot-graphite" transform="translate(18, 30)">
+              <rect x="0" y="0" width="58" height="40" fill="#f7f3ea" stroke="#191d1a" stroke-width="1.5" />
+              <rect x="6" y="7" width="46" height="10" fill="#191d1a" />
+              <text x="29" y="33" text-anchor="middle" class="lbl-mono" font-size="12" fill="#191d1a">0.3</text>
+            </g>
+            <g id="slot-red" transform="translate(92, 30)">
+              <rect x="0" y="0" width="58" height="40" fill="#f7f3ea" stroke="#c93326" stroke-width="2" />
+              <rect x="6" y="7" width="46" height="10" fill="#c93326" />
+              <text x="29" y="33" text-anchor="middle" class="lbl-mono" font-size="12" fill="#c93326">0.5</text>
+            </g>
+            <g id="slot-green" transform="translate(166, 30)">
+              <rect x="0" y="0" width="58" height="40" fill="#f7f3ea" stroke="#1a754e" stroke-width="1.5" />
+              <rect x="6" y="7" width="46" height="10" fill="#1a754e" />
+              <text x="29" y="33" text-anchor="middle" class="lbl-mono" font-size="12" fill="#1a754e">0.5</text>
+            </g>
+            <polygon id="active-slot-caret" points="121,-10 113,-20 129,-20" fill="#c93326" />
+          </g>
+        </g>
+
+        <!-- Engineering coordinate grid -->
+        <g id="grid-group" data-layout-ignore="true"></g>
+
+        <!-- Soft jade window tint for Min 0-1 (drawn by plotter in Beat 7) -->
+        <g id="win01-group" clip-path="url(#win01-clip)" data-layout-ignore="true"></g>
+
+        <!-- Red 45-degree diagonal hatching inside exact chasm between green & red curves -->
+        <g id="hatch-group" clip-path="url(#gap-clip)" data-layout-ignore="true"></g>
+
+        <!-- Main Axes & Ticks -->
+        <g id="axes-group">
+          <path id="axis-y" class="ink-graph" stroke-width="3.6" d="M180 1030 L180 386" />
+          <path id="axis-y-arrow" class="ink-graph" stroke-width="3.2" d="M170 404 L180 384 L190 404" />
+          <path id="axis-x" class="ink-graph" stroke-width="3.6" d="M180 1030 L934 1030" />
+          <path id="axis-x-arrow" class="ink-graph" stroke-width="3.2" d="M916 1020 L936 1030 L916 1040" />
+
+          <!-- Y axis qualitative honest ticks (no invented % per minute!) -->
+          <g id="y-ticks" opacity="0">
+            <line x1="168" y1="427" x2="180" y2="427" stroke="#191d1a" stroke-width="2.5" />
+            <text x="162" y="432" text-anchor="end" class="lbl-mono" font-size="14.5" fill="#191d1a">ALTA</text>
+            <line x1="168" y1="728" x2="180" y2="728" stroke="#191d1a" stroke-width="2.5" />
+            <text x="162" y="733" text-anchor="end" class="lbl-mono" font-size="14.5" fill="#525a54">MEDIA</text>
+            <line x1="168" y1="915" x2="180" y2="915" stroke="#191d1a" stroke-width="2.5" />
+            <text x="162" y="920" text-anchor="end" class="lbl-mono" font-size="14.5" fill="#525a54">BAJA</text>
+            <line x1="168" y1="1001" x2="180" y2="1001" stroke="#191d1a" stroke-width="2.5" />
+            <text x="162" y="1006" text-anchor="end" class="lbl-mono" font-size="14.5" fill="#707872">MIN</text>
+          </g>
+
+          <!-- Vertical Y-axis title (generous clearance left of MEDIA!) -->
+          <text id="axis-y-title" x="86" y="708" text-anchor="middle" transform="rotate(-90 86 708)" class="lbl-mono" font-size="17" fill="#191d1a" opacity="0">PROBABILIDAD DE RESPUESTA</text>
+
+          <!-- X axis ticks -->
+          <g id="x-ticks" opacity="0">
+            <line x1="180" y1="1030" x2="180" y2="1044" stroke="#191d1a" stroke-width="2.5" />
+            <text x="180" y="1068" text-anchor="middle" class="lbl-mono" font-size="18" fill="#191d1a">0</text>
+            <line x1="216" y1="1030" x2="216" y2="1042" stroke="#1a754e" stroke-width="2.5" />
+            <text x="216" y="1068" text-anchor="middle" class="lbl-mono" font-size="17" fill="#1a754e">1</text>
+            <line x1="303" y1="1030" x2="303" y2="1044" stroke="#191d1a" stroke-width="2.5" />
+            <text x="303" y="1068" text-anchor="middle" class="lbl-mono" font-size="18" fill="#191d1a">5</text>
+            <line x1="426" y1="1030" x2="426" y2="1046" stroke="#c93326" stroke-width="3" />
+            <text x="426" y="1069" text-anchor="middle" class="lbl-mono" font-size="19" fill="#c93326">10</text>
+            <line x1="672" y1="1030" x2="672" y2="1044" stroke="#191d1a" stroke-width="2.5" />
+            <text x="672" y="1068" text-anchor="middle" class="lbl-mono" font-size="18" fill="#191d1a">20</text>
+            <line x1="918" y1="1030" x2="918" y2="1046" stroke="#191d1a" stroke-width="3" />
+            <text x="912" y="1069" text-anchor="middle" class="lbl-mono" font-size="18" fill="#191d1a">30+</text>
+          </g>
+
+          <text id="axis-x-title" x="549" y="1108" text-anchor="middle" class="lbl-mono" font-size="20" fill="#191d1a" opacity="0">MINUTOS DESDE QUE ESCRIBIERON</text>
+          <text id="method-note" x="549" y="1142" text-anchor="middle" class="lbl-mono" font-size="14" fill="#6d756f" opacity="0">MODELO EXPONENCIAL ILUSTRATIVO · HITOS MIT/INSIDESALES (2007) Y HBR (2011)</text>
+        </g>
+
+        <!-- Lead Paid Arrow (Beat 2) -->
+        <g id="lead-paid-group">
+          <path id="lead-arrow-path" class="ink-graph" stroke-width="3.2" d="M248 362 L188 416" />
+          <path id="lead-arrow-head" class="ink-graph" stroke-width="3.0" d="M189 401 L187 417 L203 414" />
+          <g id="lead-paid-tag" opacity="0">
+            <rect x="254" y="346" width="178" height="36" fill="#f4efe4" stroke="#191d1a" stroke-width="2" />
+            <text x="343" y="370" text-anchor="middle" class="lbl-mono" font-size="16" fill="#191d1a">LEAD PAGADO</text>
+          </g>
+        </g>
+
+        <!-- Diversion arrow "-> OTRO" (Beat 2) -->
+        <g id="divert-group">
+          <path id="divert-path" class="ink-red" stroke-width="3.2" stroke-dasharray="10 8" d="M282 722 C 348 676, 460 618, 608 598" />
+          <path id="divert-head" class="ink-red" stroke-width="3.2" d="M593 590 L612 598 L595 608" />
+          <g id="divert-tag" opacity="0">
+            <rect x="458" y="544" width="234" height="38" fill="#f4efe4" stroke="#c93326" stroke-width="2" />
+            <text x="575" y="569" text-anchor="middle" class="lbl-mono" font-size="17" fill="#c93326">→ ESCRIBE A OTRO</text>
+          </g>
+        </g>
+
+        <!-- Dashed guide lines for 5, 10, 30 min -->
+        <path id="guide-5" stroke="#191d1a" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6" fill="none" d="M303 1030 L303 778" />
+        <path id="guide-10" stroke="#c93326" stroke-opacity="0.65" stroke-width="2.4" stroke-dasharray="6 6" fill="none" d="M426 1030 L426 915" />
+        <path id="guide-30-caliper" class="ink-graph" stroke-width="2.6" d="M902 427 L922 427 L922 1001 L902 1001" />
+
+        <!-- Primary curves -->
+        <path id="red-curve-hook" class="ink-red" stroke-width="6.5" opacity="0.92" d="" />
+        <path id="red-curve-main" class="ink-red" stroke-width="7.5" d="" />
+        <path id="green-curve-sub" class="ink-green" stroke-width="2.2" opacity="0.38" d="M180 432 L918 432" />
+        <path id="green-curve-main" class="ink-green" stroke-width="7.2" d="M180 427 L918 427" />
+
+        <!-- Milestone plotted ink dots & callouts -->
+        <circle id="dot-origin" cx="180" cy="427" r="7.5" fill="#191d1a" opacity="0" />
+
+        <g id="mark-5min" opacity="0">
+          <circle cx="303" cy="778" r="7.5" fill="#c93326" stroke="#f4efe4" stroke-width="2.5" />
+          <rect x="226" y="802" width="106" height="34" fill="#f4efe4" stroke="#191d1a" stroke-width="1.8" />
+          <text x="279" y="825" text-anchor="middle" class="lbl-mono" font-size="16" fill="#191d1a">5 MIN</text>
+        </g>
+
+        <g id="mark-10min" opacity="0">
+          <circle cx="426" cy="915" r="9.5" fill="#c93326" stroke="#f4efe4" stroke-width="2.5" />
+          <rect x="344" y="942" width="186" height="40" fill="#c93326" />
+          <text x="437" y="968" text-anchor="middle" class="lbl-mono" font-size="17" fill="#f4efe4">10 MIN · FRÍA</text>
+        </g>
+
+        <g id="mark-21x" opacity="0">
+          <circle cx="918" cy="1001" r="8" fill="#c93326" stroke="#f4efe4" stroke-width="2" />
+          <rect x="650" y="882" width="256" height="86" fill="#f4efe4" stroke="#191d1a" stroke-width="2.4" />
+          <text x="778" y="921" text-anchor="middle" class="lbl-head" font-size="38" fill="#c93326">−21× MENOS</text>
+          <text x="778" y="946" text-anchor="middle" class="lbl-mono" font-size="14" fill="#191d1a">PROBABILIDAD DE CALIFICAR</text>
+          <text x="778" y="962" text-anchor="middle" class="lbl-mono" font-size="11.5" fill="#59625c">MIT / INSIDESALES (5 VS. 30 MIN)</text>
+        </g>
+
+        <!-- Beat 6: HBR 42 H Extension -->
+        <g id="hbr-group">
+          <path id="hbr-arrow" class="ink-red" stroke-width="4.2" stroke-dasharray="12 8" d="M685 1001 L944 1001" />
+          <path id="hbr-head" class="ink-red" stroke-width="4.2" d="M926 989 L946 1001 L926 1013" />
+          <g id="hbr-stamp" opacity="0">
+            <rect x="646" y="738" width="268" height="96" fill="#c93326" stroke="#191d1a" stroke-width="2.5" />
+            <text x="780" y="782" text-anchor="middle" class="lbl-head" font-size="39" fill="#f4efe4">42 H PROM.</text>
+            <text x="780" y="809" text-anchor="middle" class="lbl-mono" font-size="14.5" fill="#fbe8e4">HBR · 2.241 EMPRESAS</text>
+          </g>
+        </g>
+
+        <!-- Beat 7: Green 0-1 min callout -->
+        <g id="green-stamp" opacity="0">
+          <rect x="196" y="364" width="396" height="44" fill="#1a754e" />
+          <text x="394" y="393" text-anchor="middle" class="lbl-mono" font-size="18.5" fill="#f4efe4">MIN 0–1 · INTERÉS CALIENTE</text>
+        </g>
+
+        <!-- Beat 8: Pull-out Climax Knockout Label inside the Hatched Chasm -->
+        <g id="cost-callout" opacity="0">
+          <rect x="348" y="524" width="532" height="128" fill="#f4efe4" stroke="#191d1a" stroke-width="3" />
+          <rect x="356" y="532" width="516" height="112" fill="none" stroke="#c93326" stroke-width="2" />
+          <text x="614" y="578" text-anchor="middle" class="lbl-head" font-size="40" fill="#c93326">EL COSTO INVISIBLE</text>
+          <text x="614" y="616" text-anchor="middle" class="lbl-mono" font-size="22" fill="#191d1a">QUE YA PAGASTE EN PAUTA</text>
+          <path d="M380 652 L356 694 M834 652 L854 686" stroke="#c93326" stroke-width="2.5" stroke-linecap="round" />
+        </g>
+
+        <!-- Beat 9: Closing Architectural Title-Block (Cajetín Autonomek) -->
+        <g id="cajetin-group">
+          <path id="cajetin-border" class="ink-green" stroke-width="3" d="M114 1192 L948 1192 L948 1314 L114 1314 Z" />
+          <line id="cajetin-div1" class="ink-graph" stroke-width="1.8" x1="216" y1="1192" x2="216" y2="1314" opacity="0" />
+          <line id="cajetin-div2" class="ink-graph" stroke-width="1.8" x1="654" y1="1192" x2="654" y2="1314" opacity="0" />
+          <rect id="cajetin-bg" x="114" y="1192" width="834" height="122" fill="#efe9db" opacity="0" />
+          <g id="cajetin-text" opacity="0">
+            <text x="242" y="1248" class="lbl-head" font-size="40" fill="#191d1a">AUTONOMEK</text>
+            <text x="242" y="1282" class="lbl-mono" font-size="18.5" fill="#1a754e">IA 24/7 · 1,1 s PROM.</text>
+          </g>
+          <g id="cajetin-cta" opacity="0">
+            <rect x="656" y="1194" width="290" height="118" fill="#2c7052" />
+            <text x="801" y="1245" text-anchor="middle" class="lbl-mono" font-size="14.5" fill="#d9ece3">DIAGNÓSTICO GRATIS</text>
+            <text x="801" y="1281" text-anchor="middle" class="lbl-head" font-size="31" fill="#f4efe4">autonomek.com</text>
+          </g>
+          <path id="cta-underline" class="ink-green" stroke-width="4.5" d="M684 1291 L918 1291" />
+        </g>
+
+        <!-- Ink burst FX layer -->
+        <g id="fx-dots" data-layout-ignore="true"></g>
+
+        <!-- Mechanical Plotter Gantry Rail (horizontal brass bar following pen Y!) -->
+        <g id="plotter-rail" data-layout-ignore="true">
+          <rect x="-420" y="18" width="1920" height="16" fill="#191d1a" opacity="0.14" filter="url(#paper-shadow)" />
+          <rect x="-420" y="-12" width="1920" height="22" fill="url(#rail-grad)" stroke="#4f4222" stroke-width="1.2" />
+          <line x1="-420" y1="-5" x2="1500" y2="-5" stroke="#fff6db" stroke-opacity="0.55" stroke-width="1.2" />
+          <line x1="-420" y1="6" x2="1500" y2="6" stroke="#4f4222" stroke-opacity="0.5" stroke-width="1" />
+        </g>
+
+        <!-- Articulated Pen-Plotter Head (always tracks exact active nib point!) -->
+        <g id="plotter-head" data-layout-ignore="true">
+          <!-- Grounded paper shadow -->
+          <g id="head-shadow" opacity="0.22" filter="url(#paper-shadow)">
+            <ellipse cx="14" cy="14" rx="22" ry="12" fill="#191d1a" />
+            <rect x="2" y="-76" width="52" height="86" rx="6" transform="rotate(24 14 14)" fill="#191d1a" />
+          </g>
+          <!-- Crosshair reticle at exact nib contact point (0,0) -->
+          <circle id="nib-dot" cx="0" cy="0" r="3.6" fill="#c93326" />
+          <g stroke="#191d1a" stroke-opacity="0.28" stroke-width="1">
+            <line x1="-14" y1="0" x2="-6" y2="0" />
+            <line x1="6" y1="0" x2="14" y2="0" />
+            <line x1="0" y1="-14" x2="0" y2="-6" />
+            <line x1="0" y1="6" x2="0" y2="14" />
+          </g>
+          <!-- Angled technical fountain pen -->
+          <g id="pen-assembly" transform="rotate(26)">
+            <!-- Nib tip -->
+            <polygon id="pen-nib" points="0,0 -5,-15 5,-15" fill="#d8c38c" stroke="#4c3f20" stroke-width="1" />
+            <line x1="0" y1="0" x2="0" y2="-13" stroke="#191d1a" stroke-width="0.9" />
+            <!-- Active ink collar -->
+            <rect id="pen-collar" x="-8" y="-27" width="16" height="12" fill="#c93326" stroke="#191d1a" stroke-width="1" />
+            <!-- Brass knurled grip -->
+            <rect x="-10" y="-44" width="20" height="17" fill="#c9af70" stroke="#4c3f20" stroke-width="1.2" />
+            <!-- Carriage clamp -->
+            <rect x="-26" y="-82" width="52" height="44" rx="5" fill="url(#carriage-grad)" stroke="#0d100e" stroke-width="1.5" />
+            <circle cx="-16" cy="-70" r="3" fill="#c3a96b" />
+            <circle cx="16" cy="-70" r="3" fill="#c3a96b" />
+            <circle cx="-16" cy="-48" r="3" fill="#c3a96b" />
+            <circle cx="16" cy="-48" r="3" fill="#c3a96b" />
+            <!-- Active ink reservoir bar -->
+            <rect id="pen-bar" x="-9" y="-73" width="18" height="24" rx="2" fill="#c93326" stroke="#0d100e" stroke-width="1" />
+            <!-- Upper barrel -->
+            <rect x="-8" y="-128" width="16" height="46" rx="2" fill="#232825" stroke="#0d100e" stroke-width="1.2" />
+            <rect id="pen-cap" x="-8" y="-138" width="16" height="12" rx="2" fill="#c93326" stroke="#0d100e" stroke-width="1" />
+          </g>
+        </g>
+      </svg>
+
+      <!-- Official Autonomek Keystone A PNG (light-background #2c7052!) -->
+      <img id="cajetin-logo" src="assets/marca/isotipo-claro.png" alt="Autonomek" />
+    </div>
+  </div>
+
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/js/motion-kit.js"></script>
+  <script src="assets/js/fx-kit.js"></script>
+  <script>
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const DUR = 51.652;
+      const GX0 = 180, GX1 = 918, GW = GX1 - GX0;
+      const GY_TOP = 427, GY_BOT = 1030, GH = 635;
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = (a + 0x6D2B79F5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // Deterministic bezier easing helper matching MotionKit feel
+      const clamp01 = (v) => (v < 0 ? 0 : v > 1 ? 1 : v);
+      const easeOutCubic = (t) => 1 - Math.pow(1 - clamp01(t), 3);
+      const easeInOutCubic = (t) => {
+        t = clamp01(t);
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      };
+      const easeLand = (t) => {
+        t = clamp01(t);
+        return 1 - Math.pow(1 - t, 3.6);
+      };
+      const easeHeavy = (t) => {
+        t = clamp01(t);
+        return t < 0.5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2;
+      };
+      const seg = (t, s, e) => clamp01((t - s) / Math.max(0.0001, e - s));
+
+      // Exact curve math (m in [0, 30])
+      const xOf = (m) => GX0 + (m / 30) * GW;
+      const pRed = (m) => 0.042 + 0.908 * Math.exp(-0.188 * m);
+      const yOfP = (p) => GY_BOT - p * GH;
+      const yRed = (m) => yOfP(pRed(m));
+
+      // Build SVG red curve paths
+      function buildCurveD(m0, m1, steps) {
+        let d = '';
+        for (let i = 0; i <= steps; i++) {
+          const m = m0 + (m1 - m0) * (i / steps);
+          const x = xOf(m).toFixed(2);
+          const y = yRed(m).toFixed(2);
+          d += (i === 0 ? 'M' : 'L') + x + ' ' + y + ' ';
+        }
+        return d.trim();
+      }
+
+      // 1. Pre-render warm cotton paper grain deterministically ONCE
+      const paper = document.getElementById('paper-canvas');
+      const pctx = paper.getContext('2d');
+      const prng = mulberry32(20261228);
+      pctx.fillStyle = '#f4efe4';
+      pctx.fillRect(0, 0, paper.width, paper.height);
+
+      // Soft studio directional lighting wash (top-left warm light)
+      const grad = pctx.createRadialGradient(840, 820, 120, 1100, 1520, 1900);
+      grad.addColorStop(0, 'rgba(255, 252, 244, 0.55)');
+      grad.addColorStop(0.58, 'rgba(244, 239, 228, 0.0)');
+      grad.addColorStop(1, 'rgba(182, 168, 144, 0.28)');
+      pctx.fillStyle = grad;
+      pctx.fillRect(0, 0, paper.width, paper.height);
+
+      // Cotton fibers
+      for (let i = 0; i < 1600; i++) {
+        const fx = prng() * paper.width;
+        const fy = prng() * paper.height;
+        const ang = prng() * Math.PI * 2;
+        const len = 6 + prng() * 22;
+        pctx.strokeStyle = prng() > 0.45
+          ? `rgba(148, 132, 108, ${0.03 + prng() * 0.045})`
+          : `rgba(255, 255, 250, ${0.06 + prng() * 0.08})`;
+        pctx.lineWidth = 0.6 + prng() * 0.7;
+        pctx.beginPath();
+        pctx.moveTo(fx, fy);
+        pctx.quadraticCurveTo(
+          fx + Math.cos(ang + 0.3) * len * 0.5,
+          fy + Math.sin(ang + 0.3) * len * 0.5,
+          fx + Math.cos(ang) * len,
+          fy + Math.sin(ang) * len
+        );
+        pctx.stroke();
+      }
+      // Subtle paper pulp specks
+      for (let i = 0; i < 4200; i++) {
+        const sx = prng() * paper.width;
+        const sy = prng() * paper.height;
+        const r = 0.4 + prng() * 1.1;
+        pctx.fillStyle = `rgba(92, 82, 68, ${0.025 + prng() * 0.055})`;
+        pctx.fillRect(sx, sy, r, r);
+      }
+
+      // 2. Drafting rim ticks
+      const rim = document.getElementById('sheet-rim-ticks');
+      let rimHtml = '';
+      for (let y = 160; y <= 1580; y += 60) {
+        rimHtml += `<line x1="50" y1="${y}" x2="58" y2="${y}" /><line x1="976" y1="${y}" x2="984" y2="${y}" />`;
+      }
+      for (let x = 120; x <= 940; x += 60) {
+        rimHtml += `<line x1="${x}" y1="108" x2="${x}" y2="116" /><line x1="${x}" y1="1610" x2="${x}" y2="1618" />`;
+      }
+      rim.innerHTML = rimHtml;
+
+      // 3. Engineering coordinate grid inside plot box
+      const gridG = document.getElementById('grid-group');
+      let gHtml = '';
+      for (let m = 0; m <= 30; m += 1) {
+        const x = xOf(m).toFixed(1);
+        const major = m % 5 === 0;
+        gHtml += `<line x1="${x}" y1="${GY_TOP - 32}" x2="${x}" y2="${GY_BOT}" stroke="${major ? '#c8d1cc' : '#e4ded2'}" stroke-width="${major ? 1.4 : 0.9}" />`;
+      }
+      for (let y = 395; y <= GY_BOT; y += 30) {
+        const major = ((y - GY_TOP) % 120 === 0) || y === GY_TOP;
+        gHtml += `<line x1="${GX0}" y1="${y}" x2="${GX1}" y2="${y}" stroke="${major ? '#c8d1cc' : '#e4ded2'}" stroke-width="${major ? 1.4 : 0.9}" />`;
+      }
+      gridG.innerHTML = gHtml;
+
+      // 4. Populate gap-clip polygon (flat green line at top, red decay at bottom!)
+      const gapClip = document.getElementById('gap-clip');
+      let polyPts = `${GX0},${GY_TOP} ${GX1},${GY_TOP} `;
+      for (let i = 60; i >= 0; i--) {
+        const m = 30 * (i / 60);
+        polyPts += `${xOf(m).toFixed(2)},${yRed(m).toFixed(2)} `;
+      }
+      const clipPoly = document.createElementNS(SVG_NS, 'polygon');
+      clipPoly.setAttribute('points', polyPts.trim());
+      gapClip.appendChild(clipPoly);
+
+      // 5. Generate pale green hatching inside 0-1 min window
+      const win01G = document.getElementById('win01-group');
+      const win01Bg = document.createElementNS(SVG_NS, 'rect');
+      win01Bg.setAttribute('x', '180');
+      win01Bg.setAttribute('y', '427');
+      win01Bg.setAttribute('width', '38');
+      win01Bg.setAttribute('height', '603');
+      win01Bg.setAttribute('fill', '#1a754e');
+      win01Bg.setAttribute('opacity', '0');
+      win01G.appendChild(win01Bg);
+      const win01Lines = [];
+      for (let y = 400; y < 1080; y += 16) {
+        const ln = document.createElementNS(SVG_NS, 'line');
+        ln.setAttribute('x1', '167');
+        ln.setAttribute('y1', String(y));
+        ln.setAttribute('x2', '232');
+        ln.setAttribute('y2', String(y - 38));
+        ln.setAttribute('stroke', '#1a754e');
+        ln.setAttribute('stroke-width', '2.1');
+        ln.setAttribute('stroke-opacity', '0.52');
+        ln.setAttribute('stroke-dasharray', '80');
+        ln.setAttribute('stroke-dashoffset', '80');
+        win01G.appendChild(ln);
+        win01Lines.push(ln);
+      }
+
+      // 6. Generate 56 crisp 45-degree vermilion diagonal hatch lines inside chasm!
+      const hatchG = document.getElementById('hatch-group');
+      const hatchLines = [];
+      const hStep = 18;
+      // Cover diagonal sweep covering entire polygon x in [158..918], y in [427..1001]
+      for (let s = 180; s <= 1520; s += hStep) {
+        const ln = document.createElementNS(SVG_NS, 'line');
+        const x1 = s;
+        const y1 = 415;
+        const x2 = s - 620;
+        const y2 = 1035;
+        ln.setAttribute('x1', String(x1));
+        ln.setAttribute('y1', String(y1));
+        ln.setAttribute('x2', String(x2));
+        ln.setAttribute('y2', String(y2));
+        ln.setAttribute('stroke', '#c93326');
+        ln.setAttribute('stroke-width', '2.8');
+        ln.setAttribute('stroke-opacity', '0.68');
+        ln.setAttribute('stroke-linecap', 'round');
+        const len = Math.hypot(x2 - x1, y2 - y1);
+        ln.setAttribute('stroke-dasharray', String(len.toFixed(1)));
+        ln.setAttribute('stroke-dashoffset', String(len.toFixed(1)));
+        hatchG.appendChild(ln);
+        hatchLines.push({ el: ln, len, x1, y1, x2, y2, s });
+      }
+      // Subtle translucent red wash fading under hatching on climax pull-out
+      const hatchWash = document.createElementNS(SVG_NS, 'rect');
+      hatchWash.setAttribute('x', String(GX0));
+      hatchWash.setAttribute('y', String(GY_TOP));
+      hatchWash.setAttribute('width', String(GW));
+      hatchWash.setAttribute('height', String(GY_BOT - GY_TOP));
+      hatchWash.setAttribute('fill', '#c93326');
+      hatchWash.setAttribute('opacity', '0');
+      hatchG.insertBefore(hatchWash, hatchG.firstChild);
+
+      // 7. Set curve paths & prep stroke lengths
+      const elRedHook = document.getElementById('red-curve-hook');
+      const elRedMain = document.getElementById('red-curve-main');
+      elRedHook.setAttribute('d', buildCurveD(0, 10, 48));
+      elRedMain.setAttribute('d', buildCurveD(0, 30, 110));
+
+      function prepStroke(id) {
+        const el = document.getElementById(id);
+        const len = el.getTotalLength();
+        el.style.strokeDasharray = `${len}`;
+        el.style.strokeDashoffset = `${len}`;
+        return { el, len };
+      }
+
+      const S = {
+        titleUl: prepStroke('title-underline'),
+        redHook: prepStroke('red-curve-hook'),
+        leadArrow: prepStroke('lead-arrow-path'),
+        leadHead: prepStroke('lead-arrow-head'),
+        divertPath: prepStroke('divert-path'),
+        divertHead: prepStroke('divert-head'),
+        axisY: prepStroke('axis-y'),
+        axisYArr: prepStroke('axis-y-arrow'),
+        axisX: prepStroke('axis-x'),
+        axisXArr: prepStroke('axis-x-arrow'),
+        redMain: prepStroke('red-curve-main'),
+        guide5: prepStroke('guide-5'),
+        guide10: prepStroke('guide-10'),
+        caliper30: prepStroke('guide-30-caliper'),
+        hbrArrow: prepStroke('hbr-arrow'),
+        hbrHead: prepStroke('hbr-head'),
+        greenSub: prepStroke('green-curve-sub'),
+        greenMain: prepStroke('green-curve-main'),
+        cajBorder: prepStroke('cajetin-border'),
+        ctaUl: prepStroke('cta-underline'),
+      };
+
+      // Note: dashed lines preserve custom dash pattern via clip or manual reveal
+      S.divertPath.el.style.strokeDasharray = '10 8';
+      S.divertPath.el.style.strokeDashoffset = '0';
+      S.divertPath.el.style.opacity = '0';
+      S.guide5.el.style.strokeDasharray = '6 6';
+      S.guide5.el.style.strokeDashoffset = '0';
+      S.guide5.el.style.opacity = '0';
+      S.guide10.el.style.strokeDasharray = '6 6';
+      S.guide10.el.style.strokeDashoffset = '0';
+      S.guide10.el.style.opacity = '0';
+      S.hbrArrow.el.style.strokeDasharray = '12 8';
+      S.hbrArrow.el.style.strokeDashoffset = '0';
+      S.hbrArrow.el.style.opacity = '0';
+
+      function drawStroke(s, p) {
+        p = clamp01(p);
+        s.el.style.strokeDashoffset = `${s.len * (1 - p)}`;
+        return s.el.getPointAtLength(s.len * p);
+      }
+
+      // 8. Deterministic ink-dot micro-bursts (NO Math.random!)
+      const fxDots = document.getElementById('fx-dots');
+      const burstSpecs = [
+        { t: 1.38, x: xOf(10), y: yRed(10), color: '#c93326', n: 8, r: 42 },
+        { t: 14.70, x: xOf(5), y: yRed(5), color: '#c93326', n: 8, r: 46 },
+        { t: 18.02, x: xOf(10), y: yRed(10), color: '#c93326', n: 10, r: 58 },
+        { t: 22.10, x: 918, y: yRed(30), color: '#191d1a', n: 8, r: 44 },
+        { t: 30.08, x: 944, y: 1001, color: '#c93326', n: 10, r: 54 },
+        { t: 35.10, x: 216, y: 427, color: '#1a754e', n: 9, r: 48 },
+        { t: 40.15, x: 614, y: 524, color: '#c93326', n: 12, r: 66 },
+        { t: 50.10, x: 801, y: 1291, color: '#1a754e', n: 10, r: 54 },
+      ];
+      const burstEls = burstSpecs.map((b, bi) => {
+        const rng = mulberry32(900 + bi * 37);
+        const items = [];
+        for (let i = 0; i < b.n; i++) {
+          const ang = (Math.PI * 2 * i) / b.n + (rng() - 0.5) * 0.25;
+          const dist = b.r * (0.65 + rng() * 0.55);
+          const ln = document.createElementNS(SVG_NS, 'line');
+          ln.setAttribute('stroke', b.color);
+          ln.setAttribute('stroke-width', '3.2');
+          ln.setAttribute('stroke-linecap', 'round');
+          ln.setAttribute('opacity', '0');
+          fxDots.appendChild(ln);
+          items.push({ el: ln, ang, dist });
+        }
+        return { ...b, items };
+      });
+
+      function updateBursts(t) {
+        for (const b of burstEls) {
+          const dt = t - b.t;
+          if (dt < 0 || dt > 0.42) {
+            for (const it of b.items) it.el.setAttribute('opacity', '0');
+            continue;
+          }
+          const p = easeOutCubic(dt / 0.42);
+          const op = (1 - p) * 0.92;
+          for (const it of b.items) {
+            const r0 = p * it.dist * 0.42;
+            const r1 = p * it.dist;
+            it.el.setAttribute('x1', (b.x + Math.cos(it.ang) * r0).toFixed(1));
+            it.el.setAttribute('y1', (b.y + Math.sin(it.ang) * r0).toFixed(1));
+            it.el.setAttribute('x2', (b.x + Math.cos(it.ang) * r1).toFixed(1));
+            it.el.setAttribute('y2', (b.y + Math.sin(it.ang) * r1).toFixed(1));
+            it.el.setAttribute('opacity', op.toFixed(2));
+          }
+        }
+      }
+
+      // 9. DOM refs
+      const camEl = document.getElementById('cam');
+      const railEl = document.getElementById('plotter-rail');
+      const headEl = document.getElementById('plotter-head');
+      const headShadow = document.getElementById('head-shadow');
+      const nibDot = document.getElementById('nib-dot');
+      const penCollar = document.getElementById('pen-collar');
+      const penBar = document.getElementById('pen-bar');
+      const penCap = document.getElementById('pen-cap');
+      const slotCaret = document.getElementById('active-slot-caret');
+      const slotGraph = document.getElementById('slot-graphite');
+      const slotRed = document.getElementById('slot-red');
+      const slotGreen = document.getElementById('slot-green');
+
+      const yTicks = document.getElementById('y-ticks');
+      const yTitle = document.getElementById('axis-y-title');
+      const xTicks = document.getElementById('x-ticks');
+      const xTitle = document.getElementById('axis-x-title');
+      const methodNote = document.getElementById('method-note');
+      const dotOrigin = document.getElementById('dot-origin');
+      const leadTag = document.getElementById('lead-paid-tag');
+      const divertTag = document.getElementById('divert-tag');
+      const mark5 = document.getElementById('mark-5min');
+      const mark10 = document.getElementById('mark-10min');
+      const mark21 = document.getElementById('mark-21x');
+      const hbrStamp = document.getElementById('hbr-stamp');
+      const greenStamp = document.getElementById('green-stamp');
+      const costCallout = document.getElementById('cost-callout');
+      const cajBg = document.getElementById('cajetin-bg');
+      const cajDiv1 = document.getElementById('cajetin-div1');
+      const cajDiv2 = document.getElementById('cajetin-div2');
+      const cajText = document.getElementById('cajetin-text');
+      const cajCta = document.getElementById('cajetin-cta');
+      const cajLogo = document.getElementById('cajetin-logo');
+
+      const PEN_COLORS = {
+        graphite: '#191d1a',
+        red: '#c93326',
+        green: '#1a754e',
+      };
+
+      function setPenColor(kind) {
+        const c = PEN_COLORS[kind];
+        nibDot.setAttribute('fill', c);
+        penCollar.setAttribute('fill', c);
+        penBar.setAttribute('fill', c);
+        penCap.setAttribute('fill', c);
+        slotCaret.setAttribute('fill', c);
+        const cx = kind === 'graphite' ? 47 : kind === 'red' ? 121 : 195;
+        slotCaret.setAttribute('points', `${cx},-10 ${cx - 8},-20 ${cx + 8},-20`);
+        slotGraph.setAttribute('transform', `translate(18, ${kind === 'graphite' ? 36 : 30})`);
+        slotRed.setAttribute('transform', `translate(92, ${kind === 'red' ? 36 : 30})`);
+        slotGreen.setAttribute('transform', `translate(166, ${kind === 'green' ? 36 : 30})`);
+      }
+
+      // Deterministic micro camera-punch impulse
+      function camPunch(t, hitT, amt, dur) {
+        const dt = t - hitT;
+        if (dt < 0 || dt > dur) return { dx: 0, dy: 0, ds: 0 };
+        const p = dt / dur;
+        const env = Math.pow(1 - p, 2.2);
+        return {
+          dx: Math.sin(dt * 54.0) * amt * env,
+          dy: Math.cos(dt * 47.0) * amt * 0.7 * env,
+          ds: 0.022 * env * Math.sin(p * Math.PI),
+        };
+      }
+
+      // Camera keyframes: [time, focusX, focusY, scale]
+      const CAM_KF = [
+        [0.00, 480, 660, 1.18],   // Frame 0: title + pen rack + active falling red nib ALL crisp!
+        [1.80, 460, 690, 1.24],   // tracks 10 min tick
+        [4.20, 445, 635, 1.20],   // pulls for lead paid
+        [6.60, 485, 640, 1.16],   // tracks diversion -> otro
+        [8.90, 515, 700, 1.06],   // opens up for axes
+        [13.60, 525, 760, 1.04],  // full axes legible
+        [14.50, 405, 810, 1.20],  // punch-in on 5 min cliff (clears caption bar)
+        [17.90, 455, 850, 1.22],  // slams 10 min cold
+        [20.80, 610, 880, 1.18],  // glides to 30 min tail
+        [23.50, 615, 880, 1.16],  // -21x caliper
+        [24.20, 635, 845, 1.20],  // HBR pattern interrupt right
+        [29.80, 620, 840, 1.14],  // 42H flag
+        [31.50, 465, 675, 1.16],  // glides up-left for green flat line (clears caption bar)
+        [34.80, 455, 665, 1.18],  // focus on 0-1 min green window
+        [37.70, 540, 760, 1.08],  // prepares signature hatch pull-out
+        [40.60, 540, 960, 1.00],  // FULL SHEET PULL-OUT REVEAL!
+        [43.40, 540, 960, 1.00],  // holds crisp full composition for title-block
+        [51.65, 540, 956, 1.012], // subtle alive drift at close
+      ];
+
+      function evalCam(t) {
+        if (t <= CAM_KF[0][0]) return { x: CAM_KF[0][1], y: CAM_KF[0][2], s: CAM_KF[0][3] };
+        const last = CAM_KF[CAM_KF.length - 1];
+        if (t >= last[0]) return { x: last[1], y: last[2], s: last[3] };
+        for (let i = 0; i < CAM_KF.length - 1; i++) {
+          const a = CAM_KF[i], b = CAM_KF[i + 1];
+          if (t >= a[0] && t <= b[0]) {
+            const k = easeHeavy((t - a[0]) / (b[0] - a[0]));
+            return {
+              x: a[1] + (b[1] - a[1]) * k,
+              y: a[2] + (b[2] - a[2]) * k,
+              s: a[3] + (b[3] - a[3]) * k,
+            };
+          }
+        }
+        return { x: 540, y: 960, s: 1.0 };
+      }
+
+      // Fade helper for crisp inked labels (quick settle, zero floaty drift)
+      function stampPop(el, p) {
+        p = clamp01(p);
+        el.setAttribute('opacity', p > 0 ? easeOutCubic(p).toFixed(3) : '0');
+      }
+
+      function render(t) {
+        let penX = 180, penY = 427, penKind = 'red', lifted = false;
+
+        // Subtle permanent title underline drawn right at opening (0.0 -> 0.55)
+        drawStroke(S.titleUl, seg(t, 0.0, 0.55));
+
+        // ── BEAT 1 (0.00 → 4.30): Frame 0 LIVE red hook curve already falling! ──
+        const hookDraw = seg(t, 0.0, 2.35);
+        // Start already 18% drawn at t = 0 so Frame 0 immediately reads as an active red curve!
+        const hookP = 0.18 + 0.82 * easeLand(hookDraw);
+        const ptHook = drawStroke(S.redHook, hookP);
+        // Keep faint hook until main heavy curve overwrites it at t=14.1
+        elRedHook.setAttribute('opacity', t < 17.8 ? '0.92' : String(Math.max(0, 0.92 * (1 - seg(t, 17.8, 18.6)))));
+
+        if (t < 4.32) {
+          penKind = 'red';
+          penX = ptHook.x;
+          penY = ptHook.y;
+          if (t > 2.35) {
+            // gentle cooling anticipation wiggle down near m=10
+            const wt = t - 2.35;
+            penX = ptHook.x + Math.sin(wt * 4.2) * 14;
+            penY = ptHook.y + Math.sin(wt * 2.8) * 10;
+            lifted = true;
+          }
+        }
+
+        // ── BEAT 2 (4.32 → 8.72): Graphite LEAD PAGADO + Red diversion -> OTRO ──
+        const pLead = easeOutCubic(seg(t, 4.55, 5.25));
+        const ptLead = drawStroke(S.leadArrow, pLead);
+        drawStroke(S.leadHead, seg(t, 5.10, 5.38));
+        stampPop(dotOrigin, seg(t, 5.20, 5.45));
+        stampPop(leadTag, seg(t, 4.85, 5.25));
+
+        const pDiv = seg(t, 6.48, 7.60);
+        S.divertPath.el.style.opacity = pDiv > 0 ? easeOutCubic(pDiv).toFixed(3) : '0';
+        const ptDiv = S.divertPath.el.getPointAtLength(S.divertPath.el.getTotalLength() * easeOutCubic(pDiv));
+        drawStroke(S.divertHead, seg(t, 7.45, 7.72));
+        stampPop(divertTag, seg(t, 7.20, 7.60));
+
+        if (t >= 4.32 && t < 6.28) {
+          penKind = 'graphite';
+          if (t < 4.55) {
+            const k = easeInOutCubic(seg(t, 4.32, 4.55));
+            penX = 426 + (248 - 426) * k; penY = 915 + (362 - 915) * k; lifted = true;
+          } else {
+            penX = ptLead.x; penY = ptLead.y;
+          }
+        } else if (t >= 6.28 && t < 8.72) {
+          penKind = 'red';
+          if (t < 6.48) {
+            const k = easeInOutCubic(seg(t, 6.28, 6.48));
+            penX = 188 + (282 - 188) * k; penY = 416 + (722 - 416) * k; lifted = true;
+          } else if (t <= 7.60) {
+            penX = ptDiv.x; penY = ptDiv.y;
+          } else {
+            penX = ptDiv.x + 8; penY = ptDiv.y - 6; lifted = true;
+          }
+        }
+
+        // ── BEAT 3 (8.72 → 13.92): Graphite Axes (Y then X) ──
+        const ptAY = drawStroke(S.axisY, easeLand(seg(t, 9.85, 11.20)));
+        drawStroke(S.axisYArr, seg(t, 11.08, 11.35));
+        stampPop(yTicks, seg(t, 10.30, 11.15));
+        stampPop(yTitle, seg(t, 10.50, 11.20));
+
+        const ptAX = drawStroke(S.axisX, easeLand(seg(t, 11.90, 13.25)));
+        drawStroke(S.axisXArr, seg(t, 13.10, 13.38));
+        stampPop(xTicks, seg(t, 12.25, 13.35));
+        stampPop(xTitle, seg(t, 12.40, 13.20));
+        stampPop(methodNote, seg(t, 13.00, 13.60));
+
+        if (t >= 8.72 && t < 13.92) {
+          penKind = 'graphite';
+          if (t < 9.85) {
+            const k = easeInOutCubic(seg(t, 8.72, 9.85));
+            penX = 608 + (180 - 608) * k; penY = 598 + (1030 - 598) * k; lifted = true;
+          } else if (t < 11.35) {
+            penX = ptAY.x; penY = ptAY.y;
+          } else if (t < 11.90) {
+            const k = easeInOutCubic(seg(t, 11.35, 11.90));
+            penX = 180; penY = 386 + (1030 - 386) * k; lifted = true;
+          } else {
+            penX = ptAX.x; penY = ptAX.y;
+          }
+        }
+
+        // ── BEAT 4 & 5 (13.92 → 23.85): Red exponential curve (0 -> 5 -> 10 -> 30 min) ──
+        let mProgress = 0;
+        if (t >= 14.08 && t < 16.50) {
+          mProgress = 0.0 + 0.22 * easeOutCubic(seg(t, 14.08, 16.50)); // 0 -> ~6.6 min
+        } else if (t >= 16.50 && t < 18.02) {
+          mProgress = 0.22 + 0.114 * easeOutCubic(seg(t, 16.50, 18.02)); // -> 10 min
+        } else if (t >= 18.02 && t < 20.95) {
+          mProgress = 0.334 + 0.666 * easeLand(seg(t, 19.45, 20.95)); // -> 30 min
+        } else if (t >= 20.95) {
+          mProgress = 1.0;
+        }
+        const ptRedMain = drawStroke(S.redMain, mProgress);
+
+        // Milestone guides & stamps
+        const g5op = seg(t, 14.60, 15.00);
+        S.guide5.el.style.opacity = g5op > 0 ? (0.48 * easeOutCubic(g5op)).toFixed(3) : '0';
+        stampPop(mark5, seg(t, 14.65, 15.05));
+
+        const g10op = seg(t, 17.85, 18.25);
+        S.guide10.el.style.opacity = g10op > 0 ? (0.72 * easeOutCubic(g10op)).toFixed(3) : '0';
+        stampPop(mark10, seg(t, 17.95, 18.35));
+
+        // Caliper bracket 30 min (-21x)
+        const ptCal = drawStroke(S.caliper30, easeOutCubic(seg(t, 21.25, 22.05)));
+        stampPop(mark21, seg(t, 21.55, 22.10));
+
+        if (t >= 13.92 && t < 21.15) {
+          penKind = 'red';
+          if (t < 14.08) {
+            const k = easeInOutCubic(seg(t, 13.92, 14.08));
+            penX = 934 + (180 - 934) * k; penY = 1030 + (427 - 1030) * k; lifted = true;
+          } else {
+            penX = ptRedMain.x; penY = ptRedMain.y;
+          }
+        } else if (t >= 21.15 && t < 23.85) {
+          penKind = 'graphite';
+          if (t < 22.05) {
+            penX = ptCal.x; penY = ptCal.y;
+          } else {
+            penX = 918; penY = 980; lifted = true;
+          }
+        }
+
+        // ── BEAT 6 (23.85 → 31.28): HBR 42 H Extension ──
+        const pHbr = seg(t, 25.80, 27.60);
+        S.hbrArrow.el.style.opacity = pHbr > 0 ? easeOutCubic(pHbr).toFixed(3) : '0';
+        const ptHbr = S.hbrArrow.el.getPointAtLength(S.hbrArrow.el.getTotalLength() * easeOutCubic(pHbr));
+        drawStroke(S.hbrHead, seg(t, 27.45, 27.78));
+        stampPop(hbrStamp, seg(t, 29.70, 30.15));
+
+        if (t >= 23.85 && t < 31.28) {
+          penKind = 'red';
+          if (t < 25.80) {
+            const k = easeInOutCubic(seg(t, 23.85, 25.80));
+            penX = 918 + (685 - 918) * k; penY = 980 + (1001 - 980) * k; lifted = true;
+          } else if (t < 27.80) {
+            penX = ptHbr.x; penY = ptHbr.y;
+          } else {
+            penX = 944; penY = 820 + Math.sin(t * 2.2) * 14; lifted = true;
+          }
+        }
+
+        // ── BEAT 7 (31.28 → 37.65): Green Jade Flat Line (Min 0-1 retention!) ──
+        const pGreen = easeLand(seg(t, 31.65, 33.85));
+        const ptGreen = drawStroke(S.greenMain, pGreen);
+        drawStroke(S.greenSub, easeLand(seg(t, 31.95, 34.05)));
+
+        // Highlight green window 0-1 min
+        const winP = seg(t, 34.45, 35.85);
+        win01Bg.setAttribute('opacity', (0.11 * easeOutCubic(winP)).toFixed(3));
+        for (let i = 0; i < win01Lines.length; i++) {
+          const lp = seg(t, 34.45 + (i / win01Lines.length) * 1.15, 34.72 + (i / win01Lines.length) * 1.15);
+          win01Lines[i].setAttribute('stroke-dashoffset', (80 * (1 - lp)).toFixed(1));
+        }
+        stampPop(greenStamp, seg(t, 34.80, 35.25));
+
+        if (t >= 31.28 && t < 37.65) {
+          penKind = 'green';
+          if (t < 31.65) {
+            const k = easeInOutCubic(seg(t, 31.28, 31.65));
+            penX = 944 + (180 - 944) * k; penY = 820 + (427 - 820) * k; lifted = true;
+          } else if (t <= 33.85) {
+            penX = ptGreen.x; penY = ptGreen.y;
+          } else if (t <= 35.85) {
+            const k = seg(t, 33.85, 35.85);
+            penX = 198 + Math.sin(k * Math.PI * 10) * 16;
+            penY = 430 + k * 540;
+          } else {
+            penX = 210 + (t - 35.85) * 40;
+            penY = 427;
+            lifted = true;
+          }
+        }
+
+        // ── BEAT 8 (37.65 → 42.98): SIGNATURE CLIMAX — Rapid 45° Red Cross-Hatching + Pull-out! ──
+        const hStart = 37.82, hEnd = 40.72;
+        let hatchTipX = 220, hatchTipY = 480;
+        const hGlobal = seg(t, hStart, hEnd);
+        hatchWash.setAttribute('opacity', (0.08 * easeOutCubic(hGlobal)).toFixed(3));
+        for (let i = 0; i < hatchLines.length; i++) {
+          const h = hatchLines[i];
+          const ls = hStart + (i / hatchLines.length) * (hEnd - hStart - 0.14);
+          const lp = seg(t, ls, ls + 0.14);
+          h.el.setAttribute('stroke-dashoffset', (h.len * (1 - lp)).toFixed(1));
+          if (lp > 0 && lp < 1) {
+            // Alternate stroke direction for genuine back-and-forth plotter buzzing!
+            const frac = i % 2 === 0 ? lp : (1 - lp);
+            hatchTipX = Math.max(GX0 + 8, Math.min(GX1 - 8, h.x1 + (h.x2 - h.x1) * frac));
+            hatchTipY = Math.max(GY_TOP + 8, Math.min(990, h.y1 + (h.y2 - h.y1) * frac));
+          }
+        }
+        stampPop(costCallout, seg(t, 39.85, 40.35));
+
+        if (t >= 37.65 && t < 42.98) {
+          penKind = 'red';
+          if (t < hStart) {
+            const k = easeInOutCubic(seg(t, 37.65, hStart));
+            penX = 280 + (180 - 280) * k; penY = 427 + (445 - 427) * k; lifted = true;
+          } else if (t <= hEnd) {
+            penX = hatchTipX;
+            penY = hatchTipY;
+          } else {
+            penX = 875; penY = 545; lifted = true;
+          }
+        }
+
+        const leadGroup = document.getElementById('lead-paid-group');
+        const divertGroup = document.getElementById('divert-group');
+        leadGroup.setAttribute('opacity', (1 - easeOutCubic(seg(t, 31.20, 31.65))).toFixed(3));
+        divertGroup.setAttribute('opacity', (1 - easeOutCubic(seg(t, 37.55, 38.05))).toFixed(3));
+
+        // ── BEAT 9 (42.98 → 51.652): Green Architectural Title-Block (Cajetín Autonomek) ──
+        const ptCaj = drawStroke(S.cajBorder, easeLand(seg(t, 43.30, 44.85)));
+        const cBgOp = seg(t, 44.20, 44.80);
+        cajBg.setAttribute('opacity', (0.95 * easeOutCubic(cBgOp)).toFixed(3));
+        cajDiv1.setAttribute('opacity', (0.45 * easeOutCubic(cBgOp)).toFixed(3));
+        cajDiv2.setAttribute('opacity', (0.45 * easeOutCubic(cBgOp)).toFixed(3));
+        cajLogo.style.opacity = (easeOutCubic(seg(t, 44.35, 44.95))).toFixed(3);
+        stampPop(cajText, seg(t, 44.50, 45.15));
+        stampPop(cajCta, seg(t, 47.45, 48.05));
+        const ptUl = drawStroke(S.ctaUl, easeOutCubic(seg(t, 48.10, 48.95)));
+
+        if (t >= 42.98) {
+          penKind = 'green';
+          if (t < 43.30) {
+            const k = easeInOutCubic(seg(t, 42.98, 43.30));
+            penX = 875 + (114 - 875) * k; penY = 545 + (1192 - 545) * k; lifted = true;
+          } else if (t <= 44.85) {
+            penX = ptCaj.x; penY = ptCaj.y;
+          } else if (t < 48.10) {
+            const k = easeInOutCubic(seg(t, 44.85, 48.10));
+            penX = 114 + (684 - 114) * k; penY = 1192 + (1291 - 1192) * k; lifted = true;
+          } else if (t <= 48.95) {
+            penX = ptUl.x; penY = ptUl.y;
+          } else {
+            // Park gantry rail cleanly ABOVE the drafting border (y <= 40) so completed sheet is 100% unobstructed!
+            const k = easeInOutCubic(seg(t, 48.95, 49.75));
+            penX = 918 + (1095 - 918) * k;
+            penY = 1291 + (38 - 1291) * k;
+            lifted = true;
+          }
+        }
+
+        // Update physical pen head & brass gantry rail
+        setPenColor(penKind);
+        const jit = lifted ? 0 : Math.sin(t * 92.0) * 0.7;
+        const liftY = lifted ? -12 : 0;
+        const parkRailY = t > 48.95 ? (penY - 62) + (18 - (penY - 62)) * easeInOutCubic(seg(t, 48.95, 49.75)) : (penY - 62);
+        railEl.setAttribute('transform', `translate(0, ${parkRailY.toFixed(1)})`);
+        headEl.setAttribute('transform', `translate(${(penX + jit).toFixed(1)}, ${(penY + liftY).toFixed(1)})`);
+        headShadow.setAttribute('transform', lifted ? 'translate(8, 12) scale(1.06)' : 'translate(0, 0) scale(1)');
+        headShadow.setAttribute('opacity', lifted ? '0.14' : '0.24');
+
+        // Ink bursts
+        updateBursts(t);
+
+        // Camera transform + subtle impact punches
+        const cam = evalCam(t);
+        const p1 = camPunch(t, 1.38, 5, 0.24);
+        const p2 = camPunch(t, 18.02, 7, 0.28);
+        const p3 = camPunch(t, 30.05, 6, 0.26);
+        const p4 = camPunch(t, 40.05, 5, 0.28);
+        const p5 = camPunch(t, 50.08, 4, 0.24);
+        const s = cam.s + p1.ds + p2.ds + p3.ds + p4.ds + p5.ds;
+        const tx = 540 - cam.x * s + p1.dx + p2.dx + p3.dx + p4.dx + p5.dx;
+        const ty = 960 - cam.y * s + p1.dy + p2.dy + p3.dy + p4.dy + p5.dy;
+        camEl.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${s.toFixed(4)})`;
+      }
+
+      // Master seek-safe GSAP timeline driving render(t)
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, {
+        t: DUR,
+        duration: DUR,
+        ease: 'none',
+        onUpdate: () => render(state.t),
+      });
+      render(0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['plotter'] = tl;
+    })();
+  </script>
+</template>

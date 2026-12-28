@@ -37,8 +37,8 @@ Reglas acordadas: **sin** `ui-reel`, **sin** `tilt-shift` · **sin** repetir la 
   - **Voz:** `liam` (`TX3LPaxmHKxFdv7VOQHJ`, `1.12×` con pausas ajustadas, `2.69 pal/s`, `-14.3 LUFS`).
 
 - [x] **CRM vs. ERP vs. Facturación: qué hace cada pieza en tu empresa** — [2026-12-23-crm-erp-facturacion.mp4](../videos/2026-12-23-crm-erp-facturacion.mp4) (`precise-mechanism` · educativo puro 0 % venta · `adam` · `44.1 s`)
-  - **Enfoque:** quitar la confusión de siglas mostrando *antes* (**CRM**: quién escribió, qué pidió, cuándo llamar), *durante* (**ERP**: inventario, costos, operación) y *después* (**Facturación**: documento, impuestos, cobro), con prueba de fallo al retirar la pieza del medio (`SIN STOCK` / `¿QUIÉN RECOMPRA?`) y re-acople sincronizado.
-  - **Estilo usado:** `/precise-mechanism` (lámina anatómica `#F3F0EA`, tren real de 3 engranajes involuta `14 : 20 : 16` en fase exacta, *dye fronts* radiales por color funcional y cierre `"Guárdalo antes de comprar tu próximo software"`).
+  - **Enfoque:** quitar la confusión de siglas mostrando _antes_ (**CRM**: quién escribió, qué pidió, cuándo llamar), _durante_ (**ERP**: inventario, costos, operación) y _después_ (**Facturación**: documento, impuestos, cobro), con prueba de fallo al retirar la pieza del medio (`SIN STOCK` / `¿QUIÉN RECOMPRA?`) y re-acople sincronizado.
+  - **Estilo usado:** `/precise-mechanism` (lámina anatómica `#F3F0EA`, tren real de 3 engranajes involuta `14 : 20 : 16` en fase exacta, _dye fronts_ radiales por color funcional y cierre `"Guárdalo antes de comprar tu próximo software"`).
   - **Voz:** `adam` (`pNInz6obpgDQGcFmaJgB`, `eleven_multilingual_v2`, `1.24×` con pausas ajustadas, `2.80 pal/s`, `-14.2 LUFS`).
 
 - [ ] **¿ChatGPT se queda con los datos de mi empresa? (Chat público vs. API privada)**
@@ -50,9 +50,10 @@ Reglas acordadas: **sin** `ui-reel`, **sin** `tilt-shift` · **sin** repetir la 
   - **Estilo usado:** `/stick-explainer` (muñecos de línea articulados en Canvas, 33 planos, bucle con el primer cuadro).
   - **Voz:** `liam` (`TX3LPaxmHKxFdv7VOQHJ`, `eleven_multilingual_v2`, velocidad natural con pausas recortadas, `-14.0 LUFS`).
 
-- [ ] **Qué es un "token" (y por qué la IA cobra por bloques y no por horas)**
-  - **Enfoque:** explicar por qué atender cientos de mensajes cuesta centavos frente a una nómina fija sin caer en promesas mágicas.
-  - **Estilo sugerido:** `/pen-plotter` o `/editorial` (`swiss-motion`).
+- [x] **Qué es un "token" (y por qué la IA cobra por bloques y no por horas)** — [2026-12-28-que-es-un-token.mp4](../videos/2026-12-28-que-es-un-token.mp4) (`pen-plotter` · educativo + posicionamiento sutil Autonomek · `adam` · `44.68 s`)
+  - **Enfoque:** basado en Copy 2 (pulido bajo `/copy-reels`, cero _AI tells_, cero `n8n`). Explica qué es un token (`Ho · la, · ¿cuán · to · cues · ta · un · tur · no?`), ejemplo real (`8 + 9 = 17 tokens ≈ centavos`), gráfica dual XY (`500 chats/día` vs. turno extra), balanza IA vs. vendedor humano y sello sobrio de Autonomek (`autonomek.com`).
+  - **Estilo usado:** `/pen-plotter` (lámina técnica de 4 estilógrafos sobre papel algodón 300g con foley determinista y sello final `03-mineral-jade` con `horizontal-oscuro.png`).
+  - **Voz:** `adam` (`pNInz6obpgDQGcFmaJgB`, `eleven_multilingual_v2`, `atempo=1.22`, `2.49 pal/s`, `-14.1 LUFS`).
 
 - [x] **Qué es GEO (por qué ChatGPT recomienda a tu competencia aunque tú tengas más años)** — [2026-12-23-que-es-geo.mp4](../videos/2026-12-23-que-es-geo.mp4) (`editorial / halftone-dossier` · educativo puro 0 % venta · `adam` · `62.75 s`)
   - **Enfoque:** lado educativo (sin venta) de qué lee realmente una IA al visitar una web: texto claro (qué haces, dónde, cuánto cobras) con cifras, citas y fuentes vs. fotos sueltas. Los datos estructurados se dejaron fuera a propósito: no se encontró evidencia de que aumenten las citas (ver `fuentes.md` del proyecto).

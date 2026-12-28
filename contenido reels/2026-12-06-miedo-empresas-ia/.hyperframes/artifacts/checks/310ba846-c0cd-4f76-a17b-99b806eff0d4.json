@@ -1,0 +1,296 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 7
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "clip_media_fit",
+        "severity": "warning",
+        "message": "Audio \"sfx-connect-click\" is 0.16s but its slot (data-duration) is 0.26s — the slot is shortened to the media length when rendered. Set data-duration to ~0.16s if that isn't intended.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "48.27",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "30"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 4,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 13.408,
+        "selector": "#s2-world > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 571.36,
+          "top": 981,
+          "right": 728.64,
+          "bottom": 1038,
+          "width": 157.28,
+          "height": 57
+        },
+        "containerSelector": "#s2-world > g:nth-of-type(2) > rect:nth-of-type(1)",
+        "text": "CONFIANZA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 594,
+          "top": 935,
+          "right": 706,
+          "bottom": 1110,
+          "width": 112,
+          "height": 175
+        },
+        "lifetime": {
+          "start": 8.54,
+          "end": 18.42
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s2-rasgado.html",
+        "bbox": {
+          "x": 571.36,
+          "y": 981,
+          "width": 157.28,
+          "height": 57
+        },
+        "firstSeen": 13.408,
+        "lastSeen": 13.408,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.408
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 29.498,
+        "selector": "#s4-door-l > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 244.61,
+          "top": 761,
+          "right": 325.5,
+          "bottom": 833,
+          "width": 80.89,
+          "height": 72
+        },
+        "containerSelector": "#s4-box > line:nth-of-type(2)",
+        "text": "CAJA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 237.5,
+          "top": 811,
+          "right": 457.5,
+          "bottom": 811,
+          "width": 220,
+          "height": 0
+        },
+        "lifetime": {
+          "start": 26.44,
+          "end": 34.260000000000005
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-control.html",
+        "bbox": {
+          "x": 244.61,
+          "y": 761,
+          "width": 80.89,
+          "height": 72
+        },
+        "firstSeen": 29.498,
+        "lastSeen": 29.498,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.498
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 29.498,
+        "selector": "#s4-door-r > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 363.5,
+          "top": 761,
+          "right": 473.38,
+          "bottom": 833,
+          "width": 109.88,
+          "height": 72
+        },
+        "containerSelector": "#s4-box > line:nth-of-type(2)",
+        "text": "NEGRA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 237.5,
+          "top": 811,
+          "right": 457.5,
+          "bottom": 811,
+          "width": 220,
+          "height": 0
+        },
+        "lifetime": {
+          "start": 26.44,
+          "end": 34.260000000000005
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/s4-control.html",
+        "bbox": {
+          "x": 363.5,
+          "y": 761,
+          "width": 109.88,
+          "height": 72
+        },
+        "firstSeen": 29.498,
+        "lastSeen": 29.498,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.498
+        ]
+      },
+      {
+        "selector": "div.s5-url",
+        "dataAttributes": {
+          "data-var-text": "brandUrl"
+        },
+        "sourceFile": "compositions/s5-moral.html",
+        "bbox": {
+          "x": 298.77,
+          "y": 1240.28,
+          "width": 382.46,
+          "height": 69
+        },
+        "time": 48.237,
+        "rect": {
+          "left": 298.77,
+          "top": 1240.28,
+          "right": 681.23,
+          "bottom": 1309.28,
+          "width": 382.46,
+          "height": 69
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "autonomek.com",
+        "message": "<div> \"autonomek.com\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 48.237,
+        "lastSeen": 48.237,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          48.237
+        ]
+      }
+    ],
+    "duration": 48.27,
+    "samples": [
+      2.682,
+      8.045,
+      13.408,
+      18.772,
+      24.135,
+      29.498,
+      34.862,
+      40.225,
+      45.588,
+      48.237
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.682,
+      13.408,
+      24.135,
+      34.862,
+      45.588
+    ],
+    "checked": 28,
+    "passed": 28
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 387
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

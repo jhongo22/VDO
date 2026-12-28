@@ -1,0 +1,171 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'InterHF';
+      src: url('assets/fonts/inter-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'InterHF';
+      src: url('assets/fonts/inter-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-display: block;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: transparent;
+      pointer-events: none;
+    }
+    #cap-wrap {
+      position: absolute;
+      left: 72px;
+      right: 118px;
+      top: 1345px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cap-page {
+      position: absolute;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 13px;
+      padding: 15px 28px 17px;
+      background: rgba(23, 22, 19, 0.93);
+      border: 1.5px solid rgba(242, 236, 224, 0.24);
+      border-radius: 5px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.34);
+      opacity: 0;
+      visibility: hidden;
+      max-width: 870px;
+      white-space: nowrap;
+    }
+    .cap-word {
+      font-family: 'InterHF', sans-serif;
+      font-weight: 700;
+      font-size: 46px;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: rgba(242, 236, 224, 0.62);
+      display: inline-block;
+      transform-origin: 50% 80%;
+      border-bottom: 4px solid transparent;
+      padding-bottom: 2px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="captions" data-start="0" data-duration="50.52" data-width="1080" data-height="1920">
+    <div id="cap-wrap" aria-live="off"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const DUR = 50.52;
+      const wrap = document.getElementById('cap-wrap');
+      const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      const ACCENT_RE = /^(quince|cinco|seis|cuatro|trescientas|sesenta|doscientos|hábiles|ocho|jornadas|veinticinco|horas|dos|meses|cuadritos|tinta|archivo|transferencia|dato|365|260|65|325)/i;
+
+      const pages = [];
+      let cur = [];
+      let curLen = 0;
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        const prev = words[i - 1];
+        const gap = prev ? (w.s - prev.e) : 0;
+        const breaksBefore = prev && (/[.,?!;:]$/.test(prev.w) || gap > 0.24 || cur.length >= 3 || curLen + w.w.length > 21);
+        if (breaksBefore && cur.length) {
+          pages.push(cur);
+          cur = [];
+          curLen = 0;
+        }
+        cur.push(w);
+        curLen += w.w.length + 1;
+      }
+      if (cur.length) pages.push(cur);
+
+      const items = pages.map((pg, pi) => {
+        const pe = document.createElement('div');
+        pe.className = 'cap-page';
+        const wEls = pg.map((tok) => {
+          const sp = document.createElement('span');
+          sp.className = 'cap-word';
+          sp.textContent = tok.w;
+          pe.appendChild(sp);
+          return {
+            el: sp,
+            s: tok.s,
+            e: tok.e,
+            isKey: ACCENT_RE.test(tok.w.replace(/[^a-záéíóúñ0-9]/gi, '')),
+          };
+        });
+        wrap.appendChild(pe);
+        const nextPage = pages[pi + 1];
+        const pStart = Math.max(0, pg[0].s - 0.04);
+        const naturalEnd = pg[pg.length - 1].e + 0.16;
+        const pEnd = nextPage ? Math.min(naturalEnd, nextPage[0].s - 0.02) : naturalEnd + 0.35;
+        return { pe, pStart, pEnd, wEls };
+      });
+
+      function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+      function easeOutCubic(v) { return 1 - Math.pow(1 - v, 3); }
+
+      function syncCaptions(now) {
+        for (let i = 0; i < items.length; i++) {
+          const it = items[i];
+          const vis = now >= it.pStart && now < it.pEnd;
+          if (!vis) {
+            it.pe.style.opacity = '0';
+            it.pe.style.visibility = 'hidden';
+            continue;
+          }
+          it.pe.style.opacity = '1';
+          it.pe.style.visibility = 'visible';
+          const enter = easeOutCubic(clamp01((now - it.pStart) / 0.09));
+          it.pe.style.transform = `translateY(${((1 - enter) * 6).toFixed(2)}px)`;
+
+          for (let j = 0; j < it.wEls.length; j++) {
+            const w = it.wEls[j];
+            if (now < w.s - 0.015) {
+              w.el.style.color = 'rgba(242, 236, 224, 0.56)';
+              w.el.style.borderBottomColor = 'transparent';
+              w.el.style.transform = 'translateY(0px) scale(0.96)';
+            } else if (now <= w.e + 0.05) {
+              const p = easeOutCubic(clamp01((now - (w.s - 0.015)) / 0.10));
+              const sc = 0.94 + 0.06 * p;
+              const ty = (1 - p) * 5;
+              w.el.style.color = w.isKey ? '#FF7B6E' : '#F8F3EA';
+              w.el.style.borderBottomColor = w.isKey ? '#E04B3C' : '#F2ECE0';
+              w.el.style.transform = `translateY(${ty.toFixed(2)}px) scale(${sc.toFixed(3)})`;
+            } else {
+              w.el.style.color = w.isKey ? '#F2A39B' : 'rgba(242, 236, 224, 0.94)';
+              w.el.style.borderBottomColor = 'transparent';
+              w.el.style.transform = 'translateY(0px) scale(1)';
+            }
+          }
+        }
+      }
+
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(proxy, {
+        t: DUR,
+        duration: DUR,
+        ease: 'none',
+        onUpdate: () => syncCaptions(proxy.t),
+      }, 0);
+      syncCaptions(0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

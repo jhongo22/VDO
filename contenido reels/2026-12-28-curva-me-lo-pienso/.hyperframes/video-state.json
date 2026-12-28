@@ -1,0 +1,1717 @@
+{
+  "version": 1,
+  "historyId": "e355a2aa-e769-4de1-bb53-9ec59207022f",
+  "currentRevision": "cb12ab47-3f37-4648-8ccd-dd7501250076",
+  "pendingChanges": false,
+  "files": {
+    "AGENTS.md": {
+      "hash": "7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\7a\\7aceedd0bf70429a92b51b3574c17287dd1fad5cf5f820bf4bf2807ba6f44fd8"
+    },
+    "CLAUDE.md": {
+      "hash": "90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\90\\90a2f8510f7b1bd050abdcb843fd702e4618d17ee3209b92e0406c9c5330b1bc"
+    },
+    "STORYBOARD.md": {
+      "hash": "4c866ab35bb7494e4d88ca8712f4ef06326243f095fe1142d79338e1254f02a8",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\4c\\4c866ab35bb7494e4d88ca8712f4ef06326243f095fe1142d79338e1254f02a8"
+    },
+    "assets/fonts/PixelifySans-700-normal.woff2": {
+      "hash": "0f2216c1b7bf13b775e7b825c15e1c8414f3899cbd4120f275cdc96001a053a0",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\0f\\0f2216c1b7bf13b775e7b825c15e1c8414f3899cbd4120f275cdc96001a053a0"
+    },
+    "assets/fonts/inter-500-normal.woff2": {
+      "hash": "b0e7558f4710a1e255b93e3deefe3aebb19f3bb41c150f685a74d3b1a1c79e87",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\b0\\b0e7558f4710a1e255b93e3deefe3aebb19f3bb41c150f685a74d3b1a1c79e87"
+    },
+    "assets/fonts/inter-600-normal.woff2": {
+      "hash": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\62\\62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb"
+    },
+    "assets/fonts/inter-700-normal.woff2": {
+      "hash": "aac638f7503cebb084ec494cf00f75f7d8260d50c2f4e7820bccabba09626a3a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\aa\\aac638f7503cebb084ec494cf00f75f7d8260d50c2f4e7820bccabba09626a3a"
+    },
+    "assets/fonts/inter-tight-latin-700-normal.woff2": {
+      "hash": "9c4f02f38678f2628292d66c4f7a1a6a06af7ffac4d279359b09074e7d0f1fe0",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\9c\\9c4f02f38678f2628292d66c4f7a1a6a06af7ffac4d279359b09074e7d0f1fe0"
+    },
+    "assets/fonts/inter-tight-latin-800-normal.woff2": {
+      "hash": "b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\b4\\b4b4a0877ce8d65c2c194dec15236e4861d3b3c111b3aa3d54fc4efbe6171027"
+    },
+    "assets/fonts/jetbrains-mono-latin-500-normal.woff2": {
+      "hash": "cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\cb\\cb182feeed4d798ff6961d3c79f7026279448fca0676438aaecb21f3fc39553a"
+    },
+    "assets/fonts/poppins-latin-400-normal.woff2": {
+      "hash": "7d93459d86585bfcdbb7e0376056226adb25821ee54b96236fe2123e9560929f",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\7d\\7d93459d86585bfcdbb7e0376056226adb25821ee54b96236fe2123e9560929f"
+    },
+    "assets/fonts/poppins-latin-500-normal.woff2": {
+      "hash": "cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\cd\\cd36de204aca2d5fa263a731f7c20009b5e3d754ba1f1e03c33e93a48f3e7446"
+    },
+    "assets/fonts/poppins-latin-600-normal.woff2": {
+      "hash": "f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\f4\\f4e80d9dfd374d02989b87a27b5ed4cb78fbb177c27f1478e9a8b0afb7513149"
+    },
+    "assets/js/fx-kit.js": {
+      "hash": "f9fcd0827e0b1bcc3288f26917d00c097bef1451d8289e009d1969738c46cb1d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\f9\\f9fcd0827e0b1bcc3288f26917d00c097bef1451d8289e009d1969738c46cb1d"
+    },
+    "assets/js/gsap.min.js": {
+      "hash": "9d6dd3499d49b3f3bc9ddf1754535134354bf787fcd6029beabaf630bf69be44",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\9d\\9d6dd3499d49b3f3bc9ddf1754535134354bf787fcd6029beabaf630bf69be44"
+    },
+    "assets/js/motion-kit.js": {
+      "hash": "7aa00aea52a626b325b5ee011eeeda073ea77508830470e7c34c0693ba64101e",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\7a\\7aa00aea52a626b325b5ee011eeeda073ea77508830470e7c34c0693ba64101e"
+    },
+    "assets/marca/apilado-claro.png": {
+      "hash": "0c7c77e9d7974468fb44725d4d7e580d56301dc7b5886a5ef5f47673acaf0fa9",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\0c\\0c7c77e9d7974468fb44725d4d7e580d56301dc7b5886a5ef5f47673acaf0fa9"
+    },
+    "assets/marca/apilado-oscuro.png": {
+      "hash": "2514d6e4cd7a662ee769d3085d939f9d63c1b530a4c9d26fe8510413d1a4297d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\25\\2514d6e4cd7a662ee769d3085d939f9d63c1b530a4c9d26fe8510413d1a4297d"
+    },
+    "assets/marca/apilado-tarjeta.png": {
+      "hash": "56b9b0ef3b76932d3d4cbbab3e0c86c6f1cb1f87fee834a9578d9491ece54032",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\56\\56b9b0ef3b76932d3d4cbbab3e0c86c6f1cb1f87fee834a9578d9491ece54032"
+    },
+    "assets/marca/avatar-circular.png": {
+      "hash": "d71b7c6c5d03b30efe934ebcb31a843e7c9b20d1aceb1cc1206f467cc3575071",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\d7\\d71b7c6c5d03b30efe934ebcb31a843e7c9b20d1aceb1cc1206f467cc3575071"
+    },
+    "assets/marca/horizontal-claro.png": {
+      "hash": "3c64a21f3e712176617c6fc721fa54e2c0c0671a47ac63a0a6acdf42ca54d537",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\3c\\3c64a21f3e712176617c6fc721fa54e2c0c0671a47ac63a0a6acdf42ca54d537"
+    },
+    "assets/marca/horizontal-oscuro.png": {
+      "hash": "79110fb4e023272078f36c8754145ed4f0f3056dbdd01966c8137c665538d401",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\79\\79110fb4e023272078f36c8754145ed4f0f3056dbdd01966c8137c665538d401"
+    },
+    "assets/marca/horizontal-tarjeta.png": {
+      "hash": "15b78572bcb0a10d1640db92379253857a8156170b7c7b58ac01460128dbd8b5",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\15\\15b78572bcb0a10d1640db92379253857a8156170b7c7b58ac01460128dbd8b5"
+    },
+    "assets/marca/isotipo-claro.png": {
+      "hash": "74244674ae913fa971aa6e0a2d65365c314ef0908f1bb5368ede6f773642e248",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\74\\74244674ae913fa971aa6e0a2d65365c314ef0908f1bb5368ede6f773642e248"
+    },
+    "assets/marca/isotipo-oscuro.png": {
+      "hash": "1a325a8b8faebc97ef5b91ca66e898145b261ded38c703eae5bb16a1a4ec2598",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\1a\\1a325a8b8faebc97ef5b91ca66e898145b261ded38c703eae5bb16a1a4ec2598"
+    },
+    "assets/marca/isotipo-tile.png": {
+      "hash": "cbc2146e678accfc89a2bd631c17e16b766d339951116ca62546a6ddf621b095",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\cb\\cbc2146e678accfc89a2bd631c17e16b766d339951116ca62546a6ddf621b095"
+    },
+    "assets/motor/explica.css": {
+      "hash": "afce332e7e3978484bed47613a265224d9a15af9de599dce0d79e76ece61d502",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\af\\afce332e7e3978484bed47613a265224d9a15af9de599dce0d79e76ece61d502"
+    },
+    "assets/motor/explica.js": {
+      "hash": "edbcf878e81946ea785dfb915578c05c1c55918669b1281d861b0cd21aacd4fa",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ed\\edbcf878e81946ea785dfb915578c05c1c55918669b1281d861b0cd21aacd4fa"
+    },
+    "assets/motor/fuentes/bricolage-700.ttf": {
+      "hash": "a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\a7\\a737b146fe0d77ffe8a86e3cd16700dd431d3b1e420d4fd80e142cd68a1cb50d"
+    },
+    "assets/motor/fuentes/figtree-500.woff2": {
+      "hash": "80f262452330131819f4f0b9a12276c8ed09f27967df8f8f568a448ae7dd3cbc",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\80\\80f262452330131819f4f0b9a12276c8ed09f27967df8f8f568a448ae7dd3cbc"
+    },
+    "assets/motor/fuentes/figtree-700.woff2": {
+      "hash": "857266a2584328c75970bcb4f156b9cc0ac7ac755e9c360680724fff2ce84cc3",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\85\\857266a2584328c75970bcb4f156b9cc0ac7ac755e9c360680724fff2ce84cc3"
+    },
+    "assets/motor/fuentes/jetbrainsmono-700.woff": {
+      "hash": "4c5107a03146f54d91fa55983fbdb0ac6f41b10816ad8a38556d2c2db1374a65",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\4c\\4c5107a03146f54d91fa55983fbdb0ac6f41b10816ad8a38556d2c2db1374a65"
+    },
+    "assets/motor/fuentes/licencias/OFL-BricolageGrotesque.txt": {
+      "hash": "537f64ee4afd4ff0f2aad3c8646efd608cb49b8a216cc720de4832c6922cb3ba",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\53\\537f64ee4afd4ff0f2aad3c8646efd608cb49b8a216cc720de4832c6922cb3ba"
+    },
+    "assets/motor/fuentes/licencias/OFL-InstrumentSerif.txt": {
+      "hash": "bc75759b775a42610610fc5d8a56d6c942794ae0bd0030f0d08dc2e3eb3e1962",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\bc\\bc75759b775a42610610fc5d8a56d6c942794ae0bd0030f0d08dc2e3eb3e1962"
+    },
+    "assets/motor/fuentes/licencias/OFL-Inter.txt": {
+      "hash": "05f6002bf3f86f0040a2b0cec4d103346ba12f6659817838196f76a218d55724",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\05\\05f6002bf3f86f0040a2b0cec4d103346ba12f6659817838196f76a218d55724"
+    },
+    "assets/motor/fuentes/licencias/OFL-InterTight.txt": {
+      "hash": "707371a801128a4b3bf8e751b59a86f09204b5b0eaf977ec88f49893ac89d04c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\70\\707371a801128a4b3bf8e751b59a86f09204b5b0eaf977ec88f49893ac89d04c"
+    },
+    "assets/motor/fuentes/licencias/OFL-JetBrainsMono.txt": {
+      "hash": "a56054325c8cf79382a9b8547d0f558dc812b5caa773b84ef8b550e12f3a2b56",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\a5\\a56054325c8cf79382a9b8547d0f558dc812b5caa773b84ef8b550e12f3a2b56"
+    },
+    "assets/motor/fuentes/licencias/OFL-archivo-black.txt": {
+      "hash": "3785c7e1c353739554d20e5e18cacd68b64ee452fbbac1e68ac881616d3ca860",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\37\\3785c7e1c353739554d20e5e18cacd68b64ee452fbbac1e68ac881616d3ca860"
+    },
+    "assets/motor/fuentes/licencias/OFL-cormorant-garamond.txt": {
+      "hash": "1c640f38769fbd413926652db5ce5c29e1ea545f371cd0c0b5b760e6f1f61139",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\1c\\1c640f38769fbd413926652db5ce5c29e1ea545f371cd0c0b5b760e6f1f61139"
+    },
+    "assets/motor/fuentes/licencias/OFL-figtree.txt": {
+      "hash": "b6968cf401df4513645a114d20481bb9854ec0c482258c980e264f58924169af",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\b6\\b6968cf401df4513645a114d20481bb9854ec0c482258c980e264f58924169af"
+    },
+    "assets/motor/fuentes/licencias/OFL-fraunces.txt": {
+      "hash": "f23433fe550b22d364ab5a94c4f73e6e03225fadce87d9678398751dac711988",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\f2\\f23433fe550b22d364ab5a94c4f73e6e03225fadce87d9678398751dac711988"
+    },
+    "assets/motor/fuentes/licencias/OFL-nunito.txt": {
+      "hash": "87e0b5393262ed4b7c1baa0c14f4ced89da7dc8144058bab34b7d28b53a2f0eb",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\87\\87e0b5393262ed4b7c1baa0c14f4ced89da7dc8144058bab34b7d28b53a2f0eb"
+    },
+    "assets/motor/fuentes/licencias/OFL-sora.txt": {
+      "hash": "c5cd544d8ece591c145ae7003c64d3eca32cb6ee6f27e118cbe612d63ed73d40",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\c5\\c5cd544d8ece591c145ae7003c64d3eca32cb6ee6f27e118cbe612d63ed73d40"
+    },
+    "assets/motor/fuentes/licencias/OFL-syne.txt": {
+      "hash": "8aa224061368ae2360a8442abdcb079f3dbf26b7487736db8584a4e883185936",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\8a\\8aa224061368ae2360a8442abdcb079f3dbf26b7487736db8584a4e883185936"
+    },
+    "assets/motor/materiales.js": {
+      "hash": "898f606365eef9795864b94d9abe529c7ba1339856d912989374bb87219ffa6f",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\89\\898f606365eef9795864b94d9abe529c7ba1339856d912989374bb87219ffa6f"
+    },
+    "assets/sfx/carriage_zip.wav": {
+      "hash": "ff1f19f51e79108dcebb351e75fc79cccef22146335ee983e38a6451f45ee205",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ff\\ff1f19f51e79108dcebb351e75fc79cccef22146335ee983e38a6451f45ee205"
+    },
+    "assets/sfx/hatch_rapid.wav": {
+      "hash": "e00f40e9f15c5ccc8bddc9c14e2b93c18d8a08ae1a727a58fced069832224551",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\e0\\e00f40e9f15c5ccc8bddc9c14e2b93c18d8a08ae1a727a58fced069832224551"
+    },
+    "assets/sfx/nib_long.wav": {
+      "hash": "ff1337eb953999fb35de1c75113a9d98663593945bbca9ce3e9df6e244e683b3",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ff\\ff1337eb953999fb35de1c75113a9d98663593945bbca9ce3e9df6e244e683b3"
+    },
+    "assets/sfx/nib_short.wav": {
+      "hash": "2fdfd1687c162b593e6083bbd655197ccca97111c7c6dab208f228146e488714",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\2f\\2fdfd1687c162b593e6083bbd655197ccca97111c7c6dab208f228146e488714"
+    },
+    "assets/sfx/pen_swap.wav": {
+      "hash": "31883b580c00a1dd84dd1ddba05bd1a468f93547f72cd4959ac5c3644b6557a8",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\31\\31883b580c00a1dd84dd1ddba05bd1a468f93547f72cd4959ac5c3644b6557a8"
+    },
+    "assets/sfx/seal_stamp.wav": {
+      "hash": "6ee999096edafdfc1b0ac4a55b939f2019ebd1e83c5fe2a3645ef5697bce1630",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\6e\\6ee999096edafdfc1b0ac4a55b939f2019ebd1e83c5fe2a3645ef5697bce1630"
+    },
+    "assets/voz/timeline.js": {
+      "hash": "74a80be9abe5df9173a4b6b89ba5db6cc1712a285516b3e2157d53304ec231f5",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\74\\74a80be9abe5df9173a4b6b89ba5db6cc1712a285516b3e2157d53304ec231f5"
+    },
+    "assets/voz/timeline.json": {
+      "hash": "34fa86e4d875e45ce95f5891dece2e2251762903f45481db9fdd15c1247d624c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\34\\34fa86e4d875e45ce95f5891dece2e2251762903f45481db9fdd15c1247d624c"
+    },
+    "compositions/captions.html": {
+      "hash": "83e5b326efab5f313c864140eb22cbb9fe36b294990e6cc9a1c8bb588d69ae3a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\83\\83e5b326efab5f313c864140eb22cbb9fe36b294990e6cc9a1c8bb588d69ae3a"
+    },
+    "compositions/plotter.html": {
+      "hash": "60d97966d43eaf515739cb72781181ebc1ec4aa0db801398d395bb25cdd24078",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\60\\60d97966d43eaf515739cb72781181ebc1ec4aa0db801398d395bb25cdd24078"
+    },
+    "estilo.json": {
+      "hash": "2d2102d3a4f8199707c554a9eb7249df817c47a550f8b66b9c956c332e559536",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\2d\\2d2102d3a4f8199707c554a9eb7249df817c47a550f8b66b9c956c332e559536"
+    },
+    "fuentes.md": {
+      "hash": "a13a48fbe9f3269bb09accc59bfa04deabcef79b90878b67e0d5c48cb460d57c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\a1\\a13a48fbe9f3269bb09accc59bfa04deabcef79b90878b67e0d5c48cb460d57c"
+    },
+    "guion.md": {
+      "hash": "ed0388e8a4d7b575bcd4dcbb6ac39ba39005edcfa8c182f15cb2bb3f35883027",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ed\\ed0388e8a4d7b575bcd4dcbb6ac39ba39005edcfa8c182f15cb2bb3f35883027"
+    },
+    "hyperframes.json": {
+      "hash": "35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\35\\35a6d4ea79ebe911f0d81705f7aace5d8ff0316b745b0311d56af50c9c237cb7"
+    },
+    "index.html": {
+      "hash": "ac9c210f6f5de7446267afa484b26c5365713e8eff5b4eeb0cce1729e58c941a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ac\\ac9c210f6f5de7446267afa484b26c5365713e8eff5b4eeb0cce1729e58c941a"
+    },
+    "meta.json": {
+      "hash": "64c638c7577f46f3f26c4d7541899c1369855edd4c3c640231466556a413c101",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\64\\64c638c7577f46f3f26c4d7541899c1369855edd4c3c640231466556a413c101"
+    },
+    "package.json": {
+      "hash": "f10f56fb242e76355e671bc9606b2058aeced79ac504e439962060e20ba81b65",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\f1\\f10f56fb242e76355e671bc9606b2058aeced79ac504e439962060e20ba81b65"
+    },
+    "scripts/mix_plotter.py": {
+      "hash": "c7d62ab2c6f4962df9ff3517cbf2da79353dda856af22f85c8852c0e2bd0c7c6",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\c7\\c7d62ab2c6f4962df9ff3517cbf2da79353dda856af22f85c8852c0e2bd0c7c6"
+    },
+    "scripts/synth_foley.py": {
+      "hash": "72bc1fae884eaf84b2222d60506ffc3f61f5cbf93c3165ae6a30fae91e668aa1",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\72\\72bc1fae884eaf84b2222d60506ffc3f61f5cbf93c3165ae6a30fae91e668aa1"
+    },
+    "voz.txt": {
+      "hash": "5a2273665a94e26d67f862daa8a57d0cdb8b162c551dc08c03fccb490a18cea6",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\5a\\5a2273665a94e26d67f862daa8a57d0cdb8b162c551dc08c03fccb490a18cea6"
+    },
+    "assets/voz/mezcla-cruda.wav": {
+      "hash": "7f0bc1cdaabfdd94b0c9d5e5f264c56132e055ba5cf1ef4c698380a170e25600",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\7f\\7f0bc1cdaabfdd94b0c9d5e5f264c56132e055ba5cf1ef4c698380a170e25600"
+    },
+    "assets/voz/mezcla.wav": {
+      "hash": "ea111550793a85974562de3c7dfcd37ca803e276d16c28e8ed62a55e4e458a98",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ea\\ea111550793a85974562de3c7dfcd37ca803e276d16c28e8ed62a55e4e458a98"
+    },
+    "assets/voz/musica-minimal-1.wav": {
+      "hash": "91fa3a1d89fb7c8ddce4156341344f3c86c30031500d5f1bcf2614b78ae6cf8d",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\91\\91fa3a1d89fb7c8ddce4156341344f3c86c30031500d5f1bcf2614b78ae6cf8d"
+    },
+    "assets/voz/voz.wav": {
+      "hash": "809e95bb4b22a9a19b91a90a254b64be8b12f7dce1c175946ffaad158a963456",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\80\\809e95bb4b22a9a19b91a90a254b64be8b12f7dce1c175946ffaad158a963456"
+    },
+    "resultados/gancho/contact-sheet.jpg": {
+      "hash": "fa1cab89deb1909b1f863ed43d28be41e847f6f881f983a3242554cb7db5e29a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\fa\\fa1cab89deb1909b1f863ed43d28be41e847f6f881f983a3242554cb7db5e29a"
+    },
+    "resultados/gancho/frame-00-at-0s.png": {
+      "hash": "ea7ebfa12e574dd30fd6f4acf017ca5a1f66915d9cf3d000daab40ff086aee94",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ea\\ea7ebfa12e574dd30fd6f4acf017ca5a1f66915d9cf3d000daab40ff086aee94"
+    },
+    "resultados/gancho/frame-01-at-0.5s.png": {
+      "hash": "9a43e023ee39ca3f2f5dd4c400c30f2c4ee3d2fdbfa5cd4effe4285482d1b3d9",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\9a\\9a43e023ee39ca3f2f5dd4c400c30f2c4ee3d2fdbfa5cd4effe4285482d1b3d9"
+    },
+    "resultados/gancho/frame-02-at-1s.png": {
+      "hash": "20cc3349322823a1a8402685d7a7455989d3a6993f2ff3acf92c1f02a671600b",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\20\\20cc3349322823a1a8402685d7a7455989d3a6993f2ff3acf92c1f02a671600b"
+    },
+    "resultados/gancho/frame-03-at-2s.png": {
+      "hash": "6938b68154ff0ba0f2573a62c95445ccd4a67a6e70ac02cb1efd7f91166eddca",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\69\\6938b68154ff0ba0f2573a62c95445ccd4a67a6e70ac02cb1efd7f91166eddca"
+    },
+    "resultados/gancho/frame-04-at-3s.png": {
+      "hash": "a52db4eb83bc70fa7bb8362672605c4cbd2fd0cd65b838983c7291105c133943",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\a5\\a52db4eb83bc70fa7bb8362672605c4cbd2fd0cd65b838983c7291105c133943"
+    },
+    "resultados/gancho/frame-05-at-51.402s.png": {
+      "hash": "36fbf6ca0e6de34b6de224da6d97df63bd16b3555df42e7cc0741d99df35a68b",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\36\\36fbf6ca0e6de34b6de224da6d97df63bd16b3555df42e7cc0741d99df35a68b"
+    },
+    "resultados/beats/contact-sheet-1.jpg": {
+      "hash": "b73baa00a8c173eca408262a966f87aaf9283d587c9a7816f2beaa5c23057d45",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\b7\\b73baa00a8c173eca408262a966f87aaf9283d587c9a7816f2beaa5c23057d45"
+    },
+    "resultados/beats/contact-sheet-2.jpg": {
+      "hash": "0722af5cfd23bb6c917ac86be111ddb2dfad939fdf52092c39032b19ce6e92a2",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\07\\0722af5cfd23bb6c917ac86be111ddb2dfad939fdf52092c39032b19ce6e92a2"
+    },
+    "resultados/beats/frame-00-at-0s.png": {
+      "hash": "ea7ebfa12e574dd30fd6f4acf017ca5a1f66915d9cf3d000daab40ff086aee94",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ea\\ea7ebfa12e574dd30fd6f4acf017ca5a1f66915d9cf3d000daab40ff086aee94"
+    },
+    "resultados/beats/frame-01-at-1.4s.png": {
+      "hash": "26948b5cce3bea6bbdb88293485063e358082992e9944de6d05fd8559f02326b",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\26\\26948b5cce3bea6bbdb88293485063e358082992e9944de6d05fd8559f02326b"
+    },
+    "resultados/beats/frame-02-at-5.3s.png": {
+      "hash": "ef3cecfd57a44f3635a75c5b8ce7332eeb201e113b3a369b2a9a8a3c17081307",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ef\\ef3cecfd57a44f3635a75c5b8ce7332eeb201e113b3a369b2a9a8a3c17081307"
+    },
+    "resultados/beats/frame-03-at-7.6s.png": {
+      "hash": "6b70daeefe48075e8e27448d34a3d99318d971b630a360e3b8847b7377dcd199",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\6b\\6b70daeefe48075e8e27448d34a3d99318d971b630a360e3b8847b7377dcd199"
+    },
+    "resultados/beats/frame-04-at-12.5s.png": {
+      "hash": "4ba4c51c13b797b7cd156629817427195083f4fe8b0239aa75e0a33231da2598",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\4b\\4ba4c51c13b797b7cd156629817427195083f4fe8b0239aa75e0a33231da2598"
+    },
+    "resultados/beats/frame-05-at-15s.png": {
+      "hash": "c4c2353fd3197a94c98baf8ac92517ad5dda5f7abe10d7fa1187b34e54e07475",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\c4\\c4c2353fd3197a94c98baf8ac92517ad5dda5f7abe10d7fa1187b34e54e07475"
+    },
+    "resultados/beats/frame-06-at-18.2s.png": {
+      "hash": "4e59b05f04840c987c3ff123a27d6b7a50eafbe67bcca0cc054d4b23bf576e1c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\4e\\4e59b05f04840c987c3ff123a27d6b7a50eafbe67bcca0cc054d4b23bf576e1c"
+    },
+    "resultados/beats/frame-07-at-22.2s.png": {
+      "hash": "3b7cebbaad5edf03abff4760a2efd1bbd4e8d326ec6deba7fb71070bd5f87812",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\3b\\3b7cebbaad5edf03abff4760a2efd1bbd4e8d326ec6deba7fb71070bd5f87812"
+    },
+    "resultados/beats/frame-08-at-30.2s.png": {
+      "hash": "d6e2bc59bf2728314f08726192423ca8bf8993f04f7816999825e28b008f4ecb",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\d6\\d6e2bc59bf2728314f08726192423ca8bf8993f04f7816999825e28b008f4ecb"
+    },
+    "resultados/beats/frame-09-at-35.2s.png": {
+      "hash": "724d23afab1c728914aae37095c7ccccbc0a22ca0240f04a95109ff15bfa53ef",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\72\\724d23afab1c728914aae37095c7ccccbc0a22ca0240f04a95109ff15bfa53ef"
+    },
+    "resultados/beats/frame-10-at-39.2s.png": {
+      "hash": "7fec9e3ea07cd785c2ce92bcfe0873886c28410b1d0fea02ef5d0579f5e44923",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\7f\\7fec9e3ea07cd785c2ce92bcfe0873886c28410b1d0fea02ef5d0579f5e44923"
+    },
+    "resultados/beats/frame-11-at-40.8s.png": {
+      "hash": "0247f977a1800a23e8a19c9f4116996b9b58176804c6bedbfe7e3f372a42b87c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\02\\0247f977a1800a23e8a19c9f4116996b9b58176804c6bedbfe7e3f372a42b87c"
+    },
+    "resultados/beats/frame-12-at-45.5s.png": {
+      "hash": "56ff5beeced434ca1322e57bfa3fc4f94745d7ae14ca4572855fff1b72349c96",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\56\\56ff5beeced434ca1322e57bfa3fc4f94745d7ae14ca4572855fff1b72349c96"
+    },
+    "resultados/beats/frame-13-at-50.3s.png": {
+      "hash": "d087b25a6aecb9896adea116a58ac5ad5f7063eb4155478b47cc23a933d8af2f",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\d0\\d087b25a6aecb9896adea116a58ac5ad5f7063eb4155478b47cc23a933d8af2f"
+    },
+    "resultados/beats/frame-14-at-51.402s.png": {
+      "hash": "6fef9e9b874f10ec7be796f4a61c77e8dfe75d05675cc271ae1e1e44b35f2af7",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\6f\\6fef9e9b874f10ec7be796f4a61c77e8dfe75d05675cc271ae1e1e44b35f2af7"
+    },
+    "resultados/review/beat-01-at-5.165s.png": {
+      "hash": "1f5a6a80d402a806ee38219cd76ec17a24701cf0017ab9793e891486ffd5fd55",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\1f\\1f5a6a80d402a806ee38219cd76ec17a24701cf0017ab9793e891486ffd5fd55"
+    },
+    "resultados/review/beat-02-at-15.496s.png": {
+      "hash": "5e6a19446a9a109d50e55397a0a36cd3dc3790db73fdf8c23000b396533cb025",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\5e\\5e6a19446a9a109d50e55397a0a36cd3dc3790db73fdf8c23000b396533cb025"
+    },
+    "resultados/review/beat-03-at-25.826s.png": {
+      "hash": "d5dcdc31aca97404798a5cda671cd11a06cfe7f1f9ffeeef6190e496a1695b82",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\d5\\d5dcdc31aca97404798a5cda671cd11a06cfe7f1f9ffeeef6190e496a1695b82"
+    },
+    "resultados/review/beat-04-at-36.156s.png": {
+      "hash": "95867582fbbe37b3d37bd822f9725561c0f688d2e153d4d9ed95ee5a6cc1b317",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\95\\95867582fbbe37b3d37bd822f9725561c0f688d2e153d4d9ed95ee5a6cc1b317"
+    },
+    "resultados/review/beat-05-at-46.487s.png": {
+      "hash": "427febeb87029be4b6ef833d3e3c06c8a3b16bb68b454f8595507b523d4e4f2c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\42\\427febeb87029be4b6ef833d3e3c06c8a3b16bb68b454f8595507b523d4e4f2c"
+    },
+    "resultados/review/review-beats.jpg": {
+      "hash": "9b1a999da1559d8a28046846789dfe137890539522c0d59ecd751ba7b330fed4",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\9b\\9b1a999da1559d8a28046846789dfe137890539522c0d59ecd751ba7b330fed4"
+    },
+    "resultados/review/review-phone.jpg": {
+      "hash": "e3d9871565b9a61b07762fb17e8f962102b95f203e68deb062e76b9588fdca0b",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\e3\\e3d9871565b9a61b07762fb17e8f962102b95f203e68deb062e76b9588fdca0b"
+    },
+    "resultados/beats_v2/contact-sheet.jpg": {
+      "hash": "42101467baac8b96598a80f709fa928d44ee366ec44a768d4539276c88995946",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\42\\42101467baac8b96598a80f709fa928d44ee366ec44a768d4539276c88995946"
+    },
+    "resultados/beats_v2/frame-00-at-0s.png": {
+      "hash": "0252c211b2e16d48fa0ea909f97c1b4c9787e714b93cd0b2fcbbb76378906fd2",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\02\\0252c211b2e16d48fa0ea909f97c1b4c9787e714b93cd0b2fcbbb76378906fd2"
+    },
+    "resultados/beats_v2/frame-01-at-1.4s.png": {
+      "hash": "891caf119f74eb65442969df25db9782e03e925e4409e329312d8eb26fcd9849",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\89\\891caf119f74eb65442969df25db9782e03e925e4409e329312d8eb26fcd9849"
+    },
+    "resultados/beats_v2/frame-02-at-18.02s.png": {
+      "hash": "68874a16802b993c4431482395bd497f1c152c10a2caa237260d2554747d5b43",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\68\\68874a16802b993c4431482395bd497f1c152c10a2caa237260d2554747d5b43"
+    },
+    "resultados/beats_v2/frame-03-at-30.2s.png": {
+      "hash": "16aef8bb5c3e208b0dcec1c181c33545445eeebda982c14f3938d5f49074d305",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\16\\16aef8bb5c3e208b0dcec1c181c33545445eeebda982c14f3938d5f49074d305"
+    },
+    "resultados/beats_v2/frame-04-at-35.2s.png": {
+      "hash": "babf7c42c5ebe0858f3e8b36a6a612a2325b7b1b0b5ad16c7844b6bb00a73531",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ba\\babf7c42c5ebe0858f3e8b36a6a612a2325b7b1b0b5ad16c7844b6bb00a73531"
+    },
+    "resultados/beats_v2/frame-05-at-40.8s.png": {
+      "hash": "88d6a384f776d98c802050e4fc05340ea2cf1eb720c44a8397246470e56d04ad",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\88\\88d6a384f776d98c802050e4fc05340ea2cf1eb720c44a8397246470e56d04ad"
+    },
+    "resultados/beats_v2/frame-06-at-46s.png": {
+      "hash": "a63f19808ac67fe4ab6b8ee1441d4988561721d42758c0ec9e1977ce2a08822a",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\a6\\a63f19808ac67fe4ab6b8ee1441d4988561721d42758c0ec9e1977ce2a08822a"
+    },
+    "resultados/beats_v2/frame-07-at-50.5s.png": {
+      "hash": "313f730fb7e8d8856aad8ca9d622e0431e96a21379d6b355f576c919174e1eb2",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\31\\313f730fb7e8d8856aad8ca9d622e0431e96a21379d6b355f576c919174e1eb2"
+    },
+    "resultados/beats_v2/frame-08-at-51.402s.png": {
+      "hash": "4b89c0723e8eb3fb70531400e3a124c560d0fb5ea07433ef0114674593f67c8c",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\4b\\4b89c0723e8eb3fb70531400e3a124c560d0fb5ea07433ef0114674593f67c8c"
+    },
+    "resultados/check_final/frame-00-at-14.35s.png": {
+      "hash": "ea814645a00322246c9f36cf13b2f45c34dfbf41ffe084dd9ff16d1ccf1894d0",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ea\\ea814645a00322246c9f36cf13b2f45c34dfbf41ffe084dd9ff16d1ccf1894d0"
+    },
+    "resultados/check_final/frame-01-at-32.32s.png": {
+      "hash": "056c333c5055acbba28a78e36a897497ef8bac3b560e2b366716bac25b7a4d37",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\05\\056c333c5055acbba28a78e36a897497ef8bac3b560e2b366716bac25b7a4d37"
+    },
+    "resultados/check_final/frame-02-at-40.8s.png": {
+      "hash": "f5740170045e8700093512123184a0d53c1ab11c5b2dbd77ce0728f400422ef1",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\f5\\f5740170045e8700093512123184a0d53c1ab11c5b2dbd77ce0728f400422ef1"
+    },
+    "resultados/check_final/frame-03-at-50.5s.png": {
+      "hash": "e27ee72cf963add1a4b77110afafd9c9669d7c1524f6ded07f5407429e90e617",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\e2\\e27ee72cf963add1a4b77110afafd9c9669d7c1524f6ded07f5407429e90e617"
+    },
+    "resultados/check_final/frame-04-at-51.402s.png": {
+      "hash": "7d342676dbf61837f174e0fb789f7123a530bf6ac32e235756c14fc4937f2026",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\7d\\7d342676dbf61837f174e0fb789f7123a530bf6ac32e235756c14fc4937f2026"
+    },
+    "resultados/check_final/contact-sheet.jpg": {
+      "hash": "1483c18de590316f608f6de340968753b97238fff7c1342113654734b4fc9fe7",
+      "content": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\14\\1483c18de590316f608f6de340968753b97238fff7c1342113654734b4fc9fe7"
+    }
+  },
+  "revisions": {
+    "5792680d-ea24-4579-9e0a-a8ada3d7913f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798471164054,
+      "endedAt": 1798471164059,
+      "files": {
+        "compositions/captions.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\38\\384ab4c12867050f78057ec23a2199316183f0ba463dab7038c29c109c9b8b3e",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\38\\387d80ce50ebe3f58027da25a66507fc26d4a5c6ec287e0c089819f0addf036f"
+        },
+        "compositions/plotter.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\d0\\d0906aa199d84ce905aa23b38d65ffe902ad9a9bbe6db5a7afbc6976c299ee5b",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\13\\13596226a89feab41ca0d7f06a83cc61801267ab2f3117d338384a306e6515da"
+        }
+      }
+    },
+    "2a35c7eb-d6aa-49aa-8685-96dbaa1f9b59": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798471258574,
+      "endedAt": 1798471258637,
+      "files": {
+        "resultados/gancho/contact-sheet.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\fa\\fa1cab89deb1909b1f863ed43d28be41e847f6f881f983a3242554cb7db5e29a"
+        },
+        "resultados/gancho/frame-00-at-0s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ea\\ea7ebfa12e574dd30fd6f4acf017ca5a1f66915d9cf3d000daab40ff086aee94"
+        },
+        "resultados/gancho/frame-01-at-0.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\9a\\9a43e023ee39ca3f2f5dd4c400c30f2c4ee3d2fdbfa5cd4effe4285482d1b3d9"
+        },
+        "resultados/gancho/frame-02-at-1s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\20\\20cc3349322823a1a8402685d7a7455989d3a6993f2ff3acf92c1f02a671600b"
+        },
+        "resultados/gancho/frame-03-at-2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\69\\6938b68154ff0ba0f2573a62c95445ccd4a67a6e70ac02cb1efd7f91166eddca"
+        },
+        "resultados/gancho/frame-04-at-3s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\a5\\a52db4eb83bc70fa7bb8362672605c4cbd2fd0cd65b838983c7291105c133943"
+        },
+        "resultados/gancho/frame-05-at-51.402s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\36\\36fbf6ca0e6de34b6de224da6d97df63bd16b3555df42e7cc0741d99df35a68b"
+        }
+      }
+    },
+    "77cca6d2-37e4-4180-b391-fd65df965683": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798471272112,
+      "endedAt": 1798471272246,
+      "files": {
+        "resultados/beats/contact-sheet-1.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\b7\\b73baa00a8c173eca408262a966f87aaf9283d587c9a7816f2beaa5c23057d45"
+        },
+        "resultados/beats/contact-sheet-2.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\07\\0722af5cfd23bb6c917ac86be111ddb2dfad939fdf52092c39032b19ce6e92a2"
+        },
+        "resultados/beats/frame-00-at-0s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ea\\ea7ebfa12e574dd30fd6f4acf017ca5a1f66915d9cf3d000daab40ff086aee94"
+        },
+        "resultados/beats/frame-01-at-1.4s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\26\\26948b5cce3bea6bbdb88293485063e358082992e9944de6d05fd8559f02326b"
+        },
+        "resultados/beats/frame-02-at-5.3s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ef\\ef3cecfd57a44f3635a75c5b8ce7332eeb201e113b3a369b2a9a8a3c17081307"
+        },
+        "resultados/beats/frame-03-at-7.6s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\6b\\6b70daeefe48075e8e27448d34a3d99318d971b630a360e3b8847b7377dcd199"
+        },
+        "resultados/beats/frame-04-at-12.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\4b\\4ba4c51c13b797b7cd156629817427195083f4fe8b0239aa75e0a33231da2598"
+        },
+        "resultados/beats/frame-05-at-15s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\c4\\c4c2353fd3197a94c98baf8ac92517ad5dda5f7abe10d7fa1187b34e54e07475"
+        },
+        "resultados/beats/frame-06-at-18.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\4e\\4e59b05f04840c987c3ff123a27d6b7a50eafbe67bcca0cc054d4b23bf576e1c"
+        },
+        "resultados/beats/frame-07-at-22.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\3b\\3b7cebbaad5edf03abff4760a2efd1bbd4e8d326ec6deba7fb71070bd5f87812"
+        },
+        "resultados/beats/frame-08-at-30.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\d6\\d6e2bc59bf2728314f08726192423ca8bf8993f04f7816999825e28b008f4ecb"
+        },
+        "resultados/beats/frame-09-at-35.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\72\\724d23afab1c728914aae37095c7ccccbc0a22ca0240f04a95109ff15bfa53ef"
+        },
+        "resultados/beats/frame-10-at-39.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\7f\\7fec9e3ea07cd785c2ce92bcfe0873886c28410b1d0fea02ef5d0579f5e44923"
+        },
+        "resultados/beats/frame-11-at-40.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\02\\0247f977a1800a23e8a19c9f4116996b9b58176804c6bedbfe7e3f372a42b87c"
+        },
+        "resultados/beats/frame-12-at-45.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\56\\56ff5beeced434ca1322e57bfa3fc4f94745d7ae14ca4572855fff1b72349c96"
+        },
+        "resultados/beats/frame-13-at-50.3s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\d0\\d087b25a6aecb9896adea116a58ac5ad5f7063eb4155478b47cc23a933d8af2f"
+        },
+        "resultados/beats/frame-14-at-51.402s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\6f\\6fef9e9b874f10ec7be796f4a61c77e8dfe75d05675cc271ae1e1e44b35f2af7"
+        }
+      }
+    },
+    "445bfae6-ada2-4af5-9cce-963d8a71fd3d": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798471392588,
+      "endedAt": 1798471392848,
+      "files": {
+        "compositions/captions.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\38\\387d80ce50ebe3f58027da25a66507fc26d4a5c6ec287e0c089819f0addf036f",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\4e\\4e89e91d2b333a4a1cd01234c83699b672755fbd94af32845721ef4db9ce5f19"
+        },
+        "compositions/plotter.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\13\\13596226a89feab41ca0d7f06a83cc61801267ab2f3117d338384a306e6515da",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\fe\\fee9070385a60623a9e01d6bed552986579cd2a1a72a376dd47adc48ef26d0db"
+        },
+        "resultados/review/beat-01-at-5.165s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\1f\\1f5a6a80d402a806ee38219cd76ec17a24701cf0017ab9793e891486ffd5fd55"
+        },
+        "resultados/review/beat-02-at-15.496s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\5e\\5e6a19446a9a109d50e55397a0a36cd3dc3790db73fdf8c23000b396533cb025"
+        },
+        "resultados/review/beat-03-at-25.826s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\d5\\d5dcdc31aca97404798a5cda671cd11a06cfe7f1f9ffeeef6190e496a1695b82"
+        },
+        "resultados/review/beat-04-at-36.156s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\95\\95867582fbbe37b3d37bd822f9725561c0f688d2e153d4d9ed95ee5a6cc1b317"
+        },
+        "resultados/review/beat-05-at-46.487s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\42\\427febeb87029be4b6ef833d3e3c06c8a3b16bb68b454f8595507b523d4e4f2c"
+        },
+        "resultados/review/review-beats.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\9b\\9b1a999da1559d8a28046846789dfe137890539522c0d59ecd751ba7b330fed4"
+        },
+        "resultados/review/review-phone.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\e3\\e3d9871565b9a61b07762fb17e8f962102b95f203e68deb062e76b9588fdca0b"
+        }
+      }
+    },
+    "ee59bb68-ef4e-4601-87ee-26f21bca7e62": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798471550211,
+      "endedAt": 1798471553176,
+      "files": {
+        "compositions/captions.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\4e\\4e89e91d2b333a4a1cd01234c83699b672755fbd94af32845721ef4db9ce5f19",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\83\\83e5b326efab5f313c864140eb22cbb9fe36b294990e6cc9a1c8bb588d69ae3a"
+        },
+        "compositions/plotter.html": {
+          "before": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\fe\\fee9070385a60623a9e01d6bed552986579cd2a1a72a376dd47adc48ef26d0db",
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\60\\60d97966d43eaf515739cb72781181ebc1ec4aa0db801398d395bb25cdd24078"
+        },
+        "resultados/beats_v2/contact-sheet.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\42\\42101467baac8b96598a80f709fa928d44ee366ec44a768d4539276c88995946"
+        },
+        "resultados/beats_v2/frame-00-at-0s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\02\\0252c211b2e16d48fa0ea909f97c1b4c9787e714b93cd0b2fcbbb76378906fd2"
+        },
+        "resultados/beats_v2/frame-01-at-1.4s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\89\\891caf119f74eb65442969df25db9782e03e925e4409e329312d8eb26fcd9849"
+        },
+        "resultados/beats_v2/frame-02-at-18.02s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\68\\68874a16802b993c4431482395bd497f1c152c10a2caa237260d2554747d5b43"
+        },
+        "resultados/beats_v2/frame-03-at-30.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\16\\16aef8bb5c3e208b0dcec1c181c33545445eeebda982c14f3938d5f49074d305"
+        },
+        "resultados/beats_v2/frame-04-at-35.2s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ba\\babf7c42c5ebe0858f3e8b36a6a612a2325b7b1b0b5ad16c7844b6bb00a73531"
+        },
+        "resultados/beats_v2/frame-05-at-40.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\88\\88d6a384f776d98c802050e4fc05340ea2cf1eb720c44a8397246470e56d04ad"
+        },
+        "resultados/beats_v2/frame-06-at-46s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\a6\\a63f19808ac67fe4ab6b8ee1441d4988561721d42758c0ec9e1977ce2a08822a"
+        },
+        "resultados/beats_v2/frame-07-at-50.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\31\\313f730fb7e8d8856aad8ca9d622e0431e96a21379d6b355f576c919174e1eb2"
+        },
+        "resultados/beats_v2/frame-08-at-51.402s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\4b\\4b89c0723e8eb3fb70531400e3a124c560d0fb5ea07433ef0114674593f67c8c"
+        }
+      }
+    },
+    "cb12ab47-3f37-4648-8ccd-dd7501250076": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1798471766072,
+      "endedAt": 1798471766124,
+      "files": {
+        "resultados/check_final/contact-sheet.jpg": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\14\\1483c18de590316f608f6de340968753b97238fff7c1342113654734b4fc9fe7"
+        },
+        "resultados/check_final/frame-00-at-14.35s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\ea\\ea814645a00322246c9f36cf13b2f45c34dfbf41ffe084dd9ff16d1ccf1894d0"
+        },
+        "resultados/check_final/frame-01-at-32.32s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\05\\056c333c5055acbba28a78e36a897497ef8bac3b560e2b366716bac25b7a4d37"
+        },
+        "resultados/check_final/frame-02-at-40.8s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\f5\\f5740170045e8700093512123184a0d53c1ab11c5b2dbd77ce0728f400422ef1"
+        },
+        "resultados/check_final/frame-03-at-50.5s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\e2\\e27ee72cf963add1a4b77110afafd9c9669d7c1524f6ded07f5407429e90e617"
+        },
+        "resultados/check_final/frame-04-at-51.402s.png": {
+          "before": null,
+          "after": "C:\\Users\\jngonzalez\\.cache\\hyperframes\\history\\e355a2aa-e769-4de1-bb53-9ec59207022f\\blobs\\7d\\7d342676dbf61837f174e0fb789f7123a530bf6ac32e235756c14fc4937f2026"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {
+      "5792680d-ea24-4579-9e0a-a8ada3d7913f": [
+        {
+          "id": "47f5308b-5cda-4440-b7f2-c27383dfb8c5",
+          "scope": "project",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798471222079,
+          "contentHash": "beea1f1e2351b8f0f375916d1e8faaf549c9c0192da7938970908e7ee8101cc0",
+          "revision": "5792680d-ea24-4579-9e0a-a8ada3d7913f",
+          "inputFingerprint": "8520802d9bd4188b34de49a1b780bfdbafc51188137204504a51e46de1f4ecf1",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "78e1c7d9-1f03-4acd-bd83-211fe724a0ca"
+        }
+      ],
+      "445bfae6-ada2-4af5-9cce-963d8a71fd3d": [
+        {
+          "id": "0da17824-8603-4679-b778-45dfaf7f8716",
+          "scope": "project",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798471437460,
+          "contentHash": "e63a1d52f305ec6db937c468efca8ac6bd41ee21b4f64f8d2cb475d3a893a952",
+          "revision": "445bfae6-ada2-4af5-9cce-963d8a71fd3d",
+          "inputFingerprint": "e27e0118e14a587861857148c192e4e166ee0b283e685d9ee54d811973b5ae2f",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "78e1c7d9-1f03-4acd-bd83-211fe724a0ca"
+        }
+      ],
+      "ee59bb68-ef4e-4601-87ee-26f21bca7e62": [
+        {
+          "id": "a3c3334f-3b6f-4288-8a46-3d86b99f8307",
+          "scope": "project",
+          "metadata": {
+            "ok": false,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "faces": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1798471627074,
+          "contentHash": "cb7bb072bcbaf52b52db0e7956afa9f82ef5da22cfb7daffc7bead2872cb6495",
+          "revision": "ee59bb68-ef4e-4601-87ee-26f21bca7e62",
+          "inputFingerprint": "89fbf8758dda8b82606e2cb69c3b95c31d3c71168714d28eb59f9efbdecf5d87",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision",
+          "status": "cleaned",
+          "cleanedAfterRender": "78e1c7d9-1f03-4acd-bd83-211fe724a0ca"
+        }
+      ]
+    },
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "4ef77a22-0e46-4e42-b557-80d353d6e010-4"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "919a3555-6419-444a-993a-6d08fb859bba-0",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\gancho\\frame-00-at-0s.png",
+        "time": 0,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471247314,
+        "contentHash": "ea7ebfa12e574dd30fd6f4acf017ca5a1f66915d9cf3d000daab40ff086aee94",
+        "revision": null,
+        "inputFingerprint": "8520802d9bd4188b34de49a1b780bfdbafc51188137204504a51e46de1f4ecf1",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "919a3555-6419-444a-993a-6d08fb859bba-1",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\gancho\\frame-01-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471247314,
+        "contentHash": "9a43e023ee39ca3f2f5dd4c400c30f2c4ee3d2fdbfa5cd4effe4285482d1b3d9",
+        "revision": null,
+        "inputFingerprint": "8520802d9bd4188b34de49a1b780bfdbafc51188137204504a51e46de1f4ecf1",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "919a3555-6419-444a-993a-6d08fb859bba-2",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\gancho\\frame-02-at-1s.png",
+        "time": 1,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471247315,
+        "contentHash": "20cc3349322823a1a8402685d7a7455989d3a6993f2ff3acf92c1f02a671600b",
+        "revision": null,
+        "inputFingerprint": "8520802d9bd4188b34de49a1b780bfdbafc51188137204504a51e46de1f4ecf1",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "919a3555-6419-444a-993a-6d08fb859bba-3",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\gancho\\frame-03-at-2s.png",
+        "time": 2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471247315,
+        "contentHash": "6938b68154ff0ba0f2573a62c95445ccd4a67a6e70ac02cb1efd7f91166eddca",
+        "revision": null,
+        "inputFingerprint": "8520802d9bd4188b34de49a1b780bfdbafc51188137204504a51e46de1f4ecf1",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "919a3555-6419-444a-993a-6d08fb859bba-4",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\gancho\\frame-04-at-3s.png",
+        "time": 3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471247315,
+        "contentHash": "a52db4eb83bc70fa7bb8362672605c4cbd2fd0cd65b838983c7291105c133943",
+        "revision": null,
+        "inputFingerprint": "8520802d9bd4188b34de49a1b780bfdbafc51188137204504a51e46de1f4ecf1",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "919a3555-6419-444a-993a-6d08fb859bba-5",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\gancho\\frame-05-at-51.402s.png",
+        "time": 51.402,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471247315,
+        "contentHash": "36fbf6ca0e6de34b6de224da6d97df63bd16b3555df42e7cc0741d99df35a68b",
+        "revision": null,
+        "inputFingerprint": "8520802d9bd4188b34de49a1b780bfdbafc51188137204504a51e46de1f4ecf1",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-0",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-00-at-0s.png",
+        "time": 0,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263772,
+        "contentHash": "ea7ebfa12e574dd30fd6f4acf017ca5a1f66915d9cf3d000daab40ff086aee94",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-1",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-01-at-1.4s.png",
+        "time": 1.4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263773,
+        "contentHash": "26948b5cce3bea6bbdb88293485063e358082992e9944de6d05fd8559f02326b",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-2",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-02-at-5.3s.png",
+        "time": 5.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263773,
+        "contentHash": "ef3cecfd57a44f3635a75c5b8ce7332eeb201e113b3a369b2a9a8a3c17081307",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-3",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-03-at-7.6s.png",
+        "time": 7.6,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263773,
+        "contentHash": "6b70daeefe48075e8e27448d34a3d99318d971b630a360e3b8847b7377dcd199",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-4",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-04-at-12.5s.png",
+        "time": 12.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263773,
+        "contentHash": "4ba4c51c13b797b7cd156629817427195083f4fe8b0239aa75e0a33231da2598",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-5",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-05-at-15s.png",
+        "time": 15,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263774,
+        "contentHash": "c4c2353fd3197a94c98baf8ac92517ad5dda5f7abe10d7fa1187b34e54e07475",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-6",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-06-at-18.2s.png",
+        "time": 18.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263774,
+        "contentHash": "4e59b05f04840c987c3ff123a27d6b7a50eafbe67bcca0cc054d4b23bf576e1c",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-7",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-07-at-22.2s.png",
+        "time": 22.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263774,
+        "contentHash": "3b7cebbaad5edf03abff4760a2efd1bbd4e8d326ec6deba7fb71070bd5f87812",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-8",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-08-at-30.2s.png",
+        "time": 30.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263774,
+        "contentHash": "d6e2bc59bf2728314f08726192423ca8bf8993f04f7816999825e28b008f4ecb",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-9",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-09-at-35.2s.png",
+        "time": 35.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263775,
+        "contentHash": "724d23afab1c728914aae37095c7ccccbc0a22ca0240f04a95109ff15bfa53ef",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-10",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-10-at-39.2s.png",
+        "time": 39.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263775,
+        "contentHash": "7fec9e3ea07cd785c2ce92bcfe0873886c28410b1d0fea02ef5d0579f5e44923",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-11",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-11-at-40.8s.png",
+        "time": 40.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263776,
+        "contentHash": "0247f977a1800a23e8a19c9f4116996b9b58176804c6bedbfe7e3f372a42b87c",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-12",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-12-at-45.5s.png",
+        "time": 45.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263776,
+        "contentHash": "56ff5beeced434ca1322e57bfa3fc4f94745d7ae14ca4572855fff1b72349c96",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-13",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-13-at-50.3s.png",
+        "time": 50.3,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263777,
+        "contentHash": "d087b25a6aecb9896adea116a58ac5ad5f7063eb4155478b47cc23a933d8af2f",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6b242125-f83f-47c1-9d67-0585eb277c58-14",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats\\frame-14-at-51.402s.png",
+        "time": 51.402,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471263777,
+        "contentHash": "6fef9e9b874f10ec7be796f4a61c77e8dfe75d05675cc271ae1e1e44b35f2af7",
+        "revision": null,
+        "inputFingerprint": "d305f13c2883e54e9ffd9933c4dca47a208f03245e2c385527d81f00f769bfed",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6e0a4fac-72dc-475e-8016-3890654858ef-0",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\review\\beat-01-at-5.165s.png",
+        "time": 5.165,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "t=5.165"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471275760,
+        "contentHash": "1f5a6a80d402a806ee38219cd76ec17a24701cf0017ab9793e891486ffd5fd55",
+        "revision": null,
+        "inputFingerprint": "91754f6429b1a755ffc0d0b360fe429bb96070d4bbd27f1b6a6124ae352918c6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6e0a4fac-72dc-475e-8016-3890654858ef-1",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\review\\beat-02-at-15.496s.png",
+        "time": 15.496,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "t=15.496"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471275760,
+        "contentHash": "5e6a19446a9a109d50e55397a0a36cd3dc3790db73fdf8c23000b396533cb025",
+        "revision": null,
+        "inputFingerprint": "91754f6429b1a755ffc0d0b360fe429bb96070d4bbd27f1b6a6124ae352918c6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6e0a4fac-72dc-475e-8016-3890654858ef-2",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\review\\beat-03-at-25.826s.png",
+        "time": 25.826,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "t=25.826"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471275761,
+        "contentHash": "d5dcdc31aca97404798a5cda671cd11a06cfe7f1f9ffeeef6190e496a1695b82",
+        "revision": null,
+        "inputFingerprint": "91754f6429b1a755ffc0d0b360fe429bb96070d4bbd27f1b6a6124ae352918c6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6e0a4fac-72dc-475e-8016-3890654858ef-3",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\review\\beat-04-at-36.156s.png",
+        "time": 36.156,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "t=36.156"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471275761,
+        "contentHash": "95867582fbbe37b3d37bd822f9725561c0f688d2e153d4d9ed95ee5a6cc1b317",
+        "revision": null,
+        "inputFingerprint": "91754f6429b1a755ffc0d0b360fe429bb96070d4bbd27f1b6a6124ae352918c6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "6e0a4fac-72dc-475e-8016-3890654858ef-4",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\review\\beat-05-at-46.487s.png",
+        "time": 46.487,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "review": {
+            "role": "beat",
+            "label": "t=46.487"
+          },
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471275762,
+        "contentHash": "427febeb87029be4b6ef833d3e3c06c8a3b16bb68b454f8595507b523d4e4f2c",
+        "revision": null,
+        "inputFingerprint": "91754f6429b1a755ffc0d0b360fe429bb96070d4bbd27f1b6a6124ae352918c6",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "beb2c6e6-523b-4ace-ba47-e2d447598e3d-0",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats_v2\\frame-00-at-0s.png",
+        "time": 0,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471460221,
+        "contentHash": "0252c211b2e16d48fa0ea909f97c1b4c9787e714b93cd0b2fcbbb76378906fd2",
+        "revision": null,
+        "inputFingerprint": "e27e0118e14a587861857148c192e4e166ee0b283e685d9ee54d811973b5ae2f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "beb2c6e6-523b-4ace-ba47-e2d447598e3d-1",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats_v2\\frame-01-at-1.4s.png",
+        "time": 1.4,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471460225,
+        "contentHash": "891caf119f74eb65442969df25db9782e03e925e4409e329312d8eb26fcd9849",
+        "revision": null,
+        "inputFingerprint": "e27e0118e14a587861857148c192e4e166ee0b283e685d9ee54d811973b5ae2f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "beb2c6e6-523b-4ace-ba47-e2d447598e3d-2",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats_v2\\frame-02-at-18.02s.png",
+        "time": 18.02,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471460228,
+        "contentHash": "68874a16802b993c4431482395bd497f1c152c10a2caa237260d2554747d5b43",
+        "revision": null,
+        "inputFingerprint": "e27e0118e14a587861857148c192e4e166ee0b283e685d9ee54d811973b5ae2f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "beb2c6e6-523b-4ace-ba47-e2d447598e3d-3",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats_v2\\frame-03-at-30.2s.png",
+        "time": 30.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471460230,
+        "contentHash": "16aef8bb5c3e208b0dcec1c181c33545445eeebda982c14f3938d5f49074d305",
+        "revision": null,
+        "inputFingerprint": "e27e0118e14a587861857148c192e4e166ee0b283e685d9ee54d811973b5ae2f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "beb2c6e6-523b-4ace-ba47-e2d447598e3d-4",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats_v2\\frame-04-at-35.2s.png",
+        "time": 35.2,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471460232,
+        "contentHash": "babf7c42c5ebe0858f3e8b36a6a612a2325b7b1b0b5ad16c7844b6bb00a73531",
+        "revision": null,
+        "inputFingerprint": "e27e0118e14a587861857148c192e4e166ee0b283e685d9ee54d811973b5ae2f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "beb2c6e6-523b-4ace-ba47-e2d447598e3d-5",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats_v2\\frame-05-at-40.8s.png",
+        "time": 40.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471460233,
+        "contentHash": "88d6a384f776d98c802050e4fc05340ea2cf1eb720c44a8397246470e56d04ad",
+        "revision": null,
+        "inputFingerprint": "e27e0118e14a587861857148c192e4e166ee0b283e685d9ee54d811973b5ae2f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "beb2c6e6-523b-4ace-ba47-e2d447598e3d-6",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats_v2\\frame-06-at-46s.png",
+        "time": 46,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471460235,
+        "contentHash": "a63f19808ac67fe4ab6b8ee1441d4988561721d42758c0ec9e1977ce2a08822a",
+        "revision": null,
+        "inputFingerprint": "e27e0118e14a587861857148c192e4e166ee0b283e685d9ee54d811973b5ae2f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "beb2c6e6-523b-4ace-ba47-e2d447598e3d-7",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats_v2\\frame-07-at-50.5s.png",
+        "time": 50.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471460236,
+        "contentHash": "313f730fb7e8d8856aad8ca9d622e0431e96a21379d6b355f576c919174e1eb2",
+        "revision": null,
+        "inputFingerprint": "e27e0118e14a587861857148c192e4e166ee0b283e685d9ee54d811973b5ae2f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "beb2c6e6-523b-4ace-ba47-e2d447598e3d-8",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\beats_v2\\frame-08-at-51.402s.png",
+        "time": 51.402,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471460237,
+        "contentHash": "4b89c0723e8eb3fb70531400e3a124c560d0fb5ea07433ef0114674593f67c8c",
+        "revision": null,
+        "inputFingerprint": "e27e0118e14a587861857148c192e4e166ee0b283e685d9ee54d811973b5ae2f",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ef77a22-0e46-4e42-b557-80d353d6e010-0",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\check_final\\frame-00-at-14.35s.png",
+        "time": 14.35,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471704229,
+        "contentHash": "ea814645a00322246c9f36cf13b2f45c34dfbf41ffe084dd9ff16d1ccf1894d0",
+        "revision": null,
+        "inputFingerprint": "89fbf8758dda8b82606e2cb69c3b95c31d3c71168714d28eb59f9efbdecf5d87",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ef77a22-0e46-4e42-b557-80d353d6e010-1",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\check_final\\frame-01-at-32.32s.png",
+        "time": 32.32,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471704233,
+        "contentHash": "056c333c5055acbba28a78e36a897497ef8bac3b560e2b366716bac25b7a4d37",
+        "revision": null,
+        "inputFingerprint": "89fbf8758dda8b82606e2cb69c3b95c31d3c71168714d28eb59f9efbdecf5d87",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ef77a22-0e46-4e42-b557-80d353d6e010-2",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\check_final\\frame-02-at-40.8s.png",
+        "time": 40.8,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471704235,
+        "contentHash": "f5740170045e8700093512123184a0d53c1ab11c5b2dbd77ce0728f400422ef1",
+        "revision": null,
+        "inputFingerprint": "89fbf8758dda8b82606e2cb69c3b95c31d3c71168714d28eb59f9efbdecf5d87",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ef77a22-0e46-4e42-b557-80d353d6e010-3",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\check_final\\frame-03-at-50.5s.png",
+        "time": 50.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471704237,
+        "contentHash": "e27ee72cf963add1a4b77110afafd9c9669d7c1524f6ded07f5407429e90e617",
+        "revision": null,
+        "inputFingerprint": "89fbf8758dda8b82606e2cb69c3b95c31d3c71168714d28eb59f9efbdecf5d87",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      },
+      {
+        "scope": "full",
+        "id": "4ef77a22-0e46-4e42-b557-80d353d6e010-4",
+        "image": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\check_final\\frame-04-at-51.402s.png",
+        "time": 51.402,
+        "metadata": {
+          "width": 1080,
+          "height": 1920,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1798471704240,
+        "contentHash": "7d342676dbf61837f174e0fb789f7123a530bf6ac32e235756c14fc4937f2026",
+        "revision": null,
+        "inputFingerprint": "89fbf8758dda8b82606e2cb69c3b95c31d3c71168714d28eb59f9efbdecf5d87",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  },
+  "renders": {
+    "latest": {
+      "id": "78e1c7d9-1f03-4acd-bd83-211fe724a0ca",
+      "completedAt": 1798471976927,
+      "output": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-curva-me-lo-pienso\\resultados\\video-final.mp4",
+      "status": "completed",
+      "revision": "cb12ab47-3f37-4648-8ccd-dd7501250076"
+    },
+    "retainedRevisions": [
+      "cb12ab47-3f37-4648-8ccd-dd7501250076"
+    ]
+  },
+  "pendingArtifactCleanup": []
+}

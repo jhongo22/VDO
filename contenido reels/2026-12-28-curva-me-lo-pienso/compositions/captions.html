@@ -1,0 +1,188 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    #cap-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    #cap-box {
+      position: absolute;
+      left: 76px;
+      width: 892px;
+      top: 1416px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    #cap-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: baseline;
+      gap: 0 14px;
+      max-width: 860px;
+      padding: 16px 30px 18px;
+      background: rgba(244, 239, 228, 0.96);
+      border: 2.8px solid #191d1a;
+      box-shadow: 5px 5px 0 rgba(25, 29, 26, 0.16);
+      opacity: 0;
+    }
+    .cap-w {
+      display: inline-block;
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 52px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #191d1a;
+      transform-origin: 50% 80%;
+      transition: none;
+    }
+    .cap-w.active-red {
+      color: #c93326;
+      text-decoration: underline;
+      text-decoration-thickness: 4.5px;
+      text-underline-offset: 6px;
+    }
+    .cap-w.active-green {
+      color: #1a754e;
+      text-decoration: underline;
+      text-decoration-thickness: 4.5px;
+      text-underline-offset: 6px;
+    }
+    .cap-w.active-ink {
+      color: #191d1a;
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+    .cap-w.dim {
+      opacity: 0.44;
+    }
+  </style>
+
+  <div id="cap-root" data-composition-id="captions" data-start="0" data-duration="51.652" data-width="1080" data-height="1920">
+    <div id="cap-box">
+      <div id="cap-pill"></div>
+    </div>
+  </div>
+
+  <script src="assets/js/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const TL = window.TIMELINE || { palabras: [], dur: 50.852 };
+      const WORDS = TL.palabras || [];
+      const DUR = (TL.dur || 50.852) + 0.8;
+
+      const norm = (s) =>
+        String(s)
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9ñ]/g, '');
+
+      const RED_KEYS = new Set([
+        'tardas', 'diez', 'enfria', 'fria', 'otro', 'desploma', 'roja',
+        'treinta', 'veintiun', 'peor', 'cuarenta', 'dos', 'horas',
+        'invisible', 'costo', 'pagaste', 'pauta', 'espera', 'cinco'
+      ]);
+      const GREEN_KEYS = new Set([
+        'verde', 'tinta', 'primer', 'minuto', 'atrapa', 'listo',
+        'autonomek', 'segundo', 'agenda', 'com', 'responde', 'responder'
+      ]);
+
+      // Group words into crisp 2-4 word archival caption pages respecting punctuation pauses
+      const pages = [];
+      let cur = [];
+      for (let i = 0; i < WORDS.length; i++) {
+        const w = WORDS[i];
+        cur.push(w);
+        const endsPunct = /[.?!:,]$/.test(w.w);
+        const nextGap = i + 1 < WORDS.length ? WORDS[i + 1].s - w.e : 9;
+        const maxLen = cur.length >= 4 || (cur.length >= 3 && cur.map(x => x.w).join(' ').length > 22);
+        if (endsPunct || nextGap > 0.34 || maxLen || i === WORDS.length - 1) {
+          pages.push({
+            s: cur[0].s,
+            e: Math.max(cur[cur.length - 1].e, cur[0].s + 0.25),
+            words: cur,
+          });
+          cur = [];
+        }
+      }
+
+      const pill = document.getElementById('cap-pill');
+      let lastPageIdx = -1;
+      let lastWordIdx = -1;
+
+      function renderCap(t) {
+        let pIdx = -1;
+        for (let i = 0; i < pages.length; i++) {
+          const nextS = i + 1 < pages.length ? pages[i + 1].s : pages[i].e + 0.45;
+          const endShow = Math.min(pages[i].e + 0.30, nextS - 0.02);
+          if (t >= pages[i].s - 0.04 && t <= endShow) {
+            pIdx = i;
+            break;
+          }
+        }
+        if (pIdx === -1) {
+          pill.style.opacity = '0';
+          lastPageIdx = -1;
+          lastWordIdx = -1;
+          return;
+        }
+        const pg = pages[pIdx];
+        pill.style.opacity = '1';
+
+        let wIdx = 0;
+        for (let j = 0; j < pg.words.length; j++) {
+          if (t >= pg.words[j].s - 0.02) wIdx = j;
+        }
+
+        if (pIdx !== lastPageIdx || wIdx !== lastWordIdx) {
+          pill.innerHTML = pg.words
+            .map((w, j) => {
+              const nk = norm(w.w);
+              let cls = 'cap-w';
+              if (j === wIdx) {
+                if (RED_KEYS.has(nk)) cls += ' active-red';
+                else if (GREEN_KEYS.has(nk)) cls += ' active-green';
+                else cls += ' active-ink';
+              } else if (j > wIdx) {
+                cls += ' dim';
+              }
+              return `<span class="${cls}">${w.w}</span>`;
+            })
+            .join('');
+          lastPageIdx = pIdx;
+          lastWordIdx = wIdx;
+        }
+
+        // Crisp subtle pop scale on active word entry
+        const aw = pill.children[wIdx];
+        if (aw) {
+          const wt = Math.max(0, t - pg.words[wIdx].s);
+          const pop = wt < 0.14 ? 0.92 + 0.14 * (1 - Math.pow(1 - wt / 0.14, 2.5)) : 1.0;
+          aw.style.transform = `scale(${pop.toFixed(3)})`;
+        }
+      }
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, { t: DUR, duration: DUR, ease: 'none', onUpdate: () => renderCap(state.t) });
+      renderCap(0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

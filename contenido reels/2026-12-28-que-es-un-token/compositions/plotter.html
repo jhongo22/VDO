@@ -1,0 +1,702 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F4EFE4;
+      color: #1B1C1E;
+    }
+    #paper-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    #stage-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: 0.055em; }
+    .title { font-family: 'Inter Tight', sans-serif; font-weight: 800; letter-spacing: -0.024em; }
+    .sans-b { font-family: 'Inter', sans-serif; font-weight: 700; letter-spacing: -0.01em; }
+    .sans-s { font-family: 'Inter', sans-serif; font-weight: 600; letter-spacing: 0.04em; }
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 46% 38%, rgba(255, 253, 245, 0.14) 0%, rgba(214, 204, 184, 0) 58%, rgba(62, 54, 42, 0.15) 100%);
+    }
+  </style>
+
+  <div id="root" data-composition-id="plotter" data-width="1080" data-height="1920">
+    <canvas id="paper-canvas" width="1080" height="1920" data-layout-ignore="true"></canvas>
+
+    <svg id="stage-svg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="rail-metal" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ECE7DC" />
+          <stop offset="46%" stop-color="#CFC8BA" />
+          <stop offset="100%" stop-color="#A79F90" />
+        </linearGradient>
+        <linearGradient id="pen-barrel" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#1E1F22" />
+          <stop offset="35%" stop-color="#3A3C41" />
+          <stop offset="72%" stop-color="#222326" />
+          <stop offset="100%" stop-color="#111214" />
+        </linearGradient>
+      </defs>
+
+      <g id="cam-world">
+        <!-- Faint graphite drafting grid & double-ruled sheet border -->
+        <g id="layer-pencil" opacity="0.5"></g>
+        <g id="layer-frame"></g>
+
+        <!-- Sheet Header (y: 144..226) -->
+        <g id="layer-header">
+          <text x="116" y="176" class="mono" font-size="14" fill="#1A4B8C">SERIE TÉCNICA · HOJA 07 · GUÍA SIN JERGA</text>
+          <text x="920" y="176" class="mono" font-size="14" fill="#5D5950" text-anchor="end">MED · CO · ESC 1:1</text>
+          <text x="116" y="213" class="title" font-size="30" fill="#1B1C1E">QUÉ ES UN «TOKEN» · IA VS. NÓMINA</text>
+          <line x1="116" y1="226" x2="920" y2="226" stroke="#1B1C1E" stroke-width="2" />
+          <line x1="116" y1="231" x2="920" y2="231" stroke="#1B1C1E" stroke-width="0.9" opacity="0.55" />
+          <!-- Active pen color key dots top-right -->
+          <g transform="translate(814, 198)">
+            <circle cx="0" cy="0" r="6" fill="#C83E2B" />
+            <circle cx="24" cy="0" r="6" fill="#1A4B8C" />
+            <circle cx="48" cy="0" r="6" fill="#1F7A54" />
+            <circle cx="72" cy="0" r="6" fill="#1B1C1E" />
+          </g>
+        </g>
+
+        <!-- HOME Park Cradle (clear corner inside Zone 1 top-right) -->
+        <g id="layer-cradle" opacity="0.6">
+          <circle cx="886" cy="276" r="13" fill="none" stroke="#1B1C1E" stroke-width="1" stroke-dasharray="3 3" />
+          <line x1="870" y1="276" x2="902" y2="276" stroke="#1B1C1E" stroke-width="0.9" />
+          <line x1="886" y1="260" x2="886" y2="292" stroke="#1B1C1E" stroke-width="0.9" />
+          <text x="886" y="306" class="mono" font-size="10.5" fill="#5D5950" text-anchor="middle">HOME</text>
+        </g>
+
+        <!-- ZONE 1: GANCHO (y: 244..486) -->
+        <g id="zone-1">
+          <text x="116" y="276" class="mono" font-size="13.5" fill="#C83E2B">01 · NÓMINA FIJA VS. USO REAL</text>
+          <text x="116" y="316" class="title" font-size="36" fill="#1B1C1E">NO COBRA SALARIO. COBRA BLOQUES.</text>
+          <g id="z1-chart"></g>
+        </g>
+
+        <!-- Zone Divider 1-2 -->
+        <line x1="116" y1="494" x2="920" y2="494" stroke="#1B1C1E" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.5" />
+
+        <!-- ZONE 2: ANATOMÍA DE UN TOKEN (y: 506..716) -->
+        <g id="zone-2">
+          <text x="116" y="528" class="mono" font-size="13.5" fill="#1A4B8C">02 · ANATOMÍA DE UN TOKEN</text>
+          <text x="920" y="528" class="mono" font-size="13.5" fill="#5D5950" text-anchor="end">≈ 1 SÍLABA / BLOQUE CORTO</text>
+          <g id="z2-tokens"></g>
+        </g>
+
+        <!-- Zone Divider 2-3 -->
+        <line x1="116" y1="726" x2="920" y2="726" stroke="#1B1C1E" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.5" />
+
+        <!-- ZONE 3: CONVERSACIÓN REAL + GRÁFICA DUAL XY (y: 738..1030) -->
+        <g id="zone-3">
+          <text x="116" y="762" class="mono" font-size="13.5" fill="#1F7A54">03A · CONVERSACIÓN TIPO</text>
+          <text x="462" y="762" class="mono" font-size="13.5" fill="#C83E2B">03B · ESCALA: 0 → 500 CHATS / DÍA</text>
+          <line x1="442" y1="744" x2="442" y2="1018" stroke="#1B1C1E" stroke-width="1" opacity="0.35" />
+          <g id="z3-dialog"></g>
+          <g id="z3-graph"></g>
+        </g>
+
+        <!-- Zone Divider 3-4 -->
+        <line x1="116" y1="1038" x2="920" y2="1038" stroke="#1B1C1E" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.5" />
+
+        <!-- ZONE 4: BALANZA MECÁNICA IA + HUMANO (y: 1050..1206) -->
+        <g id="zone-4">
+          <text x="116" y="1072" class="mono" font-size="13.5" fill="#1B1C1E">04 · LÍMITE HONESTO · QUÉ HACE CADA UNO</text>
+          <text x="920" y="1072" class="mono" font-size="13" fill="#1F7A54" text-anchor="end">BUENA IMPLEMENTACIÓN</text>
+          <g id="z4-balance"></g>
+        </g>
+
+        <!-- ZONE 5: SELLO OFICIAL AUTONOMEK (03-mineral-jade) (y: 1218..1344) -->
+        <g id="zone-5">
+          <!-- Faint blueprint outline visible before stamp lands -->
+          <rect x="116" y="1220" width="804" height="122" rx="4" fill="none" stroke="#1B1C1E" stroke-width="1" stroke-dasharray="5 5" opacity="0.28" />
+          <g id="autonomek-stamp" opacity="0">
+            <rect x="116" y="1220" width="804" height="122" rx="4" fill="#0B100E" stroke="#A4CEBB" stroke-width="2.4" />
+            <rect x="123" y="1227" width="790" height="108" rx="2" fill="none" stroke="#2C7052" stroke-width="1" />
+            <!-- Official PNG lockup (never redrawn) -->
+            <image href="assets/marca/horizontal-oscuro.png" x="148" y="1244" width="320" height="51" preserveAspectRatio="xMidYMid meet" />
+            <text x="148" y="1317" class="mono" font-size="14" fill="#A4CEBB">AGENTES Y SISTEMAS DE IA · NÚMEROS CLAROS</text>
+            <!-- Right CTA/domain stamp -->
+            <line x1="628" y1="1246" x2="628" y2="1316" stroke="#2C7052" stroke-width="1.2" />
+            <circle cx="662" cy="1269" r="5" fill="#55D099" />
+            <text x="676" y="1274" class="mono" font-size="12.5" fill="#B8C2BD">SERVICIOS DE IA</text>
+            <text x="656" y="1310" class="title" font-size="27" fill="#55D099">autonomek.com</text>
+          </g>
+        </g>
+
+        <!-- Micro pen-swap radial burst -->
+        <g id="layer-fx" data-layout-ignore="true"></g>
+
+        <!-- Mechanical XY Plotter Gantry Rail -->
+        <g id="layer-gantry" data-layout-ignore="true">
+          <rect x="-40" y="6" width="1160" height="14" fill="#1B1C1E" opacity="0.06" />
+          <rect x="-40" y="-12" width="1160" height="9" rx="2" fill="url(#rail-metal)" stroke="#6C665B" stroke-width="0.9" />
+          <line x1="-40" y1="-8.5" x2="1120" y2="-8.5" stroke="#FAF7F0" stroke-width="1" opacity="0.72" />
+          <rect x="-40" y="-20" width="1160" height="3.5" fill="#8D867A" opacity="0.52" />
+          <path d="M 80 -12 v 4 M 160 -12 v 3 M 240 -12 v 4 M 320 -12 v 3 M 400 -12 v 4 M 480 -12 v 3 M 560 -12 v 4 M 640 -12 v 3 M 720 -12 v 4 M 800 -12 v 3 M 880 -12 v 4 M 960 -12 v 3" stroke="#5A554B" stroke-width="0.8" opacity="0.45" />
+        </g>
+
+        <!-- Angled Technical Drafting Pen (nib EXACTLY at 0,0) -->
+        <g id="layer-pen" data-layout-ignore="true">
+          <g id="pen-shadow" opacity="0.22">
+            <ellipse cx="4" cy="3" rx="6" ry="3.2" fill="#1B1C1E" />
+            <path d="M 4 3 L 98 -48 L 108 -38 L 10 9 Z" fill="#1B1C1E" />
+          </g>
+          <g id="pen-carriage" transform="translate(0, -13)">
+            <rect x="-22" y="-14" width="44" height="22" rx="3" fill="#D5CFC2" stroke="#5A554B" stroke-width="1.2" />
+            <rect x="-12" y="-10" width="24" height="5" rx="1.5" fill="#2A2C2F" />
+            <circle cx="-14" cy="1.5" r="2.4" fill="#6F695E" />
+            <circle cx="14" cy="1.5" r="2.4" fill="#6F695E" />
+          </g>
+          <g id="pen-body">
+            <circle id="nib-bead" cx="0" cy="0" r="3.4" fill="#C83E2B" />
+            <path d="M 0 0 L 11 -14 L 17 -8 Z" fill="#E6E4DE" stroke="#2B2C2E" stroke-width="1" />
+            <path d="M 9 -11 L 24 -32 L 35 -21 L 15 -6 Z" fill="#C9C5BC" stroke="#2B2C2E" stroke-width="1.1" />
+            <path id="pen-band" d="M 22 -29 L 33 -44 L 45 -32 L 32 -19 Z" fill="#C83E2B" stroke="#18191B" stroke-width="0.9" />
+            <path d="M 32 -42 L 48 -63 L 61 -50 L 44 -31 Z" fill="#C8A86B" stroke="#4F3E1E" stroke-width="1.1" />
+            <line x1="37" y1="-38" x2="50" y2="-51" stroke="#7A6132" stroke-width="1.2" />
+            <line x1="42" y1="-33" x2="55" y2="-46" stroke="#7A6132" stroke-width="1.2" />
+            <path d="M 47 -61 L 136 -178 L 153 -160 L 59 -49 Z" fill="url(#pen-barrel)" stroke="#111214" stroke-width="1.2" />
+            <path id="pen-cap-stripe" d="M 114 -149 L 124 -161 L 139 -146 L 129 -135 Z" fill="#C83E2B" />
+            <line x1="55" y1="-58" x2="135" y2="-165" stroke="#8C9096" stroke-width="1.5" stroke-linecap="round" opacity="0.55" />
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    <div id="vignette"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script>
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const INK = {
+        black: '#1B1C1E',
+        blue: '#1A4B8C',
+        jade: '#1F7A54',
+        red: '#C83E2B',
+        muted: '#5D5950'
+      };
+
+      function el(tag, attrs, parent) {
+        const n = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const k in attrs) n.setAttribute(k, attrs[k]);
+        }
+        if (parent) parent.appendChild(n);
+        return n;
+      }
+
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // 1. Pre-bake deterministic archival cotton paper grain once
+      (function bakePaper() {
+        const cv = document.getElementById('paper-canvas');
+        const ctx = cv.getContext('2d');
+        const W = 1080, H = 1920;
+        const g = ctx.createLinearGradient(0, 0, W, H);
+        g.addColorStop(0, '#F7F2E8');
+        g.addColorStop(0.55, '#F3EDE0');
+        g.addColorStop(1, '#E9E1D0');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+
+        const light = ctx.createRadialGradient(200, 260, 40, 400, 560, 1280);
+        light.addColorStop(0, 'rgba(255, 253, 245, 0.34)');
+        light.addColorStop(1, 'rgba(232, 224, 206, 0)');
+        ctx.fillStyle = light;
+        ctx.fillRect(0, 0, W, H);
+
+        const rand = mulberry32(20261229);
+        for (let i = 0; i < 6400; i++) {
+          const x = rand() * W, y = rand() * H;
+          const r = 0.55 + rand() * 1.4;
+          ctx.fillStyle = rand() > 0.42
+            ? `rgba(88, 76, 58, ${0.02 + rand() * 0.045})`
+            : `rgba(255, 253, 246, ${0.06 + rand() * 0.09})`;
+          ctx.fillRect(x, y, r, r);
+        }
+        ctx.lineCap = 'round';
+        for (let i = 0; i < 400; i++) {
+          const x = rand() * W, y = rand() * H, len = 6 + rand() * 18, a = rand() * Math.PI * 2;
+          ctx.strokeStyle = rand() > 0.5
+            ? `rgba(110, 96, 74, ${0.028 + rand() * 0.042})`
+            : `rgba(255, 252, 242, ${0.055 + rand() * 0.07})`;
+          ctx.lineWidth = 0.6 + rand() * 0.65;
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + Math.cos(a) * len, y + Math.sin(a) * len);
+          ctx.stroke();
+        }
+      })();
+
+      // 2. Pencil drafting grid & outer sheet frame (x: 92..944, y: 144..1366)
+      const gPencil = document.getElementById('layer-pencil');
+      const gFrame = document.getElementById('layer-frame');
+      for (let x = 116; x <= 920; x += 67) {
+        el('line', { x1: x, y1: 234, x2: x, y2: 1212, stroke: '#BFB7A7', 'stroke-width': 0.7 }, gPencil);
+      }
+      for (let y = 234; y <= 1212; y += 65.2) {
+        el('line', { x1: 116, y1: y, x2: 920, y2: y, stroke: '#BFB7A7', 'stroke-width': 0.7 }, gPencil);
+      }
+      el('rect', { x: 92, y: 144, width: 852, height: 1222, fill: 'none', stroke: INK.black, 'stroke-width': 2.2 }, gFrame);
+      el('rect', { x: 98, y: 150, width: 840, height: 1210, fill: 'none', stroke: INK.black, 'stroke-width': 0.9, opacity: 0.72 }, gFrame);
+      [[82, 134], [954, 134], [82, 1376], [954, 1376]].forEach(([rx, ry]) => {
+        el('line', { x1: rx - 12, y1: ry, x2: rx + 12, y2: ry, stroke: INK.black, 'stroke-width': 1.2 }, gFrame);
+        el('line', { x1: rx, y1: ry - 12, x2: rx, y2: ry + 12, stroke: INK.black, 'stroke-width': 1.2 }, gFrame);
+        el('circle', { cx: rx, cy: ry, r: 4, fill: 'none', stroke: INK.black, 'stroke-width': 1 }, gFrame);
+      });
+
+      function prepPath(pathEl) {
+        const len = pathEl.getTotalLength();
+        pathEl.setAttribute('stroke-dasharray', `${len} ${len}`);
+        pathEl.setAttribute('stroke-dashoffset', `${len}`);
+        return { el: pathEl, len };
+      }
+
+      function applyGroup(arr, prog) {
+        const total = arr.reduce((a, s) => a + s.len, 0);
+        const target = Math.max(0, Math.min(1, prog)) * total;
+        let acc = 0;
+        let active = null;
+        for (let i = 0; i < arr.length; i++) {
+          const s = arr[i];
+          if (target >= acc + s.len) {
+            s.el.setAttribute('stroke-dashoffset', '0');
+            if (i === arr.length - 1) active = s.el.getPointAtLength(s.len);
+          } else if (target > acc) {
+            const loc = (target - acc) / s.len;
+            s.el.setAttribute('stroke-dashoffset', `${s.len * (1 - loc)}`);
+            active = s.el.getPointAtLength(s.len * loc);
+          } else {
+            s.el.setAttribute('stroke-dashoffset', `${s.len}`);
+          }
+          acc += s.len;
+        }
+        return active;
+      }
+
+      // ── ZONE 1: 24h Fixed Payroll vs. Tokens ───────────────────────────────
+      const z1 = document.getElementById('z1-chart');
+      const z1Strokes = [];
+      // Baseline axis
+      el('line', { x1: 122, y1: 446, x2: 912, y2: 446, stroke: INK.black, 'stroke-width': 1.6 }, z1);
+      el('line', { x1: 122, y1: 342, x2: 122, y2: 446, stroke: INK.black, 'stroke-width': 1.4 }, z1);
+      [['00h', 122], ['06h', 318], ['12h', 514], ['18h', 710], ['24h', 906]].forEach(([lbl, x]) => {
+        el('line', { x1: x, y1: 446, x2: x, y2: 454, stroke: INK.black, 'stroke-width': 1.2 }, z1);
+        const t = el('text', { x, y: 472, class: 'mono', 'font-size': 12.5, fill: INK.muted, 'text-anchor': lbl === '00h' ? 'start' : lbl === '24h' ? 'end' : 'middle' }, z1);
+        t.textContent = lbl;
+      });
+      // Red flat payroll line with NIGHT SURCHARGE spike (00h–06h & 20h–24h)
+      const payrollD = 'M 122 362 L 318 362 L 318 386 L 748 386 L 748 358 L 910 358';
+      const pLine = prepPath(el('path', { d: payrollD, fill: 'none', stroke: INK.red, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, z1));
+      z1Strokes.push(pLine);
+      // Diagonal idle red hatching under 00h–06h & 20h–24h ("0 mensajes, igual pagas")
+      for (let x = 132; x < 312; x += 14) {
+        z1Strokes.push(prepPath(el('line', { x1: x, y1: 444, x2: x + 16, y2: 364, stroke: INK.red, 'stroke-width': 1.25, opacity: 0.72 }, z1)));
+      }
+      for (let x = 754; x < 900; x += 14) {
+        z1Strokes.push(prepPath(el('line', { x1: x, y1: 444, x2: x + 16, y2: 360, stroke: INK.red, 'stroke-width': 1.25, opacity: 0.72 }, z1)));
+      }
+      // Subtle red label plates
+      const z1Lbl1 = el('g', { opacity: 0 }, z1);
+      el('rect', { x: 138, y: 392, width: 164, height: 24, rx: 2, fill: '#F4EFE4', 'fill-opacity': 0.96, stroke: INK.red, 'stroke-width': 1 }, z1Lbl1);
+      el('text', { x: 220, y: 408.5, class: 'mono', 'font-size': 11.5, fill: INK.red, 'text-anchor': 'middle', 'data-layout-allow-occlusion': 'true' }, z1Lbl1).textContent = 'RECARGO · 0 CHATS';
+      const z1Lbl2 = el('g', { opacity: 0 }, z1);
+      el('text', { x: 530, y: 376, class: 'mono', 'font-size': 13, fill: INK.red, 'text-anchor': 'middle' }, z1Lbl2).textContent = 'NÓMINA FIJA · $$/HORA';
+
+      // Jade token pulses on demand (tiny bars strictly below token callout plate!)
+      const z1Pulses = [];
+      [356, 372, 412, 488, 504, 594, 650, 666, 822].forEach((px, i) => {
+        const h = 12 + (i % 3) * 5;
+        const bar = el('rect', { x: px, y: 446 - h, width: 8.5, height: h, fill: INK.jade, opacity: 0 }, z1);
+        z1Pulses.push(bar);
+      });
+      const z1TokenNote = el('g', { opacity: 0 }, z1);
+      el('rect', { x: 398, y: 394, width: 266, height: 22, rx: 2, fill: '#F4EFE4', 'fill-opacity': 0.96, stroke: INK.jade, 'stroke-width': 0.9 }, z1TokenNote);
+      el('text', { x: 531, y: 409.5, class: 'mono', 'font-size': 11.5, fill: INK.jade, 'text-anchor': 'middle', 'data-layout-allow-occlusion': 'true' }, z1TokenNote).textContent = '▲ TOKENS: SOLO CUANDO ESCRIBEN';
+
+      // ── ZONE 2: Anatomía de un Token (9 blocks slicing a real Spanish sentence) ──
+      const z2 = document.getElementById('z2-tokens');
+      const z2Strokes = [];
+      const z2Badges = [];
+      const tokens = [
+        { s: 'Ho', w: 66 },
+        { s: 'la,', w: 72 },
+        { s: '¿cuán', w: 108 },
+        { s: 'to', w: 64 },
+        { s: 'cues', w: 92 },
+        { s: 'ta', w: 62 },
+        { s: 'un', w: 64 },
+        { s: 'tur', w: 74 },
+        { s: 'no?', w: 84 }
+      ];
+      let curX = 122;
+      const gap = 14;
+      const by = 574, bh = 74;
+      tokens.forEach((tk, idx) => {
+        const pathD = `M ${curX} ${by} H ${curX + tk.w} V ${by + bh} H ${curX} Z`;
+        const col = idx % 2 === 0 ? INK.blue : INK.black;
+        z2Strokes.push(prepPath(el('path', { d: pathD, fill: 'none', stroke: col, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, z2)));
+        // Small hatched corner cap inside block
+        z2Strokes.push(prepPath(el('line', { x1: curX, y1: by + 18, x2: curX + tk.w, y2: by + 18, stroke: col, 'stroke-width': 0.9, opacity: 0.45 }, z2)));
+        // Badge group (revealed as nib passes)
+        const bg = el('g', { opacity: 0 }, z2);
+        el('text', { x: curX + tk.w / 2, y: by + 13.5, class: 'mono', 'font-size': 10.5, fill: INK.blue, 'text-anchor': 'middle' }, bg).textContent = `T${idx + 1}`;
+        el('text', { x: curX + tk.w / 2, y: by + 54, class: 'title', 'font-size': 27, fill: INK.black, 'text-anchor': 'middle' }, bg).textContent = tk.s;
+        z2Badges.push(bg);
+        curX += tk.w + gap;
+      });
+      // Dimension bracket underneath tokens
+      const dimEnd = curX - gap;
+      z2Strokes.push(prepPath(el('path', { d: `M 122 666 V 676 H ${dimEnd} V 666`, fill: 'none', stroke: INK.blue, 'stroke-width': 1.5 }, z2)));
+      const z2DimLbl = el('g', { opacity: 0 }, z2);
+      el('text', { x: (122 + dimEnd) / 2, y: 702, class: 'mono', 'font-size': 14.5, fill: INK.blue, 'text-anchor': 'middle' }, z2DimLbl).textContent = '9 BLOQUES = 1 MENSAJE CORTO DE CLIENTE';
+
+      // ── ZONE 3A: Conversación Real (Left column x: 116..428) ───────────────
+      const z3d = document.getElementById('z3-dialog');
+      const z3dStrokes = [];
+      // Client bubble (wider for clean badge breathing room)
+      z3dStrokes.push(prepPath(el('path', { d: 'M 122 786 H 404 V 854 H 138 L 122 868 Z', fill: 'none', stroke: INK.black, 'stroke-width': 2 }, z3d)));
+      const cText = el('g', { opacity: 0 }, z3d);
+      el('text', { x: 136, y: 809, class: 'mono', 'font-size': 11, fill: INK.muted }, cText).textContent = 'CLIENTE · WHATSAPP';
+      el('text', { x: 136, y: 836, class: 'sans-b', 'font-size': 17, fill: INK.black }, cText).textContent = '¿Precio y cita mañana?';
+      el('rect', { x: 316, y: 794, width: 78, height: 22, rx: 2, fill: INK.blue }, cText);
+      el('text', { x: 355, y: 809, class: 'mono', 'font-size': 11, fill: '#F7F2E8', 'text-anchor': 'middle' }, cText).textContent = '8 TOKENS';
+
+      // Agent reply bubble
+      z3dStrokes.push(prepPath(el('path', { d: 'M 142 882 H 422 V 964 L 406 950 H 142 Z', fill: 'none', stroke: INK.jade, 'stroke-width': 2.2 }, z3d)));
+      const aText = el('g', { opacity: 0 }, z3d);
+      el('text', { x: 158, y: 905, class: 'mono', 'font-size': 11, fill: INK.jade }, aText).textContent = 'AGENTE IA · 1.1 s';
+      el('text', { x: 158, y: 932, class: 'sans-b', 'font-size': 17, fill: INK.black }, aText).textContent = '¡Claro! 10:30 AM libre.';
+      el('rect', { x: 334, y: 890, width: 78, height: 22, rx: 2, fill: INK.jade }, aText);
+      el('text', { x: 373, y: 905, class: 'mono', 'font-size': 11, fill: '#F7F2E8', 'text-anchor': 'middle' }, aText).textContent = '9 TOKENS';
+
+      // Tally meter bar (17 blocks stacked!)
+      const tallyBlocks = [];
+      for (let i = 0; i < 17; i++) {
+        const bx = 122 + i * 17.5;
+        const r = el('rect', { x: bx, y: 970, width: 13, height: 19, fill: i < 8 ? INK.blue : INK.jade, opacity: 0 }, z3d);
+        tallyBlocks.push(r);
+      }
+      const tallyLbl = el('text', { x: 122, y: 1016, class: 'mono', 'font-size': 13, fill: INK.jade, opacity: 0 }, z3d);
+      tallyLbl.textContent = '17 BLOQUES ≈ CENTAVOS';
+
+      // ── ZONE 3B: Dual XY Cost Graph (Right column x: 462..916) ─────────────
+      const z3g = document.getElementById('z3-graph');
+      const z3gRed = [];
+      const z3gJade = [];
+      // Subtle axes & grid
+      el('line', { x1: 486, y1: 978, x2: 910, y2: 978, stroke: INK.black, 'stroke-width': 1.7 }, z3g);
+      el('line', { x1: 486, y1: 786, x2: 486, y2: 978, stroke: INK.black, 'stroke-width': 1.7 }, z3g);
+      [834, 882, 930].forEach((gy) => {
+        el('line', { x1: 486, y1: gy, x2: 910, y2: gy, stroke: '#BFB7A7', 'stroke-width': 0.9, 'stroke-dasharray': '4 5' }, z3g);
+      });
+      [['0', 486], ['100', 571], ['250', 698], ['500', 908]].forEach(([lbl, gx]) => {
+        const t = el('text', { x: gx, y: 998, class: 'mono', 'font-size': 11.5, fill: INK.muted, 'text-anchor': lbl === '0' ? 'start' : lbl === '500' ? 'end' : 'middle' }, z3g);
+        t.textContent = lbl;
+      });
+      el('text', { x: 478, y: 794, class: 'mono', 'font-size': 11, fill: INK.muted, 'text-anchor': 'end' }, z3g).textContent = '$$';
+
+      // Red staircase: Payroll + Extra Shift!
+      z3gRed.push(prepPath(el('path', {
+        d: 'M 486 898 H 604 V 852 H 742 V 804 H 908',
+        fill: 'none', stroke: INK.red, 'stroke-width': 3.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round'
+      }, z3g)));
+      // Hatching inside red high cost region
+      for (let x = 612; x < 900; x += 18) {
+        const yTop = x < 742 ? 852 : 804;
+        z3gRed.push(prepPath(el('line', { x1: x, y1: yTop + 4, x2: x + 12, y2: 942, stroke: INK.red, 'stroke-width': 1.1, opacity: 0.45 }, z3g)));
+      }
+      // Jade low curve: Tokens scaling gently
+      z3gJade.push(prepPath(el('path', {
+        d: 'M 486 974 Q 650 970 908 946',
+        fill: 'none', stroke: INK.jade, 'stroke-width': 3.8, 'stroke-linecap': 'round'
+      }, z3g)));
+      const gLabels = el('g', { opacity: 0 }, z3g);
+      el('rect', { x: 520, y: 792, width: 204, height: 24, rx: 2, fill: '#F4EFE4', 'fill-opacity': 0.94, stroke: INK.red, 'stroke-width': 1 }, gLabels);
+      el('text', { x: 622, y: 808.5, class: 'mono', 'font-size': 11.5, fill: INK.red, 'text-anchor': 'middle', 'data-layout-allow-occlusion': 'true' }, gLabels).textContent = 'NÓMINA + TURNO EXTRA';
+      el('rect', { x: 676, y: 908, width: 214, height: 24, rx: 2, fill: '#F4EFE4', 'fill-opacity': 0.95, stroke: INK.jade, 'stroke-width': 1.2 }, gLabels);
+      el('text', { x: 783, y: 924.5, class: 'mono', 'font-size': 11.5, fill: INK.jade, 'text-anchor': 'middle', 'data-layout-allow-occlusion': 'true' }, gLabels).textContent = 'TOKENS: CENTAVOS';
+      // Callout footer line
+      el('text', { x: 698, y: 1018, class: 'mono', 'font-size': 11.5, fill: INK.muted, 'text-anchor': 'middle' }, z3g).textContent = 'CONVERSACIONES POR DÍA';
+
+      // ── ZONE 4: Balanza Mecánica IA + Humano (y: 1050..1204) ───────────────
+      const z4 = document.getElementById('z4-balance');
+      const z4Black = [];
+      const z4Jade = [];
+      // Fulcrum base & triangle
+      z4Black.push(prepPath(el('path', { d: 'M 476 1196 H 560 M 518 1134 L 542 1196 H 494 Z', fill: 'none', stroke: INK.black, 'stroke-width': 2.2, 'stroke-linejoin': 'round' }, z4)));
+      // Horizontal balance beam
+      z4Black.push(prepPath(el('path', { d: 'M 262 1134 H 774', fill: 'none', stroke: INK.black, 'stroke-width': 2.8, 'stroke-linecap': 'round' }, z4)));
+      // Left pan (IA Jade)
+      z4Jade.push(prepPath(el('path', { d: 'M 122 1094 H 416 V 1172 H 122 Z', fill: 'none', stroke: INK.jade, 'stroke-width': 2.3 }, z4)));
+      const bLeftLbl = el('g', { opacity: 0 }, z4);
+      el('text', { x: 138, y: 1122, class: 'mono', 'font-size': 12.5, fill: INK.jade }, bLeftLbl).textContent = 'AGENTE IA · 24/7';
+      el('text', { x: 138, y: 1152, class: 'sans-b', 'font-size': 17, fill: INK.black }, bLeftLbl).textContent = 'Filtrar · Cotizar · Agendar';
+      // Right pan (Human Black)
+      z4Black.push(prepPath(el('path', { d: 'M 620 1094 H 914 V 1172 H 620 Z', fill: 'none', stroke: INK.black, 'stroke-width': 2.3 }, z4)));
+      const bRightLbl = el('g', { opacity: 0 }, z4);
+      el('text', { x: 636, y: 1122, class: 'mono', 'font-size': 12.5, fill: INK.red }, bRightLbl).textContent = 'TU VENDEDOR HUMANO';
+      el('text', { x: 636, y: 1152, class: 'sans-b', 'font-size': 17, fill: INK.black }, bRightLbl).textContent = 'Criterio · Cierre · Relación';
+
+      // Pen-swap radial flash group
+      const gFx = document.getElementById('layer-fx');
+      const swapBurst = el('g', { opacity: 0 }, gFx);
+      for (let i = 0; i < 8; i++) {
+        const a = (i * Math.PI * 2) / 8;
+        el('line', { x1: Math.cos(a) * 14, y1: Math.sin(a) * 14, x2: Math.cos(a) * 30, y2: Math.sin(a) * 30, stroke: INK.blue, 'stroke-width': 2.4, 'stroke-linecap': 'round' }, swapBurst);
+      }
+
+      // DOM refs
+      const camWorld = document.getElementById('cam-world');
+      const layerGantry = document.getElementById('layer-gantry');
+      const layerPen = document.getElementById('layer-pen');
+      const penBody = document.getElementById('pen-body');
+      const penShadow = document.getElementById('pen-shadow');
+      const penBand = document.getElementById('pen-band');
+      const penCap = document.getElementById('pen-cap-stripe');
+      const nibBead = document.getElementById('nib-bead');
+      const stampEl = document.getElementById('autonomek-stamp');
+
+      function setPenColor(hex) {
+        penBand.setAttribute('fill', hex);
+        penCap.setAttribute('fill', hex);
+        nibBead.setAttribute('fill', hex);
+      }
+
+      // Seek-safe animation state driven ONLY by GSAP timeline
+      const state = {
+        z1Prog: 0.16,   // Frame 0 already actively drawing the red payroll step!
+        z1PulseProg: 0,
+        z2Prog: 0,
+        z3dProg: 0,
+        z3Tally: 0,
+        z3gRedProg: 0,
+        z3gJadeProg: 0,
+        z4BlackProg: 0,
+        z4JadeProg: 0,
+        stampVis: 0,
+        stampScale: 0.96,
+        parkBlend: 0,
+        penLift: 0,
+        swapFlash: 0,
+        penPhase: 0, // 0=red, 1=blue, 2=jade, 3=black
+        camX: 520,
+        camY: 365,
+        camZoom: 1.24
+      };
+
+      let lastNib = { x: 250, y: 362 };
+
+      function renderFrame() {
+        const pt1 = applyGroup(z1Strokes, state.z1Prog);
+        const pt2 = applyGroup(z2Strokes, state.z2Prog);
+        const pt3d = applyGroup(z3dStrokes, state.z3dProg);
+        const pt3r = applyGroup(z3gRed, state.z3gRedProg);
+        const pt3j = applyGroup(z3gJade, state.z3gJadeProg);
+        const pt4b = applyGroup(z4Black, state.z4BlackProg);
+        const pt4j = applyGroup(z4Jade, state.z4JadeProg);
+
+        // Reveal labels smoothly with ink progress
+        z1Lbl1.setAttribute('opacity', `${state.z1Prog > 0.35 ? Math.min(1, (state.z1Prog - 0.35) * 4) : 0}`);
+        z1Lbl2.setAttribute('opacity', `${state.z1Prog > 0.18 ? Math.min(1, (state.z1Prog - 0.18) * 3) : 0}`);
+        z1Pulses.forEach((b, i) => {
+          b.setAttribute('opacity', `${state.z1PulseProg >= (i + 1) / z1Pulses.length ? 0.9 : 0}`);
+        });
+        z1TokenNote.setAttribute('opacity', `${state.z1PulseProg > 0.2 ? Math.min(1, state.z1PulseProg * 2) : 0}`);
+
+        z2Badges.forEach((bg, i) => {
+          const thresh = (i + 0.45) / z2Badges.length;
+          bg.setAttribute('opacity', `${state.z2Prog >= thresh * 0.94 ? 1 : 0}`);
+        });
+        z2DimLbl.setAttribute('opacity', `${state.z2Prog > 0.92 ? 1 : 0}`);
+
+        cText.setAttribute('opacity', `${state.z3dProg > 0.28 ? 1 : 0}`);
+        aText.setAttribute('opacity', `${state.z3dProg > 0.72 ? 1 : 0}`);
+        tallyBlocks.forEach((tb, i) => {
+          tb.setAttribute('opacity', `${state.z3Tally >= (i + 0.6) / tallyBlocks.length ? 0.92 : 0}`);
+        });
+        tallyLbl.setAttribute('opacity', `${state.z3Tally > 0.85 ? 1 : 0}`);
+
+        gLabels.setAttribute('opacity', `${state.z3gJadeProg > 0.45 ? 1 : 0}`);
+        bLeftLbl.setAttribute('opacity', `${state.z4JadeProg > 0.45 ? 1 : 0}`);
+        bRightLbl.setAttribute('opacity', `${state.z4BlackProg > 0.72 ? 1 : 0}`);
+
+        // Stamp seal transform
+        stampEl.setAttribute('opacity', `${state.stampVis}`);
+        stampEl.setAttribute('transform', `translate(518, 1281) scale(${state.stampScale.toFixed(4)}) translate(-518, -1281)`);
+
+        // Determine active pen color & exact live nib position
+        const activeHex = state.penPhase < 0.5 ? INK.red : state.penPhase < 1.5 ? INK.blue : state.penPhase < 2.5 ? INK.jade : INK.black;
+        setPenColor(activeHex);
+
+        let nib = lastNib;
+        if (state.z4JadeProg > 0.001 && state.z4JadeProg < 0.999 && pt4j) nib = pt4j;
+        else if (state.z4BlackProg > 0.001 && state.z4BlackProg < 0.999 && pt4b) nib = pt4b;
+        else if (state.z3gJadeProg > 0.001 && state.z3gJadeProg < 0.999 && pt3j) nib = pt3j;
+        else if (state.z3gRedProg > 0.001 && state.z3gRedProg < 0.999 && pt3r) nib = pt3r;
+        else if (state.z3Tally > 0.001 && state.z3Tally < 0.999 && state.z3gRedProg < 0.001) {
+          // Track the Jade pen live as it stamps the 17 tally blocks!
+          nib = { x: 128 + state.z3Tally * 284, y: 979 };
+        }
+        else if (state.z3dProg > 0.001 && state.z3dProg < 0.999 && pt3d) nib = pt3d;
+        else if (state.z2Prog > 0.001 && state.z2Prog < 0.999 && pt2) nib = pt2;
+        else if (state.z1Prog > 0.001 && pt1 && state.z2Prog < 0.001) nib = pt1;
+        else if (pt4j && state.z4JadeProg >= 0.999) nib = pt4j;
+        lastNib = nib;
+
+        const parkX = 886, parkY = 276;
+        const px = nib.x + (parkX - nib.x) * state.parkBlend;
+        const py = nib.y + (parkY - nib.y) * state.parkBlend;
+
+        const lift = state.penLift;
+        layerGantry.setAttribute('transform', `translate(0, ${py.toFixed(2)})`);
+        layerPen.setAttribute('transform', `translate(${px.toFixed(2)}, ${py.toFixed(2)})`);
+        penBody.setAttribute('transform', `translate(${(lift * 11).toFixed(2)}, ${(-lift * 17).toFixed(2)})`);
+        penShadow.setAttribute('transform', `translate(${(lift * 16).toFixed(2)}, ${(lift * 9).toFixed(2)})`);
+        penShadow.setAttribute('opacity', `${0.23 - lift * 0.10}`);
+        nibBead.setAttribute('opacity', `${lift > 0.45 ? 0 : 1}`);
+
+        if (state.swapFlash > 0.01) {
+          swapBurst.setAttribute('transform', `translate(${px.toFixed(1)}, ${py.toFixed(1)}) scale(${(0.7 + (1 - state.swapFlash) * 0.9).toFixed(2)})`);
+          swapBurst.setAttribute('opacity', `${state.swapFlash}`);
+          for (let i = 0; i < swapBurst.children.length; i++) swapBurst.children[i].setAttribute('stroke', activeHex);
+        } else {
+          swapBurst.setAttribute('opacity', '0');
+        }
+
+        // Apply camera centered cleanly around (518, 760)
+        const z = state.camZoom;
+        const tx = 518 - state.camX * z;
+        const ty = 780 - state.camY * z;
+        camWorld.setAttribute('transform', `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${z.toFixed(4)})`);
+      }
+
+      // 3. Choreograph Timeline Synchronized STRICTLY to Adam ElevenLabs Word Timestamps!
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true, onUpdate: renderFrame });
+
+      function swapPen(at, phase) {
+        tl.to(state, { penLift: 1.0, duration: 0.08, ease: curve('kit.whip') }, at);
+        tl.set(state, { penPhase: phase }, at + 0.09);
+        tl.to(state, { swapFlash: 1.0, duration: 0.04, ease: 'none' }, at + 0.09);
+        tl.to(state, { swapFlash: 0.0, duration: 0.22, ease: curve('kit.reveal') }, at + 0.13);
+        tl.to(state, { penLift: 0.0, duration: 0.08, ease: curve('kit.land') }, at + 0.14);
+      }
+
+      // ── BEAT 1 (0.00 - 7.36 s): Payroll vs Tokens Hook
+      tl.to(state, { z1Prog: 1.0, duration: 4.55, ease: curve('kit.drift') }, 0.0);
+      tl.to(state, { camX: 522, camY: 360, camZoom: 1.24, duration: 4.6, ease: curve('kit.heavy') }, 0.0);
+      tl.to(state, { z1PulseProg: 1.0, duration: 1.9, ease: curve('kit.reveal') }, 5.05);
+
+      // ── BEAT 2 (7.36 - 12.25 s): Token Dissector (Cobalt Blue)
+      swapPen(7.24, 1);
+      tl.to(state, { camX: 520, camY: 605, camZoom: 1.24, duration: 0.82, ease: curve('kit.heavy') }, 7.30);
+      tl.to(state, { z2Prog: 1.0, duration: 4.15, ease: curve('kit.drift') }, 7.56);
+
+      // ── BEAT 3 (12.25 - 18.88 s): Real Dialogue Strip (Jade)
+      swapPen(12.14, 2);
+      tl.to(state, { camX: 292, camY: 894, camZoom: 1.48, duration: 0.86, ease: curve('kit.heavy') }, 12.20);
+      tl.to(state, { z3dProg: 1.0, duration: 3.90, ease: curve('kit.drift') }, 12.60);
+      tl.to(state, { z3Tally: 1.0, duration: 2.05, ease: curve('kit.reveal') }, 16.52);
+
+      // ── BEAT 4 (18.88 - 25.58 s): Dual XY Cost Graph (Red -> Jade)
+      swapPen(18.78, 0);
+      tl.to(state, { camX: 682, camY: 898, camZoom: 1.44, duration: 0.86, ease: curve('kit.heavy') }, 18.84);
+      tl.to(state, { z3gRedProg: 1.0, duration: 2.55, ease: curve('kit.drift') }, 19.35);
+      swapPen(21.95, 2);
+      tl.to(state, { z3gJadeProg: 1.0, duration: 2.45, ease: curve('kit.heavy') }, 22.15);
+
+      // ── BEAT 5 (25.58 - 33.48 s): Mechanical Balance (Black -> Jade)
+      swapPen(25.46, 3);
+      tl.to(state, { camX: 520, camY: 1126, camZoom: 1.24, duration: 0.88, ease: curve('kit.heavy') }, 25.52);
+      tl.to(state, { z4BlackProg: 1.0, duration: 4.15, ease: curve('kit.drift') }, 26.10);
+      swapPen(30.35, 2);
+      tl.to(state, { z4JadeProg: 1.0, duration: 2.65, ease: curve('kit.heavy') }, 30.60);
+
+      // ── BEAT 6 (33.48 - 44.674 s): SIGNATURE PULL-OUT + AUTONOMEK SEAL
+      tl.to(state, { penLift: 0.9, duration: 0.14, ease: curve('kit.whip') }, 33.36);
+      tl.to(state, { parkBlend: 1.0, duration: 1.35, ease: curve('kit.heavy') }, 33.46);
+      tl.to(state, { camX: 518, camY: 758, camZoom: 1.0, duration: 1.45, ease: curve('kit.heavy') }, 33.44);
+
+      // Autonomek Mineral Jade stamp locks right on word "Autonomek" (36.95 s!)
+      tl.to(state, { stampVis: 1.0, stampScale: 1.0, duration: 0.42, ease: curve('kit.land') }, 36.88);
+      // Living subtle camera breath through end so zero dead frames
+      tl.to(state, { camZoom: 1.026, camY: 748, duration: 7.2, ease: curve('kit.drift') }, 37.40);
+      tl.to({}, { duration: 0.02 }, 44.65);
+
+      renderFrame();
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['plotter'] = tl;
+    })();
+  </script>
+</template>

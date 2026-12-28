@@ -1,0 +1,4321 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 622 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "d:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-que-es-un-token\\compositions\\plotter.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 80,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#layer-cradle > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 1018.59,
+          "top": 694.03,
+          "right": 1054.23,
+          "bottom": 712.16,
+          "width": 35.64,
+          "height": 18.13
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(15)",
+        "text": "HOME",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 39.26,
+          "top": 699.46,
+          "right": 1080.44,
+          "bottom": 699.46,
+          "width": 1041.18,
+          "height": 0
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 1018.59,
+          "y": 694.03,
+          "width": 35.64,
+          "height": 18.13
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 12.409,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#zone-1 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 39.26,
+          "top": 651.29,
+          "right": 371.35,
+          "bottom": 674.6,
+          "width": 332.09,
+          "height": 23.31
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(2)",
+        "text": "01 · NÓMINA FIJA VS. USO REAL",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 126.03,
+          "top": 615.03,
+          "right": 126.03,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 651.29,
+          "width": 332.09,
+          "height": 23.31
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 12.409,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#zone-1 > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 39.26,
+          "top": 675.9,
+          "right": 874.13,
+          "bottom": 732.88,
+          "width": 834.87,
+          "height": 56.98
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(2)",
+        "text": "NO COBRA SALARIO. COBRA BLOQUES.",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 126.03,
+          "top": 615.03,
+          "right": 126.03,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 675.9,
+          "width": 834.87,
+          "height": 56.98
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 12.409,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#z1-chart > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 284.95,
+          "top": 906.41,
+          "right": 316.75,
+          "bottom": 928.42,
+          "width": 31.8,
+          "height": 22.01
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(4)",
+        "text": "06h",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 299.56,
+          "top": 615.03,
+          "right": 299.56,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 284.95,
+          "y": 906.41,
+          "width": 31.8,
+          "height": 22.01
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 17.373,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#z1-chart > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 538.77,
+          "top": 906.41,
+          "right": 570.57,
+          "bottom": 928.42,
+          "width": 31.8,
+          "height": 22.01
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(7)",
+        "text": "12h",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 559.85,
+          "top": 615.03,
+          "right": 559.85,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 538.77,
+          "y": 906.41,
+          "width": 31.8,
+          "height": 22.01
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 22.337,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          22.337
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#z1-chart > text:nth-of-type(4)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 792.59,
+          "top": 906.41,
+          "right": 824.39,
+          "bottom": 928.42,
+          "width": 31.8,
+          "height": 22.01
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(10)",
+        "text": "18h",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 820.15,
+          "top": 615.03,
+          "right": 820.15,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 792.59,
+          "y": 906.41,
+          "width": 31.8,
+          "height": 22.01
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 22.337,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          22.337
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#z1-chart > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 459.6,
+          "top": 782.09,
+          "right": 691.18,
+          "bottom": 804.1,
+          "width": 231.58,
+          "height": 22.01
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(6)",
+        "text": "NÓMINA FIJA · $$/HORA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 473.09,
+          "top": 615.03,
+          "right": 473.09,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 459.6,
+          "y": 782.09,
+          "width": 231.58,
+          "height": 22.01
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 22.337,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          22.337
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#zone-2 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 39.26,
+          "top": 977.63,
+          "right": 325.54,
+          "bottom": 1000.94,
+          "width": 286.28,
+          "height": 23.31
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(2)",
+        "text": "02 · ANATOMÍA DE UN TOKEN",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 126.03,
+          "top": 615.03,
+          "right": 126.03,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 977.63,
+          "width": 286.28,
+          "height": 23.31
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 32.265,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#zone-2 > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 794.14,
+          "top": 977.63,
+          "right": 1080,
+          "bottom": 1000.94,
+          "width": 285.86,
+          "height": 23.31
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(10)",
+        "text": "≈ 1 SÍLABA / BLOQUE CORTO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 820.15,
+          "top": 615.03,
+          "right": 820.15,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 794.14,
+          "y": 977.63,
+          "width": 285.86,
+          "height": 23.31
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 32.265,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#zone-3 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 39.26,
+          "top": 1280.66,
+          "right": 302.65,
+          "bottom": 1303.97,
+          "width": 263.39,
+          "height": 23.31
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(2)",
+        "text": "03A · CONVERSACIÓN TIPO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 126.03,
+          "top": 615.03,
+          "right": 126.03,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 1280.66,
+          "width": 263.39,
+          "height": 23.31
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 32.265,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#zone-3 > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 487.33,
+          "top": 1280.66,
+          "right": 865.23,
+          "bottom": 1303.97,
+          "width": 377.9,
+          "height": 23.31
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(7)",
+        "text": "03B · ESCALA: 0 → 500 CHATS / DÍA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 559.85,
+          "top": 615.03,
+          "right": 559.85,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 487.33,
+          "y": 1280.66,
+          "width": 377.9,
+          "height": 23.31
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 32.265,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#z3-graph > text:nth-of-type(6)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 685.65,
+          "top": 1614.77,
+          "right": 900.25,
+          "bottom": 1634.2,
+          "width": 214.6,
+          "height": 19.43
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(9)",
+        "text": "CONVERSACIONES POR DÍA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 733.38,
+          "top": 615.03,
+          "right": 733.38,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 685.65,
+          "y": 1614.77,
+          "width": 214.6,
+          "height": 19.43
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 32.265,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#zone-4 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 39.26,
+          "top": 1682.11,
+          "right": 485.85,
+          "bottom": 1705.42,
+          "width": 446.59,
+          "height": 23.31
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(2)",
+        "text": "04 · LÍMITE HONESTO · QUÉ HACE CADA UNO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 126.03,
+          "top": 615.03,
+          "right": 126.03,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 1682.11,
+          "width": 446.59,
+          "height": 23.31
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 32.265,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.482,
+        "selector": "#zone-4 > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 859.89,
+          "top": 1683.41,
+          "right": 1080,
+          "bottom": 1705.42,
+          "width": 220.11,
+          "height": 22.01
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(11)",
+        "text": "BUENA IMPLEMENTACIÓN",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 906.91,
+          "top": 615.03,
+          "right": 906.91,
+          "bottom": 1881.54,
+          "width": 0,
+          "height": 1266.51
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 859.89,
+          "y": 1683.41,
+          "width": 220.11,
+          "height": 22.01
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 32.265,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 7.446,
+        "selector": "#z1-chart > text:nth-of-type(6)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 375.67,
+          "top": 834.69,
+          "right": 680.27,
+          "bottom": 855.77,
+          "width": 304.6,
+          "height": 21.08
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(6)",
+        "text": "▲ TOKENS: SOLO CUANDO ESCRIBEN",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 430.01,
+          "top": 617.69,
+          "right": 430.01,
+          "bottom": 1830.41,
+          "width": 0,
+          "height": 1212.72
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 375.67,
+          "y": 834.69,
+          "width": 304.6,
+          "height": 21.08
+        },
+        "firstSeen": 7.446,
+        "lastSeen": 22.337,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          7.446,
+          12.409,
+          17.373,
+          22.337
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(1) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 53.31,
+          "top": 759.29,
+          "right": 95.98,
+          "bottom": 800.58,
+          "width": 42.67,
+          "height": 41.29
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(20)",
+        "text": "Ho",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 25.85,
+          "top": 788.32,
+          "right": 1031.81,
+          "bottom": 788.32,
+          "width": 1005.96,
+          "height": 0
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 53.31,
+          "y": 759.29,
+          "width": 42.67,
+          "height": 41.29
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(2) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 160.09,
+          "top": 759.29,
+          "right": 196.9,
+          "bottom": 800.58,
+          "width": 36.81,
+          "height": 41.29
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(3)",
+        "text": "la,",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 193.51,
+          "top": 298.85,
+          "right": 193.51,
+          "bottom": 1522.52,
+          "width": 0,
+          "height": 1223.67
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 160.09,
+          "y": 759.29,
+          "width": 36.81,
+          "height": 41.29
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(3) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 261.68,
+          "top": 759.29,
+          "right": 355.56,
+          "bottom": 800.58,
+          "width": 93.88,
+          "height": 41.29
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(4)",
+        "text": "¿cuán",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 277.34,
+          "top": 298.85,
+          "right": 277.34,
+          "bottom": 1522.52,
+          "width": 0,
+          "height": 1223.67
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 261.68,
+          "y": 759.29,
+          "width": 93.88,
+          "height": 41.29
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(4) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 418.42,
+          "top": 759.29,
+          "right": 449.06,
+          "bottom": 800.58,
+          "width": 30.64,
+          "height": 41.29
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(6)",
+        "text": "to",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 445,
+          "top": 298.85,
+          "right": 445,
+          "bottom": 1522.52,
+          "width": 0,
+          "height": 1223.67
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 418.42,
+          "y": 759.29,
+          "width": 30.64,
+          "height": 41.29
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(5) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 511.7,
+          "top": 759.29,
+          "right": 586.01,
+          "bottom": 800.58,
+          "width": 74.31,
+          "height": 41.29
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(7)",
+        "text": "cues",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 528.83,
+          "top": 298.85,
+          "right": 528.83,
+          "bottom": 1522.52,
+          "width": 0,
+          "height": 1223.67
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 511.7,
+          "y": 759.29,
+          "width": 74.31,
+          "height": 41.29
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(6) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 647.79,
+          "top": 759.29,
+          "right": 677.63,
+          "bottom": 800.58,
+          "width": 29.84,
+          "height": 41.29
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(20)",
+        "text": "ta",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 25.85,
+          "top": 788.32,
+          "right": 1031.81,
+          "bottom": 788.32,
+          "width": 1005.96,
+          "height": 0
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 647.79,
+          "y": 759.29,
+          "width": 29.84,
+          "height": 41.29
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(7) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 739.33,
+          "top": 759.29,
+          "right": 778.78,
+          "bottom": 800.58,
+          "width": 39.45,
+          "height": 41.29
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(20)",
+        "text": "un",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 25.85,
+          "top": 788.32,
+          "right": 1031.81,
+          "bottom": 788.32,
+          "width": 1005.96,
+          "height": 0
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 739.33,
+          "y": 759.29,
+          "width": 39.45,
+          "height": 41.29
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(8) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 854.29,
+          "top": 727.39,
+          "right": 871.51,
+          "bottom": 744.9,
+          "width": 17.22,
+          "height": 17.51
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(11)",
+        "text": "T8",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 864.15,
+          "top": 298.85,
+          "right": 864.15,
+          "bottom": 1522.52,
+          "width": 0,
+          "height": 1223.67
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 854.29,
+          "y": 727.39,
+          "width": 17.22,
+          "height": 17.51
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(8) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 840.99,
+          "top": 759.29,
+          "right": 884.82,
+          "bottom": 800.58,
+          "width": 43.83,
+          "height": 41.29
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(11)",
+        "text": "tur",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 864.15,
+          "top": 298.85,
+          "right": 864.15,
+          "bottom": 1522.52,
+          "width": 0,
+          "height": 1223.67
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 840.99,
+          "y": 759.29,
+          "width": 43.83,
+          "height": 41.29
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(9) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 950.86,
+          "top": 759.29,
+          "right": 1007.67,
+          "bottom": 800.58,
+          "width": 56.81,
+          "height": 41.29
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(20)",
+        "text": "no?",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 25.85,
+          "top": 788.32,
+          "right": 1031.81,
+          "bottom": 788.32,
+          "width": 1005.96,
+          "height": 0
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 950.86,
+          "y": 759.29,
+          "width": 56.81,
+          "height": 41.29
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 12.409,
+        "selector": "#z2-tokens > g:nth-of-type(10) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 306.8,
+          "top": 865.64,
+          "right": 758.37,
+          "bottom": 889.42,
+          "width": 451.57,
+          "height": 23.78
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(5)",
+        "text": "9 BLOQUES = 1 MENSAJE CORTO DE CLIENTE",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 361.17,
+          "top": 298.85,
+          "right": 361.17,
+          "bottom": 1522.52,
+          "width": 0,
+          "height": 1223.67
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 306.8,
+          "y": 865.64,
+          "width": 451.57,
+          "height": 23.78
+        },
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 17.373,
+        "selector": "#z3-dialog > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 287.12,
+          "top": 636.44,
+          "right": 479.08,
+          "bottom": 657.16,
+          "width": 191.96,
+          "height": 20.72
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(2)",
+        "text": "CLIENTE · WHATSAPP",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 356.68,
+          "top": -196.8,
+          "right": 356.68,
+          "bottom": 1250.64,
+          "width": 0,
+          "height": 1447.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 287.12,
+          "y": 636.44,
+          "width": 191.96,
+          "height": 20.72
+        },
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 17.373,
+        "selector": "#z3-dialog > g:nth-of-type(1) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 287.12,
+          "top": 667.52,
+          "right": 564.43,
+          "bottom": 697.12,
+          "width": 277.31,
+          "height": 29.6
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(2)",
+        "text": "¿Precio y cita mañana?",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 356.68,
+          "top": -196.8,
+          "right": 356.68,
+          "bottom": 1250.64,
+          "width": 0,
+          "height": 1447.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 287.12,
+          "y": 667.52,
+          "width": 277.31,
+          "height": 29.6
+        },
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 17.373,
+        "selector": "#z3-dialog > g:nth-of-type(1) > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 543.43,
+          "top": 637.92,
+          "right": 628.73,
+          "bottom": 658.64,
+          "width": 85.3,
+          "height": 20.72
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(4)",
+        "text": "8 TOKENS",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 555,
+          "top": -196.8,
+          "right": 555,
+          "bottom": 1250.64,
+          "width": 0,
+          "height": 1447.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 543.43,
+          "y": 637.92,
+          "width": 85.3,
+          "height": 20.72
+        },
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 17.373,
+        "selector": "#z3-dialog > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 334.48,
+          "top": 778.52,
+          "right": 515.78,
+          "bottom": 799.24,
+          "width": 181.3,
+          "height": 20.72
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(2)",
+        "text": "AGENTE IA · 1.1 s",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 356.68,
+          "top": -196.8,
+          "right": 356.68,
+          "bottom": 1250.64,
+          "width": 0,
+          "height": 1447.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 334.48,
+          "y": 778.52,
+          "width": 181.3,
+          "height": 20.72
+        },
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 17.373,
+        "selector": "#z3-dialog > g:nth-of-type(2) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 334.48,
+          "top": 809.6,
+          "right": 602.85,
+          "bottom": 839.2,
+          "width": 268.37,
+          "height": 29.6
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(2)",
+        "text": "¡Claro! 10:30 AM libre.",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 356.68,
+          "top": -196.8,
+          "right": 356.68,
+          "bottom": 1250.64,
+          "width": 0,
+          "height": 1447.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 334.48,
+          "y": 809.6,
+          "width": 268.37,
+          "height": 29.6
+        },
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 17.373,
+        "selector": "#z3-dialog > g:nth-of-type(2) > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 590.79,
+          "top": 780,
+          "right": 676.09,
+          "bottom": 800.72,
+          "width": 85.3,
+          "height": 20.72
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(5)",
+        "text": "9 TOKENS",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 654.16,
+          "top": -196.8,
+          "right": 654.16,
+          "bottom": 1250.64,
+          "width": 0,
+          "height": 1447.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 590.79,
+          "y": 780,
+          "width": 85.3,
+          "height": 20.72
+        },
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 17.373,
+        "selector": "#z3-dialog > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 266.4,
+          "top": 941.32,
+          "right": 531.07,
+          "bottom": 966.48,
+          "width": 264.67,
+          "height": 25.16
+        },
+        "containerSelector": "#layer-pencil > line:nth-of-type(2)",
+        "text": "17 BLOQUES ≈ CENTAVOS",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 356.68,
+          "top": -196.8,
+          "right": 356.68,
+          "bottom": 1250.64,
+          "width": 0,
+          "height": 1447.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 44.674
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 266.4,
+          "y": 941.32,
+          "width": 264.67,
+          "height": 25.16
+        },
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 27.301,
+        "selector": "#cam-world",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -176.4,
+          "top": -464.96,
+          "right": 1262,
+          "bottom": 1104.88,
+          "width": 1438.4,
+          "height": 1569.84
+        },
+        "containerSelector": "#stage-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 176.4,
+          "right": 182,
+          "top": 464.96
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": -176.4,
+          "y": -464.96,
+          "width": 1438.4,
+          "height": 1569.84
+        },
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#layer-header > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 521.79,
+          "width": 475.02,
+          "height": 23.31
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 39.26,
+          "top": 521.79,
+          "right": 514.28,
+          "bottom": 545.1,
+          "width": 475.02,
+          "height": 23.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SERIE TÉCNICA · HOJA 07 · GUÍA SIN JERGA",
+        "message": "<text> \"SERIE TÉCNICA · HOJA 07 · GUÍA SIN JERGA\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#layer-header > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 866.68,
+          "y": 521.79,
+          "width": 213.32,
+          "height": 23.31
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 866.68,
+          "top": 521.79,
+          "right": 1080,
+          "bottom": 545.1,
+          "width": 213.32,
+          "height": 23.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MED · CO · ESC 1:1",
+        "message": "<text> \"MED · CO · ESC 1:1\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#layer-header > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 550.28,
+          "width": 652.3,
+          "height": 46.62
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 39.26,
+          "top": 550.28,
+          "right": 691.56,
+          "bottom": 596.9,
+          "width": 652.3,
+          "height": 46.62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "QUÉ ES UN «TOKEN» · IA VS. NÓMINA",
+        "message": "<text> \"QUÉ ES UN «TOKEN» · IA VS. NÓMINA\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#layer-cradle > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 1018.59,
+          "y": 694.03,
+          "width": 35.64,
+          "height": 18.13
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 1018.59,
+          "top": 694.03,
+          "right": 1054.23,
+          "bottom": 712.16,
+          "width": 35.64,
+          "height": 18.13
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "HOME",
+        "message": "<text> \"HOME\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#zone-1 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 651.29,
+          "width": 332.09,
+          "height": 23.31
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 39.26,
+          "top": 651.29,
+          "right": 371.35,
+          "bottom": 674.6,
+          "width": 332.09,
+          "height": 23.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "01 · NÓMINA FIJA VS. USO REAL",
+        "message": "<text> \"01 · NÓMINA FIJA VS. USO REAL\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#zone-1 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 675.9,
+          "width": 834.87,
+          "height": 56.98
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 39.26,
+          "top": 675.9,
+          "right": 874.13,
+          "bottom": 732.88,
+          "width": 834.87,
+          "height": 56.98
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "NO COBRA SALARIO. COBRA BLOQUES.",
+        "message": "<text> \"NO COBRA SALARIO. COBRA BLOQUES.\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#z1-chart > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 47.03,
+          "y": 906.41,
+          "width": 31.81,
+          "height": 22.01
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 47.03,
+          "top": 906.41,
+          "right": 78.84,
+          "bottom": 928.42,
+          "width": 31.81,
+          "height": 22.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "00h",
+        "message": "<text> \"00h\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#z1-chart > text:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 792.59,
+          "y": 906.41,
+          "width": 31.8,
+          "height": 22.01
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 792.59,
+          "top": 906.41,
+          "right": 824.39,
+          "bottom": 928.42,
+          "width": 31.8,
+          "height": 22.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "18h",
+        "message": "<text> \"18h\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 22.337,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          22.337
+        ]
+      },
+      {
+        "selector": "#z1-chart > text:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 1030.5,
+          "y": 906.41,
+          "width": 31.81,
+          "height": 22.01
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 1030.5,
+          "top": 906.41,
+          "right": 1062.31,
+          "bottom": 928.42,
+          "width": 31.81,
+          "height": 22.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "24h",
+        "message": "<text> \"24h\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          22.337,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#z1-chart > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": "true"
+        },
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 91.02,
+          "y": 825.47,
+          "width": 165.84,
+          "height": 19.42
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 91.02,
+          "top": 825.47,
+          "right": 256.86,
+          "bottom": 844.89,
+          "width": 165.84,
+          "height": 19.42
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "RECARGO · 0 CHATS",
+        "message": "<text> \"RECARGO · 0 CHATS\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 17.373,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373
+        ]
+      },
+      {
+        "selector": "#zone-2 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 977.63,
+          "width": 286.28,
+          "height": 23.31
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 39.26,
+          "top": 977.63,
+          "right": 325.54,
+          "bottom": 1000.94,
+          "width": 286.28,
+          "height": 23.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "02 · ANATOMÍA DE UN TOKEN",
+        "message": "<text> \"02 · ANATOMÍA DE UN TOKEN\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#zone-2 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 794.14,
+          "y": 977.63,
+          "width": 285.86,
+          "height": 23.31
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 794.14,
+          "top": 977.63,
+          "right": 1080,
+          "bottom": 1000.94,
+          "width": 285.86,
+          "height": 23.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "≈ 1 SÍLABA / BLOQUE CORTO",
+        "message": "<text> \"≈ 1 SÍLABA / BLOQUE CORTO\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          22.337,
+          27.301,
+          32.265,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#zone-3 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 1280.66,
+          "width": 263.39,
+          "height": 23.31
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 39.26,
+          "top": 1280.66,
+          "right": 302.65,
+          "bottom": 1303.97,
+          "width": 263.39,
+          "height": 23.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "03A · CONVERSACIÓN TIPO",
+        "message": "<text> \"03A · CONVERSACIÓN TIPO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          27.301,
+          32.265,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#zone-3 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 487.33,
+          "y": 1280.66,
+          "width": 377.9,
+          "height": 23.31
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 487.33,
+          "top": 1280.66,
+          "right": 865.23,
+          "bottom": 1303.97,
+          "width": 377.9,
+          "height": 23.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "03B · ESCALA: 0 → 500 CHATS / DÍA",
+        "message": "<text> \"03B · ESCALA: 0 → 500 CHATS / DÍA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 17.373,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373
+        ]
+      },
+      {
+        "selector": "#z3-graph > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 518.41,
+          "y": 1588.87,
+          "width": 9.77,
+          "height": 19.43
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 518.41,
+          "top": 1588.87,
+          "right": 528.18,
+          "bottom": 1608.3,
+          "width": 9.77,
+          "height": 19.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0",
+        "message": "<text> \"0\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 17.373,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373
+        ]
+      },
+      {
+        "selector": "#z3-graph > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 613.85,
+          "y": 1588.87,
+          "width": 29.27,
+          "height": 19.43
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 613.85,
+          "top": 1588.87,
+          "right": 643.12,
+          "bottom": 1608.3,
+          "width": 29.27,
+          "height": 19.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "100",
+        "message": "<text> \"100\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 17.373,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373
+        ]
+      },
+      {
+        "selector": "#z3-graph > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 778.31,
+          "y": 1588.87,
+          "width": 29.28,
+          "height": 19.43
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 778.31,
+          "top": 1588.87,
+          "right": 807.59,
+          "bottom": 1608.3,
+          "width": 29.28,
+          "height": 19.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "250",
+        "message": "<text> \"250\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 12.409,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409
+        ]
+      },
+      {
+        "selector": "#z3-graph > text:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 1035.62,
+          "y": 1588.87,
+          "width": 29.28,
+          "height": 19.43
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 1035.62,
+          "top": 1588.87,
+          "right": 1064.9,
+          "bottom": 1608.3,
+          "width": 29.28,
+          "height": 19.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "500",
+        "message": "<text> \"500\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          22.337,
+          27.301,
+          32.265,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#z3-graph > text:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 489.37,
+          "y": 1325.99,
+          "width": 18.68,
+          "height": 18.13
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 489.37,
+          "top": 1325.99,
+          "right": 508.05,
+          "bottom": 1344.12,
+          "width": 18.68,
+          "height": 18.13
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$$",
+        "message": "<text> \"$$\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 7.446,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446
+        ]
+      },
+      {
+        "selector": "#z3-graph > text:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 685.65,
+          "y": 1614.77,
+          "width": 214.6,
+          "height": 19.43
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 685.65,
+          "top": 1614.77,
+          "right": 900.25,
+          "bottom": 1634.2,
+          "width": 214.6,
+          "height": 19.43
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CONVERSACIONES POR DÍA",
+        "message": "<text> \"CONVERSACIONES POR DÍA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          17.373,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#zone-4 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 39.26,
+          "y": 1682.11,
+          "width": 446.59,
+          "height": 23.31
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 39.26,
+          "top": 1682.11,
+          "right": 485.85,
+          "bottom": 1705.42,
+          "width": 446.59,
+          "height": 23.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "04 · LÍMITE HONESTO · QUÉ HACE CADA UNO",
+        "message": "<text> \"04 · LÍMITE HONESTO · QUÉ HACE CADA UNO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          22.337,
+          27.301,
+          32.265,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#zone-4 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 859.89,
+          "y": 1683.41,
+          "width": 220.11,
+          "height": 22.01
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 859.89,
+          "top": 1683.41,
+          "right": 1080,
+          "bottom": 1705.42,
+          "width": 220.11,
+          "height": 22.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "BUENA IMPLEMENTACIÓN",
+        "message": "<text> \"BUENA IMPLEMENTACIÓN\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 44.641,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          7.446,
+          12.409,
+          22.337,
+          27.301,
+          32.265,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#el-captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-height": "1920",
+          "data-width": "1080",
+          "data-composition-id": "captions",
+          "data-track-kind": "captions",
+          "data-track-index": "1",
+          "data-start": "0",
+          "data-hf-authored-duration": "44.674"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 233.47,
+          "y": 1428.63,
+          "width": 565.06,
+          "height": 56
+        },
+        "time": 2.482,
+        "rect": {
+          "left": 233.47,
+          "top": 1428.63,
+          "right": 798.53,
+          "bottom": 1484.63,
+          "width": 565.06,
+          "height": 56
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "cobra salario ni recargos",
+        "message": "<div> \"cobra salario ni recargos\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.482,
+        "lastSeen": 42.192,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.482,
+          12.409,
+          17.373,
+          22.337,
+          27.301,
+          32.265,
+          37.228,
+          42.192
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 66.03,
+          "y": 727.39,
+          "width": 17.23,
+          "height": 17.51
+        },
+        "time": 12.409,
+        "rect": {
+          "left": 66.03,
+          "top": 727.39,
+          "right": 83.26,
+          "bottom": 744.9,
+          "width": 17.23,
+          "height": 17.51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "T1",
+        "message": "<text> \"T1\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(1) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 53.31,
+          "y": 759.29,
+          "width": 42.67,
+          "height": 41.29
+        },
+        "time": 12.409,
+        "rect": {
+          "left": 53.31,
+          "top": 759.29,
+          "right": 95.98,
+          "bottom": 800.58,
+          "width": 42.67,
+          "height": 41.29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ho",
+        "message": "<text> \"Ho\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.409,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(9) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 970.65,
+          "y": 727.39,
+          "width": 17.23,
+          "height": 17.51
+        },
+        "time": 12.409,
+        "rect": {
+          "left": 970.65,
+          "top": 727.39,
+          "right": 987.88,
+          "bottom": 744.9,
+          "width": 17.23,
+          "height": 17.51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "T9",
+        "message": "<text> \"T9\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.409,
+        "lastSeen": 44.641,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          27.301,
+          32.265,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(9) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 950.86,
+          "y": 759.29,
+          "width": 56.81,
+          "height": 41.29
+        },
+        "time": 12.409,
+        "rect": {
+          "left": 950.86,
+          "top": 759.29,
+          "right": 1007.67,
+          "bottom": 800.58,
+          "width": 56.81,
+          "height": 41.29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "no?",
+        "message": "<text> \"no?\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 12.409,
+        "lastSeen": 44.641,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          12.409,
+          27.301,
+          32.265,
+          37.228,
+          42.192,
+          44.641
+        ]
+      },
+      {
+        "selector": "#z1-chart > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 538.3,
+          "y": 136.2,
+          "width": 36.36,
+          "height": 25.16
+        },
+        "time": 17.373,
+        "rect": {
+          "left": 538.3,
+          "top": 136.2,
+          "right": 574.66,
+          "bottom": 161.36,
+          "width": 36.36,
+          "height": 25.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "06h",
+        "message": "<text> \"06h\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.373,
+        "lastSeen": 22.337,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          22.337
+        ]
+      },
+      {
+        "selector": "#z1-chart > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 828.38,
+          "y": 136.2,
+          "width": 36.36,
+          "height": 25.16
+        },
+        "time": 17.373,
+        "rect": {
+          "left": 828.38,
+          "top": 136.2,
+          "right": 864.74,
+          "bottom": 161.36,
+          "width": 36.36,
+          "height": 25.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "12h",
+        "message": "<text> \"12h\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.373,
+        "lastSeen": 22.337,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          22.337
+        ]
+      },
+      {
+        "selector": "#z1-chart > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 737.91,
+          "y": 0,
+          "width": 264.66,
+          "height": 19.28
+        },
+        "time": 17.373,
+        "rect": {
+          "left": 737.91,
+          "top": 0,
+          "right": 1002.57,
+          "bottom": 19.28,
+          "width": 264.66,
+          "height": 19.28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "NÓMINA FIJA · $$/HORA",
+        "message": "<text> \"NÓMINA FIJA · $$/HORA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.373,
+        "lastSeen": 22.337,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          22.337
+        ]
+      },
+      {
+        "selector": "#z1-chart > text:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 688.47,
+          "y": 62.2,
+          "width": 363.54,
+          "height": 25.16
+        },
+        "time": 17.373,
+        "rect": {
+          "left": 688.47,
+          "top": 62.2,
+          "right": 1052.01,
+          "bottom": 87.36,
+          "width": 363.54,
+          "height": 25.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "▲ TOKENS: SOLO CUANDO ESCRIBEN",
+        "message": "<text> \"▲ TOKENS: SOLO CUANDO ESCRIBEN\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.373,
+        "lastSeen": 22.337,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          22.337
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(5) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 832.21,
+          "y": 347.84,
+          "width": 87.9,
+          "height": 48.84
+        },
+        "time": 17.373,
+        "rect": {
+          "left": 832.21,
+          "top": 347.84,
+          "right": 920.11,
+          "bottom": 396.68,
+          "width": 87.9,
+          "height": 48.84
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "cues",
+        "message": "<text> \"cues\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(6) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 1000.65,
+          "y": 310.1,
+          "width": 20.38,
+          "height": 20.72
+        },
+        "time": 17.373,
+        "rect": {
+          "left": 1000.65,
+          "top": 310.1,
+          "right": 1021.03,
+          "bottom": 330.82,
+          "width": 20.38,
+          "height": 20.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "T6",
+        "message": "<text> \"T6\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(6) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 993.2,
+          "y": 347.84,
+          "width": 35.28,
+          "height": 48.84
+        },
+        "time": 17.373,
+        "rect": {
+          "left": 993.2,
+          "top": 347.84,
+          "right": 1028.48,
+          "bottom": 396.68,
+          "width": 35.28,
+          "height": 48.84
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ta",
+        "message": "<text> \"ta\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(10) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 589.85,
+          "y": 473.64,
+          "width": 490.15,
+          "height": 28.12
+        },
+        "time": 17.373,
+        "rect": {
+          "left": 589.85,
+          "top": 473.64,
+          "right": 1080,
+          "bottom": 501.76,
+          "width": 490.15,
+          "height": 28.12
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "9 BLOQUES = 1 MENSAJE CORTO DE CLIENTE",
+        "message": "<text> \"9 BLOQUES = 1 MENSAJE CORTO DE CLIENTE\" is outside the safe area: TikTok (right edge), Instagram Reels (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 17.373,
+        "lastSeen": 32.265,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          17.373,
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(3) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 18.49,
+          "y": 317.04,
+          "width": 19.82,
+          "height": 20.16
+        },
+        "time": 22.337,
+        "rect": {
+          "left": 18.49,
+          "top": 317.04,
+          "right": 38.31,
+          "bottom": 337.2,
+          "width": 19.82,
+          "height": 20.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "T3",
+        "message": "<text> \"T3\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.337,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(3) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 0,
+          "y": 353.76,
+          "width": 82.42,
+          "height": 47.52
+        },
+        "time": 22.337,
+        "rect": {
+          "left": 0,
+          "top": 353.76,
+          "right": 82.42,
+          "bottom": 401.28,
+          "width": 82.42,
+          "height": 47.52
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿cuán",
+        "message": "<text> \"¿cuán\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.337,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z3-dialog > g:nth-of-type(1) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 0,
+          "y": 636,
+          "width": 64.14,
+          "height": 20.16
+        },
+        "time": 22.337,
+        "rect": {
+          "left": 0,
+          "top": 636,
+          "right": 64.14,
+          "bottom": 656.16,
+          "width": 64.14,
+          "height": 20.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "8 TOKENS",
+        "message": "<text> \"8 TOKENS\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.337,
+        "lastSeen": 22.337,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.337
+        ]
+      },
+      {
+        "selector": "#z3-dialog > g:nth-of-type(2) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 0,
+          "y": 803.04,
+          "width": 38.95,
+          "height": 28.8
+        },
+        "time": 22.337,
+        "rect": {
+          "left": 0,
+          "top": 803.04,
+          "right": 38.95,
+          "bottom": 831.84,
+          "width": 38.95,
+          "height": 28.8
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¡Claro! 10:30 AM libre.",
+        "message": "<text> \"¡Claro! 10:30 AM libre.\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.337,
+        "lastSeen": 32.265,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          22.337,
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z3-dialog > g:nth-of-type(2) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 27.22,
+          "y": 774.24,
+          "width": 83,
+          "height": 20.16
+        },
+        "time": 22.337,
+        "rect": {
+          "left": 27.22,
+          "top": 774.24,
+          "right": 110.22,
+          "bottom": 794.4,
+          "width": 83,
+          "height": 20.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "9 TOKENS",
+        "message": "<text> \"9 TOKENS\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 22.337,
+        "lastSeen": 22.337,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          22.337
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 159.79,
+          "y": 98.62,
+          "width": 17.06,
+          "height": 17.36
+        },
+        "time": 27.301,
+        "rect": {
+          "left": 159.79,
+          "top": 98.62,
+          "right": 176.85,
+          "bottom": 115.98,
+          "width": 17.06,
+          "height": 17.36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "T2",
+        "message": "<text> \"T2\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.301,
+        "lastSeen": 32.265,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(2) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 150.08,
+          "y": 130.24,
+          "width": 36.48,
+          "height": 40.92
+        },
+        "time": 27.301,
+        "rect": {
+          "left": 150.08,
+          "top": 130.24,
+          "right": 186.56,
+          "bottom": 171.16,
+          "width": 36.48,
+          "height": 40.92
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "la,",
+        "message": "<text> \"la,\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.301,
+        "lastSeen": 32.265,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(4) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 412.75,
+          "y": 98.62,
+          "width": 17.06,
+          "height": 17.36
+        },
+        "time": 27.301,
+        "rect": {
+          "left": 412.75,
+          "top": 98.62,
+          "right": 429.81,
+          "bottom": 115.98,
+          "width": 17.06,
+          "height": 17.36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "T4",
+        "message": "<text> \"T4\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.301,
+        "lastSeen": 32.265,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(4) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 406.1,
+          "y": 130.24,
+          "width": 30.36,
+          "height": 40.92
+        },
+        "time": 27.301,
+        "rect": {
+          "left": 406.1,
+          "top": 130.24,
+          "right": 436.46,
+          "bottom": 171.16,
+          "width": 30.36,
+          "height": 40.92
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "to",
+        "message": "<text> \"to\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.301,
+        "lastSeen": 32.265,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(5) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 526.83,
+          "y": 98.62,
+          "width": 17.06,
+          "height": 17.36
+        },
+        "time": 27.301,
+        "rect": {
+          "left": 526.83,
+          "top": 98.62,
+          "right": 543.89,
+          "bottom": 115.98,
+          "width": 17.06,
+          "height": 17.36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "T5",
+        "message": "<text> \"T5\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.301,
+        "lastSeen": 32.265,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          27.301,
+          32.265
+        ]
+      },
+      {
+        "selector": "#z2-tokens > g:nth-of-type(7) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 735.15,
+          "y": 98.62,
+          "width": 17.06,
+          "height": 17.36
+        },
+        "time": 27.301,
+        "rect": {
+          "left": 735.15,
+          "top": 98.62,
+          "right": 752.21,
+          "bottom": 115.98,
+          "width": 17.06,
+          "height": 17.36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "T7",
+        "message": "<text> \"T7\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 27.301,
+        "lastSeen": 32.265,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          27.301,
+          32.265
+        ]
+      }
+    ],
+    "duration": 44.674,
+    "samples": [
+      2.482,
+      7.446,
+      12.409,
+      17.373,
+      22.337,
+      27.301,
+      32.265,
+      37.228,
+      42.192,
+      44.641
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 151,
+    "truncated": true,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 7,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 4.07:1; WCAG AA requires 4.5:1.",
+        "text": "NÓMINA FIJA · $$/HORA",
+        "fg": "rgb(200,62,43)",
+        "bg": "rgb(235,231,221)",
+        "ratio": 4.07,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(188,58,40)",
+        "large": false,
+        "selector": "#z1-chart > g:nth-of-type(2) > text",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 431.9710998535156,
+          "y": 460.2555847167969,
+          "width": 223.74972534179688,
+          "height": 21.2703857421875
+        },
+        "time": 12.409,
+        "times": [
+          2.482,
+          12.409
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 4.23:1; WCAG AA requires 4.5:1.",
+        "text": "03B · ESCALA: 0 → 500 CHATS / DÍA",
+        "fg": "rgb(200,62,43)",
+        "bg": "rgb(241,235,221)",
+        "ratio": 4.23,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(192,60,41)",
+        "large": false,
+        "selector": "#zone-3 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 487.3300476074219,
+          "y": 1280.6600341796875,
+          "width": 377.8971862792969,
+          "height": 23.31005859375
+        },
+        "time": 2.482,
+        "times": [
+          2.482,
+          12.409,
+          42.192
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 3.66:1; WCAG AA requires 4.5:1.",
+        "text": "BUENA IMPLEMENTACIÓN",
+        "fg": "rgb(31,122,84)",
+        "bg": "rgb(222,214,198)",
+        "ratio": 3.66,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(27,106,73)",
+        "large": false,
+        "selector": "#zone-4 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 859.8853759765625,
+          "y": 1683.405029296875,
+          "width": 220.1146240234375,
+          "height": 22.0150146484375
+        },
+        "time": 2.482,
+        "times": [
+          2.482,
+          12.409,
+          42.192
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 4.42:1; WCAG AA requires 4.5:1.",
+        "text": "RECARGO · 0 CHATS",
+        "fg": "rgb(200,62,43)",
+        "bg": "rgb(245,240,229)",
+        "ratio": 4.42,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(198,61,42)",
+        "large": false,
+        "selector": "#z1-chart > g:nth-of-type(1) > text",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": "true"
+        },
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 75.85809326171875,
+          "y": 502.1707763671875,
+          "width": 160.23179626464844,
+          "height": 18.76800537109375
+        },
+        "time": 12.409,
+        "times": [
+          12.409,
+          42.192
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 3.92:1; WCAG AA requires 4.5:1.",
+        "text": "9 TOKENS",
+        "fg": "rgb(247,242,232)",
+        "bg": "rgb(53,135,100)",
+        "ratio": 3.92,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(11,10,10)",
+        "large": false,
+        "selector": "#z3-dialog > g:nth-of-type(2) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 337.4126892089844,
+          "y": 904.1327514648438,
+          "width": 58.862579345703125,
+          "height": 14.29681396484375
+        },
+        "time": 42.192,
+        "times": [
+          22.337,
+          32.265,
+          42.192
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 4.41:1; WCAG AA requires 4.5:1.",
+        "text": "NÓMINA + TURNO EXTRA",
+        "fg": "rgb(200,62,43)",
+        "bg": "rgb(244,240,228)",
+        "ratio": 4.41,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(197,61,42)",
+        "large": false,
+        "selector": "#z3-graph > g > text:nth-of-type(1)",
+        "dataAttributes": {
+          "data-layout-allow-occlusion": "true"
+        },
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 547.2612915039062,
+          "y": 804.5657348632812,
+          "width": 153.85015869140625,
+          "height": 15.3179931640625
+        },
+        "time": 42.192,
+        "times": [
+          32.265,
+          42.192
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 4.31:1; WCAG AA requires 4.5:1.",
+        "text": "TU VENDEDOR HUMANO",
+        "fg": "rgb(200,62,43)",
+        "bg": "rgb(243,237,224)",
+        "ratio": 4.31,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(195,60,42)",
+        "large": false,
+        "selector": "#z4-balance > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 638.483154296875,
+          "y": 1123.6907958984375,
+          "width": 150.49932861328125,
+          "height": 17.3603515625
+        },
+        "time": 42.192,
+        "times": [
+          32.265,
+          42.192
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.64:1; WCAG AA requires 4.5:1.",
+        "text": "01 · NÓMINA FIJA VS. USO REAL",
+        "fg": "rgb(200,62,43)",
+        "bg": "rgb(225,219,207)",
+        "ratio": 3.64,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(175,54,38)",
+        "large": false,
+        "selector": "#zone-1 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 107.45919036865234,
+          "y": 258.734375,
+          "width": 261.87396240234375,
+          "height": 18.381622314453125
+        },
+        "time": 42.192,
+        "times": [
+          42.192
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.482,
+      12.409,
+      22.337,
+      32.265,
+      42.192
+    ],
+    "checked": 228,
+    "passed": 210
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 7,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 9 text elements stay under it for 0.5 s or more, all at about 12 px (e.g. \"0\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "0",
+        "selector": "#z3-graph > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 656.24,
+          "y": 1674.24,
+          "width": 10.87,
+          "height": 21.6
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          1.997,
+          19.093,
+          19.342,
+          23.335,
+          23.335,
+          36.937
+        ],
+        "fontPx": 11.5,
+        "floorPx": 28,
+        "seconds": 44.674,
+        "elements": [
+          {
+            "selector": "#z3-graph > text:nth-of-type(1)",
+            "text": "0",
+            "fontPx": 11.5,
+            "time": 0,
+            "seconds": 44.674,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-graph > text:nth-of-type(2)",
+            "text": "100",
+            "fontPx": 11.5,
+            "time": 0,
+            "seconds": 44.674,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-graph > text:nth-of-type(6)",
+            "text": "CONVERSACIONES POR DÍA",
+            "fontPx": 11.5,
+            "time": 0,
+            "seconds": 44.674,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z1-chart > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "RECARGO · 0 CHATS",
+            "fontPx": 11.5,
+            "time": 1.997,
+            "seconds": 17.47,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-graph > text:nth-of-type(3)",
+            "text": "250",
+            "fontPx": 11.5,
+            "time": 19.093,
+            "seconds": 25.581,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-graph > text:nth-of-type(4)",
+            "text": "500",
+            "fontPx": 11.5,
+            "time": 19.342,
+            "seconds": 25.332,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-graph > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "NÓMINA + TURNO EXTRA",
+            "fontPx": 11.5,
+            "time": 23.335,
+            "seconds": 21.339,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-graph > g:nth-of-type(1) > text:nth-of-type(2)",
+            "text": "TOKENS: CENTAVOS",
+            "fontPx": 11.5,
+            "time": 23.335,
+            "seconds": 21.339,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#autonomek-stamp > text:nth-of-type(2)",
+            "text": "SERVICIOS DE IA",
+            "fontPx": 12.31,
+            "time": 36.937,
+            "seconds": 7.737,
+            "sourceFile": "compositions/plotter.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 11 text elements stay under it for 0.5 s or more, all at about 13 px (e.g. \"00h\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "00h",
+        "selector": "#z1-chart > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 132.08,
+          "y": 915.36,
+          "width": 35.37,
+          "height": 24.48
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          1.622,
+          5.241,
+          19.217,
+          25.831,
+          28.826,
+          31.946,
+          33.817
+        ],
+        "fontPx": 12.5,
+        "floorPx": 28,
+        "seconds": 19.342,
+        "elements": [
+          {
+            "selector": "#z1-chart > text:nth-of-type(1)",
+            "text": "00h",
+            "fontPx": 12.5,
+            "time": 0,
+            "seconds": 19.342,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z1-chart > text:nth-of-type(2)",
+            "text": "06h",
+            "fontPx": 12.5,
+            "time": 0,
+            "seconds": 26.081,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z1-chart > text:nth-of-type(3)",
+            "text": "12h",
+            "fontPx": 12.5,
+            "time": 0,
+            "seconds": 26.081,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z1-chart > text:nth-of-type(4)",
+            "text": "18h",
+            "fontPx": 12.5,
+            "time": 0,
+            "seconds": 12.853,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z1-chart > text:nth-of-type(6)",
+            "text": "▲ TOKENS: SOLO CUANDO ESCRIBEN",
+            "fontPx": 12.5,
+            "time": 5.241,
+            "seconds": 20.715,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z4-balance > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "TU VENDEDOR HUMANO",
+            "fontPx": 12.5,
+            "time": 28.826,
+            "seconds": 15.848,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z4-balance > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "AGENTE IA · 24/7",
+            "fontPx": 12.5,
+            "time": 31.946,
+            "seconds": 12.728,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z1-chart > text:nth-of-type(5)",
+            "text": "24h",
+            "fontPx": 12.5,
+            "time": 33.817,
+            "seconds": 10.857,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z1-chart > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "NÓMINA FIJA · $$/HORA",
+            "fontPx": 13,
+            "time": 1.622,
+            "seconds": 24.334,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#zone-4 > text:nth-of-type(2)",
+            "text": "BUENA IMPLEMENTACIÓN",
+            "fontPx": 13,
+            "time": 19.217,
+            "seconds": 25.457,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-dialog > text:nth-of-type(1)",
+            "text": "17 BLOQUES ≈ CENTAVOS",
+            "fontPx": 13,
+            "time": 25.831,
+            "seconds": 18.843,
+            "sourceFile": "compositions/plotter.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 9 text elements stay under it for 0.5 s or more, all at about 14 px (e.g. \"01 · NÓMINA FIJA VS. USO REAL\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "01 · NÓMINA FIJA VS. USO REAL",
+        "selector": "#zone-1 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 123.44,
+          "y": 631.68,
+          "width": 369.27,
+          "height": 25.92
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          19.093,
+          36.937
+        ],
+        "fontPx": 13.5,
+        "floorPx": 28,
+        "seconds": 12.729,
+        "elements": [
+          {
+            "selector": "#zone-1 > text:nth-of-type(1)",
+            "text": "01 · NÓMINA FIJA VS. USO REAL",
+            "fontPx": 13.5,
+            "time": 0,
+            "seconds": 12.729,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#zone-2 > text:nth-of-type(1)",
+            "text": "02 · ANATOMÍA DE UN TOKEN",
+            "fontPx": 13.5,
+            "time": 0,
+            "seconds": 44.674,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#zone-3 > text:nth-of-type(1)",
+            "text": "03A · CONVERSACIÓN TIPO",
+            "fontPx": 13.5,
+            "time": 0,
+            "seconds": 19.717,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#zone-3 > text:nth-of-type(2)",
+            "text": "03B · ESCALA: 0 → 500 CHATS / DÍA",
+            "fontPx": 13.5,
+            "time": 0,
+            "seconds": 44.674,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#zone-4 > text:nth-of-type(1)",
+            "text": "04 · LÍMITE HONESTO · QUÉ HACE CADA UNO",
+            "fontPx": 13.5,
+            "time": 0,
+            "seconds": 44.674,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#zone-2 > text:nth-of-type(2)",
+            "text": "≈ 1 SÍLABA / BLOQUE CORTO",
+            "fontPx": 13.5,
+            "time": 19.093,
+            "seconds": 25.581,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#autonomek-stamp > text:nth-of-type(1)",
+            "text": "AGENTES Y SISTEMAS DE IA · NÚMEROS CLAROS",
+            "fontPx": 13.79,
+            "time": 36.937,
+            "seconds": 7.737,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#layer-header > text:nth-of-type(1)",
+            "text": "SERIE TÉCNICA · HOJA 07 · GUÍA SIN JERGA",
+            "fontPx": 14,
+            "time": 0,
+            "seconds": 12.729,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#layer-header > text:nth-of-type(2)",
+            "text": "MED · CO · ESC 1:1",
+            "fontPx": 14,
+            "time": 0,
+            "seconds": 12.729,
+            "sourceFile": "compositions/plotter.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 15 text elements stay under it for 0.5 s or more, all at about 11 px (e.g. \"T3\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "T3",
+        "selector": "#z2-tokens > g:nth-of-type(3) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 288.75,
+          "y": 744.66,
+          "width": 17.06,
+          "height": 17.36
+        },
+        "time": 9.11,
+        "times": [
+          0,
+          9.11,
+          9.359,
+          9.609,
+          9.858,
+          14.226,
+          15.474,
+          19.093,
+          19.217,
+          19.342,
+          25.956,
+          25.956,
+          25.956,
+          26.081,
+          34.192
+        ],
+        "fontPx": 10.5,
+        "floorPx": 28,
+        "seconds": 35.564,
+        "elements": [
+          {
+            "selector": "#z2-tokens > g:nth-of-type(3) > text:nth-of-type(1)",
+            "text": "T3",
+            "fontPx": 10.5,
+            "time": 9.11,
+            "seconds": 35.564,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(4) > text:nth-of-type(1)",
+            "text": "T4",
+            "fontPx": 10.5,
+            "time": 9.359,
+            "seconds": 35.315,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(5) > text:nth-of-type(1)",
+            "text": "T5",
+            "fontPx": 10.5,
+            "time": 9.609,
+            "seconds": 35.065,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(6) > text:nth-of-type(1)",
+            "text": "T6",
+            "fontPx": 10.5,
+            "time": 9.858,
+            "seconds": 34.816,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(7) > text:nth-of-type(1)",
+            "text": "T7",
+            "fontPx": 10.5,
+            "time": 19.093,
+            "seconds": 25.581,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(8) > text:nth-of-type(1)",
+            "text": "T8",
+            "fontPx": 10.5,
+            "time": 19.217,
+            "seconds": 25.457,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(9) > text:nth-of-type(1)",
+            "text": "T9",
+            "fontPx": 10.5,
+            "time": 19.342,
+            "seconds": 25.332,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "T2",
+            "fontPx": 10.5,
+            "time": 25.956,
+            "seconds": 18.718,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "T1",
+            "fontPx": 10.5,
+            "time": 26.081,
+            "seconds": 18.593,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#layer-cradle > text:nth-of-type(1)",
+            "text": "HOME",
+            "fontPx": 10.5,
+            "time": 34.192,
+            "seconds": 10.482,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-graph > text:nth-of-type(5)",
+            "text": "$$",
+            "fontPx": 11,
+            "time": 0,
+            "seconds": 44.674,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-dialog > g:nth-of-type(1) > text:nth-of-type(3)",
+            "text": "8 TOKENS",
+            "fontPx": 11,
+            "time": 14.226,
+            "seconds": 30.448,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-dialog > g:nth-of-type(2) > text:nth-of-type(3)",
+            "text": "9 TOKENS",
+            "fontPx": 11,
+            "time": 15.474,
+            "seconds": 29.2,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-dialog > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "CLIENTE · WHATSAPP",
+            "fontPx": 11,
+            "time": 25.956,
+            "seconds": 18.718,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-dialog > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "AGENTE IA · 1.1 s",
+            "fontPx": 11,
+            "time": 25.956,
+            "seconds": 18.718,
+            "sourceFile": "compositions/plotter.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"9 BLOQUES = 1 MENSAJE CORTO DE CLIENTE\" renders at 15 px for 33.69 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "9 BLOQUES = 1 MENSAJE CORTO DE CLIENTE",
+        "selector": "#z2-tokens > g:nth-of-type(10) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 295.48,
+          "y": 881.68,
+          "width": 447.52,
+          "height": 23.56
+        },
+        "time": 10.981,
+        "times": [
+          10.981
+        ],
+        "fontPx": 14.5,
+        "floorPx": 28,
+        "seconds": 33.693,
+        "elements": [
+          {
+            "selector": "#z2-tokens > g:nth-of-type(10) > text:nth-of-type(1)",
+            "text": "9 BLOQUES = 1 MENSAJE CORTO DE CLIENTE",
+            "fontPx": 14.5,
+            "time": 10.981,
+            "seconds": 33.693,
+            "sourceFile": "compositions/plotter.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, all at about 17 px (e.g. \"¿Precio y cita mañana?\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "¿Precio y cita mañana?",
+        "selector": "#z3-dialog > g:nth-of-type(1) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 287.12,
+          "y": 667.52,
+          "width": 277.31,
+          "height": 29.6
+        },
+        "time": 14.226,
+        "times": [
+          14.226,
+          15.474,
+          28.826,
+          31.946
+        ],
+        "fontPx": 17,
+        "floorPx": 28,
+        "seconds": 30.448,
+        "elements": [
+          {
+            "selector": "#z3-dialog > g:nth-of-type(1) > text:nth-of-type(2)",
+            "text": "¿Precio y cita mañana?",
+            "fontPx": 17,
+            "time": 14.226,
+            "seconds": 30.448,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z3-dialog > g:nth-of-type(2) > text:nth-of-type(2)",
+            "text": "¡Claro! 10:30 AM libre.",
+            "fontPx": 17,
+            "time": 15.474,
+            "seconds": 29.2,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z4-balance > g:nth-of-type(2) > text:nth-of-type(2)",
+            "text": "Criterio · Cierre · Relación",
+            "fontPx": 17,
+            "time": 28.826,
+            "seconds": 15.848,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z4-balance > g:nth-of-type(1) > text:nth-of-type(2)",
+            "text": "Filtrar · Cotizar · Agendar",
+            "fontPx": 17,
+            "time": 31.946,
+            "seconds": 12.728,
+            "sourceFile": "compositions/plotter.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 10 text elements stay under it for 0.5 s or more, all at about 27 px (e.g. \"autonomek.com\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "autonomek.com",
+        "selector": "#autonomek-stamp > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/plotter.html",
+        "bbox": {
+          "x": 653.93,
+          "y": 1283.95,
+          "width": 197.82,
+          "height": 32.51
+        },
+        "time": 36.937,
+        "times": [
+          34.566,
+          34.566,
+          34.566,
+          34.566,
+          34.566,
+          34.566,
+          34.566,
+          34.566,
+          34.566,
+          36.937
+        ],
+        "fontPx": 26.6,
+        "floorPx": 28,
+        "seconds": 4.867,
+        "elements": [
+          {
+            "selector": "#autonomek-stamp > text:nth-of-type(3)",
+            "text": "autonomek.com",
+            "fontPx": 26.6,
+            "time": 36.937,
+            "seconds": 4.867,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(1) > text:nth-of-type(2)",
+            "text": "Ho",
+            "fontPx": 27,
+            "time": 34.566,
+            "seconds": 7.238,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(2) > text:nth-of-type(2)",
+            "text": "la,",
+            "fontPx": 27,
+            "time": 34.566,
+            "seconds": 7.238,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(3) > text:nth-of-type(2)",
+            "text": "¿cuán",
+            "fontPx": 27,
+            "time": 34.566,
+            "seconds": 7.238,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(4) > text:nth-of-type(2)",
+            "text": "to",
+            "fontPx": 27,
+            "time": 34.566,
+            "seconds": 7.238,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(5) > text:nth-of-type(2)",
+            "text": "cues",
+            "fontPx": 27,
+            "time": 34.566,
+            "seconds": 7.238,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(6) > text:nth-of-type(2)",
+            "text": "ta",
+            "fontPx": 27,
+            "time": 34.566,
+            "seconds": 7.238,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(7) > text:nth-of-type(2)",
+            "text": "un",
+            "fontPx": 27,
+            "time": 34.566,
+            "seconds": 7.238,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(8) > text:nth-of-type(2)",
+            "text": "tur",
+            "fontPx": 27,
+            "time": 34.566,
+            "seconds": 7.238,
+            "sourceFile": "compositions/plotter.html"
+          },
+          {
+            "selector": "#z2-tokens > g:nth-of-type(9) > text:nth-of-type(2)",
+            "text": "no?",
+            "fontPx": 27,
+            "time": 34.566,
+            "seconds": 7.238,
+            "sourceFile": "compositions/plotter.html"
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 358
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,352 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_unmounted",
+        "severity": "warning",
+        "message": "compositions/escena.html is not mounted from index.html, so it is not in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Mount it with data-composition-src, or delete it if unused."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 3,
+    "findings": [
+      {
+        "selector": "#hook-title",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 123.91,
+          "y": 148,
+          "width": 784.18,
+          "height": 92
+        },
+        "time": 2.076,
+        "rect": {
+          "left": 123.91,
+          "top": 148,
+          "right": 908.09,
+          "bottom": 240,
+          "width": 784.18,
+          "height": 92
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿24 horas para cotizar?",
+        "message": "<div> \"¿24 horas para cotizar?\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.076,
+        "lastSeen": 6.229,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.076,
+          6.229
+        ]
+      },
+      {
+        "selector": "#hook-banner",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 303.83,
+          "y": 255.52,
+          "width": 424.33,
+          "height": 31
+        },
+        "time": 2.076,
+        "rect": {
+          "left": 303.83,
+          "top": 255.52,
+          "right": 728.16,
+          "bottom": 286.52,
+          "width": 424.33,
+          "height": 31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PEDIDO MAYORISTA · 500 UDS",
+        "message": "<div> \"PEDIDO MAYORISTA · 500 UDS\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.076,
+        "lastSeen": 6.229,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.076,
+          6.229
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.229,
+        "selector": "#hook-title",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -54.99,
+          "top": 148,
+          "right": 729.19,
+          "bottom": 240,
+          "width": 784.18,
+          "height": 92
+        },
+        "containerSelector": "#root",
+        "text": "¿ para cotizar?",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 54.99
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -54.99,
+          "y": 148,
+          "width": 784.18,
+          "height": 92
+        },
+        "firstSeen": 6.229,
+        "lastSeen": 6.229,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.229
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 6.229,
+        "selector": "#hook-title > span:nth-of-type(1)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": -15.26,
+          "top": 166,
+          "right": 280.16,
+          "bottom": 223,
+          "width": 295.42,
+          "height": 57
+        },
+        "containerSelector": "#root",
+        "text": "24 horas",
+        "fixHint": "Text is 295px x 57px inside 1080px x 1920px and overflows by up to 15px; widen the container to at least ~1095px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 15.26
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -15.26,
+          "y": 166,
+          "width": 295.42,
+          "height": 57
+        },
+        "firstSeen": 6.229,
+        "lastSeen": 6.229,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.229
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 6.229,
+        "selector": "#hook-title > span:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": -15.26,
+          "top": 148,
+          "right": 280.16,
+          "bottom": 240,
+          "width": 295.42,
+          "height": 92
+        },
+        "containerSelector": "#root",
+        "text": "24 horas",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 15.26
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -15.26,
+          "y": 148,
+          "width": 295.42,
+          "height": 92
+        },
+        "firstSeen": 6.229,
+        "lastSeen": 6.229,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          6.229
+        ]
+      }
+    ],
+    "duration": 37.376,
+    "samples": [
+      2.076,
+      6.229,
+      10.382,
+      14.535,
+      18.688,
+      22.841,
+      26.994,
+      31.147,
+      35.3,
+      37.343
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 5,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      2.076,
+      10.382,
+      18.688,
+      26.994,
+      35.3
+    ],
+    "checked": 15,
+    "passed": 15
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"PEDIDO MAYORISTA · 500 UDS\" renders at 24 px for 6.23 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "PEDIDO MAYORISTA · 500 UDS",
+        "selector": "#hook-sub",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 297.46,
+          "y": 258.5,
+          "width": 437.06,
+          "height": 31.93
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 6.23,
+        "elements": [
+          {
+            "selector": "#hook-sub",
+            "text": "PEDIDO MAYORISTA · 500 UDS",
+            "fontPx": 24,
+            "time": 0,
+            "seconds": 6.23,
+            "sourceFile": "index.html"
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 300
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

@@ -1,0 +1,204 @@
+<template>
+  <style>
+    #captions-root {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .cap-wrap {
+      position: absolute;
+      left: 80px;
+      right: 120px;
+      bottom: 390px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 112px;
+    }
+    .cap-pill {
+      display: inline-flex;
+      flex-wrap: nowrap;
+      align-items: baseline;
+      justify-content: center;
+      gap: 22px;
+      padding: 18px 36px;
+      border-radius: 26px;
+      background: rgba(11, 16, 14, 0.88);
+      border: 2px solid rgba(164, 206, 187, 0.28);
+      box-shadow: 0 18px 42px rgba(5, 7, 6, 0.34), 0 2px 6px rgba(5, 7, 6, 0.25);
+      transform-origin: 50% 50%;
+      white-space: nowrap;
+    }
+    .cap-word {
+      display: inline-block;
+      font-family: 'Inter Tight', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 54px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #f3f7f5;
+      transform-origin: 50% 80%;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      will-change: transform, color;
+    }
+    .cap-word.is-past {
+      color: #d8e2dd;
+    }
+    .cap-word.is-active {
+      color: #55d099;
+    }
+    .cap-word.is-active.tone-red {
+      color: #ff6b6b;
+    }
+    .cap-word.is-active.tone-amber {
+      color: #f5b041;
+    }
+    .cap-word.is-future {
+      color: rgba(243, 247, 245, 0.42);
+    }
+  </style>
+
+  <div id="captions-root" data-composition-id="captions" data-width="1080" data-height="1920">
+    <div class="cap-wrap" data-layout-allow-caption-zone data-layout-allow-safe-zone>
+      <div id="cap-pill" class="cap-pill" style="opacity: 0;"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const TL_DATA = (window.TIMELINE && window.TIMELINE.palabras) ? window.TIMELINE : { palabras: [], dur: 36.576 };
+      const palabras = TL_DATA.palabras || [];
+      const DUR = (TL_DATA.dur || 36.576) + 0.8;
+
+      const pillEl = document.getElementById('cap-pill');
+
+      // Word tone highlights (no emojis, semantic color accents matching the 3D desk)
+      function norm(s) {
+        return String(s || '').toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9ñ]/g, '');
+      }
+      const RED_WORDS = new Set(['pero', 'precios', 'inventario', 'pdf', 'veinticuatro', 'horas', 'nunca', 'barato']);
+      const AMBER_WORDS = new Set(['mayor', 'caliente', 'empresa']);
+
+      // Build tight 1-3 word pages breaking on punctuation / long pauses
+      const pages = [];
+      let cur = [];
+      const MAX_WORDS = 3;
+      const MAX_CHARS = 22;
+      for (let i = 0; i < palabras.length; i++) {
+        const w = palabras[i];
+        const prev = cur.length ? cur[cur.length - 1] : null;
+        const curChars = cur.reduce((acc, x) => acc + x.w.length + 1, 0);
+        const gap = prev ? (w.s - prev.e) : 0;
+        const prevEndPunct = prev ? /[.?!,;:"]$/.test(prev.w.trim()) && !/^"/.test(prev.w.trim()) : false;
+        const hardBreak = prev && (gap > 0.32 || /[.?!]$/.test(prev.w.trim()));
+        const softBreak = cur.length >= MAX_WORDS || (cur.length >= 2 && curChars + w.w.length > MAX_CHARS) || (cur.length >= 2 && prevEndPunct);
+        if (cur.length && (hardBreak || softBreak)) {
+          pages.push({ words: cur, s: cur[0].s, e: cur[cur.length - 1].e });
+          cur = [];
+        }
+        cur.push(w);
+      }
+      if (cur.length) pages.push({ words: cur, s: cur[0].s, e: cur[cur.length - 1].e });
+
+      // Smooth fade gaps between adjacent pages
+      for (let i = 0; i < pages.length; i++) {
+        const next = pages[i + 1];
+        if (next && next.s - pages[i].e < 0.25) {
+          pages[i].showEnd = next.s;
+        } else {
+          pages[i].showEnd = pages[i].e + 0.30;
+        }
+      }
+
+      let lastPageIdx = -1;
+      let wordNodes = [];
+
+      function renderCaptions(t) {
+        let pIdx = -1;
+        for (let i = 0; i < pages.length; i++) {
+          const p = pages[i];
+          if (t >= p.s - 0.04 && t < p.showEnd) {
+            pIdx = i;
+            break;
+          }
+        }
+        if (pIdx < 0) {
+          pillEl.style.opacity = '0';
+          return;
+        }
+        const page = pages[pIdx];
+        if (pIdx !== lastPageIdx) {
+          lastPageIdx = pIdx;
+          pillEl.innerHTML = '';
+          wordNodes = page.words.map((wObj) => {
+            const sp = document.createElement('span');
+            sp.className = 'cap-word';
+            const nw = norm(wObj.w);
+            if (RED_WORDS.has(nw)) sp.dataset.tone = 'red';
+            else if (AMBER_WORDS.has(nw)) sp.dataset.tone = 'amber';
+            sp.textContent = wObj.w;
+            pillEl.appendChild(sp);
+            return { el: sp, s: wObj.s, e: wObj.e };
+          });
+        }
+
+        // Pill entrance / exit crisp micro-pop
+        const age = t - (page.s - 0.04);
+        const rem = page.showEnd - t;
+        let op = 1;
+        let py = 0;
+        let ps = 1;
+        if (age < 0.12) {
+          const u = Math.max(0, Math.min(1, age / 0.12));
+          const ease = 1 - Math.pow(1 - u, 3);
+          op = ease;
+          py = (1 - ease) * 14;
+          ps = 0.94 + 0.06 * ease;
+        } else if (rem < 0.10) {
+          const u = Math.max(0, Math.min(1, rem / 0.10));
+          op = u;
+          py = -(1 - u) * 8;
+        }
+        pillEl.style.opacity = op.toFixed(3);
+        pillEl.style.transform = `translate3d(0, ${py.toFixed(1)}px, 0) scale(${ps.toFixed(3)})`;
+
+        // Per-word karaoke state
+        for (let i = 0; i < wordNodes.length; i++) {
+          const wn = wordNodes[i];
+          const el = wn.el;
+          const tone = el.dataset.tone ? (' tone-' + el.dataset.tone) : '';
+          if (t >= wn.s - 0.02 && t <= wn.e + 0.06) {
+            el.className = 'cap-word is-active' + tone;
+            const u = Math.max(0, Math.min(1, (t - wn.s) / Math.max(0.08, wn.e - wn.s)));
+            const pop = u < 0.25 ? (1 + 0.07 * Math.sin((u / 0.25) * (Math.PI / 2))) : (1.07 - 0.05 * Math.min(1, (u - 0.25) / 0.75));
+            el.style.transform = `scale(${pop.toFixed(3)}) translate3d(0, ${(-3 * (pop - 1) / 0.07).toFixed(1)}px, 0)`;
+          } else if (t > wn.e + 0.06) {
+            el.className = 'cap-word is-past';
+            el.style.transform = 'scale(1)';
+          } else {
+            el.className = 'cap-word is-future';
+            el.style.transform = 'scale(0.96)';
+          }
+        }
+      }
+
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(proxy, {
+        t: DUR,
+        duration: DUR,
+        ease: 'none',
+        onUpdate: () => renderCaptions(proxy.t)
+      }, 0);
+      renderCaptions(0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

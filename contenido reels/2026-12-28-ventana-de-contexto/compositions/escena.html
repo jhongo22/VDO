@@ -1,0 +1,1058 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter Tight";
+      src: url("assets/fonts/inter-tight-latin-700-normal.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Inter Tight";
+      src: url("assets/fonts/inter-tight-latin-800-normal.woff2") format("woff2");
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/inter-500-normal.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/inter-700-normal.woff2") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-latin-500-normal.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+
+    #scene-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F3EEE4;
+    }
+
+    #paper-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    #viewport {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+    }
+
+    #cam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2100px;
+      height: 1900px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    #world-svg {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2100px;
+      height: 1900px;
+      overflow: visible;
+    }
+
+    /* Official brand PNG sitting cleanly in the drafting title block */
+    #brand-iso-wrap {
+      position: absolute;
+      left: 1188px;
+      top: 1560px;
+      width: 88px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+    }
+    #brand-iso-wrap img {
+      width: 86px;
+      height: 86px;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Subtle editorial plate title (screen space, inside safe zone y: 150-320) */
+    #plate-title-layer {
+      position: absolute;
+      left: 90px;
+      top: 154px;
+      width: 870px;
+      height: 175px;
+      pointer-events: none;
+      z-index: 25;
+    }
+    .plate-title {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 870px;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .plate-title .pt-line {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+      font-size: 74px;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      color: #161A1E;
+      text-transform: uppercase;
+    }
+    .plate-title .pt-accent-blue { color: #1D5EA8; }
+    .plate-title .pt-accent-red { color: #C43E2E; }
+    .plate-title .pt-accent-grey { color: #4F585F; }
+    .plate-title .pt-accent-jade { color: #2C7052; }
+    .plate-rule {
+      margin-top: 14px;
+      width: 140px;
+      height: 4px;
+      background: #161A1E;
+      transform-origin: 0 50%;
+    }
+    .plate-rule.blue { background: #1D5EA8; }
+    .plate-rule.red { background: #C43E2E; }
+    .plate-rule.grey { background: #4F585F; }
+    .plate-rule.jade { background: #2C7052; }
+
+    /* Subtle drafting corner register marks on viewport */
+    #sheet-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      background: radial-gradient(ellipse 80% 72% at 50% 48%, rgba(243,238,228,0) 58%, rgba(168,154,132,0.22) 100%);
+    }
+
+    /* Typography helpers inside SVG */
+    .mono {
+      font-family: "JetBrains Mono", monospace;
+      font-weight: 500;
+    }
+    .disp {
+      font-family: "Inter Tight", sans-serif;
+      font-weight: 800;
+    }
+    .sans {
+      font-family: "Inter", sans-serif;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="scene-root" data-composition-id="escena" data-start="0" data-duration="55.506" data-width="1080" data-height="1920">
+    <canvas id="paper-canvas" width="1080" height="1920"></canvas>
+
+    <div id="viewport">
+      <div id="cam">
+        <svg id="world-svg" viewBox="0 0 2100 1900" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Diagonal 45° grey hatch pattern (forgotten blocks behind the sliding window) -->
+            <pattern id="pat-hatch-45" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="16" height="16" fill="rgba(130, 140, 148, 0.14)" />
+              <line x1="0" y1="0" x2="0" y2="16" stroke="#7E8890" stroke-width="2.4" stroke-opacity="0.78" />
+            </pattern>
+            <!-- Counter-diagonal -45° cross-hatch pattern (buried rules!) -->
+            <pattern id="pat-hatch-cross" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <line x1="0" y1="0" x2="0" y2="20" stroke="#687279" stroke-width="2.2" stroke-opacity="0.48" />
+            </pattern>
+            <!-- Subtle jade drafting grid inside BASE REAL -->
+            <pattern id="pat-jade-tint" width="24" height="24" patternUnits="userSpaceOnUse">
+              <rect width="24" height="24" fill="rgba(44, 112, 82, 0.06)" />
+              <path d="M 24 0 L 0 0 0 24" fill="none" stroke="rgba(44, 112, 82, 0.13)" stroke-width="1" />
+            </pattern>
+            <!-- Subtle blue drafting tint inside active context window -->
+            <pattern id="pat-blue-glass" width="32" height="32" patternUnits="userSpaceOnUse">
+              <rect width="32" height="32" fill="rgba(29, 94, 168, 0.055)" />
+            </pattern>
+
+            <!-- Clip rect that tracks frameLeft dynamically! Everything x < frameLeft gets hatched! -->
+            <clipPath id="clip-forgotten">
+              <rect id="clip-forgotten-rect" x="95" y="725" width="0" height="292" />
+            </clipPath>
+
+            <!-- Clip rect for prompt-largo overflow hatching -->
+            <clipPath id="clip-prompt-overflow">
+              <rect id="clip-prompt-overflow-rect" x="112" y="556" width="1204" height="92" />
+            </clipPath>
+          </defs>
+
+          <!-- LAYER 0: Architectural Drafting Sheet Border & Coordinate Ruler -->
+          <g id="layer-sheet-frame">
+            <rect x="66" y="420" width="1938" height="1335" fill="none" stroke="#161A1E" stroke-width="2.2" stroke-opacity="0.24" />
+            <rect x="78" y="432" width="1914" height="1311" fill="none" stroke="#161A1E" stroke-width="1" stroke-opacity="0.16" />
+            <!-- Corner registration crosshairs -->
+            <g stroke="#161A1E" stroke-width="1.6" stroke-opacity="0.45">
+              <path d="M52 440 H80 M66 426 V454" />
+              <path d="M1990 440 H2018 M2004 426 V454" />
+              <path d="M52 1735 H80 M66 1721 V1749" />
+              <path d="M1990 1735 H2018 M2004 1721 V1749" />
+            </g>
+            <!-- Subtle millimeter drafting grid directly on the sheet -->
+            <g id="sheet-grid-lines" stroke="#1D5EA8" stroke-opacity="0.065" stroke-width="1"></g>
+            <g id="sheet-ruler-ticks"></g>
+            <text x="112" y="468" class="mono" font-size="22" fill="#475057" letter-spacing="2">CINTA DE CONVERSACIÓN · R01–M50</text>
+          </g>
+
+          <!-- LAYER 1: Continuous Ribbon Axis Line -->
+          <g id="layer-ribbon-axis">
+            <line id="ribbon-rail-top" x1="100" y1="726" x2="1956" y2="726" stroke="#161A1E" stroke-width="2.4" stroke-dasharray="1860" stroke-dashoffset="0" stroke-opacity="0.28" />
+            <line id="ribbon-rail-bot" x1="100" y1="1014" x2="1956" y2="1014" stroke="#161A1E" stroke-width="2.4" stroke-dasharray="1860" stroke-dashoffset="0" stroke-opacity="0.28" />
+            <!-- Horizontal tape ticks generated by JS -->
+            <g id="ribbon-scale-ticks"></g>
+          </g>
+
+          <!-- LAYER 2: Ribbon Blocks (R01..R03, M01, M02..M46 compressed ledger, M47..M50) -->
+          <g id="layer-blocks"></g>
+
+          <!-- LAYER 3: Dynamic Reactive Grey Hatch Overlay (clipped to x < winX!) -->
+          <g id="layer-hatch-forgotten" clip-path="url(#clip-forgotten)">
+            <rect x="95" y="726" width="1860" height="288" fill="url(#pat-hatch-45)" />
+          </g>
+          <!-- Dedicated second cross-hatch pass over buried rules R01..R03 -->
+          <g id="layer-rules-crosshatch" style="opacity:0; visibility:hidden;">
+            <rect x="120" y="742" width="188" height="254" fill="url(#pat-hatch-cross)" />
+            <rect x="322" y="742" width="188" height="254" fill="url(#pat-hatch-cross)" />
+            <rect x="524" y="742" width="188" height="254" fill="url(#pat-hatch-cross)" />
+            <!-- Bold diagonal strike lines drawn individually on each rule -->
+            <path id="strike-r01" d="M126 990 L302 748" stroke="#687279" stroke-width="5.2" stroke-linecap="round" />
+            <path id="strike-r02" d="M328 990 L504 748" stroke="#687279" stroke-width="5.2" stroke-linecap="round" />
+            <path id="strike-r03" d="M530 990 L706 748" stroke="#687279" stroke-width="5.2" stroke-linecap="round" />
+          </g>
+
+          <!-- LAYER 4: Buried Rules Callout Bracket (B4) -->
+          <g id="layer-buried-callout" style="opacity:0; visibility:hidden;">
+            <path id="buried-bracket" d="M120 1054 V1086 H712 V1054" fill="none" stroke="#C43E2E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="416" y1="1086" x2="416" y2="1120" stroke="#C43E2E" stroke-width="4" />
+            <rect x="190" y="1120" width="452" height="58" rx="4" fill="#F3EEE4" stroke="#C43E2E" stroke-width="3.5" />
+            <text x="416" y="1158" text-anchor="middle" class="mono" font-size="28" fill="#C43E2E" letter-spacing="1.5">FUERA DEL MARCO</text>
+          </g>
+
+          <!-- LAYER 5: Oversized PROMPT LARGO bar (B5) -->
+          <g id="layer-prompt-largo" style="opacity:0; visibility:hidden;">
+            <rect id="prompt-largo-box" x="120" y="574" width="1206" height="90" rx="5" fill="#F3EEE4" stroke="#161A1E" stroke-width="4.2" />
+            <g clip-path="url(#clip-prompt-overflow)">
+              <rect id="prompt-largo-hatch" x="120" y="574" width="1206" height="90" fill="url(#pat-hatch-45)" />
+            </g>
+            <text x="723" y="631" text-anchor="middle" class="disp" font-size="40" fill="#161A1E" letter-spacing="2">PROMPT LARGO (INICIO DEL CHAT)</text>
+            <path id="prompt-largo-strike" d="M138 619 H1308" stroke="#C43E2E" stroke-width="6.5" stroke-linecap="round" />
+            <rect id="prompt-largo-badge" x="458" y="498" width="530" height="56" rx="4" fill="#C43E2E" />
+            <text x="723" y="536" text-anchor="middle" class="mono" font-size="27" fill="#F6F2EA" letter-spacing="1.5">NO CABE EN LA VENTANA</text>
+          </g>
+
+          <!-- LAYER 6: M50 Error Stamp vs. Fixed Jade Check Stamp -->
+          <g id="layer-m50-error">
+            <rect x="1726" y="886" width="192" height="96" rx="5" fill="#F6EAE7" stroke="#C43E2E" stroke-width="4" />
+            <text x="1822" y="925" text-anchor="middle" class="mono" font-size="25" fill="#B53324">OK -50% !</text>
+            <text x="1822" y="962" text-anchor="middle" class="mono" font-size="20" fill="#B53324">ROMPE R01</text>
+            <!-- Diagonal jade cancel stroke when fixed -->
+            <path id="error-cancel-line" d="M1734 974 L1910 894" stroke="#2C7052" stroke-width="6" stroke-linecap="round" style="opacity:0; visibility:hidden;" />
+          </g>
+          <g id="layer-m50-fixed" style="opacity:0; visibility:hidden;">
+            <rect x="1726" y="886" width="192" height="96" rx="5" fill="#E6F1EB" stroke="#2C7052" stroke-width="4.5" />
+            <path id="m50-check-path" d="M1752 936 L1770 956 L1802 914" fill="none" stroke="#2C7052" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+            <text x="1854" y="932" text-anchor="middle" class="disp" font-size="29" fill="#215B41">OK</text>
+            <text x="1854" y="963" text-anchor="middle" class="mono" font-size="18" fill="#215B41">R01 ACTIVA</text>
+          </g>
+
+          <!-- LAYER 7: JADE EXTERNAL MEMORY RAIL & DATABASE VAULT (B6 Pull-out!) -->
+          <g id="layer-jade-system" style="opacity:0; visibility:hidden;">
+            <!-- Extraction connector drops from R01, R02, R03 down into BASE REAL -->
+            <g id="jade-extract-lines" stroke="#2C7052" stroke-width="3.5" stroke-dasharray="10 8" fill="none">
+              <path id="ext-drop-1" d="M214 1002 V1174" />
+              <path id="ext-drop-2" d="M416 1002 V1174" />
+              <path id="ext-drop-3" d="M618 1002 V1174" />
+            </g>
+
+            <!-- BASE REAL vault box -->
+            <g id="jade-vault">
+              <rect id="vault-outer" x="116" y="1174" width="600" height="314" rx="8" fill="url(#pat-jade-tint)" stroke="#2C7052" stroke-width="5" />
+              <rect id="vault-inner" x="128" y="1186" width="576" height="290" rx="4" fill="none" stroke="#2C7052" stroke-width="2" stroke-opacity="0.55" />
+              <rect id="vault-header" x="116" y="1174" width="600" height="58" rx="6" fill="#2C7052" />
+              <text x="416" y="1213" text-anchor="middle" class="disp" font-size="30" fill="#F3EEE4" letter-spacing="2">BASE DE DATOS REAL</text>
+              <!-- 3 stored rule rows -->
+              <g id="vault-row-1">
+                <rect x="148" y="1256" width="536" height="58" rx="5" fill="#F3EEE4" stroke="#2C7052" stroke-width="3" />
+                <text x="172" y="1294" class="mono" font-size="26" fill="#2C7052">R01 · PRECIOS</text>
+                <text x="662" y="1294" text-anchor="end" class="mono" font-size="24" fill="#161A1E">$49 / $120</text>
+              </g>
+              <g id="vault-row-2">
+                <rect x="148" y="1328" width="536" height="58" rx="5" fill="#F3EEE4" stroke="#2C7052" stroke-width="3" />
+                <text x="172" y="1366" class="mono" font-size="26" fill="#2C7052">R02 · HORARIO</text>
+                <text x="662" y="1366" text-anchor="end" class="mono" font-size="24" fill="#161A1E">8AM – 6PM</text>
+              </g>
+              <g id="vault-row-3">
+                <rect x="148" y="1400" width="536" height="58" rx="5" fill="#F3EEE4" stroke="#2C7052" stroke-width="3" />
+                <text x="172" y="1438" class="mono" font-size="26" fill="#2C7052">R03 · LÍMITES</text>
+                <text x="662" y="1438" text-anchor="end" class="mono" font-size="24" fill="#161A1E">NO -50%</text>
+              </g>
+            </g>
+
+            <!-- Jade bypass rail under the buried grey messages straight up into M50! -->
+            <path id="jade-rail-outer" d="M716 1331 H1822 V1024" fill="none" stroke="#2C7052" stroke-width="18" stroke-linecap="square" stroke-linejoin="round" />
+            <path id="jade-rail-core" d="M716 1331 H1822 V1024" fill="none" stroke="#55D099" stroke-width="5.5" stroke-linecap="square" stroke-linejoin="round" />
+            <path id="jade-rail-dash" d="M716 1331 H1822 V1024" fill="none" stroke="#F3EEE4" stroke-width="3" stroke-dasharray="16 26" stroke-linejoin="round" style="opacity:0; visibility:hidden;" />
+            <!-- Upward arrowhead entering the blue window -->
+            <path id="jade-rail-arrow" d="M1794 1054 L1822 1018 L1850 1054" fill="none" stroke="#2C7052" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            <!-- Clean label right on the jade rail -->
+            <g id="jade-rail-label" opacity="0">
+              <rect x="880" y="1244" width="668" height="56" rx="5" fill="#F3EEE4" stroke="#2C7052" stroke-width="3.5" />
+              <text x="1214" y="1282" text-anchor="middle" class="mono" font-size="26" fill="#2C7052" letter-spacing="1.5">RIEL JADE · RE-INYECCIÓN SELECTIVA</text>
+            </g>
+            <!-- Subtle hairline connecting rail to Autonomek title block -->
+            <path id="autonomek-connector" d="M1560 1331 V1528" fill="none" stroke="#2C7052" stroke-width="2.5" stroke-dasharray="8 8" />
+          </g>
+
+          <!-- LAYER 8: THE SLIDING BLUE WINDOW FRAME (Hero protagonist!) -->
+          <g id="sliding-window">
+            <!-- Glass tint fill -->
+            <rect x="0" y="646" width="632" height="398" rx="10" fill="url(#pat-blue-glass)" />
+            <!-- Heavy outer plotter frame -->
+            <rect id="win-border-outer" x="0" y="646" width="632" height="398" rx="10" fill="none" stroke="#1D5EA8" stroke-width="9" />
+            <!-- Fine inner drafting hairline -->
+            <rect id="win-border-inner" x="12" y="658" width="608" height="374" rx="5" fill="none" stroke="#1D5EA8" stroke-width="2.2" stroke-opacity="0.72" />
+            <!-- Solid machined corner brackets -->
+            <g fill="none" stroke="#1D5EA8" stroke-width="14" stroke-linecap="square">
+              <path d="M-8 692 V638 H46" />
+              <path d="M586 638 H640 V692" />
+              <path d="M-8 998 V1052 H46" />
+              <path d="M586 1052 H640 V998" />
+            </g>
+            <!-- Top blue nameplate tab -->
+            <rect x="0" y="582" width="430" height="64" rx="6" fill="#1D5EA8" />
+            <text x="24" y="625" class="disp" font-size="30" fill="#F6F2EA" letter-spacing="1.6">VENTANA DE CONTEXTO</text>
+            <!-- Live capacity badge -->
+            <rect x="444" y="582" width="188" height="64" rx="6" fill="#F3EEE4" stroke="#1D5EA8" stroke-width="4.5" />
+            <text id="win-cap-label" x="538" y="625" text-anchor="middle" class="mono" font-size="27" fill="#1D5EA8">ACTIVA</text>
+            <!-- Bottom brass/blue dimension ticks -->
+            <path d="M0 1068 V1092 M632 1068 V1092 M0 1080 H632" fill="none" stroke="#1D5EA8" stroke-width="3" />
+            <text x="316" y="1116" text-anchor="middle" class="mono" font-size="22" fill="#1D5EA8" letter-spacing="1">CAPACIDAD FIJA</text>
+            <!-- Small left-edge eraser blade indicator (where grey hatching starts!) -->
+            <line x1="-2" y1="712" x2="-2" y2="1030" stroke="#1D5EA8" stroke-width="5" stroke-dasharray="10 6" />
+
+            <!-- Docked re-injected jade rule chips inside the top bay of the active window! -->
+            <g id="win-injected-chips" opacity="1">
+              <g id="dock-chip-1" opacity="0">
+                <rect x="28" y="668" width="180" height="46" rx="5" fill="#2C7052" />
+                <text x="118" y="699" text-anchor="middle" class="mono" font-size="22" fill="#F3EEE4">R01 · PRECIO ✓</text>
+              </g>
+              <g id="dock-chip-2" opacity="0">
+                <rect x="226" y="668" width="180" height="46" rx="5" fill="#2C7052" />
+                <text x="316" y="699" text-anchor="middle" class="mono" font-size="22" fill="#F3EEE4">R02 · HORAR. ✓</text>
+              </g>
+              <g id="dock-chip-3" opacity="0">
+                <rect x="424" y="668" width="180" height="46" rx="5" fill="#2C7052" />
+                <text x="514" y="699" text-anchor="middle" class="mono" font-size="22" fill="#F3EEE4">R03 · LÍMITE ✓</text>
+              </g>
+            </g>
+          </g>
+
+          <!-- LAYER 9: Travelling Jade Data Chips moving along the bypass rail -->
+          <g id="layer-travel-chips">
+            <g id="travel-r01" opacity="0">
+              <rect x="-56" y="-26" width="112" height="52" rx="6" fill="#2C7052" stroke="#F3EEE4" stroke-width="3" />
+              <text x="0" y="9" text-anchor="middle" class="mono" font-size="24" fill="#F3EEE4">R01</text>
+            </g>
+            <g id="travel-r02" opacity="0">
+              <rect x="-56" y="-26" width="112" height="52" rx="6" fill="#2C7052" stroke="#F3EEE4" stroke-width="3" />
+              <text x="0" y="9" text-anchor="middle" class="mono" font-size="24" fill="#F3EEE4">R02</text>
+            </g>
+            <g id="travel-r03" opacity="0">
+              <rect x="-56" y="-26" width="112" height="52" rx="6" fill="#2C7052" stroke="#F3EEE4" stroke-width="3" />
+              <text x="0" y="9" text-anchor="middle" class="mono" font-size="24" fill="#F3EEE4">R03</text>
+            </g>
+          </g>
+
+          <!-- LAYER 10: Architectural Title Block for Autonomek (subtle!) -->
+          <g id="layer-autonomek-stamp" style="opacity:0; visibility:hidden;">
+            <rect id="stamp-box" x="1152" y="1528" width="784" height="152" rx="6" fill="#F3EEE4" stroke="#2C7052" stroke-width="4" />
+            <rect x="1162" y="1538" width="764" height="132" rx="3" fill="none" stroke="#2C7052" stroke-width="1.5" stroke-opacity="0.45" />
+            <line x1="1302" y1="1548" x2="1302" y2="1660" stroke="#2C7052" stroke-width="2" stroke-opacity="0.35" />
+            <text x="1334" y="1596" class="disp" font-size="46" fill="#161A1E" letter-spacing="1.5">AUTONOMEK</text>
+            <text x="1336" y="1638" class="mono" font-size="22" fill="#215B41" letter-spacing="0.6">BASE REAL · autonomek.com</text>
+          </g>
+
+          <!-- LAYER 11: Understated CTA Bookmark Tag (B8: Guárdalo) -->
+          <g id="layer-save-tag" style="opacity:0; visibility:hidden;">
+            <rect id="save-box-bg" x="116" y="1536" width="460" height="132" rx="6" fill="#2C7052" />
+            <rect id="save-box" x="116" y="1536" width="460" height="132" rx="6" fill="none" stroke="#1E523B" stroke-width="5" />
+            <path d="M168 1568 H216 V1636 L192 1618 L168 1636 Z" fill="none" stroke="#F3EEE4" stroke-width="5.5" stroke-linejoin="round" />
+            <text x="248" y="1598" class="disp" font-size="44" fill="#F3EEE4" letter-spacing="1">GUÁRDALO</text>
+            <text x="248" y="1636" class="mono" font-size="21" fill="#D5ECE2">ANTES DE TU AGENTE</text>
+          </g>
+
+          <!-- LAYER 12: Articulated Physical Pen-Plotter Nib (tracks live ink tip!) -->
+          <g id="plotter-nib">
+            <!-- Soft drafting table cast shadow -->
+            <ellipse cx="42" cy="14" rx="54" ry="11" fill="rgba(22,26,30,0.16)" transform="rotate(-12 42 14)" />
+            <!-- Angled technical pen barrel (Isograph style) -->
+            <g transform="rotate(-34)">
+              <!-- Fine machined steel needle nib resting EXACTLY at (0,0) -->
+              <polygon points="0,0 -4,-22 4,-22" fill="#2F353B" />
+              <rect x="-8" y="-44" width="16" height="22" rx="2" fill="#AEB6BD" stroke="#161A1E" stroke-width="1.6" />
+              <!-- Threaded grip collar -->
+              <rect x="-15" y="-92" width="30" height="48" rx="4" fill="#2B3136" stroke="#161A1E" stroke-width="1.8" />
+              <!-- Color-coded ink band (dynamically swapped!) -->
+              <rect id="nib-ink-band" x="-16" y="-120" width="32" height="28" rx="2" fill="#1D5EA8" stroke="#161A1E" stroke-width="1.8" />
+              <!-- Matte anodized drafting barrel -->
+              <rect x="-14" y="-250" width="28" height="130" rx="5" fill="#1E2328" stroke="#161A1E" stroke-width="2" />
+              <!-- Metallic specular highlight stripe -->
+              <rect x="-8" y="-242" width="5" height="114" rx="2" fill="rgba(255,255,255,0.22)" />
+              <!-- Top cap ring -->
+              <rect id="nib-ink-cap" x="-11" y="-270" width="22" height="20" rx="4" fill="#1D5EA8" stroke="#161A1E" stroke-width="1.8" />
+            </g>
+            <!-- Tiny ink contact bead -->
+            <circle id="nib-contact-dot" cx="0" cy="0" r="4.5" fill="#1D5EA8" />
+          </g>
+        </svg>
+
+        <!-- Real official Keystone A isotipo PNG placed inside the drafting title block -->
+        <div id="brand-iso-wrap">
+          <img src="assets/marca/isotipo-claro.png" alt="Autonomek" />
+        </div>
+      </div>
+    </div>
+
+    <div id="sheet-vignette"></div>
+
+    <!-- Screen-space Editorial Plate Titles (safe zone y: 154-320) -->
+    <div id="plate-title-layer">
+      <div class="plate-title" id="pt-hook">
+        <div class="pt-line">POR QUÉ LA IA</div>
+        <div class="pt-line pt-accent-red">“OLVIDA”</div>
+        <div class="plate-rule red"></div>
+      </div>
+      <div class="plate-title" id="pt-window">
+        <div class="pt-line">VENTANA DE</div>
+        <div class="pt-line pt-accent-blue">CONTEXTO</div>
+        <div class="plate-rule blue"></div>
+      </div>
+      <div class="plate-title" id="pt-hatch">
+        <div class="pt-line">LO VIEJO</div>
+        <div class="pt-line pt-accent-grey">SE TACHA</div>
+        <div class="plate-rule grey"></div>
+      </div>
+      <div class="plate-title" id="pt-buried">
+        <div class="pt-line">REGLAS</div>
+        <div class="pt-line pt-accent-red">ENTERRADAS</div>
+        <div class="plate-rule red"></div>
+      </div>
+      <div class="plate-title" id="pt-prompt">
+        <div class="pt-line">PROMPT LARGO</div>
+        <div class="pt-line pt-accent-red">NO BASTA</div>
+        <div class="plate-rule red"></div>
+      </div>
+      <div class="plate-title" id="pt-jade">
+        <div class="pt-line">MEMORIA</div>
+        <div class="pt-line pt-accent-jade">EXTERNA</div>
+        <div class="plate-rule jade"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const DUR = 55.506;
+      const { curve } = MotionKit;
+
+      function el(tag, attrs, parent) {
+        const node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      // Deterministic PRNG (mulberry32)
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0;
+          a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+
+      // ── 1. Pre-bake cotton drafting paper texture onto offscreen-style canvas once ──
+      const paperCanvas = document.getElementById("paper-canvas");
+      const pctx = paperCanvas.getContext("2d");
+      const rand = mulberry32(20261228);
+
+      pctx.fillStyle = "#F3EEE4";
+      pctx.fillRect(0, 0, 1080, 1920);
+
+      // Subtle warm directional light gradient across drafting table
+      const grad = pctx.createLinearGradient(0, 0, 1080, 1920);
+      grad.addColorStop(0, "rgba(255, 252, 244, 0.45)");
+      grad.addColorStop(0.55, "rgba(243, 238, 228, 0.0)");
+      grad.addColorStop(1, "rgba(182, 169, 149, 0.18)");
+      pctx.fillStyle = grad;
+      pctx.fillRect(0, 0, 1080, 1920);
+
+      // Fine deterministic tooth speckles
+      for (let i = 0; i < 16000; i++) {
+        const x = rand() * 1080;
+        const y = rand() * 1920;
+        const r = 0.5 + rand() * 1.1;
+        const dark = rand() > 0.42;
+        pctx.fillStyle = dark
+          ? `rgba(110, 98, 82, ${(0.018 + rand() * 0.032).toFixed(3)})`
+          : `rgba(255, 253, 248, ${(0.05 + rand() * 0.08).toFixed(3)})`;
+        pctx.fillRect(x, y, r, r);
+      }
+
+      // Organic cotton paper fibers
+      pctx.lineWidth = 0.7;
+      for (let i = 0; i < 320; i++) {
+        const x = rand() * 1080;
+        const y = rand() * 1920;
+        const len = 10 + rand() * 28;
+        const ang = rand() * Math.PI * 2;
+        pctx.strokeStyle = rand() > 0.5
+          ? "rgba(148, 134, 115, 0.065)"
+          : "rgba(255, 252, 245, 0.14)";
+        pctx.beginPath();
+        pctx.moveTo(x, y);
+        pctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
+        pctx.stroke();
+      }
+
+      // ── 2. Build deterministic drafting sheet grid & continuous ribbon blocks ──
+      const gridG = document.getElementById("sheet-grid-lines");
+      for (let gx = 120; gx <= 1980; gx += 60) {
+        el("line", { x1: gx, y1: 432, x2: gx, y2: 1743 }, gridG);
+      }
+      for (let gy = 480; gy <= 1700; gy += 60) {
+        el("line", { x1: 78, y1: gy, x2: 1992, y2: gy }, gridG);
+      }
+
+      // Ruler ticks along ribbon top/bottom rails
+      const ticksG = document.getElementById("ribbon-scale-ticks");
+      for (let tx = 120; tx <= 1940; tx += 30) {
+        const big = tx % 120 === 0;
+        el("line", {
+          x1: tx, y1: 726, x2: tx, y2: big ? 712 : 719,
+          stroke: "#161A1E", "stroke-width": big ? 2 : 1.2, "stroke-opacity": 0.42
+        }, ticksG);
+        el("line", {
+          x1: tx, y1: 1014, x2: tx, y2: big ? 1028 : 1021,
+          stroke: "#161A1E", "stroke-width": big ? 2 : 1.2, "stroke-opacity": 0.42
+        }, ticksG);
+      }
+
+      // Block geometry definitions
+      const BLOCKS = [
+        { id: "blk-r01", x: 120, w: 188, code: "R01", title: "PRECIOS", sub: "$49 / $120", isRule: true },
+        { id: "blk-r02", x: 322, w: 188, code: "R02", title: "HORARIO", sub: "8AM–6PM", isRule: true },
+        { id: "blk-r03", x: 524, w: 188, code: "R03", title: "LÍMITES", sub: "NO -50%", isRule: true },
+        { id: "blk-m01", x: 740, w: 128, code: "M01", title: "HOLA", sub: "MSG 01", isRule: false },
+        // Compressed history bars M02..M46 rendered below (10 slim drafting bars)
+        { id: "blk-m47", x: 1276, w: 128, code: "M47", title: "CHAT", sub: "MSG 47", isRule: false },
+        { id: "blk-m48", x: 1418, w: 128, code: "M48", title: "DUDA", sub: "MSG 48", isRule: false },
+        { id: "blk-m49", x: 1560, w: 134, code: "M49", title: "PIDE", sub: "-50%?", isRule: false },
+        { id: "blk-m50", x: 1708, w: 222, code: "M50", title: "RESPUESTA", sub: "", isRule: false, isLast: true }
+      ];
+
+      const blocksG = document.getElementById("layer-blocks");
+      const blockRectPaths = {};
+      const blockInnerGroups = {};
+
+      BLOCKS.forEach((b) => {
+        const g = el("g", { id: b.id }, blocksG);
+        const bg = el("rect", {
+          x: b.x, y: 742, width: b.w, height: 254, rx: 5,
+          fill: b.isRule ? "#F8F4EC" : "#F3EEE4"
+        }, g);
+
+        // Outline drawn via stroke-dashoffset!
+        const perim = 2 * (b.w + 254);
+        const strokeRect = el("rect", {
+          x: b.x, y: 742, width: b.w, height: 254, rx: 5,
+          fill: "none",
+          stroke: b.isRule ? "#161A1E" : "#22272D",
+          "stroke-width": b.isRule ? 4.4 : 3.2,
+          "stroke-dasharray": perim,
+          "stroke-dashoffset": 0
+        }, g);
+        blockRectPaths[b.id] = { node: strokeRect, perim };
+
+        const inner = el("g", { id: b.id + "-inner" }, g);
+        // Header strip
+        el("rect", {
+          x: b.x, y: 742, width: b.w, height: 48, rx: 4,
+          fill: b.isRule ? "#2C7052" : "#161A1E",
+          "fill-opacity": b.isRule ? 0.14 : 0.08
+        }, inner);
+        el("line", {
+          x1: b.x, y1: 790, x2: b.x + b.w, y2: 790,
+          stroke: "#161A1E", "stroke-width": 2, "stroke-opacity": 0.35
+        }, inner);
+        // Small registration jade corner triangle on rules
+        if (b.isRule) {
+          el("polygon", {
+            points: `${b.x + b.w - 28},742 ${b.x + b.w},742 ${b.x + b.w},770`,
+            fill: "#2C7052"
+          }, inner);
+        }
+        // Code label
+        el("text", {
+          x: b.x + 14, y: 775, class: "mono",
+          "font-size": 24, fill: b.isRule ? "#2C7052" : "#444C54"
+        }, inner).textContent = b.code;
+
+        // Title inside block
+        el("text", {
+          x: b.x + b.w / 2, y: b.isLast ? 842 : 868,
+          "text-anchor": "middle", class: "disp",
+          "font-size": b.isRule ? 34 : 30, fill: "#161A1E"
+        }, inner).textContent = b.title;
+
+        // Subtitle
+        if (b.sub) {
+          el("text", {
+            x: b.x + b.w / 2, y: 924,
+            "text-anchor": "middle", class: "mono",
+            "font-size": b.isRule ? 24 : 21,
+            fill: b.isRule ? "#215B41" : "#3E464D"
+          }, inner).textContent = b.sub;
+        }
+        // Tiny schematic drafting lines at bottom of non-M50 blocks
+        if (!b.isLast) {
+          el("line", { x1: b.x + 22, y1: 956, x2: b.x + b.w - 22, y2: 956, stroke: "#161A1E", "stroke-width": 2, "stroke-opacity": 0.16 }, inner);
+          el("line", { x1: b.x + 22, y1: 970, x2: b.x + b.w - 56, y2: 970, stroke: "#161A1E", "stroke-width": 2, "stroke-opacity": 0.12 }, inner);
+        }
+        blockInnerGroups[b.id] = inner;
+      });
+
+      // Compressed history ledger bars M02..M46 (authentic engineering notation!)
+      const histG = el("g", { id: "blk-history" }, blocksG);
+      const histLabels = ["05", "10", "15", "20", "25", "30", "35", "40", "45"];
+      for (let i = 0; i < 10; i++) {
+        const hx = 884 + i * 38;
+        el("rect", {
+          x: hx, y: 742, width: 30, height: 254, rx: 3,
+          fill: "#ECE6DA", stroke: "#22272D", "stroke-width": 2.1, "stroke-opacity": 0.72
+        }, histG);
+        // tiny msg tick lines
+        el("line", { x1: hx + 7, y1: 815, x2: hx + 23, y2: 815, stroke: "#69737B", "stroke-width": 2 }, histG);
+        el("line", { x1: hx + 7, y1: 840, x2: hx + 23, y2: 840, stroke: "#69737B", "stroke-width": 2 }, histG);
+        el("line", { x1: hx + 7, y1: 865, x2: hx + 23, y2: 865, stroke: "#69737B", "stroke-width": 2 }, histG);
+        if (i < histLabels.length && i % 2 === 0) {
+          el("text", {
+            x: hx + 15, y: 974, "text-anchor": "middle",
+            class: "mono", "font-size": 17, fill: "#3B434A"
+          }, histG).textContent = histLabels[i];
+        }
+      }
+      el("text", {
+        x: 1072, y: 775, "text-anchor": "middle",
+        class: "mono", "font-size": 21, fill: "#3B434A", "letter-spacing": 1.5
+      }, histG).textContent = "M02 ··· M46";
+
+      // ── 3. Helper functions for seek-safe camera, sliding window, and plotter nib ──
+      const camEl = document.getElementById("cam");
+      const winEl = document.getElementById("sliding-window");
+      const hatchRect = document.getElementById("clip-forgotten-rect");
+      const promptHatchRect = document.getElementById("clip-prompt-overflow-rect");
+      const nibEl = document.getElementById("plotter-nib");
+      const nibBand = document.getElementById("nib-ink-band");
+      const nibCap = document.getElementById("nib-ink-cap");
+      const nibDot = document.getElementById("nib-contact-dot");
+      const winCapLabel = document.getElementById("win-cap-label");
+
+      // Camera controller state (screen point (cx, cy) tracks world point (wx, wy) at scale s)
+      const camState = { wx: 1620, wy: 865, s: 1.06, cx: 530, cy: 825 };
+      function applyCam() {
+        const tx = camState.cx - camState.wx * camState.s;
+        const ty = camState.cy - camState.wy * camState.s;
+        camEl.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${camState.s.toFixed(4)})`;
+      }
+
+      // Sliding window state — mathematically couples frameX to the grey hatch edge!
+      const winState = { x: 1316 };
+      function applyWin() {
+        winEl.setAttribute("transform", `translate(${winState.x.toFixed(2)}, 0)`);
+        const hatchW = Math.max(0, winState.x - 95);
+        hatchRect.setAttribute("width", hatchW.toFixed(2));
+        // Keep prompt overflow hatch synced to frameLeft too
+        const promptW = Math.max(0, Math.min(1206, winState.x - 120));
+        promptHatchRect.setAttribute("width", promptW.toFixed(2));
+      }
+
+      // Nib state
+      const nibState = { x: 1948, y: 1044 };
+      function applyNib() {
+        nibEl.setAttribute("transform", `translate(${nibState.x.toFixed(2)}, ${nibState.y.toFixed(2)})`);
+      }
+
+      function setNibColor(tl, hex, at) {
+        tl.set(nibBand, { attr: { fill: hex } }, at);
+        tl.set(nibCap, { attr: { fill: hex } }, at);
+        tl.set(nibDot, { attr: { fill: hex } }, at);
+      }
+
+      function prepDraw(node) {
+        const len = typeof node.getTotalLength === "function" ? node.getTotalLength() : 600;
+        node.setAttribute("stroke-dasharray", len);
+        node.setAttribute("stroke-dashoffset", len);
+        return len;
+      }
+
+      // Prep stroke paths for progressive plotter drawing
+      const lenStrikeR1 = prepDraw(document.getElementById("strike-r01"));
+      const lenStrikeR2 = prepDraw(document.getElementById("strike-r02"));
+      const lenStrikeR3 = prepDraw(document.getElementById("strike-r03"));
+      const lenBuriedBr = prepDraw(document.getElementById("buried-bracket"));
+      const lenPromptStrike = prepDraw(document.getElementById("prompt-largo-strike"));
+      const lenErrCancel = prepDraw(document.getElementById("error-cancel-line"));
+      const lenM50Check = prepDraw(document.getElementById("m50-check-path"));
+      const lenJadeOuter = prepDraw(document.getElementById("jade-rail-outer"));
+      const lenJadeCore = prepDraw(document.getElementById("jade-rail-core"));
+      const lenJadeArrow = prepDraw(document.getElementById("jade-rail-arrow"));
+      const lenExt1 = prepDraw(document.getElementById("ext-drop-1"));
+      const lenExt2 = prepDraw(document.getElementById("ext-drop-2"));
+      const lenExt3 = prepDraw(document.getElementById("ext-drop-3"));
+      const lenAutoConn = prepDraw(document.getElementById("autonomek-connector"));
+      const lenSaveBox = prepDraw(document.getElementById("save-box"));
+      const lenVaultOuter = prepDraw(document.getElementById("vault-outer"));
+
+      // Screen-space VFX overlay layer (seek-safe mo.js-style bursts & shockwaves)
+      const fxSvg = FX.ensureLayer("#scene-root", "fx-plotter", 1080, 1920);
+
+      // ── 4. Editorial plate title swap helper (hard masked cut, zero fade fluff) ──
+      const plateIds = ["pt-hook", "pt-window", "pt-hatch", "pt-buried", "pt-prompt", "pt-jade"];
+      function showPlate(tl, activeId, at, instant) {
+        plateIds.forEach((id) => {
+          const node = document.getElementById(id);
+          if (id === activeId) {
+            if (instant) {
+              tl.set(node, { autoAlpha: 1, y: 0 }, at);
+            } else {
+              tl.set(node, { autoAlpha: 1, y: 18 }, at);
+              tl.to(node, { y: 0, duration: 0.24, ease: curve("kit.reveal") }, at);
+              const rule = node.querySelector(".plate-rule");
+              if (rule) {
+                tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 0.28, ease: curve("kit.whip") }, at + 0.04);
+              }
+            }
+          } else {
+            tl.set(node, { autoAlpha: 0 }, at);
+          }
+        });
+      }
+
+      // ── 5. Master Timeline Choreography (exact timestamps from assets/voz/timeline.json) ──
+      const tl = gsap.timeline({ paused: true });
+
+      // Apply exact Frame 0 state via immediate gsap.set (outside paused timeline!)
+      applyCam();
+      applyWin();
+      applyNib();
+      gsap.set("#pt-hook", { autoAlpha: 1, y: 0 });
+      gsap.set(["#pt-window", "#pt-hatch", "#pt-buried", "#pt-prompt", "#pt-jade"], { autoAlpha: 0 });
+      gsap.set("#layer-m50-error", { autoAlpha: 1 });
+      gsap.set(["#layer-jade-system", "#layer-rules-crosshatch", "#layer-buried-callout", "#layer-prompt-largo", "#layer-m50-fixed", "#layer-autonomek-stamp", "#brand-iso-wrap", "#layer-save-tag", "#jade-rail-dash", "#error-cancel-line"], { autoAlpha: 0 });
+      gsap.set(nibBand, { attr: { fill: "#C43E2E" } });
+      gsap.set(nibCap, { attr: { fill: "#C43E2E" } });
+      gsap.set(nibDot, { attr: { fill: "#C43E2E" } });
+
+      // ═══════════════════════════════════════════════════════════════
+      // BEAT 1 · HOOK (0.00 → 5.35 s)
+      // "Al mensaje cincuenta, la IA rompe tu primera regla. Mira por qué."
+      // ═══════════════════════════════════════════════════════════════
+      // Live nib closes the right edge of the M50 error frame and parks cleanly below
+      tl.fromTo(nibState, { x: 1922, y: 886 }, { x: 1922, y: 982, duration: 0.72, ease: curve("kit.land"), onUpdate: applyNib }, 0.0);
+      tl.fromTo(camState, { wx: 1660, wy: 870, s: 1.04 }, { wx: 1625, wy: 872, s: 1.12, duration: 1.85, ease: curve("kit.heavy"), onUpdate: applyCam }, 0.0);
+
+      // At "rompe" (2.03s): vermellón stamp impact IN PLACE (svgOrigin!) + camera punch + shockwave!
+      tl.to("#layer-m50-error", { scale: 1.08, svgOrigin: "1822 934", duration: 0.11, ease: curve("kit.whip") }, 1.98);
+      tl.to("#layer-m50-error", { scale: 1.0, svgOrigin: "1822 934", duration: 0.22, ease: curve("kit.land") }, 2.09);
+      FX.cameraPunch(tl, "#viewport", 2.00, { scale: 1.055, returnScale: 1.0, intensity: 8, duration: 0.28, seed: 11 });
+      FX.shockwave(tl, fxSvg, 750, 894, 2.01, { rings: 2, fromR: 16, toR: 170, color: "#C43E2E", strokeWidth: 5, duration: 0.45 });
+      FX.burst(tl, fxSvg, 750, 894, 2.01, { count: 9, radius: 130, shape: "line", colors: ["#C43E2E", "#161A1E"], strokeWidth: 4, duration: 0.36, seed: 5 });
+
+      // "Mira por qué" (4.22s): brisk rewind glide left teaser to start the explanation!
+      tl.to(camState, { wx: 1050, wy: 865, s: 0.80, duration: 0.95, ease: curve("kit.heavy"), onUpdate: applyCam }, 4.25);
+      tl.to(nibState, { x: 120, y: 742, duration: 0.9, ease: curve("kit.heavy"), onUpdate: applyNib }, 4.25);
+      setNibColor(tl, "#161A1E", 4.95);
+
+      // ═══════════════════════════════════════════════════════════════
+      // BEAT 2 · CINTA Y VENTANA AZUL (5.35 → 15.05 s)
+      // "La IA lee tu chat como una cinta de bloques. Pero solo ve lo que cabe dentro de este marco azul. Esa es su ventana de contexto."
+      // ═══════════════════════════════════════════════════════════════
+      showPlate(tl, "pt-window", 5.38, false);
+      // Reset window to LEFT position enclosing R01..R03 + hide error stamp cleanly
+      tl.set("#layer-m50-error", { autoAlpha: 0 }, 5.35);
+      tl.set(winState, { x: 102, onUpdate: applyWin }, 5.35);
+      tl.set(winEl, { autoAlpha: 0 }, 5.35);
+      tl.set("#win-cap-label", { textContent: "R01–R03" }, 5.35);
+
+      // Reset block outlines to be freshly traced by the black plotter pen!
+      ["blk-r01", "blk-r02", "blk-r03", "blk-m01"].forEach((id) => {
+        tl.set(blockRectPaths[id].node, { attr: { "stroke-dashoffset": blockRectPaths[id].perim } }, 5.35);
+        tl.set(blockInnerGroups[id], { autoAlpha: 0 }, 5.35);
+      });
+      tl.set("#blk-history", { autoAlpha: 0.25 }, 5.35);
+
+      // Camera tracks tightly over R01..R03 & M01
+      tl.to(camState, { wx: 520, wy: 870, s: 0.98, cx: 528, cy: 830, duration: 0.85, ease: curve("kit.heavy"), onUpdate: applyCam }, 5.35);
+
+      // Black plotter nib traces R01, R02, R03, M01 sequentially!
+      const drawSeq = [
+        { id: "blk-r01", x: 120, w: 188, t0: 5.85, d: 0.65 },
+        { id: "blk-r02", x: 322, w: 188, t0: 6.55, d: 0.62 },
+        { id: "blk-r03", x: 524, w: 188, t0: 7.22, d: 0.62 },
+        { id: "blk-m01", x: 740, w: 128, t0: 7.90, d: 0.55 }
+      ];
+      drawSeq.forEach((b) => {
+        const ref = blockRectPaths[b.id];
+        tl.to(ref.node, { attr: { "stroke-dashoffset": 0 }, duration: b.d, ease: "none" }, b.t0);
+        tl.to(nibState, { x: b.x + b.w, y: 742, duration: b.d * 0.35, ease: "none", onUpdate: applyNib }, b.t0);
+        tl.to(nibState, { x: b.x + b.w, y: 996, duration: b.d * 0.35, ease: "none", onUpdate: applyNib }, b.t0 + b.d * 0.35);
+        tl.to(nibState, { x: b.x, y: 996, duration: b.d * 0.30, ease: "none", onUpdate: applyNib }, b.t0 + b.d * 0.70);
+        tl.set(blockInnerGroups[b.id], { autoAlpha: 1 }, b.t0 + b.d * 0.55);
+      });
+      // Reveal history bars sweeping right on "bloques" (8.15s)
+      tl.to("#blk-history", { autoAlpha: 1, duration: 0.65, ease: curve("kit.reveal") }, 8.45);
+      tl.to(camState, { wx: 480, wy: 855, s: 1.05, duration: 2.0, ease: curve("kit.drift"), onUpdate: applyCam }, 8.65);
+
+      // Pen swaps to BLUE (#1D5EA8) on "marco azul" (11.1s) and draws the sliding window around R01..R03!
+      setNibColor(tl, "#1D5EA8", 10.65);
+      tl.set(winEl, { autoAlpha: 1 }, 10.75);
+      const lenWinOut = prepDraw(document.getElementById("win-border-outer"));
+      tl.set("#win-border-outer", { attr: { "stroke-dashoffset": lenWinOut } }, 10.75);
+      tl.to(nibState, { x: 102, y: 646, duration: 0.25, ease: curve("kit.whip"), onUpdate: applyNib }, 10.60);
+      tl.to("#win-border-outer", { attr: { "stroke-dashoffset": 0 }, duration: 1.05, ease: "none" }, 10.85);
+      tl.to(nibState, { x: 734, y: 646, duration: 0.38, ease: "none", onUpdate: applyNib }, 10.85);
+      tl.to(nibState, { x: 734, y: 1044, duration: 0.28, ease: "none", onUpdate: applyNib }, 11.23);
+      tl.to(nibState, { x: 102, y: 1044, duration: 0.39, ease: "none", onUpdate: applyNib }, 11.51);
+      // Punch on "ventana de contexto" (13.32s)
+      FX.cameraPunch(tl, "#viewport", 13.30, { scale: 1.045, intensity: 5, duration: 0.26, seed: 2 });
+      FX.shockwave(tl, fxSvg, 528, 825, 13.32, { rings: 1, fromR: 40, toR: 260, color: "#1D5EA8", strokeWidth: 4, duration: 0.55 });
+
+      // ═══════════════════════════════════════════════════════════════
+      // BEAT 3 · DESLIZAMIENTO Y ACHURADO GRIS (15.05 → 24.00 s)
+      // "Cada mensaje nuevo empuja el marco a la derecha. Por eso, todo lo que queda atrás se tacha en gris. Ya no lo ve."
+      // ═══════════════════════════════════════════════════════════════
+      showPlate(tl, "pt-hatch", 15.10, false);
+      setNibColor(tl, "#6C7780", 15.20);
+
+      // Camera pulls slightly wider so you watch the window slide AND leave grey hatching behind!
+      tl.to(camState, { wx: 1080, wy: 870, s: 0.72, cx: 530, cy: 825, duration: 0.9, ease: curve("kit.heavy"), onUpdate: applyCam }, 15.15);
+
+      // Sliding window pushes right in stepped mechanical plotter sweeps!
+      // Step 1: pushes past R01 (winX: 102 -> 340)
+      tl.to(winState, { x: 340, duration: 1.05, ease: curve("kit.whip"), onUpdate: applyWin }, 16.05);
+      tl.set(winCapLabel, { textContent: "M01+" }, 16.55);
+      // Step 2: pushes past R02 & R03 (winX: 340 -> 780)
+      tl.to(winState, { x: 780, duration: 1.35, ease: curve("kit.whip"), onUpdate: applyWin }, 17.25);
+      tl.set(winCapLabel, { textContent: "M25" }, 17.95);
+      // Step 3: sweeps all the way past M46 right to M48–M50 (winX: 780 -> 1316)
+      tl.to(winState, { x: 1316, duration: 2.15, ease: curve("kit.heavy"), onUpdate: applyWin }, 18.85);
+      tl.set(winCapLabel, { textContent: "M50" }, 20.65);
+
+      // Grey nib physically hatches diagonally behind the moving left edge!
+      const hatchPath = [
+        [200, 760], [260, 960], [420, 760], [500, 960],
+        [680, 760], [820, 960], [1000, 760], [1160, 960], [1280, 780]
+      ];
+      hatchPath.forEach(([hx, hy], idx) => {
+        tl.to(nibState, { x: hx, y: hy, duration: 0.52, ease: "none", onUpdate: applyNib }, 16.1 + idx * 0.52);
+      });
+
+      // Slight zoom onto the left boundary of the hatched zone on "tacha en gris" (21.15s)
+      tl.to(camState, { wx: 1120, wy: 865, s: 0.84, duration: 0.75, ease: curve("kit.land"), onUpdate: applyCam }, 21.10);
+      FX.cameraPunch(tl, "#viewport", 21.15, { scale: 1.035, intensity: 4, duration: 0.24, seed: 8 });
+      // Brief quiet breath at "Ya no lo ve" (22.79s)
+      tl.to(camState, { wx: 960, wy: 865, s: 0.78, duration: 1.05, ease: curve("kit.drift"), onUpdate: applyCam }, 22.65);
+
+      // ═══════════════════════════════════════════════════════════════
+      // BEAT 4 · TRAMPA DE NEGOCIO / REGLAS ENTERRADAS (24.00 → 34.05 s)
+      // "Y aquí cae la trampa. Al inicio pusiste precios, horarios y límites. Cincuenta mensajes después, quedaron enterrados fuera del marco."
+      // ═══════════════════════════════════════════════════════════════
+      showPlate(tl, "pt-buried", 24.05, false);
+      // Whip-pan LEFT back to R01, R02, R03!
+      tl.to(camState, { wx: 425, wy: 895, s: 1.04, cx: 528, cy: 810, duration: 0.82, ease: curve("kit.whip"), onUpdate: applyCam }, 24.15);
+      tl.set("#layer-rules-crosshatch", { autoAlpha: 1 }, 24.5);
+      tl.to(nibState, { x: 126, y: 990, duration: 0.55, ease: curve("kit.whip"), onUpdate: applyNib }, 24.35);
+
+      // Individual bold diagonal strike across PRECIOS (26.78s), HORARIO (27.51s), LÍMITES (28.29s)!
+      tl.to("#strike-r01", { attr: { "stroke-dashoffset": 0 }, duration: 0.42, ease: curve("kit.land") }, 26.68);
+      tl.to(nibState, { x: 302, y: 748, duration: 0.42, ease: curve("kit.land"), onUpdate: applyNib }, 26.68);
+
+      tl.to(nibState, { x: 328, y: 990, duration: 0.16, ease: "none", onUpdate: applyNib }, 27.18);
+      tl.to("#strike-r02", { attr: { "stroke-dashoffset": 0 }, duration: 0.42, ease: curve("kit.land") }, 27.42);
+      tl.to(nibState, { x: 504, y: 748, duration: 0.42, ease: curve("kit.land"), onUpdate: applyNib }, 27.42);
+
+      tl.to(nibState, { x: 530, y: 990, duration: 0.16, ease: "none", onUpdate: applyNib }, 27.95);
+      tl.to("#strike-r03", { attr: { "stroke-dashoffset": 0 }, duration: 0.42, ease: curve("kit.land") }, 28.20);
+      tl.to(nibState, { x: 706, y: 748, duration: 0.42, ease: curve("kit.land"), onUpdate: applyNib }, 28.20);
+
+      // Bermellón callout bracket "FUERA DEL MARCO" on "enterrados" (32.13s)
+      setNibColor(tl, "#C43E2E", 31.45);
+      tl.set("#layer-buried-callout", { autoAlpha: 1 }, 31.55);
+      tl.to("#buried-bracket", { attr: { "stroke-dashoffset": 0 }, duration: 0.65, ease: curve("kit.reveal") }, 31.60);
+      FX.cameraPunch(tl, "#viewport", 32.12, { scale: 1.045, intensity: 6, duration: 0.25, seed: 13 });
+      // Slight pullback showing distance from buried rules to active window
+      tl.to(camState, { wx: 720, wy: 880, s: 0.64, duration: 1.15, ease: curve("kit.heavy"), onUpdate: applyCam }, 32.65);
+
+      // ═══════════════════════════════════════════════════════════════
+      // BEAT 5 · PROMPT LARGO NO BASTA (34.05 → 37.65 s)
+      // "Por eso un prompt largo nunca basta."
+      // ═══════════════════════════════════════════════════════════════
+      showPlate(tl, "pt-prompt", 34.08, false);
+      tl.set("#layer-prompt-largo", { autoAlpha: 1 }, 34.22);
+      tl.fromTo("#prompt-largo-box", { scaleX: 0.12, svgOrigin: "1326 619" }, { scaleX: 1, svgOrigin: "1326 619", duration: 0.72, ease: curve("kit.land") }, 34.22);
+      tl.fromTo("#prompt-largo-hatch", { scaleX: 0.0, svgOrigin: "1326 619" }, { scaleX: 1, svgOrigin: "1326 619", duration: 0.72, ease: curve("kit.land") }, 34.48);
+      tl.to(camState, { wx: 860, wy: 740, s: 0.60, duration: 0.85, ease: curve("kit.heavy"), onUpdate: applyCam }, 34.25);
+      tl.to(nibState, { x: 138, y: 619, duration: 0.45, ease: curve("kit.whip"), onUpdate: applyNib }, 35.55);
+      // Red strike right through PROMPT LARGO on "nunca basta" (36.12s)!
+      tl.to("#prompt-largo-strike", { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: curve("kit.whip") }, 36.10);
+      tl.to(nibState, { x: 1308, y: 619, duration: 0.45, ease: curve("kit.whip"), onUpdate: applyNib }, 36.10);
+      tl.fromTo("#prompt-largo-badge", { scale: 0.85, svgOrigin: "723 526" }, { scale: 1, svgOrigin: "723 526", duration: 0.18, ease: curve("kit.land") }, 36.45);
+      FX.cameraPunch(tl, "#viewport", 36.60, { scale: 1.045, intensity: 6, duration: 0.24, seed: 21 });
+
+      // ═══════════════════════════════════════════════════════════════
+      // BEAT 6 · SIGNATURE GRAND PULL-OUT + JADE EXTERNAL MEMORY RAIL (37.65 → 48.40 s)
+      // "La salida es un riel de memoria externa. Busca solo las reglas clave en una base real y las reinyecta en la ventana justo al responder."
+      // ═══════════════════════════════════════════════════════════════
+      showPlate(tl, "pt-jade", 37.70, false);
+      // Fade away temporary prompt-largo & buried red bracket cleanly so the full architecture shines!
+      tl.to("#layer-prompt-largo", { autoAlpha: 0, duration: 0.35, ease: curve("kit.leave") }, 37.65);
+      tl.to("#layer-buried-callout", { autoAlpha: 0, duration: 0.35, ease: curve("kit.leave") }, 37.65);
+      // Reveal M50 error briefly so the audience watches jade FIX it!
+      tl.set("#layer-m50-error", { autoAlpha: 1 }, 37.75);
+
+      // GRAND PANORAMIC PULL-OUT showing entire drafting sheet cleanly inside safe zone!
+      tl.to(camState, { wx: 1030, wy: 1120, s: 0.482, cx: 528, cy: 838, duration: 1.45, ease: curve("kit.heavy"), onUpdate: applyCam }, 37.68);
+      setNibColor(tl, "#2C7052", 38.20);
+      FX.shockwave(tl, fxSvg, 525, 825, 38.68, { rings: 2, fromR: 35, toR: 290, color: "#2C7052", strokeWidth: 4, duration: 0.65 });
+
+      // Draw BASE DE DATOS REAL vault & extraction drops on "riel de memoria externa" (38.6..43.9s)
+      tl.set("#layer-jade-system", { autoAlpha: 1 }, 38.55);
+      tl.set(["#vault-row-1", "#vault-row-2", "#vault-row-3", "#vault-header", "#vault-inner"], { autoAlpha: 0 }, 38.55);
+
+      // Extraction dashed drops from buried R01..R03 straight down!
+      tl.to("#ext-drop-1", { attr: { "stroke-dashoffset": 0 }, duration: 0.42, ease: curve("kit.reveal") }, 38.65);
+      tl.to("#ext-drop-2", { attr: { "stroke-dashoffset": 0 }, duration: 0.42, ease: curve("kit.reveal") }, 38.82);
+      tl.to("#ext-drop-3", { attr: { "stroke-dashoffset": 0 }, duration: 0.42, ease: curve("kit.reveal") }, 38.98);
+
+      // Vault outline traced by jade nib!
+      tl.to(nibState, { x: 116, y: 1174, duration: 0.35, ease: curve("kit.whip"), onUpdate: applyNib }, 38.80);
+      tl.to("#vault-outer", { attr: { "stroke-dashoffset": 0 }, duration: 1.1, ease: "none" }, 39.15);
+      tl.to(nibState, { x: 716, y: 1174, duration: 0.40, ease: "none", onUpdate: applyNib }, 39.15);
+      tl.to(nibState, { x: 716, y: 1488, duration: 0.25, ease: "none", onUpdate: applyNib }, 39.55);
+      tl.to(nibState, { x: 116, y: 1488, duration: 0.45, ease: "none", onUpdate: applyNib }, 39.80);
+      tl.set(["#vault-header", "#vault-inner"], { autoAlpha: 1 }, 40.25);
+
+      // Populate rows inside BASE REAL on "Busca solo las reglas clave en una base real" (40.8..43.9s)
+      tl.set("#vault-row-1", { autoAlpha: 1 }, 41.20);
+      tl.set("#vault-row-2", { autoAlpha: 1 }, 41.86);
+      tl.set("#vault-row-3", { autoAlpha: 1 }, 42.50);
+      // Crisp jade highlight sweep inside vault on "base real" (43.13s)
+      tl.fromTo(["#vault-row-1", "#vault-row-2", "#vault-row-3"],
+        { scale: 1.0, svgOrigin: "416 1360" },
+        { scale: 1.03, svgOrigin: "416 1360", duration: 0.16, stagger: 0.08, yoyo: true, repeat: 1, ease: curve("kit.whip") },
+        43.10
+      );
+
+      // TRACE THE JADE BYPASS RAIL across the bottom & straight UP into the blue window!
+      tl.to(nibState, { x: 716, y: 1331, duration: 0.25, ease: "none", onUpdate: applyNib }, 43.30);
+      tl.to(["#jade-rail-outer", "#jade-rail-core"], { attr: { "stroke-dashoffset": 0 }, duration: 1.25, ease: curve("kit.land") }, 43.55);
+      tl.to(nibState, { x: 1822, y: 1331, duration: 0.92, ease: curve("kit.land"), onUpdate: applyNib }, 43.55);
+      tl.to(nibState, { x: 1822, y: 1024, duration: 0.33, ease: curve("kit.land"), onUpdate: applyNib }, 44.47);
+      tl.to("#jade-rail-arrow", { attr: { "stroke-dashoffset": 0 }, duration: 0.22, ease: curve("kit.whip") }, 44.78);
+      tl.set("#jade-rail-dash", { autoAlpha: 1 }, 44.80);
+      tl.fromTo("#jade-rail-dash", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -336 }, duration: 9.8, ease: "none" }, 44.80);
+      tl.to("#jade-rail-label", { autoAlpha: 1, duration: 0.25, ease: curve("kit.reveal") }, 44.50);
+
+      // TRAVELING JADE CHIPS (R01, R02, R03) re-injected RIGHT INTO the blue window on "reinyecta" (44.93s)!
+      const chips = [
+        { trav: "#travel-r01", dock: "#dock-chip-1", t0: 44.88, dockX: 1434 },
+        { trav: "#travel-r02", dock: "#dock-chip-2", t0: 45.28, dockX: 1632 },
+        { trav: "#travel-r03", dock: "#dock-chip-3", t0: 45.68, dockX: 1830 }
+      ];
+      chips.forEach((c) => {
+        tl.set(c.trav, { autoAlpha: 1, x: 716, y: 1331 }, c.t0);
+        tl.to(c.trav, { x: 1822, y: 1331, duration: 0.72, ease: curve("kit.land") }, c.t0);
+        tl.to(c.trav, { x: 1822, y: 1005, duration: 0.28, ease: "none" }, c.t0 + 0.72);
+        tl.to(c.trav, { x: c.dockX, y: 691, duration: 0.34, ease: curve("kit.whip") }, c.t0 + 1.00);
+        tl.set(c.trav, { autoAlpha: 0 }, c.t0 + 1.34);
+        tl.set(c.dock, { autoAlpha: 1 }, c.t0 + 1.34);
+      });
+
+      // M50 FIXES ITSELF right on "justo al responder" (47.15s)!
+      tl.set("#error-cancel-line", { autoAlpha: 1 }, 46.85);
+      tl.to("#error-cancel-line", { attr: { "stroke-dashoffset": 0 }, duration: 0.22, ease: curve("kit.whip") }, 46.85);
+      tl.set("#layer-m50-error", { autoAlpha: 0 }, 47.18);
+      tl.set("#layer-m50-fixed", { autoAlpha: 1 }, 47.18);
+      tl.to("#m50-check-path", { attr: { "stroke-dashoffset": 0 }, duration: 0.34, ease: curve("kit.land") }, 47.22);
+      tl.set(winCapLabel, { textContent: "CON BASE" }, 47.20);
+      FX.burst(tl, fxSvg, 909, 748, 47.25, { count: 12, radius: 135, colors: ["#2C7052", "#55D099", "#1D5EA8"], strokeWidth: 4, duration: 0.45, seed: 33 });
+      FX.shockwave(tl, fxSvg, 909, 748, 47.25, { rings: 2, fromR: 18, toR: 165, color: "#2C7052", strokeWidth: 4.5, duration: 0.5 });
+
+      // ═══════════════════════════════════════════════════════════════
+      // BEAT 7 · SUBTLE AUTONOMEK DRAFTING TITLE BLOCK (48.40 → 51.80 s)
+      // "Así construimos agentes serios en Autonomek."
+      // ═══════════════════════════════════════════════════════════════
+      tl.to("#autonomek-connector", { attr: { "stroke-dashoffset": 0 }, duration: 0.42, ease: curve("kit.reveal") }, 48.50);
+      tl.set("#layer-autonomek-stamp", { autoAlpha: 1 }, 48.80);
+      tl.fromTo("#stamp-box", { scaleX: 0.08, svgOrigin: "1936 1604" }, { scaleX: 1, svgOrigin: "1936 1604", duration: 0.48, ease: curve("kit.land") }, 48.80);
+      tl.set("#brand-iso-wrap", { autoAlpha: 1 }, 49.15);
+      tl.fromTo("#brand-iso-wrap", { scale: 0.85 }, { scale: 1, duration: 0.28, ease: curve("kit.land") }, 49.15);
+      tl.to(nibState, { x: 1936, y: 1680, duration: 0.65, ease: curve("kit.land"), onUpdate: applyNib }, 48.85);
+
+      // ═══════════════════════════════════════════════════════════════
+      // BEAT 8 · QUIET SAVE CTA ("Guárdalo antes de crear tu próximo agente.") (51.80 → 55.506 s)
+      // ═══════════════════════════════════════════════════════════════
+      tl.to(nibState, { x: 116, y: 1536, duration: 0.42, ease: curve("kit.whip"), onUpdate: applyNib }, 51.38);
+      tl.set("#layer-save-tag", { autoAlpha: 1 }, 51.82);
+      tl.fromTo("#save-box-bg", { scaleX: 0, svgOrigin: "116 1602" }, { scaleX: 1, svgOrigin: "116 1602", duration: 0.42, ease: curve("kit.land") }, 51.82);
+      tl.to("#save-box", { attr: { "stroke-dashoffset": 0 }, duration: 0.48, ease: curve("kit.land") }, 51.82);
+      tl.fromTo("#layer-save-tag", { y: 18 }, { y: 0, duration: 0.28, ease: curve("kit.reveal") }, 51.82);
+      tl.to(nibState, { x: 586, y: 1666, duration: 0.55, ease: curve("kit.land"), onUpdate: applyNib }, 51.86);
+
+      // Gentle alive finish drift (never a dead static hold, <= 1.1 s after speech ends!)
+      tl.to(camState, { wx: 1030, wy: 1126, s: 0.494, duration: 3.70, ease: curve("kit.drift"), onUpdate: applyCam }, 51.80);
+
+      // Lock total timeline duration
+      tl.to({}, { duration: DUR }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["escena"] = tl;
+    })();
+  </script>
+</template>
