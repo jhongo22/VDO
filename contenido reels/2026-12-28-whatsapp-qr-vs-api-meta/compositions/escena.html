@@ -1,0 +1,1028 @@
+<template>
+  <style>
+    @font-face {
+      font-family: 'Bricolage';
+      src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'InterTight';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'InterTight';
+      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetMono';
+      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'JetMonoBold';
+      src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff');
+      font-weight: 700;
+      font-style: normal;
+    }
+
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F3F0E8;
+      color: #141917;
+    }
+
+    /* Superficie técnica de papel de ingeniería (determinista, cero chrome) */
+    .paper-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 920px 920px at 48% 38%, rgba(255, 253, 248, 0.72) 0%, rgba(243, 240, 232, 0.0) 68%),
+        linear-gradient(180deg, #F5F2EA 0%, #EFEBE0 100%);
+      pointer-events: none;
+    }
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(20, 25, 23, 0.055) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 25, 23, 0.055) 1px, transparent 1px),
+        linear-gradient(to right, rgba(20, 25, 23, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(20, 25, 23, 0.025) 1px, transparent 1px);
+      background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+      pointer-events: none;
+    }
+
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 500px 830px;
+    }
+
+    #plate-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: visible;
+    }
+
+    /* Jerarquía estricta de 3 grosores de trazo (/hardcore-info) */
+    .ink-outer { stroke: #141917; stroke-width: 3.8; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-cut   { stroke: #141917; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+    .ink-fine  { stroke: #3E4743; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Estados iniciales ocultos en CSS (evita gsap_timeline_set_initial_hide y overlaps) */
+    .init-hidden { opacity: 0; visibility: hidden; }
+
+    /* Titular editorial integrado a la lámina (zona segura universal y: 230..378, x: 96..916) */
+    #headline-band {
+      position: absolute;
+      left: 96px;
+      top: 232px;
+      width: 820px; /* despeja borde derecho >= 164px y superior >= 232px */
+      height: 148px;
+      pointer-events: none;
+      z-index: 25;
+    }
+    .beat-title {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      opacity: 0;
+      visibility: hidden;
+    }
+    #hl-1 {
+      opacity: 1;
+      visibility: visible;
+    }
+    .beat-title .line-mask {
+      overflow: hidden;
+      display: block;
+      width: 100%;
+    }
+    .beat-title .t-main {
+      display: block;
+      font-family: 'Bricolage', 'InterTight', sans-serif;
+      font-weight: 700;
+      font-size: 56px;
+      line-height: 1.08;
+      letter-spacing: -0.022em;
+      color: #141917;
+    }
+    .beat-title em {
+      font-style: normal;
+    }
+    .beat-title .accent-red  { color: #B91C1C; }
+    .beat-title .accent-jade { color: #166B46; }
+    .beat-title .rule-line {
+      margin-top: 10px;
+      height: 3.5px;
+      width: 100%;
+      background: #141917;
+      transform-origin: 0% 50%;
+    }
+    .beat-title .rule-line.red  { background: #B91C1C; }
+    .beat-title .rule-line.jade { background: #166B46; }
+
+    /* Textos técnicos SVG */
+    .mono-label {
+      font-family: 'JetMonoBold', 'JetMono', monospace;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .sans-label {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .display-num {
+      font-family: 'Bricolage', 'InterTight', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="escena" data-width="1080" data-height="1920">
+    <!-- Capas decorativas de papel y rejilla (ignoradas por layout auditor) -->
+    <div class="paper-bg" data-layout-ignore="true"></div>
+    <div class="grid-bg" data-layout-ignore="true"></div>
+
+    <!-- Titular editorial dinámico integrado a la lámina (y: 232–380, zona segura universal) -->
+    <div id="headline-band">
+      <div id="hl-1" class="beat-title">
+        <div class="line-mask"><div class="t-main">Este <em class="accent-red">QR</em> borra tu</div></div>
+        <div class="line-mask"><div class="t-main">WhatsApp</div></div>
+        <div class="rule-line red" data-layout-ignore="true"></div>
+      </div>
+      <div id="hl-2" class="beat-title">
+        <div class="line-mask"><div class="t-main">Simula un <em class="accent-red">navegador</em></div></div>
+        <div class="line-mask"><div class="t-main">abierto</div></div>
+        <div class="rule-line red" data-layout-ignore="true"></div>
+      </div>
+      <div id="hl-3" class="beat-title">
+        <div class="line-mask"><div class="t-main">Meta detecta</div></div>
+        <div class="line-mask"><div class="t-main"><em class="accent-red">sesiones fantasma</em></div></div>
+        <div class="rule-line red" data-layout-ignore="true"></div>
+      </div>
+      <div id="hl-4" class="beat-title">
+        <div class="line-mask"><div class="t-main">Número <em class="accent-red">bloqueado</em></div></div>
+        <div class="line-mask"><div class="t-main">sin aviso</div></div>
+        <div class="rule-line red" data-layout-ignore="true"></div>
+      </div>
+      <div id="hl-5" class="beat-title">
+        <div class="line-mask"><div class="t-main"><em class="accent-jade">API oficial</em> · 1,1 s</div></div>
+        <div class="line-mask"><div class="t-main">sin riesgo de ban</div></div>
+        <div class="rule-line jade" data-layout-ignore="true"></div>
+      </div>
+      <div id="hl-6" class="beat-title">
+        <div class="line-mask"><div class="t-main"><em class="accent-jade">Guárdalo</em> antes de</div></div>
+        <div class="line-mask"><div class="t-main">conectar un bot</div></div>
+        <div class="rule-line jade" data-layout-ignore="true"></div>
+      </div>
+    </div>
+
+    <!-- Cámara principal con la lámina de corte técnico (SVG determinista) -->
+    <div id="cam">
+      <svg id="plate-svg" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg" data-layout-allow-overflow="true">
+        <defs>
+          <!-- Achurados técnicos a 45° para paredes seccionadas -->
+          <pattern id="hatch-dark" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="12" height="12" fill="#E3DEC9" />
+            <line x1="0" y1="0" x2="0" y2="12" stroke="#141917" stroke-width="2.1" />
+          </pattern>
+          <pattern id="hatch-red" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="11" height="11" fill="#FADADA" />
+            <line x1="0" y1="0" x2="0" y2="11" stroke="#B91C1C" stroke-width="2.2" />
+          </pattern>
+          <pattern id="hatch-jade" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="11" height="11" fill="#D5F3E5" />
+            <line x1="0" y1="0" x2="0" y2="11" stroke="#166B46" stroke-width="2.2" />
+          </pattern>
+          <pattern id="hatch-steel" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <rect width="10" height="10" fill="#DDD9CE" />
+            <line x1="0" y1="0" x2="0" y2="10" stroke="#4D5752" stroke-width="1.5" />
+          </pattern>
+
+          <!-- ClipPaths animados para los planos de corte deslizantes (/hardcore-info) -->
+          <clipPath id="clip-pirate-cut">
+            <rect id="pirate-cut-rect" x="444" y="545" width="0" height="420" />
+          </clipPath>
+          <clipPath id="clip-pirate-shell">
+            <rect id="pirate-shell-rect" x="444" y="545" width="490" height="420" />
+          </clipPath>
+          <clipPath id="clip-jade-cut">
+            <rect id="jade-cut-rect" x="86" y="615" width="0" height="360" />
+          </clipPath>
+          <clipPath id="clip-vault-freeze">
+            <rect id="vault-freeze-rect" x="606" y="575" width="308" height="0" />
+          </clipPath>
+          <clipPath id="clip-pipe-flow">
+            <rect x="456" y="625" width="448" height="250" />
+          </clipPath>
+          <clipPath id="clip-jade-flow">
+            <rect x="322" y="720" width="576" height="148" />
+          </clipPath>
+
+          <linearGradient id="metal-shell" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E7E2D6" />
+            <stop offset="35%" stop-color="#F7F5EE" />
+            <stop offset="100%" stop-color="#CFC9BA" />
+          </linearGradient>
+          <linearGradient id="radar-beam-grad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#B91C1C" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#B91C1C" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+
+        <!-- ===============================================================
+             SISTEMA A · DUCTO PIRATA POR QR (BEATS 1–4, luego sube a referencia)
+             =============================================================== -->
+        <g id="system-pirate">
+
+          <!-- 1. TELÉFONO EN CORTE TÉCNICO (x: 92..312, y: 560..1020) -->
+          <g id="phone-cutaway">
+            <rect x="102" y="570" width="218" height="446" rx="26" fill="rgba(20,25,23,0.08)" data-layout-ignore="true" />
+            <rect x="92" y="560" width="218" height="446" rx="26" fill="#FAF8F2" class="ink-outer" />
+            <!-- Pared seccionada derecha del teléfono con achurado técnico -->
+            <path d="M 288 560 L 288 1006 L 298 1006 C 305 1006 310 1001 310 994 L 310 572 C 310 565 305 560 298 560 Z" fill="url(#hatch-dark)" class="ink-cut" />
+            <rect x="108" y="598" width="170" height="354" rx="10" fill="#EFECE3" class="ink-cut" />
+            <rect x="166" y="576" width="52" height="7" rx="3.5" fill="#141917" />
+            <rect x="108" y="598" width="170" height="42" rx="6" fill="#141917" />
+            <circle cx="128" cy="619" r="9" fill="#F3F0E8" />
+            <text x="144" y="624" fill="#F3F0E8" font-size="14" class="mono-label" data-layout-ignore="true">VENTAS WA</text>
+
+            <!-- Mini burbujas esquemáticas -->
+            <rect x="120" y="652" width="106" height="22" rx="5" fill="#FFFFFF" class="ink-fine" />
+            <line x1="128" y1="663" x2="206" y2="663" stroke="#141917" stroke-width="2" />
+            <rect x="158" y="682" width="106" height="22" rx="5" fill="#E3EDE7" class="ink-fine" />
+            <line x1="168" y1="693" x2="246" y2="693" stroke="#141917" stroke-width="2" />
+
+            <!-- Visor QR dentro del teléfono -->
+            <g id="phone-qr-viewfinder">
+              <rect x="126" y="720" width="134" height="134" rx="8" fill="#FAF8F2" stroke="#141917" stroke-width="2" stroke-dasharray="9 5" />
+              <path d="M 136 748 L 136 730 L 154 730 M 232 730 L 250 730 L 250 748 M 136 826 L 136 844 L 154 844 M 250 826 L 250 844 L 232 844" fill="none" stroke="#B91C1C" stroke-width="3.2" />
+              <!-- Matriz QR vectorial real -->
+              <g fill="#141917">
+                <rect x="144" y="738" width="26" height="26" />
+                <rect x="150" y="744" width="14" height="14" fill="#FAF8F2" />
+                <rect x="154" y="748" width="6" height="6" />
+                <rect x="214" y="738" width="26" height="26" />
+                <rect x="220" y="744" width="14" height="14" fill="#FAF8F2" />
+                <rect x="224" y="748" width="6" height="6" />
+                <rect x="144" y="808" width="26" height="26" />
+                <rect x="150" y="814" width="14" height="14" fill="#FAF8F2" />
+                <rect x="154" y="818" width="6" height="6" />
+                <rect x="178" y="740" width="10" height="10" /><rect x="194" y="740" width="10" height="10" />
+                <rect x="182" y="756" width="16" height="10" /><rect x="146" y="774" width="14" height="10" />
+                <rect x="168" y="774" width="20" height="10" /><rect x="196" y="774" width="14" height="10" />
+                <rect x="218" y="774" width="18" height="12" /><rect x="154" y="792" width="16" height="10" />
+                <rect x="178" y="790" width="12" height="16" /><rect x="198" y="792" width="14" height="14" />
+                <rect x="220" y="796" width="16" height="10" /><rect x="180" y="812" width="16" height="12" />
+                <rect x="204" y="812" width="12" height="18" /><rect x="222" y="816" width="14" height="16" />
+              </g>
+              <line id="qr-laser" x1="132" y1="734" x2="254" y2="734" stroke="#B91C1C" stroke-width="4" data-layout-ignore="true" />
+              <rect id="qr-laser-glow" x="132" y="734" width="122" height="16" fill="#B91C1C" opacity="0.16" data-layout-ignore="true" />
+            </g>
+
+            <!-- Etiquetas de textura técnica interna del teléfono -->
+            <text x="193" y="892" text-anchor="middle" fill="#B91C1C" font-size="16" class="mono-label" data-layout-ignore="true">BOT POR QR</text>
+            <text x="193" y="916" text-anchor="middle" fill="#3E4743" font-size="14" class="mono-label" data-layout-ignore="true">NO OFICIAL</text>
+
+            <!-- Cota técnica del teléfono -->
+            <line x1="92" y1="1032" x2="310" y2="1032" class="ink-fine" data-layout-ignore="true" />
+            <line x1="92" y1="1022" x2="92" y2="1042" class="ink-fine" data-layout-ignore="true" />
+            <line x1="310" y1="1022" x2="310" y2="1042" class="ink-fine" data-layout-ignore="true" />
+            <text x="201" y="1062" text-anchor="middle" fill="#141917" font-size="20" class="mono-label" data-layout-ignore="true">TELÉFONO VENTAS</text>
+          </g>
+
+          <!-- PUENTE ÓPTICO QR → DUCTO (x: 310..446) -->
+          <g id="qr-bridge">
+            <polygon points="310,740 446,688 446,832 310,836" fill="#B91C1C" opacity="0.08" data-layout-ignore="true" />
+            <line x1="310" y1="740" x2="446" y2="688" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="6 5" data-layout-ignore="true" />
+            <line x1="310" y1="836" x2="446" y2="832" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="6 5" data-layout-ignore="true" />
+            <rect x="426" y="630" width="24" height="252" rx="4" fill="url(#hatch-steel)" class="ink-outer" />
+            <circle cx="438" cy="650" r="5" fill="#141917" />
+            <circle cx="438" cy="862" r="5" fill="#141917" />
+            <polygon id="magic-sheen" class="init-hidden" points="310,740 446,688 446,832 310,836" fill="#55D099" data-layout-ignore="true" />
+            <text id="magic-tag" class="mono-label init-hidden" x="378" y="668" text-anchor="middle" fill="#166B46" font-size="18" data-layout-ignore="true">«MAGIA»</text>
+          </g>
+
+          <!-- 2. TUBERÍA PIRATA PRINCIPAL (x: 448..914, y: 622..888) -->
+          <g id="pirate-pipe-assembly">
+
+            <!-- CAPA EXTERIOR DEL TUBO (recortada por el plano de corte A—A en Beat 2) -->
+            <g id="pirate-pipe-shell" clip-path="url(#clip-pirate-shell)">
+              <rect x="450" y="622" width="464" height="266" rx="8" fill="url(#metal-shell)" class="ink-outer" />
+              <line x1="450" y1="650" x2="914" y2="650" class="ink-fine" data-layout-ignore="true" />
+              <line x1="450" y1="860" x2="914" y2="860" class="ink-fine" data-layout-ignore="true" />
+              <line x1="604" y1="622" x2="604" y2="888" stroke="#141917" stroke-width="1.5" stroke-dasharray="8 6" data-layout-ignore="true" />
+              <line x1="762" y1="622" x2="762" y2="888" stroke="#141917" stroke-width="1.5" stroke-dasharray="8 6" data-layout-ignore="true" />
+
+              <rect x="524" y="714" width="268" height="80" rx="6" fill="#FAF8F2" class="ink-cut" />
+              <text x="658" y="748" text-anchor="middle" fill="#141917" font-size="24" class="mono-label" data-layout-ignore="true">DUCTO QR PIRATA</text>
+              <text x="658" y="776" text-anchor="middle" fill="#B91C1C" font-size="16" class="mono-label" data-layout-ignore="true">SIN CIFRADO OFICIAL</text>
+
+              <!-- Grietas rojas animadas -->
+              <g id="pipe-cracks" data-layout-ignore="true">
+                <path id="crack-1" d="M 540 622 L 558 666 L 536 696 L 566 736 L 548 770" fill="none" stroke="#B91C1C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path id="crack-2" d="M 738 888 L 720 844 L 746 808 L 716 768 L 742 732" fill="none" stroke="#B91C1C" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+                <path id="crack-3" d="M 832 622 L 816 660 L 842 688 L 822 722" fill="none" stroke="#B91C1C" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+
+            <!-- CAPA INTERIOR SECCIONADA (revelada por el plano de corte A—A en Beat 2) -->
+            <g id="pirate-pipe-interior" clip-path="url(#clip-pirate-cut)">
+              <rect x="450" y="622" width="464" height="24" fill="url(#hatch-red)" class="ink-cut" />
+              <rect x="450" y="864" width="464" height="24" fill="url(#hatch-red)" class="ink-cut" />
+              <rect x="450" y="646" width="464" height="218" fill="#FCF5F5" stroke="#141917" stroke-width="2" />
+              <line x1="450" y1="658" x2="914" y2="658" stroke="#B91C1C" stroke-width="1" stroke-dasharray="4 6" opacity="0.4" data-layout-ignore="true" />
+              <line x1="450" y1="852" x2="914" y2="852" stroke="#B91C1C" stroke-width="1" stroke-dasharray="4 6" opacity="0.4" data-layout-ignore="true" />
+
+              <!-- VENTANA DE NAVEGADOR WEB EMULADO DENTRO DEL DUCTO -->
+              <g id="fake-browser">
+                <rect x="472" y="666" width="318" height="178" rx="8" fill="#FFFFFF" class="ink-outer" />
+                <rect x="472" y="666" width="318" height="34" rx="6" fill="#141917" />
+                <circle cx="490" cy="683" r="5" fill="#FF6B6B" />
+                <circle cx="506" cy="683" r="5" fill="#E9A23B" />
+                <circle cx="522" cy="683" r="5" fill="#7D8A84" />
+                <rect x="536" y="673" width="242" height="20" rx="4" fill="#2A312E" />
+                <text x="546" y="687" fill="#F3F0E8" font-size="13" class="mono-label" data-layout-ignore="true">web.whatsapp // EMULADO</text>
+
+                <rect x="488" y="712" width="144" height="22" rx="4" fill="#FADADA" stroke="#B91C1C" stroke-width="1.4" />
+                <text x="498" y="727" fill="#991B1B" font-size="13" class="mono-label" data-layout-ignore="true">HEADLESS_BOT.JS</text>
+                <rect id="dom-pulse-1" x="488" y="744" width="286" height="13" rx="3" fill="#EAE6DC" />
+                <rect id="dom-pulse-2" x="488" y="764" width="218" height="13" rx="3" fill="#FADADA" />
+                <rect id="dom-pulse-3" x="488" y="784" width="260" height="13" rx="3" fill="#EAE6DC" />
+
+                <rect x="488" y="808" width="128" height="24" rx="4" fill="#B91C1C" />
+                <text x="552" y="824" text-anchor="middle" fill="#FFFFFF" font-size="13" class="mono-label" data-layout-ignore="true">AUTO-CLICK()</text>
+                <text id="bot-rate-txt" x="630" y="825" fill="#991B1B" font-size="14" class="mono-label" data-layout-ignore="true">ERR: 47 MSG/S</text>
+              </g>
+
+              <!-- PAQUETES ROJOS IRREGULARES -->
+              <g id="pirate-packets" clip-path="url(#clip-pipe-flow)" data-layout-ignore="true">
+                <g id="pp-1"><rect x="434" y="704" width="26" height="15" rx="3" fill="#B91C1C" stroke="#141917" stroke-width="1.6" /></g>
+                <g id="pp-2"><rect x="434" y="744" width="19" height="19" rx="2" fill="#D97706" stroke="#141917" stroke-width="1.6" /></g>
+                <g id="pp-3"><rect x="434" y="792" width="32" height="14" rx="3" fill="#B91C1C" stroke="#141917" stroke-width="1.6" /></g>
+                <g id="pp-4"><polygon points="434,728 450,718 450,738" fill="#B91C1C" stroke="#141917" stroke-width="1.4" /></g>
+                <g id="pp-5"><rect x="434" y="768" width="24" height="17" rx="3" fill="#B91C1C" stroke="#141917" stroke-width="1.6" /></g>
+                <g id="pp-6"><rect x="434" y="818" width="20" height="14" rx="2" fill="#D97706" stroke="#141917" stroke-width="1.6" /></g>
+              </g>
+
+              <!-- Medidor de ruido interno -->
+              <g id="noise-meter">
+                <rect x="804" y="670" width="96" height="168" rx="6" fill="#FAF8F2" class="ink-cut" />
+                <text x="852" y="694" text-anchor="middle" fill="#141917" font-size="13" class="mono-label" data-layout-ignore="true">SESIÓN</text>
+                <rect x="820" y="708" width="64" height="114" rx="4" fill="#EFECE3" stroke="#141917" stroke-width="1.4" />
+                <rect id="jitter-bar-1" x="828" y="766" width="12" height="48" fill="#B91C1C" />
+                <rect id="jitter-bar-2" x="846" y="728" width="12" height="86" fill="#B91C1C" />
+                <rect id="jitter-bar-3" x="864" y="750" width="12" height="64" fill="#D97706" />
+              </g>
+            </g>
+
+            <!-- LÍNEA DE PLANO DE CORTE DESLIZANTE A—A (wrapper externo estático + interno animado) -->
+            <g transform="translate(446, 0)">
+              <g id="cut-plane-a" class="init-hidden" data-layout-ignore="true">
+                <line x1="0" y1="578" x2="0" y2="930" stroke="#B91C1C" stroke-width="4" stroke-dasharray="14 8" />
+                <polygon points="0,570 -12,590 12,590" fill="#B91C1C" />
+                <polygon points="0,938 -12,918 12,918" fill="#B91C1C" />
+                <rect x="-20" y="542" width="40" height="28" rx="4" fill="#141917" />
+                <text x="0" y="561" text-anchor="middle" fill="#F3F0E8" font-size="16" class="mono-label">A</text>
+              </g>
+            </g>
+
+            <!-- MANÓMETRO DE SOBRECARGA -->
+            <g id="pirate-gauge" transform="translate(848, 574)">
+              <rect x="-10" y="34" width="20" height="16" fill="url(#hatch-steel)" class="ink-cut" />
+              <circle cx="0" cy="0" r="38" fill="#FAF8F2" class="ink-outer" />
+              <path d="M -25 11 A 26 26 0 0 1 25 11" fill="none" stroke="#141917" stroke-width="2.2" />
+              <path d="M 8 -25 A 26 26 0 0 1 25 11" fill="none" stroke="#B91C1C" stroke-width="5.5" />
+              <g id="gauge-needle">
+                <line x1="0" y1="0" x2="-17" y2="-15" stroke="#B91C1C" stroke-width="3.2" stroke-linecap="round" />
+                <circle cx="0" cy="0" r="5" fill="#141917" />
+              </g>
+            </g>
+
+            <!-- SELLO MECÁNICO FRAME 0 / BEAT 1: «CUENTA BLOQUEADA» (wrapper estático + interno animado) -->
+            <g transform="translate(682, 754) rotate(-8)">
+              <g id="stamp-blocked" class="init-hidden">
+                <rect x="-176" y="-44" width="352" height="88" rx="8" fill="#FAF8F2" stroke="#B91C1C" stroke-width="5" />
+                <rect x="-166" y="-34" width="332" height="68" rx="4" fill="none" stroke="#B91C1C" stroke-width="1.8" stroke-dasharray="8 4" data-layout-ignore="true" />
+                <text x="0" y="10" text-anchor="middle" fill="#B91C1C" font-size="30" class="mono-label">CUENTA BLOQUEADA</text>
+              </g>
+            </g>
+
+            <!-- Etiqueta compacta cuando el ducto rojo sube a referencia en Beat 5–6 -->
+            <g id="pirate-mini-badge" class="init-hidden">
+              <rect x="466" y="684" width="432" height="142" rx="10" fill="#FAF8F2" stroke="#B91C1C" stroke-width="5.5" />
+              <text x="682" y="746" text-anchor="middle" fill="#B91C1C" font-size="36" class="mono-label" data-layout-ignore="true">QR PIRATA · CERRADO</text>
+              <text x="682" y="794" text-anchor="middle" fill="#141917" font-size="25" class="mono-label" data-layout-ignore="true">ALTO RIESGO DE BAN</text>
+            </g>
+          </g>
+
+          <!-- 3. RADAR TÉCNICO DE META (BEAT 3: y: 400..595) -->
+          <g id="meta-radar" class="init-hidden">
+            <rect x="642" y="582" width="96" height="18" rx="4" fill="url(#hatch-dark)" class="ink-cut" />
+            <circle cx="690" cy="498" r="84" fill="#FAF8F2" class="ink-outer" />
+            <circle cx="690" cy="498" r="58" fill="none" class="ink-fine" stroke-dasharray="5 5" />
+            <circle cx="690" cy="498" r="32" fill="none" class="ink-fine" />
+            <line x1="606" y1="498" x2="774" y2="498" class="ink-fine" />
+            <line x1="690" y1="414" x2="690" y2="582" class="ink-fine" />
+            <!-- Wrapper estático del centro del radar -->
+            <g transform="translate(690, 498)">
+              <g id="radar-sweep">
+                <path d="M 0 0 L 0 -80 A 80 80 0 0 1 68 -40 Z" fill="url(#radar-beam-grad)" />
+                <line x1="0" y1="0" x2="0" y2="-80" stroke="#B91C1C" stroke-width="3" />
+              </g>
+            </g>
+            <circle id="rad-dot-1" cx="654" cy="472" r="7" fill="#B91C1C" class="init-hidden" />
+            <circle id="rad-dot-2" cx="722" cy="466" r="7" fill="#B91C1C" class="init-hidden" />
+            <circle id="rad-dot-3" cx="712" cy="528" r="7" fill="#B91C1C" class="init-hidden" />
+            <rect x="404" y="462" width="184" height="70" rx="6" fill="#141917" />
+            <text x="496" y="493" text-anchor="middle" fill="#F3F0E8" font-size="22" class="mono-label" data-layout-ignore="true">RADAR META</text>
+            <text x="496" y="518" text-anchor="middle" fill="#FF7B7B" font-size="16" class="mono-label" data-layout-ignore="true">ANTI-SPAM</text>
+            <line x1="588" y1="498" x2="606" y2="498" class="ink-outer" />
+            <polygon points="646,582 734,582 874,622 496,622" fill="#B91C1C" opacity="0.09" data-layout-ignore="true" />
+          </g>
+
+          <!-- 3 ALERTAS ROJAS ORTOGONALES DE META (BEAT 3: x: 92..916, y: 1004..1224) -->
+          <g id="meta-alerts">
+            <g id="alert-1" class="init-hidden">
+              <polyline points="532,888 532,944 222,944 222,1004" fill="none" stroke="#B91C1C" stroke-width="2.4" data-layout-ignore="true" />
+              <circle cx="532" cy="888" r="7" fill="#B91C1C" stroke="#141917" stroke-width="2" />
+              <rect x="92" y="1004" width="260" height="214" rx="8" fill="#FAF8F2" stroke="#B91C1C" stroke-width="3.2" />
+              <rect x="92" y="1004" width="260" height="44" rx="6" fill="#B91C1C" />
+              <text x="222" y="1033" text-anchor="middle" fill="#FFFFFF" font-size="20" class="mono-label" data-layout-ignore="true">1 · RÁFAGAS</text>
+              <polyline points="112,1140 132,1140 144,1080 158,1158 172,1072 186,1142 208,1142 220,1076 234,1152 248,1086 266,1140 330,1140" fill="none" stroke="#B91C1C" stroke-width="3.2" stroke-linejoin="round" data-layout-ignore="true" />
+              <text x="222" y="1196" text-anchor="middle" fill="#141917" font-size="18" class="mono-label" data-layout-ignore="true">PICOS ANÓMALOS</text>
+            </g>
+
+            <g id="alert-2" class="init-hidden">
+              <polyline points="682,888 682,956 504,956 504,1004" fill="none" stroke="#B91C1C" stroke-width="2.4" data-layout-ignore="true" />
+              <circle cx="682" cy="888" r="7" fill="#B91C1C" stroke="#141917" stroke-width="2" />
+              <rect x="374" y="1004" width="260" height="214" rx="8" fill="#FAF8F2" stroke="#B91C1C" stroke-width="3.2" />
+              <rect x="374" y="1004" width="260" height="44" rx="6" fill="#B91C1C" />
+              <text x="504" y="1033" text-anchor="middle" fill="#FFFFFF" font-size="20" class="mono-label" data-layout-ignore="true">2 · MECÁNICOS</text>
+              <rect x="404" y="1086" width="26" height="62" rx="3" fill="#141917" />
+              <rect x="450" y="1086" width="26" height="62" rx="3" fill="#B91C1C" />
+              <rect x="496" y="1086" width="26" height="62" rx="3" fill="#141917" />
+              <rect x="542" y="1086" width="26" height="62" rx="3" fill="#B91C1C" />
+              <rect x="588" y="1086" width="16" height="62" rx="3" fill="#141917" />
+              <text x="504" y="1196" text-anchor="middle" fill="#141917" font-size="18" class="mono-label" data-layout-ignore="true">0.02s · 0.02s</text>
+            </g>
+
+            <g id="alert-3" class="init-hidden">
+              <polyline points="824,888 824,944 786,944 786,1004" fill="none" stroke="#B91C1C" stroke-width="2.4" data-layout-ignore="true" />
+              <circle cx="824" cy="888" r="7" fill="#B91C1C" stroke="#141917" stroke-width="2" />
+              <rect x="656" y="1004" width="260" height="214" rx="8" fill="#FAF8F2" stroke="#B91C1C" stroke-width="3.2" />
+              <rect x="656" y="1004" width="260" height="44" rx="6" fill="#B91C1C" />
+              <text x="786" y="1033" text-anchor="middle" fill="#FFFFFF" font-size="20" class="mono-label" data-layout-ignore="true">3 · FANTASMA</text>
+              <rect x="734" y="1074" width="52" height="76" rx="8" fill="none" stroke="#B91C1C" stroke-width="2.4" stroke-dasharray="5 4" />
+              <rect x="772" y="1082" width="52" height="76" rx="8" fill="#FADADA" stroke="#141917" stroke-width="2.6" />
+              <text x="798" y="1130" text-anchor="middle" fill="#B91C1C" font-size="24" class="mono-label" data-layout-ignore="true">?</text>
+              <text x="786" y="1196" text-anchor="middle" fill="#141917" font-size="18" class="mono-label" data-layout-ignore="true">SESIÓN CLONADA</text>
+            </g>
+          </g>
+
+          <!-- 4. VÁLVULA GUILLOTINA DE CORTE + BÓVEDA DE CLIENTES (BEAT 4) -->
+          <g id="valve-and-vault" class="init-hidden">
+            <g id="guillotine-frame">
+              <rect x="448" y="468" width="128" height="162" rx="8" fill="url(#hatch-steel)" class="ink-outer" />
+              <rect x="462" y="484" width="100" height="44" rx="4" fill="#141917" />
+              <text x="512" y="512" text-anchor="middle" fill="#FF7B7B" font-size="18" class="mono-label" data-layout-ignore="true">FILTRO</text>
+              <rect x="502" y="426" width="20" height="42" fill="#FAF8F2" class="ink-cut" />
+              <line x1="502" y1="438" x2="522" y2="438" class="ink-fine" />
+              <line x1="502" y1="450" x2="522" y2="450" class="ink-fine" />
+              <rect x="456" y="410" width="112" height="16" rx="6" fill="#B91C1C" class="ink-outer" />
+              <!-- Seguro lateral (wrapper estático + interno animado) -->
+              <g transform="translate(448, 566)">
+                <g id="trip-latch">
+                  <rect x="-34" y="-12" width="38" height="24" rx="4" fill="#D97706" class="ink-cut" />
+                </g>
+              </g>
+              <rect x="474" y="612" width="14" height="292" fill="#141917" />
+              <rect x="538" y="612" width="14" height="292" fill="#141917" />
+              <!-- CUCHILLA GUILLOTINA ROJA (cae de golpe en "suspenden") -->
+              <g id="guillotine-blade">
+                <path d="M 488 622 L 538 622 L 538 872 L 513 900 L 488 872 Z" fill="#B91C1C" class="ink-outer" />
+                <line x1="500" y1="642" x2="500" y2="856" stroke="#FAF8F2" stroke-width="2.2" opacity="0.65" data-layout-ignore="true" />
+                <line x1="526" y1="642" x2="526" y2="856" stroke="#FAF8F2" stroke-width="2.2" opacity="0.65" data-layout-ignore="true" />
+              </g>
+            </g>
+
+            <!-- BÓVEDA DE HISTORIAL DE CLIENTES (x: 606..914, y: 575..1060) -->
+            <g id="client-vault">
+              <rect x="606" y="575" width="308" height="482" rx="14" fill="#FAF8F2" class="ink-outer" />
+              <rect x="606" y="575" width="308" height="56" rx="10" fill="#141917" />
+              <text x="760" y="610" text-anchor="middle" fill="#F3F0E8" font-size="20" class="mono-label" data-layout-ignore="true">HISTORIAL · VENTAS</text>
+
+              <rect x="626" y="648" width="268" height="50" rx="6" fill="#EFECE3" class="ink-cut" />
+              <text x="760" y="680" text-anchor="middle" fill="#141917" font-size="21" class="mono-label" data-layout-ignore="true">+57 301 ··· 7443</text>
+
+              <g id="client-cards">
+                <rect x="626" y="714" width="268" height="62" rx="6" fill="#FFFFFF" class="ink-cut" />
+                <circle cx="652" cy="745" r="13" fill="#166B46" />
+                <text x="676" y="741" fill="#141917" font-size="18" class="sans-label" data-layout-ignore="true">Cliente · Pedido #418</text>
+                <text x="676" y="762" fill="#3E4743" font-size="14" class="mono-label" data-layout-ignore="true">3 años · Recibo listo</text>
+
+                <rect x="626" y="788" width="268" height="62" rx="6" fill="#FFFFFF" class="ink-cut" />
+                <circle cx="652" cy="819" r="13" fill="#166B46" />
+                <text x="676" y="815" fill="#141917" font-size="18" class="sans-label" data-layout-ignore="true">Cotización mayorista</text>
+                <text x="676" y="836" fill="#3E4743" font-size="14" class="mono-label" data-layout-ignore="true">Seguimiento activo</text>
+
+                <rect x="626" y="862" width="268" height="62" rx="6" fill="#FFFFFF" class="ink-cut" />
+                <circle cx="652" cy="893" r="13" fill="#166B46" />
+                <text x="676" y="889" fill="#141917" font-size="18" class="sans-label" data-layout-ignore="true">Agenda de citas</text>
+                <text x="676" y="910" fill="#3E4743" font-size="14" class="mono-label" data-layout-ignore="true">42 chats activos</text>
+
+                <rect x="626" y="936" width="268" height="62" rx="6" fill="#FFFFFF" class="ink-cut" />
+                <circle cx="652" cy="967" r="13" fill="#166B46" />
+                <text x="676" y="963" fill="#141917" font-size="18" class="sans-label" data-layout-ignore="true">Base clientes VIP</text>
+                <text x="676" y="984" fill="#3E4743" font-size="14" class="mono-label" data-layout-ignore="true">Historial comercial</text>
+              </g>
+
+              <!-- Capa de congelamiento rojo -->
+              <g id="vault-freeze" clip-path="url(#clip-vault-freeze)" data-layout-ignore="true">
+                <rect x="606" y="631" width="308" height="426" rx="10" fill="url(#hatch-red)" opacity="0.86" />
+                <line x1="668" y1="631" x2="668" y2="1057" stroke="#B91C1C" stroke-width="5" />
+                <line x1="730" y1="631" x2="730" y2="1057" stroke="#B91C1C" stroke-width="5" />
+                <line x1="792" y1="631" x2="792" y2="1057" stroke="#B91C1C" stroke-width="5" />
+                <line x1="854" y1="631" x2="854" y2="1057" stroke="#B91C1C" stroke-width="5" />
+              </g>
+
+              <!-- Candado mecánico de suspensión (wrapper estático + interno animado) -->
+              <g transform="translate(760, 844)">
+                <g id="vault-padlock" class="init-hidden">
+                  <rect x="-118" y="-54" width="236" height="108" rx="10" fill="#B91C1C" class="ink-outer" />
+                  <path d="M -22 -54 L -22 -84 A 22 22 0 0 1 22 -84 L 22 -54" fill="none" stroke="#141917" stroke-width="9" />
+                  <text x="0" y="-2" text-anchor="middle" fill="#FFFFFF" font-size="28" class="mono-label">SUSPENDIDO</text>
+                  <text x="0" y="28" text-anchor="middle" fill="#FADADA" font-size="15" class="mono-label" data-layout-ignore="true">CHATS CONGELADOS</text>
+                </g>
+              </g>
+            </g>
+          </g>
+        </g>
+
+        <!-- ===============================================================
+             SISTEMA B · DUCTO OFICIAL API DE META EN MINERAL JADE (BEATS 5–6)
+             =============================================================== -->
+        <g id="system-official" class="init-hidden">
+          <!-- Carcasa externa blindada cerrada (x: 92..916, y: 668..914) -->
+          <g id="jade-pipe-closed">
+            <rect x="102" y="668" width="804" height="246" rx="14" fill="url(#metal-shell)" class="ink-outer" />
+            <rect x="88" y="652" width="24" height="278" rx="5" fill="url(#hatch-dark)" class="ink-outer" />
+            <rect x="896" y="652" width="24" height="278" rx="5" fill="url(#hatch-dark)" class="ink-outer" />
+            <circle cx="100" cy="672" r="5" fill="#141917" /><circle cx="100" cy="910" r="5" fill="#141917" />
+            <circle cx="908" cy="672" r="5" fill="#141917" /><circle cx="908" cy="910" r="5" fill="#141917" />
+            <text x="504" y="800" text-anchor="middle" fill="#141917" font-size="28" class="mono-label" data-layout-ignore="true">WHATSAPP CLOUD API · META</text>
+          </g>
+
+          <!-- CORTE SECCIONADO DEL DUCTO OFICIAL EN MINERAL JADE -->
+          <g id="jade-pipe-interior" clip-path="url(#clip-jade-cut)">
+            <rect x="112" y="668" width="784" height="34" fill="url(#hatch-jade)" class="ink-outer" />
+            <rect x="112" y="880" width="784" height="34" fill="url(#hatch-jade)" class="ink-outer" />
+            <rect x="112" y="702" width="784" height="14" fill="#166B46" class="ink-cut" />
+            <rect x="112" y="866" width="784" height="14" fill="#166B46" class="ink-cut" />
+            <rect x="112" y="716" width="784" height="150" fill="#F2FBF6" stroke="#141917" stroke-width="2" />
+            <line x1="330" y1="758" x2="890" y2="758" stroke="#55D099" stroke-width="1.6" stroke-dasharray="14 10" data-layout-ignore="true" />
+            <line x1="330" y1="792" x2="890" y2="792" stroke="#166B46" stroke-width="1.8" stroke-dasharray="18 12" data-layout-ignore="true" />
+            <line x1="330" y1="826" x2="890" y2="826" stroke="#55D099" stroke-width="1.6" stroke-dasharray="14 10" data-layout-ignore="true" />
+
+            <!-- CILINDRO DE CERRADURA CRIPTOGRÁFICA (TLS 1.3) -->
+            <g id="crypto-lock-housing">
+              <rect x="120" y="720" width="204" height="142" rx="8" fill="#FAF8F2" class="ink-outer" />
+              <rect x="120" y="720" width="204" height="32" rx="6" fill="#141917" />
+              <text x="222" y="741" text-anchor="middle" fill="#55D099" font-size="15" class="mono-label" data-layout-ignore="true">TLS 1.3 · TOKEN</text>
+              <rect id="pin-1" x="172" y="760" width="12" height="24" rx="2" fill="#166B46" class="ink-cut" />
+              <rect id="pin-2" x="196" y="756" width="12" height="28" rx="2" fill="#166B46" class="ink-cut" />
+              <rect id="pin-3" x="220" y="762" width="12" height="22" rx="2" fill="#166B46" class="ink-cut" />
+              <rect id="pin-4" x="244" y="758" width="12" height="26" rx="2" fill="#166B46" class="ink-cut" />
+              <rect x="134" y="792" width="150" height="24" rx="4" fill="#E3ECE7" class="ink-cut" />
+              <rect id="jade-gate-top" x="304" y="720" width="18" height="71" fill="#166B46" class="ink-cut" />
+              <rect id="jade-gate-bot" x="304" y="791" width="18" height="71" fill="#166B46" class="ink-cut" />
+              <text x="210" y="846" text-anchor="middle" fill="#166B46" font-size="14" class="mono-label" data-layout-ignore="true">LLAVE VERIFICADA</text>
+            </g>
+
+            <!-- LLAVE CRIPTOGRÁFICA MECANIZADA -->
+            <g id="crypto-key" class="init-hidden">
+              <polygon points="104,778 134,778 146,804 134,830 104,830 92,804" fill="#55D099" class="ink-outer" />
+              <circle cx="114" cy="804" r="8" fill="#FAF8F2" class="ink-cut" />
+              <path d="M 146 797 L 270 797 L 278 804 L 270 812 L 250 812 L 246 806 L 234 806 L 228 813 L 210 813 L 204 805 L 190 805 L 184 812 L 146 812 Z" fill="#166B46" class="ink-outer" />
+            </g>
+
+            <!-- CÁPSULAS LAMINARES VERIFICADAS EN MINERAL JADE -->
+            <g id="jade-packets" clip-path="url(#clip-jade-flow)" data-layout-ignore="true">
+              <g id="jp-1"><rect x="296" y="746" width="44" height="22" rx="11" fill="#166B46" stroke="#141917" stroke-width="2" /><circle cx="328" cy="757" r="4" fill="#55D099" /></g>
+              <g id="jp-2"><rect x="296" y="781" width="44" height="22" rx="11" fill="#55D099" stroke="#141917" stroke-width="2" /><circle cx="328" cy="792" r="4" fill="#141917" /></g>
+              <g id="jp-3"><rect x="296" y="816" width="44" height="22" rx="11" fill="#166B46" stroke="#141917" stroke-width="2" /><circle cx="328" cy="827" r="4" fill="#55D099" /></g>
+              <g id="jp-4"><rect x="296" y="746" width="44" height="22" rx="11" fill="#55D099" stroke="#141917" stroke-width="2" /><circle cx="328" cy="757" r="4" fill="#141917" /></g>
+              <g id="jp-5"><rect x="296" y="781" width="44" height="22" rx="11" fill="#166B46" stroke="#141917" stroke-width="2" /><circle cx="328" cy="792" r="4" fill="#55D099" /></g>
+              <g id="jp-6"><rect x="296" y="816" width="44" height="22" rx="11" fill="#55D099" stroke="#141917" stroke-width="2" /><circle cx="328" cy="827" r="4" fill="#141917" /></g>
+            </g>
+          </g>
+
+          <!-- LÍNEA DE PLANO DE CORTE DESLIZANTE B—B (wrapper estático + interno animado) -->
+          <g transform="translate(92, 0)">
+            <g id="cut-plane-b" class="init-hidden" data-layout-ignore="true">
+              <line x1="0" y1="632" x2="0" y2="946" stroke="#166B46" stroke-width="4.2" stroke-dasharray="14 8" />
+              <polygon points="0,624 -12,644 12,644" fill="#166B46" />
+              <polygon points="0,954 -12,934 12,934" fill="#166B46" />
+              <rect x="-20" y="592" width="40" height="28" rx="4" fill="#166B46" />
+              <text x="0" y="611" text-anchor="middle" fill="#FFFFFF" font-size="16" class="mono-label">B</text>
+            </g>
+          </g>
+
+          <!-- MÓDULOS INFERIORES DE PRUEBA DE LA API OFICIAL (x: 92..916, y: 954..1224) -->
+          <g id="official-proof-bay">
+            <g id="meta-verify-card" class="init-hidden">
+              <polyline points="282,914 282,960" fill="none" stroke="#166B46" stroke-width="2.6" data-layout-ignore="true" />
+              <circle cx="282" cy="914" r="6" fill="#166B46" stroke="#141917" stroke-width="2" />
+              <rect x="92" y="960" width="398" height="248" rx="10" fill="#FAF8F2" stroke="#166B46" stroke-width="3.4" />
+              <rect x="92" y="960" width="398" height="44" rx="8" fill="#166B46" />
+              <text x="291" y="989" text-anchor="middle" fill="#FFFFFF" font-size="19" class="mono-label" data-layout-ignore="true">META BUSINESS · VALIDADO</text>
+              <circle cx="158" cy="1084" r="40" fill="#D5F3E5" stroke="#166B46" stroke-width="3.2" />
+              <path id="verify-check" d="M 140 1084 L 153 1097 L 178 1069" fill="none" stroke="#141917" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70" />
+              <text x="214" y="1068" fill="#141917" font-size="28" class="sans-label">Empresa verificada</text>
+              <text x="214" y="1102" fill="#166B46" font-size="18" class="mono-label" data-layout-ignore="true">TOKEN OFICIAL TLS 1.3</text>
+              <rect x="116" y="1148" width="350" height="36" rx="6" fill="#E7F7EF" stroke="#166B46" stroke-width="1.6" />
+              <text x="291" y="1172" text-anchor="middle" fill="#14583A" font-size="17" class="mono-label" data-layout-ignore="true">LÍNEA COMERCIAL PROTEGIDA</text>
+            </g>
+
+            <g id="speed-gauge-card" class="init-hidden">
+              <polyline points="714,914 714,960" fill="none" stroke="#166B46" stroke-width="2.6" data-layout-ignore="true" />
+              <circle cx="714" cy="914" r="6" fill="#166B46" stroke="#141917" stroke-width="2" />
+              <rect x="516" y="960" width="400" height="248" rx="10" fill="#FAF8F2" stroke="#141917" stroke-width="3.4" />
+              <rect x="516" y="960" width="400" height="44" rx="8" fill="#141917" />
+              <text x="716" y="989" text-anchor="middle" fill="#55D099" font-size="19" class="mono-label" data-layout-ignore="true">RESPUESTA DEL AGENTE</text>
+              <g transform="translate(598, 1102)">
+                <circle cx="0" cy="0" r="52" fill="#F2FBF6" class="ink-outer" />
+                <path d="M -38 19 A 42 42 0 1 1 38 19" fill="none" stroke="#166B46" stroke-width="7" stroke-linecap="round" />
+                <g id="speed-needle">
+                  <line x1="0" y1="0" x2="-28" y2="-16" stroke="#141917" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="0" cy="0" r="6" fill="#166B46" />
+                </g>
+              </g>
+              <text id="latency-num" x="784" y="1116" text-anchor="middle" fill="#166B46" font-size="68" class="display-num">0,0 s</text>
+              <text x="784" y="1156" text-anchor="middle" fill="#141917" font-size="18" class="mono-label" data-layout-ignore="true">FLUJO LAMINAR 24/7</text>
+            </g>
+          </g>
+        </g>
+
+        <!-- ===============================================================
+             PLACA DE CERTIFICACIÓN FINAL · AUTONOMEK + SELLO DE GUARDADO (BEAT 6)
+             =============================================================== -->
+        <g id="closing-plate" class="init-hidden">
+          <rect x="100" y="958" width="816" height="296" rx="14" fill="rgba(20,25,23,0.10)" data-layout-ignore="true" />
+          <rect x="92" y="950" width="816" height="296" rx="14" fill="#FAF8F2" class="ink-outer" />
+          <rect x="106" y="964" width="788" height="268" rx="8" fill="none" stroke="#166B46" stroke-width="2" stroke-dasharray="10 6" data-layout-ignore="true" />
+
+          <circle cx="122" cy="980" r="5" fill="#141917" /><circle cx="878" cy="980" r="5" fill="#141917" />
+          <circle cx="122" cy="1216" r="5" fill="#141917" /><circle cx="878" cy="1216" r="5" fill="#141917" />
+
+          <!-- Franja de certificación superior (WCAG > 6.3:1 con #166B46 + #FFFFFF) -->
+          <rect x="134" y="982" width="430" height="40" rx="6" fill="#166B46" />
+          <text x="349" y="1009" text-anchor="middle" fill="#FFFFFF" font-size="18" class="mono-label" data-layout-ignore="true">CONEXIÓN CERTIFICADA · API OFICIAL</text>
+
+          <!-- Lockup oficial de Autonomek sobre fondo claro (jamás redibujado) -->
+          <image href="assets/marca/horizontal-claro.png" x="132" y="1040" width="430" height="68" preserveAspectRatio="xMinYMid meet" />
+
+          <line x1="134" y1="1124" x2="564" y2="1124" stroke="#141917" stroke-width="1.6" data-layout-ignore="true" />
+          <text x="134" y="1162" fill="#141917" font-size="28" class="sans-label">Agentes sobre API oficial Meta</text>
+          <text x="134" y="1198" fill="#166B46" font-size="18" class="mono-label" data-layout-ignore="true">TLS 1.3 · 1,1 s · CERO BOTS QR</text>
+
+          <!-- SELLO TÁCTIL DE GUARDADO (wrapper estático en (738, 1098) + interno animado) -->
+          <g transform="translate(738, 1098)">
+            <g id="bookmark-stamp" class="init-hidden">
+              <rect x="-126" y="-110" width="252" height="220" rx="12" fill="#141917" stroke="#166B46" stroke-width="4" />
+              <path id="bm-icon" d="M -28 -72 L 28 -72 L 28 18 L 0 -6 L -28 18 Z" fill="#55D099" stroke="#FAF8F2" stroke-width="3.2" stroke-linejoin="round" />
+              <text x="0" y="60" text-anchor="middle" fill="#FFFFFF" font-size="28" class="mono-label">GUÁRDALO</text>
+              <text x="0" y="88" text-anchor="middle" fill="#A4CEBB" font-size="15" class="mono-label" data-layout-ignore="true">ANTES DE CONECTAR</text>
+            </g>
+          </g>
+        </g>
+
+      </svg>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#root', 'fx-layer', 1080, 1920);
+
+      const words = (window.TIMELINE && window.TIMELINE.palabras) || [];
+      function norm(s) {
+        return String(s || '')
+          .toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+          .replace(/[^a-z0-9]/g, '');
+      }
+      function T(target, occ, fallback) {
+        const key = norm(target);
+        let seen = 0;
+        for (let i = 0; i < words.length; i++) {
+          if (norm(words[i].w) === key) {
+            if (seen === (occ || 0)) return Number(words[i].s);
+            seen++;
+          }
+        }
+        return fallback;
+      }
+
+      const tQR         = T('QR', 0, 1.718);
+      const tBorrarte   = T('borrarte', 0, 2.508);
+      const tEscaneas   = T('Escaneas', 0, 4.725);
+      const tMagia      = T('magia', 0, 6.699);
+      const tPero       = T('Pero', 0, 7.546);
+      const tDentro     = T('dentro', 0, 8.034);
+      const tNavegador  = T('navegador', 0, 10.275);
+      const tPorEso1    = Math.max(11.8, T('eso', 0, 12.678) - 0.26);
+      const tMeta1      = T('Meta', 0, 13.108);
+      const tRafagas    = T('ráfagas', 0, 14.106);
+      const tMecanicos  = T('mecánicos', 0, 16.300);
+      const tSesiones   = T('sesiones', 0, 17.415);
+      const tSabes      = T('sabes', 0, 19.505);
+      const tSalta      = T('salta', 0, 21.095);
+      const tSuspenden  = T('suspenden', 0, 22.430);
+      const tClientes   = T('clientes', 0, 24.996);
+      const tEnCambio   = Math.max(25.6, T('cambio', 0, 26.262) - 0.23);
+      const tAPI        = T('API', 0, 27.086);
+      const tAbre       = T('abre', 0, 29.037);
+      const tLlave      = T('llave', 0, 30.929);
+      const tCripto     = T('criptográfica', 0, 31.289);
+      const tValida     = T('valida', 0, 34.528);
+      const tAgente     = T('agente', 0, 36.525);
+      const tSegundo    = T('segundo', 0, 37.779);
+      const tPorEso2    = Math.max(38.4, T('eso', 1, 39.068) - 0.23);
+      const tAutonomek  = T('Autonomek', 0, 39.393);
+      const tGuarda     = T('Guarda', 0, 44.548);
+      const TOTAL_DUR   = 50.026;
+
+      // Cambio de titular editorial SIN solapamiento de frames (autoAlpha limpio)
+      function swapHeadline(prevSel, nextSel, at) {
+        if (prevSel) {
+          tl.to(prevSel + ' .t-main', { yPercent: -115, duration: 0.18, ease: curve('kit.leave') }, at - 0.22);
+          tl.to(prevSel + ' .rule-line', { scaleX: 0, duration: 0.16, ease: curve('kit.leave') }, at - 0.22);
+          tl.set(prevSel, { autoAlpha: 0 }, at - 0.03);
+        }
+        if (nextSel) {
+          tl.set(nextSel, { autoAlpha: 1 }, at);
+          tl.fromTo(nextSel + ' .t-main', { yPercent: 115 }, { yPercent: 0, duration: 0.30, stagger: 0.05, ease: curve('kit.reveal'), immediateRender: false }, at);
+          tl.fromTo(nextSel + ' .rule-line', { scaleX: 0 }, { scaleX: 1, duration: 0.32, ease: curve('kit.land'), immediateRender: false }, at + 0.04);
+        }
+      }
+
+      // ================================================================
+      // BEAT 1 · GANCHO FRAME 0 (0.00 s → tEscaneas)
+      // ================================================================
+      for (let t = 0; t < tPero; t += 0.9) {
+        tl.fromTo('#qr-laser', { y: 0 }, { y: 106, duration: 0.45, ease: 'none' }, t);
+        tl.to('#qr-laser', { y: 0, duration: 0.45, ease: 'none' }, t + 0.45);
+        tl.fromTo('#qr-laser-glow', { y: 0 }, { y: 106, duration: 0.45, ease: 'none' }, t);
+        tl.to('#qr-laser-glow', { y: 0, duration: 0.45, ease: 'none' }, t + 0.45);
+      }
+
+      tl.fromTo('#cam', { scale: 1.05, y: 14 }, { scale: 1.0, y: 0, duration: 0.55, ease: curve('kit.land') }, 0);
+      tl.fromTo('#crack-1', { strokeDasharray: 220, strokeDashoffset: 110 }, { strokeDashoffset: 0, duration: 1.4, ease: curve('kit.heavy') }, 0);
+      tl.fromTo('#crack-2', { strokeDasharray: 220, strokeDashoffset: 160 }, { strokeDashoffset: 0, duration: 1.5, ease: curve('kit.heavy') }, 0.35);
+      tl.fromTo('#crack-3', { strokeDasharray: 160, strokeDashoffset: 160 }, { strokeDashoffset: 0, duration: 1.0, ease: curve('kit.whip') }, tQR);
+
+      const rngGauge = FX.rand(42);
+      for (let t = 0.1; t < tSabes - 0.3; t += 0.38) {
+        const ang = (t < tPero ? 40 : 95) + (rngGauge() * 44 - 16);
+        tl.to('#gauge-needle', { rotation: ang, duration: 0.36, ease: curve('kit.whip'), svgOrigin: '0 0' }, t);
+      }
+
+      FX.shockwave(tl, fxSvg, 193, 787, tQR, { rings: 2, fromR: 18, toR: 112, color: '#B91C1C', strokeWidth: 4, duration: 0.45 });
+
+      // En "borrarte" (2.51 s): impacto del sello CUENTA BLOQUEADA
+      tl.fromTo('#stamp-blocked',
+        { autoAlpha: 0, scale: 1.55, svgOrigin: '0 0' },
+        { autoAlpha: 1, scale: 1.0, duration: 0.16, ease: curve('kit.whip'), svgOrigin: '0 0' },
+        tBorrarte
+      );
+      FX.squashImpact(tl, '#stamp-blocked', tBorrarte + 0.04, { dropY: 0, scaleX: 1.12, scaleY: 0.88, duration: 0.28, transformOrigin: '50% 50%' });
+      FX.cameraPunch(tl, '#cam', tBorrarte + 0.02, { scale: 1.06, returnScale: 1.0, intensity: 11, duration: 0.32, seed: 5 });
+      FX.burst(tl, fxSvg, 682, 754, tBorrarte + 0.03, { count: 12, radius: 155, colors: ['#B91C1C', '#141917', '#D97706'], strokeWidth: 4, seed: 9 });
+      FX.shockwave(tl, fxSvg, 682, 754, tBorrarte + 0.03, { rings: 2, toR: 205, color: '#B91C1C', strokeWidth: 5 });
+
+      // ================================================================
+      // BEAT 2 · CAUSA OCULTA (tEscaneas → tPorEso1)
+      // ================================================================
+      tl.to('#stamp-blocked', { autoAlpha: 0, scale: 0.85, duration: 0.20, ease: curve('kit.leave') }, tEscaneas - 0.14);
+      swapHeadline('#hl-1', '#hl-2', tEscaneas);
+
+      tl.to('#magic-sheen', { autoAlpha: 0.28, duration: 0.38, ease: curve('kit.land') }, tEscaneas + 0.1);
+      tl.to('#magic-tag', { autoAlpha: 1, y: -6, duration: 0.34, ease: curve('kit.land') }, tMagia - 0.25);
+      FX.burst(tl, fxSvg, 378, 754, tMagia, { count: 8, radius: 72, shape: 'cross', color: '#166B46', duration: 0.4, seed: 12 });
+      tl.to(['#magic-sheen', '#magic-tag'], { autoAlpha: 0, duration: 0.20, ease: curve('kit.leave') }, tPero - 0.05);
+
+      // SIGNATURE MOVE: Plano de corte deslizante A—A (solo visible al iniciar el corte)
+      tl.set('#cut-plane-a', { autoAlpha: 1, x: 0 }, tPero);
+      tl.to('#cut-plane-a', { x: 472, duration: 0.90, ease: curve('kit.heavy') }, tPero);
+      tl.to('#pirate-cut-rect', { attr: { width: 474 }, duration: 0.90, ease: curve('kit.heavy') }, tPero);
+      tl.to('#pirate-shell-rect', { attr: { x: 922, width: 0 }, duration: 0.90, ease: curve('kit.heavy') }, tPero);
+      tl.to('#cut-plane-a', { autoAlpha: 0, duration: 0.22, ease: curve('kit.leave') }, tPero + 0.96);
+
+      // Zoom macro moderado manteniendo todo dentro de safe zone
+      tl.to('#cam', { scale: 1.18, x: -95, y: 24, duration: 0.92, ease: curve('kit.heavy') }, tDentro);
+      FX.cameraPunch(tl, '#cam', tNavegador, { scale: 1.23, returnScale: 1.18, intensity: 7, duration: 0.26, seed: 15 });
+      FX.shockwave(tl, fxSvg, 560, 780, tNavegador, { rings: 2, fromR: 16, toR: 150, color: '#B91C1C', strokeWidth: 4 });
+
+      // Paquetes rojos irregulares (se detienen limpiamente antes de Beat 4)
+      const rngPkt = FX.rand(77);
+      const pIds = ['#pp-1', '#pp-2', '#pp-3', '#pp-4', '#pp-5', '#pp-6'];
+      for (let wave = 0; wave < 8; wave++) {
+        const baseT = tPero + 0.35 + wave * 1.42;
+        if (baseT > tSabes - 0.5) break;
+        pIds.forEach((id) => {
+          const jitterDelay = rngPkt() * 0.52;
+          const dur = 0.50 + rngPkt() * 0.42;
+          const jitterY = (rngPkt() - 0.5) * 24;
+          tl.fromTo(id, { x: 0, y: jitterY }, { x: 495, y: -jitterY * 0.6, duration: dur, ease: 'none' }, baseT + jitterDelay);
+        });
+      }
+
+      const rngDom = FX.rand(101);
+      for (let t = tPero + 0.2; t < tSabes - 0.3; t += 0.34) {
+        tl.to('#jitter-bar-1', { attr: { height: 22 + Math.round(rngDom() * 76), y: 726 + Math.round(rngDom() * 48) }, duration: 0.28, ease: 'none' }, t);
+        tl.to('#jitter-bar-2', { attr: { height: 22 + Math.round(rngDom() * 76), y: 726 + Math.round(rngDom() * 48) }, duration: 0.28, ease: 'none' }, t + 0.08);
+        tl.to('#jitter-bar-3', { attr: { height: 22 + Math.round(rngDom() * 76), y: 726 + Math.round(rngDom() * 48) }, duration: 0.28, ease: 'none' }, t + 0.14);
+        tl.to('#dom-pulse-2', { opacity: 0.35 + rngDom() * 0.65, duration: 0.24, ease: 'none' }, t);
+      }
+
+      // ================================================================
+      // BEAT 3 · RIESGO · RADAR META + 3 ALERTAS ROJAS (tPorEso1 → tSabes)
+      // ================================================================
+      swapHeadline('#hl-2', '#hl-3', tPorEso1);
+      tl.to('#cam', { scale: 1.0, x: 0, y: 0, duration: 0.68, ease: curve('kit.heavy') }, tPorEso1);
+      tl.fromTo('#meta-radar', { autoAlpha: 0, y: -24 }, { autoAlpha: 1, y: 0, duration: 0.42, ease: curve('kit.land') }, tMeta1 - 0.18);
+      tl.fromTo('#radar-sweep', { rotation: 0 }, { rotation: 720, duration: (tSabes - tMeta1 + 0.2), ease: 'none', svgOrigin: '0 0' }, tMeta1 - 0.1);
+
+      tl.set('#rad-dot-1', { autoAlpha: 1 }, tRafagas);
+      tl.fromTo('#alert-1', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: curve('kit.land') }, tRafagas);
+      FX.burst(tl, fxSvg, 532, 888, tRafagas, { count: 8, radius: 70, color: '#B91C1C', strokeWidth: 3.5, seed: 21 });
+
+      tl.set('#rad-dot-2', { autoAlpha: 1 }, tMecanicos);
+      tl.fromTo('#alert-2', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: curve('kit.land') }, tMecanicos);
+      FX.burst(tl, fxSvg, 682, 888, tMecanicos, { count: 8, radius: 70, color: '#B91C1C', strokeWidth: 3.5, seed: 22 });
+
+      tl.set('#rad-dot-3', { autoAlpha: 1 }, tSesiones);
+      tl.fromTo('#alert-3', { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.32, ease: curve('kit.land') }, tSesiones);
+      FX.burst(tl, fxSvg, 824, 888, tSesiones, { count: 10, radius: 80, color: '#B91C1C', strokeWidth: 3.5, seed: 23 });
+      FX.cameraPunch(tl, '#cam', tSesiones + 0.04, { scale: 1.035, returnScale: 1.0, intensity: 6, duration: 0.24, seed: 24 });
+
+      // ================================================================
+      // BEAT 4 · RE-GANCHO · VÁLVULA GUILLOTINA + HISTORIAL CONGELADO
+      // ================================================================
+      swapHeadline('#hl-3', '#hl-4', tSabes - 0.12);
+      // Limpiamos tarjetas, radar y el navegador interno para cero overlap con la válvula/bóveda
+      tl.to(['#alert-1', '#alert-2', '#alert-3'], { autoAlpha: 0, y: 28, duration: 0.22, ease: curve('kit.leave') }, tSabes - 0.15);
+      tl.to(['#meta-radar', '#pirate-gauge', '#fake-browser', '#noise-meter', '#pirate-packets'], { autoAlpha: 0, duration: 0.20, ease: curve('kit.leave') }, tSabes - 0.12);
+
+      // Posición inicial alzada de la cuchilla guillotina antes de revelarse
+      tl.set('#guillotine-blade', { y: -235 }, tSabes - 0.05);
+      tl.fromTo('#valve-and-vault', { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.38, ease: curve('kit.land') }, tSabes + 0.08);
+      tl.to('#cam', { scale: 1.04, x: -24, y: 8, duration: 0.65, ease: curve('kit.heavy') }, tSabes + 0.12);
+
+      // En "salta?" (21.10 s): salta el seguro amarillo
+      tl.to('#trip-latch', { x: -24, rotation: -22, duration: 0.18, ease: curve('kit.whip'), svgOrigin: '0 0' }, tSalta);
+      FX.burst(tl, fxSvg, 420, 575, tSalta, { count: 8, radius: 68, color: '#D97706', strokeWidth: 4, seed: 31 });
+
+      // En "suspenden" (22.43 s): CAÍDA DE GOLPE DE LA VÁLVULA GUILLOTINA
+      tl.to('#guillotine-blade', { y: 0, duration: 0.15, ease: curve('kit.whip') }, tSuspenden);
+      FX.cameraPunch(tl, '#cam', tSuspenden + 0.06, { scale: 1.09, returnScale: 1.04, intensity: 12, duration: 0.32, seed: 33 });
+      FX.shockwave(tl, fxSvg, 513, 780, tSuspenden + 0.08, { rings: 3, toR: 220, color: '#B91C1C', strokeWidth: 5 });
+      FX.speedLines(tl, fxSvg, tSuspenden + 0.02, { mode: 'vertical', dir: 1, count: 16, color: '#B91C1C', opacity: 0.34, duration: 0.24, seed: 34 });
+
+      // Congelamiento de la bóveda de clientes + candado SUSPENDIDO
+      tl.to('#vault-freeze-rect', { attr: { height: 482 }, duration: 0.62, ease: curve('kit.heavy') }, tSuspenden + 0.22);
+      tl.fromTo('#vault-padlock',
+        { autoAlpha: 0, scale: 1.42, svgOrigin: '0 0' },
+        { autoAlpha: 1, scale: 1.0, duration: 0.22, ease: curve('kit.whip'), svgOrigin: '0 0' },
+        tSuspenden + 0.62
+      );
+      FX.squashImpact(tl, '#vault-padlock', tSuspenden + 0.72, { dropY: 0, scaleX: 1.12, scaleY: 0.88, duration: 0.26, transformOrigin: '50% 50%' });
+      FX.burst(tl, fxSvg, 760, 844, tClientes - 0.15, { count: 10, radius: 125, colors: ['#B91C1C', '#141917'], seed: 36 });
+
+      // ================================================================
+      // BEAT 5 · SOLUCIÓN · DUCTO PARALELO INFERIOR EN MINERAL JADE
+      // ================================================================
+      swapHeadline('#hl-4', '#hl-5', tEnCambio);
+
+      tl.to('#cam', { scale: 1.0, x: 0, y: 0, duration: 0.58, ease: curve('kit.heavy') }, tEnCambio);
+      tl.to(['#valve-and-vault', '#vault-padlock', '#pirate-pipe-interior'], { autoAlpha: 0, duration: 0.22, ease: curve('kit.leave') }, tEnCambio);
+      // Restauramos la carcasa roja limpia para el contraste superior compacto
+      tl.set('#pirate-shell-rect', { attr: { x: 444, width: 490 } }, tEnCambio + 0.22);
+      tl.to('#system-pirate', {
+        scale: 0.48,
+        x: 224,
+        y: -252,
+        opacity: 0.84,
+        duration: 0.65,
+        ease: curve('kit.heavy'),
+        transformOrigin: '0% 50%'
+      }, tEnCambio + 0.05);
+      tl.to('#pirate-mini-badge', { autoAlpha: 1, duration: 0.28, ease: curve('kit.land') }, tEnCambio + 0.34);
+
+      // Entra el DUCTO BLINDADO OFICIAL DE META debajo
+      tl.fromTo('#system-official', { autoAlpha: 0, y: 80 }, { autoAlpha: 1, y: 0, duration: 0.58, ease: curve('kit.land') }, tAPI - 0.25);
+
+      // En "abre un ducto" (29.04 s): SEGUNDO PLANO DE CORTE DESLIZANTE B—B en Mineral Jade
+      tl.set('#cut-plane-b', { autoAlpha: 1, x: 0 }, tAbre);
+      tl.to('#cut-plane-b', { x: 816, duration: 0.92, ease: curve('kit.heavy') }, tAbre);
+      tl.to('#jade-cut-rect', { attr: { width: 830 }, duration: 0.92, ease: curve('kit.heavy') }, tAbre);
+      tl.to('#cut-plane-b', { autoAlpha: 0, duration: 0.22, ease: curve('kit.leave') }, tAbre + 0.98);
+
+      // En "llave criptográfica" (30.93 s): inserción de llave TLS 1.3 + pernos + compuerta iris
+      tl.fromTo('#crypto-key', { autoAlpha: 0, x: -145 }, { autoAlpha: 1, x: 0, duration: 0.44, ease: curve('kit.land') }, tLlave - 0.08);
+      tl.to('#pin-1', { y: -10, duration: 0.16, ease: curve('kit.whip') }, tLlave + 0.14);
+      tl.to('#pin-2', { y: -14, duration: 0.16, ease: curve('kit.whip') }, tLlave + 0.20);
+      tl.to('#pin-3', { y: -8,  duration: 0.16, ease: curve('kit.whip') }, tLlave + 0.26);
+      tl.to('#pin-4', { y: -12, duration: 0.16, ease: curve('kit.whip') }, tLlave + 0.32);
+
+      tl.to('#crypto-key', { scaleY: 0.72, duration: 0.18, ease: curve('kit.whip'), svgOrigin: '185 804' }, tCripto + 0.15);
+      tl.to('#jade-gate-top', { y: -62, duration: 0.34, ease: curve('kit.heavy') }, tCripto + 0.22);
+      tl.to('#jade-gate-bot', { y: 62,  duration: 0.34, ease: curve('kit.heavy') }, tCripto + 0.22);
+
+      FX.burst(tl, fxSvg, 280, 792, tCripto + 0.20, { count: 14, radius: 140, colors: ['#166B46', '#55D099', '#141917'], strokeWidth: 4, seed: 41 });
+      FX.shockwave(tl, fxSvg, 280, 792, tCripto + 0.20, { rings: 2, toR: 190, color: '#166B46', strokeWidth: 5 });
+      FX.cameraPunch(tl, '#cam', tCripto + 0.22, { scale: 1.04, returnScale: 1.0, intensity: 6, duration: 0.26, seed: 42 });
+
+      // Flujo laminar continuo de cápsulas Mineral Jade hasta TOTAL_DUR (50.026 s)
+      const jIds = ['#jp-1', '#jp-2', '#jp-3', '#jp-4', '#jp-5', '#jp-6'];
+      for (let cycle = 0; cycle < 15; cycle++) {
+        const cStart = tCripto + 0.35 + cycle * 1.25;
+        if (cStart > TOTAL_DUR) break;
+        jIds.forEach((id, idx) => {
+          const offset = (idx % 3) * 0.16 + (idx >= 3 ? 0.62 : 0);
+          tl.fromTo(id, { x: 0 }, { x: 635, duration: 1.12, ease: 'none' }, cStart + offset);
+        });
+      }
+
+      // En "valida tu empresa" (34.53 s): placa izquierda Meta Business Validado
+      tl.fromTo('#meta-verify-card', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.40, ease: curve('kit.land') }, tValida - 0.08);
+      tl.to('#verify-check', { strokeDashoffset: 0, duration: 0.36, ease: curve('kit.whip') }, tValida + 0.16);
+      FX.burst(tl, fxSvg, 158, 1084, tValida + 0.36, { count: 10, radius: 90, colors: ['#166B46', '#55D099'], strokeWidth: 3.5, seed: 45 });
+
+      // En "agente responde en un segundo" (36.53 s): cronómetro 1,1 s
+      tl.fromTo('#speed-gauge-card', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.40, ease: curve('kit.land') }, tAgente - 0.06);
+      tl.to('#speed-needle', { rotation: 158, duration: 0.72, ease: curve('kit.land'), svgOrigin: '0 0' }, tAgente + 0.10);
+      FX.counterRoll(tl, '#latency-num', 0.0, 1.1, tAgente + 0.10, {
+        duration: 0.75,
+        decimals: 1,
+        ease: 'power2.out',
+        formatter: function (v) { return v.toFixed(1).replace('.', ',') + ' s'; }
+      });
+      FX.shockwave(tl, fxSvg, 784, 1094, tSegundo, { rings: 2, toR: 145, color: '#166B46', strokeWidth: 4.5 });
+
+      // ================================================================
+      // BEAT 6 · CIERRE / CTA · PLACA AUTONOMEK + SELLO DE GUARDADO
+      // ================================================================
+      swapHeadline('#hl-5', '#hl-6', tPorEso2);
+
+      tl.to(['#meta-verify-card', '#speed-gauge-card'], { autoAlpha: 0, y: 24, duration: 0.24, ease: curve('kit.leave') }, tPorEso2 - 0.05);
+      tl.fromTo('#closing-plate', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 0.48, ease: curve('kit.land') }, tAutonomek - 0.16);
+      FX.shockwave(tl, fxSvg, 349, 1076, tAutonomek + 0.10, { rings: 2, toR: 160, color: '#166B46', strokeWidth: 4 });
+
+      // En "Guarda" (44.55 s): aterriza el sello táctil de guardado en su wrapper estático (738, 1098)
+      tl.fromTo('#bookmark-stamp',
+        { autoAlpha: 0, scale: 1.42, rotation: 8, svgOrigin: '0 0' },
+        { autoAlpha: 1, scale: 1.0, rotation: 0, duration: 0.24, ease: curve('kit.whip'), svgOrigin: '0 0' },
+        tGuarda
+      );
+      FX.squashImpact(tl, '#bookmark-stamp', tGuarda + 0.06, { dropY: 0, scaleX: 1.09, scaleY: 0.91, duration: 0.26, transformOrigin: '50% 50%' });
+      FX.burst(tl, fxSvg, 738, 1098, tGuarda + 0.05, { count: 14, radius: 150, colors: ['#166B46', '#55D099', '#141917'], strokeWidth: 4, seed: 55 });
+      FX.shockwave(tl, fxSvg, 738, 1098, tGuarda + 0.05, { rings: 2, toR: 190, color: '#55D099', strokeWidth: 4.5 });
+      FX.cameraPunch(tl, '#cam', tGuarda + 0.04, { scale: 1.028, returnScale: 1.0, intensity: 5, duration: 0.24, seed: 56 });
+
+      // Pulso vivo sutil hasta el último frame (Gate G3: cero end hold muerto)
+      tl.to('#bm-icon', { scale: 1.08, duration: 0.68, ease: curve('kit.drift'), repeat: 5, yoyo: true, svgOrigin: '0 -26' }, tGuarda + 0.42);
+      tl.to('#cam', { scale: 1.016, y: -5, duration: Math.max(1.5, TOTAL_DUR - (tGuarda + 0.35)), ease: 'none' }, tGuarda + 0.35);
+
+      tl.to({}, { duration: 0.01 }, TOTAL_DUR - 0.01);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['escena'] = tl;
+    })();
+  </script>
+</template>
