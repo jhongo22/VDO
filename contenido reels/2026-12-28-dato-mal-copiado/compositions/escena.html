@@ -1,0 +1,2456 @@
+<template>
+  <style>
+    #escena-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #f2efe9;
+      color: #141917;
+      font-family: "Inter", sans-serif;
+    }
+    #scene-svg {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    .dom-overlay {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hook-banner {
+      position: absolute;
+      left: 84px;
+      right: 126px;
+      top: 158px;
+      z-index: 20;
+    }
+    .hook-kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: #4a524e;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .hook-title {
+      font-family: "Inter Tight", sans-serif;
+      font-size: 86px;
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #141917;
+    }
+    .hook-title .accent-coral {
+      color: #c92a1d;
+    }
+    .hook-title .accent-jade {
+      color: #15734a;
+    }
+    .act1-climax-title {
+      position: absolute;
+      left: 72px;
+      right: 126px;
+      top: 158px;
+      padding: 14px 20px 18px;
+      background: rgba(242, 239, 233, 0.96);
+      border-radius: 14px;
+      z-index: 22;
+      opacity: 0;
+    }
+    .silence-card {
+      position: absolute;
+      left: 84px;
+      right: 126px;
+      top: 760px;
+      text-align: center;
+      z-index: 30;
+      opacity: 0;
+    }
+    .silence-title {
+      font-family: "Inter Tight", sans-serif;
+      font-size: 98px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      color: #141917;
+    }
+    .silence-title .jade {
+      color: #15734a;
+    }
+    .silence-sub {
+      margin-top: 22px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 30px;
+      color: #4a524e;
+      letter-spacing: 0.04em;
+    }
+    .closing-header {
+      position: absolute;
+      left: 84px;
+      right: 126px;
+      top: 170px;
+      z-index: 25;
+      opacity: 0;
+    }
+    .closing-title {
+      font-family: "Inter Tight", sans-serif;
+      font-size: 90px;
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      color: #141917;
+    }
+    .closing-title .jade {
+      color: #15734a;
+    }
+    .closing-sub {
+      margin-top: 18px;
+      font-family: "Inter", sans-serif;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.28;
+      color: #2a332f;
+      max-width: 820px;
+    }
+    .verdict-row {
+      position: absolute;
+      left: 84px;
+      right: 126px;
+      top: 500px;
+      display: flex;
+      gap: 24px;
+      z-index: 24;
+      opacity: 0;
+    }
+    .verdict-card {
+      flex: 1;
+      border: 3.5px solid #141917;
+      border-radius: 14px;
+      padding: 20px 22px;
+      background: #faf8f4;
+      box-shadow: 0 8px 0 rgba(20, 25, 23, 0.12);
+    }
+    .verdict-card.bad {
+      border-color: #b8271b;
+      background: #fcf2f0;
+    }
+    .verdict-card.good {
+      border-color: #15734a;
+      background: #eef8f3;
+    }
+    .verdict-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 28px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      margin-bottom: 6px;
+    }
+    .verdict-card.bad .verdict-label {
+      color: #b8271b;
+    }
+    .verdict-card.good .verdict-label {
+      color: #15734a;
+    }
+    .verdict-stat {
+      font-family: "Inter Tight", sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #141917;
+    }
+    .verdict-meta {
+      margin-top: 4px;
+      font-family: "Inter", sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: #3b4440;
+    }
+    #shutter {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 1120px;
+      height: 1920px;
+      background: #141917;
+      transform: translateX(1120px);
+      z-index: 40;
+      border-left: 16px solid #1b8a5a;
+    }
+    #shutter::after {
+      content: "";
+      position: absolute;
+      left: 36px;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: #f2efe9;
+      opacity: 0.25;
+    }
+  </style>
+
+  <div id="escena-root" data-composition-id="escena">
+    <svg
+      id="scene-svg"
+      viewBox="0 0 1080 1920"
+      width="1080"
+      height="1920"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <!-- Blueprint grid -->
+        <pattern
+          id="grid-minor"
+          width="36"
+          height="36"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M 36 0 L 0 0 0 36"
+            fill="none"
+            stroke="#E0DCD3"
+            stroke-width="1"
+          />
+        </pattern>
+        <pattern
+          id="grid-major"
+          width="180"
+          height="180"
+          patternUnits="userSpaceOnUse"
+        >
+          <rect width="180" height="180" fill="url(#grid-minor)" />
+          <path
+            d="M 180 0 L 0 0 0 180"
+            fill="none"
+            stroke="#D1CCC0"
+            stroke-width="1.8"
+          />
+        </pattern>
+
+        <!-- Industrial diagonal hatches -->
+        <pattern
+          id="hatch-steel"
+          width="14"
+          height="14"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <rect width="14" height="14" fill="#CFCAC0" />
+          <line
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="14"
+            stroke="#B6B0A4"
+            stroke-width="5"
+          />
+        </pattern>
+        <pattern
+          id="hazard-amber"
+          width="28"
+          height="28"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <rect width="28" height="28" fill="#E39A27" />
+          <rect width="13" height="28" fill="#1A201D" />
+        </pattern>
+        <pattern
+          id="hazard-coral"
+          width="28"
+          height="28"
+          patternUnits="userSpaceOnUse"
+          patternTransform="rotate(45)"
+        >
+          <rect width="28" height="28" fill="#D93829" />
+          <rect width="13" height="28" fill="#1A201D" />
+        </pattern>
+        <pattern
+          id="belt-tread"
+          width="26"
+          height="10"
+          patternUnits="userSpaceOnUse"
+        >
+          <rect width="26" height="10" fill="#2A322F" />
+          <rect x="0" y="0" width="8" height="10" fill="#3F4A46" />
+        </pattern>
+
+        <!-- Glass tube gradient -->
+        <linearGradient id="tube-glass" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#D7EFE4" />
+          <stop offset="35%" stop-color="#F6FBF8" />
+          <stop offset="70%" stop-color="#CFECE0" />
+          <stop offset="100%" stop-color="#B8E0CE" />
+        </linearGradient>
+
+        <!-- Crate subtle shadow -->
+        <filter id="drop-crisp" x="-15%" y="-15%" width="140%" height="145%">
+          <feDropShadow
+            dx="0"
+            dy="9"
+            stdDeviation="0"
+            flood-color="#141917"
+            flood-opacity="0.16"
+          />
+        </filter>
+        <filter id="drop-soft" x="-20%" y="-20%" width="140%" height="150%">
+          <feDropShadow
+            dx="0"
+            dy="10"
+            stdDeviation="8"
+            flood-color="#141917"
+            flood-opacity="0.14"
+          />
+        </filter>
+      </defs>
+
+      <!-- Always-opaque blueprint paper background -->
+      <rect width="1080" height="1920" fill="#F2EFE9" />
+      <rect id="bg-grid" width="1080" height="1920" fill="url(#grid-major)" />
+
+      <!-- Technical drawing border frame (subtle margin, not UI chrome) -->
+      <rect
+        x="34"
+        y="34"
+        width="1012"
+        height="1852"
+        fill="none"
+        stroke="#C8C2B6"
+        stroke-width="2"
+      />
+
+      <!-- ═════════════════════ ACT 1: BROKEN MANUAL S-CURVE ═════════════════════ -->
+      <g id="act1-layer">
+        <g id="cam1">
+          <!-- Structural vertical support columns (background parallax layer) -->
+          <g opacity="0.65">
+            <rect
+              x="132"
+              y="490"
+              width="22"
+              height="1620"
+              fill="url(#hatch-steel)"
+              stroke="#8B867B"
+              stroke-width="2"
+            />
+            <rect
+              x="852"
+              y="720"
+              width="22"
+              height="1390"
+              fill="url(#hatch-steel)"
+              stroke="#8B867B"
+              stroke-width="2"
+            />
+          </g>
+
+          <!-- Dotted red fall-path arcs showing manual drops -->
+          <path
+            d="M 650 675 Q 720 675 725 830"
+            fill="none"
+            stroke="#C92A1D"
+            stroke-width="4"
+            stroke-dasharray="10 10"
+            opacity="0.6"
+          />
+          <path
+            d="M 275 1068 Q 200 1068 205 1235"
+            fill="none"
+            stroke="#D9821E"
+            stroke-width="4"
+            stroke-dasharray="10 10"
+            opacity="0.7"
+          />
+          <path
+            d="M 730 1475 Q 795 1475 720 1830"
+            fill="none"
+            stroke="#C92A1D"
+            stroke-width="4"
+            stroke-dasharray="10 10"
+            opacity="0.7"
+          />
+
+          <!-- ── STATION 1: WHATSAPP (y = 650, left -> right) ── -->
+          <g id="st-whatsapp">
+            <!-- Entry chute -->
+            <path
+              d="M 74 445 L 214 445 L 194 600 L 94 600 Z"
+              fill="#E6E1D7"
+              stroke="#141917"
+              stroke-width="4"
+            />
+            <rect
+              x="66"
+              y="432"
+              width="156"
+              height="20"
+              rx="4"
+              fill="#141917"
+            />
+            <!-- Station badge -->
+            <rect
+              x="84"
+              y="382"
+              width="226"
+              height="44"
+              rx="8"
+              fill="#141917"
+            />
+            <circle cx="112" cy="404" r="9" fill="#2FA873" />
+            <text
+              x="132"
+              y="414"
+              fill="#FAF8F4"
+              font-family="JetBrains Mono, monospace"
+              font-size="25"
+              font-weight="500"
+            >
+              WHATSAPP
+            </text>
+
+            <!-- Conveyor bed -->
+            <rect
+              x="92"
+              y="622"
+              width="576"
+              height="58"
+              rx="28"
+              fill="#DCD7CD"
+              stroke="#141917"
+              stroke-width="4.5"
+            />
+            <rect
+              x="114"
+              y="626"
+              width="530"
+              height="10"
+              fill="url(#belt-tread)"
+              id="belt1-tread"
+            />
+            <g id="rollers-1"></g>
+            <!-- Broken hazard cap -->
+            <rect
+              x="652"
+              y="618"
+              width="24"
+              height="66"
+              rx="4"
+              fill="url(#hazard-amber)"
+              stroke="#141917"
+              stroke-width="3.5"
+            />
+          </g>
+
+          <!-- ── SALTO 1: CALLOUT (open blueprint space left of keycap) ── -->
+          <g id="salto1-callout" opacity="0">
+            <rect
+              x="276"
+              y="758"
+              width="280"
+              height="48"
+              rx="10"
+              fill="#C92A1D"
+            />
+            <text
+              x="416"
+              y="791"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="JetBrains Mono, monospace"
+              font-size="25"
+              font-weight="500"
+            >
+              SALTO 1 · 12 → 21
+            </text>
+          </g>
+
+          <!-- ── STATION 2: EXCEL (y = 1045, right -> left) ── -->
+          <g id="st-excel">
+            <rect
+              x="260"
+              y="1018"
+              width="650"
+              height="58"
+              rx="28"
+              fill="#DCD7CD"
+              stroke="#141917"
+              stroke-width="4.5"
+            />
+            <rect
+              x="284"
+              y="1022"
+              width="600"
+              height="10"
+              fill="url(#belt-tread)"
+              id="belt2-tread"
+            />
+            <g id="rollers-2"></g>
+            <!-- Hazard cap left edge -->
+            <rect
+              x="242"
+              y="1014"
+              width="24"
+              height="66"
+              rx="4"
+              fill="url(#hazard-amber)"
+              stroke="#141917"
+              stroke-width="3.5"
+            />
+            <!-- Station badge -->
+            <rect
+              x="734"
+              y="1090"
+              width="166"
+              height="44"
+              rx="8"
+              fill="#141917"
+            />
+            <rect
+              x="752"
+              y="1102"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="#2FA873"
+              stroke-width="3"
+            />
+            <line
+              x1="761"
+              y1="1102"
+              x2="761"
+              y2="1120"
+              stroke="#2FA873"
+              stroke-width="2"
+            />
+            <line
+              x1="752"
+              y1="1111"
+              x2="770"
+              y2="1111"
+              stroke="#2FA873"
+              stroke-width="2"
+            />
+            <text
+              x="782"
+              y="1121"
+              fill="#FAF8F4"
+              font-family="JetBrains Mono, monospace"
+              font-size="25"
+              font-weight="500"
+            >
+              EXCEL
+            </text>
+          </g>
+
+          <!-- Mechanical Key `2` Slam Assembly -->
+          <g id="key-assembly" transform="translate(656, 770)">
+            <!-- Guide frame -->
+            <rect
+              x="-12"
+              y="-58"
+              width="24"
+              height="82"
+              rx="4"
+              fill="#9E988C"
+              stroke="#141917"
+              stroke-width="3.5"
+            />
+            <g id="key-plunger">
+              <!-- Coiled spring visual -->
+              <path
+                d="M -26 6 L 26 16 L -26 26 L 26 36"
+                fill="none"
+                stroke="#535B57"
+                stroke-width="5"
+                stroke-linejoin="round"
+              />
+              <!-- Oversized keycap -->
+              <rect
+                x="-64"
+                y="-66"
+                width="128"
+                height="78"
+                rx="14"
+                fill="#141917"
+              />
+              <rect
+                x="-58"
+                y="-62"
+                width="116"
+                height="62"
+                rx="10"
+                fill="#FAF8F4"
+                stroke="#141917"
+                stroke-width="3.5"
+              />
+              <text
+                x="0"
+                y="-22"
+                text-anchor="middle"
+                fill="#C92A1D"
+                font-family="Inter Tight, sans-serif"
+                font-size="40"
+                font-weight="800"
+              >
+                2
+              </text>
+              <text
+                x="0"
+                y="-4"
+                text-anchor="middle"
+                fill="#5A635E"
+                font-family="JetBrains Mono, monospace"
+                font-size="14"
+                font-weight="500"
+              >
+                CTRL+V
+              </text>
+            </g>
+          </g>
+
+          <!-- ── SALTO 2: SERVO CLAW OVER GAP 2 -> CRM ── -->
+          <g id="claw-rig" transform="translate(215, 1135)">
+            <!-- Overhead rail -->
+            <rect
+              x="-110"
+              y="-12"
+              width="240"
+              height="16"
+              rx="6"
+              fill="#464E4A"
+              stroke="#141917"
+              stroke-width="3"
+            />
+            <g id="claw-arm">
+              <rect
+                x="-16"
+                y="0"
+                width="32"
+                height="24"
+                rx="4"
+                fill="#E39A27"
+                stroke="#141917"
+                stroke-width="3.5"
+              />
+              <line
+                x1="0"
+                y1="24"
+                x2="0"
+                y2="92"
+                stroke="#141917"
+                stroke-width="8"
+                stroke-linecap="round"
+              />
+              <circle
+                cx="0"
+                cy="92"
+                r="12"
+                fill="#D9821E"
+                stroke="#141917"
+                stroke-width="3.5"
+              />
+              <path
+                id="claw-left"
+                d="M -6 98 L -42 136 L -22 178"
+                fill="none"
+                stroke="#141917"
+                stroke-width="9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                id="claw-right"
+                d="M 6 98 L 42 136 L 22 178"
+                fill="none"
+                stroke="#141917"
+                stroke-width="9"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+          </g>
+          <g id="salto2-callout" opacity="0">
+            <rect
+              x="488"
+              y="1214"
+              width="320"
+              height="48"
+              rx="10"
+              fill="#B86B11"
+            />
+            <text
+              x="648"
+              y="1247"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="JetBrains Mono, monospace"
+              font-size="25"
+              font-weight="500"
+            >
+              SALTO 2 · SIN DIR.
+            </text>
+          </g>
+
+          <!-- ── STATION 3: CRM (y = 1445, left -> right) ── -->
+          <g id="st-crm">
+            <rect
+              x="92"
+              y="1420"
+              width="664"
+              height="58"
+              rx="28"
+              fill="#DCD7CD"
+              stroke="#141917"
+              stroke-width="4.5"
+            />
+            <rect
+              x="114"
+              y="1424"
+              width="618"
+              height="10"
+              fill="url(#belt-tread)"
+              id="belt3-tread"
+            />
+            <g id="rollers-3"></g>
+            <rect
+              x="742"
+              y="1416"
+              width="24"
+              height="66"
+              rx="4"
+              fill="url(#hazard-coral)"
+              stroke="#141917"
+              stroke-width="3.5"
+            />
+            <rect
+              x="94"
+              y="1492"
+              width="136"
+              height="44"
+              rx="8"
+              fill="#141917"
+            />
+            <circle cx="118" cy="1514" r="8" fill="#E39A27" />
+            <text
+              x="136"
+              y="1523"
+              fill="#FAF8F4"
+              font-family="JetBrains Mono, monospace"
+              font-size="25"
+              font-weight="500"
+            >
+              CRM
+            </text>
+          </g>
+
+          <!-- ── STATION 4: FACTURA DEAD-END & PNEUMATIC PRESS (y = 2070, completely below CRM!) ── -->
+          <g id="st-factura">
+            <!-- Heavy dead-end steel track -->
+            <rect
+              x="78"
+              y="2060"
+              width="840"
+              height="64"
+              rx="18"
+              fill="#CFCAC0"
+              stroke="#141917"
+              stroke-width="5"
+            />
+            <rect
+              x="98"
+              y="2064"
+              width="790"
+              height="12"
+              fill="url(#belt-tread)"
+              id="belt4-tread"
+            />
+            <g id="rollers-4"></g>
+            <!-- Red barricade bumper -->
+            <rect
+              x="872"
+              y="1878"
+              width="46"
+              height="246"
+              rx="6"
+              fill="url(#hazard-coral)"
+              stroke="#141917"
+              stroke-width="4.5"
+            />
+            <!-- Station badge -->
+            <rect
+              x="84"
+              y="2140"
+              width="208"
+              height="46"
+              rx="8"
+              fill="#141917"
+            />
+            <rect
+              x="102"
+              y="2152"
+              width="16"
+              height="22"
+              rx="2"
+              fill="#D93829"
+            />
+            <text
+              x="132"
+              y="2172"
+              fill="#FAF8F4"
+              font-family="JetBrains Mono, monospace"
+              font-size="25"
+              font-weight="500"
+            >
+              FACTURA
+            </text>
+
+            <!-- Warning beacon light dome -->
+            <g transform="translate(895, 1854)">
+              <polygon
+                id="beacon-cone-l"
+                points="0,0 -210,-90 -210,55"
+                fill="#FF5A4E"
+                opacity="0"
+              />
+              <polygon
+                id="beacon-cone-r"
+                points="0,0 130,-70 130,45"
+                fill="#FF5A4E"
+                opacity="0"
+              />
+              <path
+                d="M -24 22 L -24 -4 A 24 24 0 0 1 24 -4 L 24 22 Z"
+                fill="#D93829"
+                stroke="#141917"
+                stroke-width="4"
+                id="beacon-dome"
+              />
+              <rect
+                x="-32"
+                y="18"
+                width="64"
+                height="16"
+                rx="4"
+                fill="#141917"
+              />
+            </g>
+
+            <!-- Jammed crate #407 (already stuck against bumper) -->
+            <g
+              id="crate-407"
+              transform="translate(760, 1975) rotate(-5)"
+              filter="url(#drop-crisp)"
+            >
+              <rect
+                x="-86"
+                y="-56"
+                width="172"
+                height="112"
+                rx="12"
+                fill="#FBE6E3"
+                stroke="#B8271B"
+                stroke-width="4.5"
+              />
+              <rect
+                x="-86"
+                y="-56"
+                width="172"
+                height="32"
+                rx="8"
+                fill="#B8271B"
+              />
+              <text
+                x="-70"
+                y="-32"
+                fill="#FFFFFF"
+                font-family="JetBrains Mono, monospace"
+                font-size="22"
+              >
+                #407
+              </text>
+              <text
+                x="0"
+                y="18"
+                text-anchor="middle"
+                fill="#B8271B"
+                font-family="Inter Tight, sans-serif"
+                font-size="34"
+                font-weight="800"
+              >
+                ATASCO
+              </text>
+              <text
+                x="0"
+                y="45"
+                text-anchor="middle"
+                fill="#5A2520"
+                font-family="JetBrains Mono, monospace"
+                font-size="19"
+              >
+                DUPLICADO
+              </text>
+            </g>
+
+            <!-- Jammed crate #409 (drops in behind #408) -->
+            <g
+              id="crate-409"
+              transform="translate(190, 1975)"
+              opacity="0"
+              filter="url(#drop-crisp)"
+            >
+              <rect
+                x="-86"
+                y="-56"
+                width="172"
+                height="112"
+                rx="12"
+                fill="#FBE6E3"
+                stroke="#B8271B"
+                stroke-width="4.5"
+              />
+              <rect
+                x="-86"
+                y="-56"
+                width="172"
+                height="32"
+                rx="8"
+                fill="#B8271B"
+              />
+              <text
+                x="-70"
+                y="-32"
+                fill="#FFFFFF"
+                font-family="JetBrains Mono, monospace"
+                font-size="22"
+              >
+                #409
+              </text>
+              <text
+                x="0"
+                y="18"
+                text-anchor="middle"
+                fill="#B8271B"
+                font-family="Inter Tight, sans-serif"
+                font-size="34"
+                font-weight="800"
+              >
+                ERROR
+              </text>
+              <text
+                x="0"
+                y="45"
+                text-anchor="middle"
+                fill="#5A2520"
+                font-family="JetBrains Mono, monospace"
+                font-size="19"
+              >
+                SIN STOCK
+              </text>
+            </g>
+          </g>
+
+          <!-- ── HERO CRATE #408 (moves through all 4 stations!) ── -->
+          <g
+            id="crate-408"
+            transform="translate(245, 536)"
+            filter="url(#drop-crisp)"
+          >
+            <g id="crate-408-inner">
+              <!-- Outer body (wider so #408 and $1.200 have huge clean breathing gap!) -->
+              <rect
+                id="c408-bg"
+                x="-142"
+                y="-84"
+                width="284"
+                height="168"
+                rx="14"
+                fill="#FFFFFF"
+                stroke="#141917"
+                stroke-width="5"
+              />
+              <!-- Top header strip -->
+              <path
+                id="c408-hdr"
+                d="M -142 -42 L -142 -70 A 14 14 0 0 1 -128 -84 L 128 -84 A 14 14 0 0 1 142 -70 L 142 -42 Z"
+                fill="#141917"
+              />
+              <text
+                x="-120"
+                y="-54"
+                fill="#FAF8F4"
+                font-family="JetBrains Mono, monospace"
+                font-size="25"
+                font-weight="500"
+              >
+                #408
+              </text>
+              <text
+                id="c408-price"
+                x="122"
+                y="-54"
+                text-anchor="end"
+                fill="#8AE0B8"
+                font-family="JetBrains Mono, monospace"
+                font-size="25"
+                font-weight="500"
+              >
+                $1.200
+              </text>
+
+              <!-- Split-flap quantity badge -->
+              <g id="c408-flap" transform="translate(0, 6)">
+                <rect
+                  id="c408-flap-bg"
+                  x="-118"
+                  y="-34"
+                  width="236"
+                  height="64"
+                  rx="8"
+                  fill="#F2EFE9"
+                  stroke="#141917"
+                  stroke-width="3"
+                />
+                <line
+                  x1="-118"
+                  y1="-2"
+                  x2="118"
+                  y2="-2"
+                  stroke="#D1CCC0"
+                  stroke-width="2"
+                />
+                <text
+                  id="c408-qty"
+                  x="0"
+                  y="13"
+                  text-anchor="middle"
+                  fill="#141917"
+                  font-family="Inter Tight, sans-serif"
+                  font-size="44"
+                  font-weight="800"
+                >
+                  12 UDS
+                </text>
+              </g>
+
+              <!-- Bottom address tag slot (empties to SIN DIR. on Salto 2) -->
+              <g id="c408-slot" transform="translate(0, 58)">
+                <rect
+                  id="c408-slot-bg"
+                  x="-118"
+                  y="-17"
+                  width="236"
+                  height="34"
+                  rx="6"
+                  fill="#E9E5DC"
+                  stroke="#8B867B"
+                  stroke-width="2"
+                  stroke-dasharray="6 4"
+                />
+                <text
+                  id="c408-slot-txt"
+                  x="0"
+                  y="8"
+                  text-anchor="middle"
+                  fill="#B86B11"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="22"
+                  font-weight="500"
+                  opacity="0"
+                >
+                  SIN DIR.
+                </text>
+              </g>
+
+              <!-- Detachable address tag (stays attached until Salto 2) -->
+              <g id="c408-tag-attached" transform="translate(0, 58)">
+                <rect
+                  x="-118"
+                  y="-17"
+                  width="236"
+                  height="34"
+                  rx="6"
+                  fill="#EEF8F3"
+                  stroke="#15734A"
+                  stroke-width="2.5"
+                />
+                <text
+                  x="0"
+                  y="8"
+                  text-anchor="middle"
+                  fill="#15734A"
+                  font-family="JetBrains Mono, monospace"
+                  font-size="22"
+                  font-weight="500"
+                >
+                  CLL 14 #8
+                </text>
+              </g>
+            </g>
+          </g>
+
+          <!-- Falling torn address tag (detached in Salto 2) -->
+          <g id="torn-tag" opacity="0" transform="translate(360, 1380)">
+            <rect
+              x="-118"
+              y="-17"
+              width="236"
+              height="34"
+              rx="6"
+              fill="#EEF8F3"
+              stroke="#15734A"
+              stroke-width="2.5"
+            />
+            <text
+              x="0"
+              y="8"
+              text-anchor="middle"
+              fill="#15734A"
+              font-family="JetBrains Mono, monospace"
+              font-size="22"
+              font-weight="500"
+            >
+              CLL 14 #8
+            </text>
+          </g>
+
+          <!-- ── GIANT PNEUMATIC PRESS `REPROCESO` (cleanly contained below CRM y >= 1595!) ── -->
+          <g id="press-rig" transform="translate(480, 1620)">
+            <!-- Upper fixed crossbeam -->
+            <rect
+              x="-240"
+              y="-22"
+              width="480"
+              height="40"
+              rx="8"
+              fill="#141917"
+            />
+            <rect
+              x="-140"
+              y="-22"
+              width="280"
+              height="40"
+              fill="url(#hatch-coral)"
+              opacity="0.85"
+            />
+            <!-- Guide rods -->
+            <rect
+              x="-185"
+              y="18"
+              width="20"
+              height="295"
+              fill="#B6B0A4"
+              stroke="#141917"
+              stroke-width="3"
+            />
+            <rect
+              x="165"
+              y="18"
+              width="20"
+              height="295"
+              fill="#B6B0A4"
+              stroke="#141917"
+              stroke-width="3"
+            />
+            <!-- Moving piston head -->
+            <g id="press-head" transform="translate(0, 0)">
+              <rect
+                x="-28"
+                y="-8"
+                width="56"
+                height="68"
+                fill="#9E988C"
+                stroke="#141917"
+                stroke-width="4"
+              />
+              <rect
+                x="-210"
+                y="54"
+                width="420"
+                height="92"
+                rx="12"
+                fill="#C92A1D"
+                stroke="#141917"
+                stroke-width="5"
+              />
+              <rect
+                x="-192"
+                y="68"
+                width="384"
+                height="64"
+                rx="6"
+                fill="#D93829"
+                stroke="#FFFFFF"
+                stroke-width="2.5"
+                opacity="0.55"
+              />
+              <text
+                x="0"
+                y="117"
+                text-anchor="middle"
+                fill="#FFFFFF"
+                font-family="Inter Tight, sans-serif"
+                font-size="50"
+                font-weight="800"
+                letter-spacing="0.06em"
+              >
+                REPROCESO
+              </text>
+              <!-- Rubber stamp plate -->
+              <rect
+                x="-198"
+                y="144"
+                width="396"
+                height="16"
+                rx="4"
+                fill="#141917"
+              />
+            </g>
+          </g>
+
+          <!-- Big ink stamp placed cleanly above the crushed jam pile (no unreadable collision!) -->
+          <g
+            id="reproceso-stamp"
+            opacity="0"
+            transform="translate(480, 1740) rotate(-6)"
+            data-layout-allow-overlap="true"
+          >
+            <rect
+              x="-260"
+              y="-54"
+              width="520"
+              height="108"
+              rx="14"
+              fill="#FAF8F4"
+              stroke="#C92A1D"
+              stroke-width="8"
+            />
+            <text
+              x="0"
+              y="19"
+              text-anchor="middle"
+              fill="#C92A1D"
+              font-family="Inter Tight, sans-serif"
+              font-size="64"
+              font-weight="800"
+              letter-spacing="0.04em"
+              data-layout-allow-overlap="true"
+            >
+              REPROCESO ×2
+            </text>
+          </g>
+
+          <!-- Error tally tags stamped near each failure (completely clear zones!) -->
+          <g id="err-tag-1" opacity="0" transform="translate(460, 1114)">
+            <rect
+              x="-165"
+              y="-26"
+              width="330"
+              height="52"
+              rx="10"
+              fill="#FCEAEA"
+              stroke="#C92A1D"
+              stroke-width="3.5"
+            />
+            <text
+              x="0"
+              y="9"
+              text-anchor="middle"
+              fill="#C92A1D"
+              font-family="JetBrains Mono, monospace"
+              font-size="25"
+              font-weight="500"
+            >
+              ERROR #1 · +$900
+            </text>
+          </g>
+          <g id="err-tag-2" opacity="0" transform="translate(476, 1516)">
+            <rect
+              x="-188"
+              y="-26"
+              width="376"
+              height="52"
+              rx="10"
+              fill="#FEF4E5"
+              stroke="#B86B11"
+              stroke-width="3.5"
+            />
+            <text
+              x="0"
+              y="9"
+              text-anchor="middle"
+              fill="#B86B11"
+              font-family="JetBrains Mono, monospace"
+              font-size="25"
+              font-weight="500"
+            >
+              ERROR #2 · SIN DIR.
+            </text>
+          </g>
+
+          <!-- VFX layer inside Act 1 world -->
+          <g id="fx-act1"></g>
+        </g>
+      </g>
+
+      <!-- ═════════════════════ ACT 2: DIRECT JADE GLASS DUCT ═════════════════════ -->
+      <g id="act2-layer" opacity="0">
+        <g id="cam2">
+          <!-- Continuous S-curve glass pneumatic duct -->
+          <path
+            id="duct-outer"
+            d="M 110 520 L 660 520 C 860 520 860 950 660 950 L 340 950 C 140 950 140 1380 340 1380 L 920 1380"
+            fill="none"
+            stroke="#141917"
+            stroke-width="118"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            id="duct-jade-rim"
+            d="M 110 520 L 660 520 C 860 520 860 950 660 950 L 340 950 C 140 950 140 1380 340 1380 L 920 1380"
+            fill="none"
+            stroke="#1B8A5A"
+            stroke-width="104"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            id="duct-inner"
+            d="M 110 520 L 660 520 C 860 520 860 950 660 950 L 340 950 C 140 950 140 1380 340 1380 L 920 1380"
+            fill="none"
+            stroke="url(#tube-glass)"
+            stroke-width="86"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <!-- Airflow center guide dashes -->
+          <path
+            id="duct-flow"
+            d="M 110 520 L 660 520 C 860 520 860 950 660 950 L 340 950 C 140 950 140 1380 340 1380 L 920 1380"
+            fill="none"
+            stroke="#1B8A5A"
+            stroke-width="5"
+            stroke-dasharray="18 28"
+            stroke-linecap="round"
+            opacity="0"
+          />
+
+          <!-- Invisible pure math path for exact capsule positioning -->
+          <path
+            id="duct-math"
+            d="M 110 520 L 660 520 C 860 520 860 950 660 950 L 340 950 C 140 950 140 1380 340 1380 L 920 1380"
+            fill="none"
+            stroke="none"
+          />
+
+          <!-- Station Sensor Ring 1: WHATSAPP -->
+          <g id="ring-1" transform="translate(260, 520)" opacity="0">
+            <circle
+              id="ring-1-pulse"
+              cx="0"
+              cy="0"
+              r="68"
+              fill="none"
+              stroke="#2FA873"
+              stroke-width="6"
+              opacity="0"
+            />
+            <rect
+              x="-18"
+              y="-70"
+              width="36"
+              height="140"
+              rx="10"
+              fill="#141917"
+              stroke="#2FA873"
+              stroke-width="4"
+            />
+            <rect
+              x="-102"
+              y="-134"
+              width="204"
+              height="44"
+              rx="8"
+              fill="#141917"
+            />
+            <text
+              x="0"
+              y="-103"
+              text-anchor="middle"
+              fill="#FAF8F4"
+              font-family="JetBrains Mono, monospace"
+              font-size="24"
+              font-weight="500"
+            >
+              WHATSAPP
+            </text>
+            <g id="ring-1-ok" opacity="0" transform="translate(0, 108)">
+              <rect
+                x="-62"
+                y="-20"
+                width="124"
+                height="40"
+                rx="20"
+                fill="#15734A"
+              />
+              <text
+                x="0"
+                y="9"
+                text-anchor="middle"
+                fill="#FFFFFF"
+                font-family="JetBrains Mono, monospace"
+                font-size="22"
+                font-weight="500"
+              >
+                ✓ OK
+              </text>
+            </g>
+          </g>
+
+          <!-- Station Sensor Ring 2: REGISTRO -->
+          <g id="ring-2" transform="translate(510, 950)" opacity="0">
+            <circle
+              id="ring-2-pulse"
+              cx="0"
+              cy="0"
+              r="68"
+              fill="none"
+              stroke="#2FA873"
+              stroke-width="6"
+              opacity="0"
+            />
+            <rect
+              x="-18"
+              y="-70"
+              width="36"
+              height="140"
+              rx="10"
+              fill="#141917"
+              stroke="#2FA873"
+              stroke-width="4"
+            />
+            <rect
+              x="-102"
+              y="-134"
+              width="204"
+              height="44"
+              rx="8"
+              fill="#141917"
+            />
+            <text
+              x="0"
+              y="-103"
+              text-anchor="middle"
+              fill="#FAF8F4"
+              font-family="JetBrains Mono, monospace"
+              font-size="24"
+              font-weight="500"
+            >
+              REGISTRO
+            </text>
+            <g id="ring-2-ok" opacity="0" transform="translate(0, 108)">
+              <rect
+                x="-62"
+                y="-20"
+                width="124"
+                height="40"
+                rx="20"
+                fill="#15734A"
+              />
+              <text
+                x="0"
+                y="9"
+                text-anchor="middle"
+                fill="#FFFFFF"
+                font-family="JetBrains Mono, monospace"
+                font-size="22"
+                font-weight="500"
+              >
+                ✓ OK
+              </text>
+            </g>
+          </g>
+
+          <!-- Station Sensor Ring 3: FACTURA -->
+          <g id="ring-3" transform="translate(740, 1380)" opacity="0">
+            <circle
+              id="ring-3-pulse"
+              cx="0"
+              cy="0"
+              r="68"
+              fill="none"
+              stroke="#2FA873"
+              stroke-width="6"
+              opacity="0"
+            />
+            <rect
+              x="-18"
+              y="-70"
+              width="36"
+              height="140"
+              rx="10"
+              fill="#141917"
+              stroke="#2FA873"
+              stroke-width="4"
+            />
+            <rect
+              x="-102"
+              y="-134"
+              width="204"
+              height="44"
+              rx="8"
+              fill="#141917"
+            />
+            <text
+              x="0"
+              y="-103"
+              text-anchor="middle"
+              fill="#FAF8F4"
+              font-family="JetBrains Mono, monospace"
+              font-size="24"
+              font-weight="500"
+            >
+              FACTURA
+            </text>
+            <g id="ring-3-ok" opacity="0" transform="translate(0, 108)">
+              <rect
+                x="-62"
+                y="-20"
+                width="124"
+                height="40"
+                rx="20"
+                fill="#15734A"
+              />
+              <text
+                x="0"
+                y="9"
+                text-anchor="middle"
+                fill="#FFFFFF"
+                font-family="JetBrains Mono, monospace"
+                font-size="22"
+                font-weight="500"
+              >
+                ✓ OK
+              </text>
+            </g>
+          </g>
+
+          <!-- Express capsules gliding intact inside glass duct -->
+          <g id="cap-408" opacity="0" filter="url(#drop-soft)">
+            <rect
+              x="-116"
+              y="-44"
+              width="232"
+              height="88"
+              rx="44"
+              fill="#FFFFFF"
+              stroke="#15734A"
+              stroke-width="5"
+            />
+            <rect
+              x="-102"
+              y="-32"
+              width="84"
+              height="64"
+              rx="32"
+              fill="#15734A"
+            />
+            <text
+              x="-60"
+              y="9"
+              text-anchor="middle"
+              fill="#FFFFFF"
+              font-family="JetBrains Mono, monospace"
+              font-size="22"
+              font-weight="500"
+            >
+              #408
+            </text>
+            <text
+              x="44"
+              y="-6"
+              text-anchor="middle"
+              fill="#141917"
+              font-family="Inter Tight, sans-serif"
+              font-size="27"
+              font-weight="800"
+              data-layout-allow-overlap="true"
+            >
+              12 UDS
+            </text>
+            <text
+              x="44"
+              y="25"
+              text-anchor="middle"
+              fill="#15734A"
+              font-family="JetBrains Mono, monospace"
+              font-size="18"
+              font-weight="500"
+              data-layout-allow-overlap="true"
+            >
+              $1.200 ✓
+            </text>
+          </g>
+
+          <g id="cap-409" opacity="0" filter="url(#drop-soft)">
+            <rect
+              x="-94"
+              y="-34"
+              width="188"
+              height="68"
+              rx="34"
+              fill="#FFFFFF"
+              stroke="#1B8A5A"
+              stroke-width="4"
+            />
+            <circle cx="-56" cy="0" r="18" fill="#2FA873" />
+            <text
+              x="14"
+              y="9"
+              text-anchor="middle"
+              fill="#141917"
+              font-family="JetBrains Mono, monospace"
+              font-size="24"
+              font-weight="500"
+            >
+              #409 ✓
+            </text>
+          </g>
+
+          <g id="cap-410" opacity="0" filter="url(#drop-soft)">
+            <rect
+              x="-94"
+              y="-34"
+              width="188"
+              height="68"
+              rx="34"
+              fill="#FFFFFF"
+              stroke="#1B8A5A"
+              stroke-width="4"
+            />
+            <circle cx="-56" cy="0" r="18" fill="#2FA873" />
+            <text
+              x="14"
+              y="9"
+              text-anchor="middle"
+              fill="#141917"
+              font-family="JetBrains Mono, monospace"
+              font-size="24"
+              font-weight="500"
+            >
+              #410 ✓
+            </text>
+          </g>
+
+          <!-- Clean status header during express run -->
+          <g id="duct-live-badge" opacity="0" transform="translate(504, 240)">
+            <rect
+              x="-250"
+              y="-42"
+              width="500"
+              height="84"
+              rx="42"
+              fill="#141917"
+            />
+            <circle cx="-200" cy="0" r="14" fill="#34C484" />
+            <text
+              x="14"
+              y="12"
+              text-anchor="middle"
+              fill="#FAF8F4"
+              font-family="JetBrains Mono, monospace"
+              font-size="30"
+              font-weight="500"
+            >
+              0 ERRORES · 0 SALTOS
+            </text>
+          </g>
+
+          <g id="fx-act2"></g>
+        </g>
+      </g>
+    </svg>
+
+    <!-- Crisp DOM typography overlays strictly inside safe zones -->
+    <div class="dom-overlay">
+      <div class="hook-banner" id="hook-banner">
+        <div class="hook-kicker">PEDIDO #408 · 12 UDS · $1.200</div>
+        <div class="hook-title">
+          Un solo salto.<br /><span class="accent-coral">Todo mal.</span>
+        </div>
+      </div>
+
+      <div class="act1-climax-title" id="climax-title">
+        <div class="hook-kicker">CADENA DE 4 HOJAS MANUALES</div>
+        <div class="hook-title">
+          3 saltos.<br /><span class="accent-coral">Todo roto.</span>
+        </div>
+      </div>
+
+      <div class="silence-card" id="silence-card">
+        <div class="silence-title">
+          1 entrada.<br /><span class="jade">0 saltos.</span>
+        </div>
+        <div class="silence-sub">SIN COPIAR · SIN PEGAR</div>
+      </div>
+
+      <div class="closing-header" id="closing-header">
+        <div class="closing-title">
+          COPIAR ≠<br /><span class="jade">CONECTAR</span>
+        </div>
+        <div class="closing-sub">
+          Mándaselo a quien sigue pasando datos entre hojas.
+        </div>
+      </div>
+
+      <div class="verdict-row" id="verdict-row">
+        <div class="verdict-card bad">
+          <div class="verdict-label">SALTOS MANUALES</div>
+          <div class="verdict-stat">3 ERRORES</div>
+          <div class="verdict-meta">+$900 · Reproceso</div>
+        </div>
+        <div class="verdict-card good">
+          <div class="verdict-label">DUCTO DIRECTO</div>
+          <div class="verdict-stat">0 ERRORES</div>
+          <div class="verdict-meta">#408 llega intacto</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="shutter"></div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js"></script>
+  <script src="assets/vendor/motion-kit.js"></script>
+  <script src="assets/vendor/fx-kit.js"></script>
+  <script>
+    (function () {
+      const SVG_NS = "http://www.w3.org/2000/svg";
+      const $ = (id) => document.getElementById(id);
+
+      // ── Helpers (100% deterministic, zero Math.random / Date.now) ──
+      const clamp01 = (v) => Math.max(0, Math.min(1, v));
+      const lerp = (a, b, t) => a + (b - a) * t;
+      const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+      const easeInCubic = (x) => Math.pow(clamp01(x), 3);
+      const easeInOutCubic = (x) => {
+        x = clamp01(x);
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      };
+      const easeOutBack = (x, s = 1.6) => {
+        x = clamp01(x);
+        return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2);
+      };
+      const easeOutExpo = (x) =>
+        x >= 1 ? 1 : 1 - Math.pow(2, -10 * clamp01(x));
+      const range = (t, t0, t1) =>
+        clamp01((t - t0) / Math.max(0.0001, t1 - t0));
+
+      function seeded(n) {
+        const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+      }
+
+      // ── Build spoked steel rollers procedurally (deterministic) ──
+      const rollerEls = [];
+      function buildRollers(groupId, xs, cy, r = 18) {
+        const g = $(groupId);
+        xs.forEach((cx) => {
+          const wg = document.createElementNS(SVG_NS, "g");
+          wg.setAttribute("transform", `translate(${cx}, ${cy})`);
+          const c = document.createElementNS(SVG_NS, "circle");
+          c.setAttribute("r", r);
+          c.setAttribute("fill", "#FAF8F4");
+          c.setAttribute("stroke", "#141917");
+          c.setAttribute("stroke-width", "3.5");
+          wg.appendChild(c);
+          const l1 = document.createElementNS(SVG_NS, "line");
+          l1.setAttribute("x1", -r + 4);
+          l1.setAttribute("x2", r - 4);
+          l1.setAttribute("y1", 0);
+          l1.setAttribute("y2", 0);
+          l1.setAttribute("stroke", "#141917");
+          l1.setAttribute("stroke-width", "3");
+          wg.appendChild(l1);
+          const l2 = document.createElementNS(SVG_NS, "line");
+          l2.setAttribute("y1", -r + 4);
+          l2.setAttribute("y2", r - 4);
+          l2.setAttribute("x1", 0);
+          l2.setAttribute("x2", 0);
+          l2.setAttribute("stroke", "#141917");
+          l2.setAttribute("stroke-width", "3");
+          wg.appendChild(l2);
+          const hub = document.createElementNS(SVG_NS, "circle");
+          hub.setAttribute("r", 4.5);
+          hub.setAttribute("fill", "#141917");
+          wg.appendChild(hub);
+          g.appendChild(wg);
+          rollerEls.push({ el: wg, cx, cy });
+        });
+      }
+      buildRollers("rollers-1", [130, 224, 318, 412, 506, 600], 651, 17);
+      buildRollers("rollers-2", [310, 410, 510, 610, 710, 810], 1047, 17);
+      buildRollers("rollers-3", [136, 240, 344, 448, 552, 656], 1449, 17);
+      buildRollers("rollers-4", [130, 240, 350, 460, 570, 680, 790], 2092, 18);
+
+      // ── Pre-allocate deterministic burst sparks & shockwaves ──
+      function makeBurstPool(parentId, count, color) {
+        const p = $(parentId);
+        const items = [];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElementNS(SVG_NS, "line");
+          el.setAttribute("stroke", i % 3 === 0 ? "#141917" : color);
+          el.setAttribute("stroke-width", i % 2 === 0 ? "6" : "4");
+          el.setAttribute("stroke-linecap", "round");
+          el.setAttribute("opacity", "0");
+          p.appendChild(el);
+          const ang = (i / count) * Math.PI * 2 + (seeded(i + 1) - 0.5) * 0.25;
+          const dist = 70 + seeded(i + 11) * 95;
+          items.push({ el, ang, dist });
+        }
+        return items;
+      }
+      function makeRing(parentId, color) {
+        const el = document.createElementNS(SVG_NS, "circle");
+        el.setAttribute("fill", "none");
+        el.setAttribute("stroke", color);
+        el.setAttribute("stroke-width", "6");
+        el.setAttribute("opacity", "0");
+        $(parentId).appendChild(el);
+        return el;
+      }
+
+      const burstKey = makeBurstPool("fx-act1", 12, "#D93829");
+      const burstTag = makeBurstPool("fx-act1", 10, "#D9821E");
+      const burstPress = makeBurstPool("fx-act1", 16, "#D93829");
+      const ringKey = makeRing("fx-act1", "#D93829");
+      const ringPress1 = makeRing("fx-act1", "#D93829");
+      const ringPress2 = makeRing("fx-act1", "#D93829");
+
+      function updateBurst(pool, cx, cy, t, tHit, dur = 0.42) {
+        const p = (t - tHit) / dur;
+        if (p <= 0 || p >= 1) {
+          pool.forEach(({ el }) => el.setAttribute("opacity", "0"));
+          return;
+        }
+        const e = easeOutCubic(p);
+        pool.forEach(({ el, ang, dist }) => {
+          const r0 = dist * (0.28 + 0.55 * e);
+          const r1 = dist * (0.45 + 0.65 * e);
+          el.setAttribute("x1", (cx + Math.cos(ang) * r0).toFixed(1));
+          el.setAttribute("y1", (cy + Math.sin(ang) * r0).toFixed(1));
+          el.setAttribute("x2", (cx + Math.cos(ang) * r1).toFixed(1));
+          el.setAttribute("y2", (cy + Math.sin(ang) * r1).toFixed(1));
+          el.setAttribute("opacity", (1 - p).toFixed(3));
+        });
+      }
+      function updateRing(el, cx, cy, t, tHit, maxR = 175, dur = 0.48) {
+        const p = (t - tHit) / dur;
+        if (p <= 0 || p >= 1) {
+          el.setAttribute("opacity", "0");
+          return;
+        }
+        el.setAttribute("cx", cx);
+        el.setAttribute("cy", cy);
+        el.setAttribute("r", (24 + easeOutExpo(p) * maxR).toFixed(1));
+        el.setAttribute("stroke-width", (8 * (1 - p * 0.7)).toFixed(2));
+        el.setAttribute("opacity", ((1 - p) * 0.9).toFixed(3));
+      }
+
+      // ── Camera punch decay helper ──
+      function punch(t, tHit, amp = 14, dur = 0.28) {
+        const d = t - tHit;
+        if (d < 0 || d > dur) return { dx: 0, dy: 0, ds: 0 };
+        const decay = Math.exp(-d * 14);
+        return {
+          dx: Math.sin(d * 68) * amp * decay,
+          dy: Math.cos(d * 54) * amp * 0.9 * decay,
+          ds: 0.042 * decay,
+        };
+      }
+
+      // ── Duct exact path setup ──
+      const ductMath = $("duct-math");
+      const ductLen = ductMath.getTotalLength();
+      const ductDrawEls = [
+        $("duct-outer"),
+        $("duct-jade-rim"),
+        $("duct-inner"),
+      ];
+      ductDrawEls.forEach((el) => {
+        el.setAttribute("stroke-dasharray", ductLen);
+        el.setAttribute("stroke-dashoffset", ductLen);
+      });
+
+      function placeCapsule(el, frac) {
+        if (frac <= 0 || frac >= 1) {
+          el.setAttribute("opacity", "0");
+          return;
+        }
+        const L = frac * ductLen;
+        const p = ductMath.getPointAtLength(L);
+        const p2 = ductMath.getPointAtLength(Math.min(ductLen, L + 6));
+        const p1 = ductMath.getPointAtLength(Math.max(0, L - 6));
+        let ang = (Math.atan2(p2.y - p1.y, p2.x - p1.x) * 180) / Math.PI;
+        // Keep text readable upright (don't flip upside-down on leftward S segment)
+        if (ang > 90 || ang < -90) ang = ang > 0 ? ang - 180 : ang + 180;
+        const fade = Math.min(1, frac * 14, (1 - frac) * 14);
+        el.setAttribute("opacity", fade.toFixed(3));
+        el.setAttribute(
+          "transform",
+          `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) rotate(${(ang * 0.35).toFixed(2)})`,
+        );
+      }
+
+      // DOM refs
+      const hookBanner = $("hook-banner");
+      const climaxTitle = $("climax-title");
+      const silenceCard = $("silence-card");
+      const closingHeader = $("closing-header");
+      const verdictRow = $("verdict-row");
+      const shutter = $("shutter");
+      const act1Layer = $("act1-layer");
+      const act2Layer = $("act2-layer");
+      const cam1 = $("cam1");
+      const cam2 = $("cam2");
+
+      const crate408 = $("crate-408");
+      const c408Inner = $("crate-408-inner");
+      const c408Bg = $("c408-bg");
+      const c408Hdr = $("c408-hdr");
+      const c408Price = $("c408-price");
+      const c408Flap = $("c408-flap");
+      const c408FlapBg = $("c408-flap-bg");
+      const c408Qty = $("c408-qty");
+      const c408SlotTxt = $("c408-slot-txt");
+      const c408TagAttached = $("c408-tag-attached");
+      const tornTag = $("torn-tag");
+
+      const keyPlunger = $("key-plunger");
+      const clawArm = $("claw-arm");
+      const clawLeft = $("claw-left");
+      const clawRight = $("claw-right");
+      const pressHead = $("press-head");
+      const reprocesoStamp = $("reproceso-stamp");
+      const crate409 = $("crate-409");
+      const crate407 = $("crate-407");
+      const beaconConeL = $("beacon-cone-l");
+      const beaconConeR = $("beacon-cone-r");
+
+      // ── MASTER DETERMINISTIC RENDER FUNCTION ──
+      function render(t) {
+        // Shutter wipe & layer switch (17.85 – 18.28 s)
+        const wIn = easeInOutCubic(range(t, 17.82, 18.14));
+        const wOut = easeInOutCubic(range(t, 18.18, 18.5));
+        if (t < 17.82) {
+          shutter.style.transform = "translateX(1120px)";
+        } else if (t < 18.18) {
+          shutter.style.transform = `translateX(${lerp(1120, -20, wIn).toFixed(1)}px)`;
+        } else if (t < 18.52) {
+          shutter.style.transform = `translateX(${lerp(-20, -1140, wOut).toFixed(1)}px)`;
+        } else {
+          shutter.style.transform = "translateX(-1140px)";
+        }
+
+        const inAct2 = t >= 18.16;
+        act1Layer.setAttribute("opacity", inAct2 ? "0" : "1");
+        act2Layer.setAttribute("opacity", inAct2 ? "1" : "0");
+
+        // ── Rollers spin continuously based on time (real speed) ──
+        rollerEls.forEach((r, idx) => {
+          const dir = r.cy > 900 && r.cy < 1200 ? -1 : 1;
+          const deg = (t * 210 * dir + idx * 17) % 360;
+          r.el.setAttribute(
+            "transform",
+            `translate(${r.cx}, ${r.cy}) rotate(${deg.toFixed(1)})`,
+          );
+        });
+
+        // ── ACT 1 ANIMATION (0 – 18.16 s) ──
+        if (!inAct2) {
+          // Hook banner: active immediately at Frame 0! Leaves at 3.05–3.45
+          const hookOut = easeInCubic(range(t, 3.05, 3.45));
+          hookBanner.style.opacity = (1 - hookOut).toFixed(3);
+          hookBanner.style.transform = `translateY(${(-hookOut * 140).toFixed(1)}px)`;
+
+          // Climax headline during FACTURA jam & REPROCESO press
+          const clIn = easeOutExpo(range(t, 13.7, 14.1));
+          climaxTitle.style.opacity = clIn.toFixed(3);
+          climaxTitle.style.transform = `translateY(${lerp(28, 0, clIn).toFixed(1)}px)`;
+
+          // Camera 1 smooth tracking down the S-curve + punches
+          let c1x = 0,
+            c1y = 0,
+            c1s = 1.0;
+          if (t < 3.6) {
+            c1y = lerp(0, -18, easeInOutCubic(range(t, 0, 3.6)));
+            c1s = lerp(1.0, 1.03, easeInOutCubic(range(t, 0, 3.6)));
+          } else if (t < 8.4) {
+            const p = easeInOutCubic(range(t, 3.6, 5.1));
+            c1y = lerp(-18, -110, p);
+            c1s = lerp(1.03, 1.07, easeInOutCubic(range(t, 4.9, 6.2)));
+          } else if (t < 10.9) {
+            const p = easeInOutCubic(range(t, 8.4, 9.6));
+            c1y = lerp(-110, -295, p);
+            c1s = lerp(1.07, 1.03, p);
+          } else {
+            const p = easeInOutCubic(range(t, 10.9, 12.15));
+            c1y = lerp(-295, -595, p);
+            c1s = lerp(1.03, 1.0, p);
+          }
+
+          // Aggregate physical camera punches
+          const pKey = punch(t, 4.92, 16, 0.3);
+          const pClaw = punch(t, 9.32, 13, 0.28);
+          const pCrash1 = punch(t, 12.55, 18, 0.32);
+          const pCrash2 = punch(t, 13.18, 12, 0.24);
+          const pPress1 = punch(t, 14.52, 22, 0.36);
+          const pPress2 = punch(t, 15.82, 25, 0.4);
+
+          const dx =
+            pKey.dx +
+            pClaw.dx +
+            pCrash1.dx +
+            pCrash2.dx +
+            pPress1.dx +
+            pPress2.dx;
+          const dy =
+            pKey.dy +
+            pClaw.dy +
+            pCrash1.dy +
+            pCrash2.dy +
+            pPress1.dy +
+            pPress2.dy;
+          const ds =
+            pKey.ds +
+            pClaw.ds +
+            pCrash1.ds +
+            pCrash2.ds +
+            pPress1.ds +
+            pPress2.ds;
+
+          const sFinal = c1s + ds;
+          const tx = 540 - 540 * sFinal + c1x + dx;
+          const ty = 960 - 960 * sFinal + c1y + dy;
+          cam1.setAttribute(
+            "transform",
+            `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${sFinal.toFixed(4)})`,
+          );
+
+          // ── Crate #408 trajectory through all 4 stations ──
+          let cx = 240,
+            cy = 536,
+            rot = 0,
+            sx = 1,
+            sy = 1;
+          if (t < 3.55) {
+            // Slide along WHATSAPP belt (active at Frame 0!)
+            cx = lerp(210, 560, easeOutCubic(range(t, 0, 3.55)));
+            cy = 536;
+          } else if (t < 4.3) {
+            // Teeter at broken edge (anticipation!)
+            const p = range(t, 3.55, 4.3);
+            cx = lerp(560, 616, easeOutCubic(p));
+            rot = Math.sin(p * Math.PI * 1.4) * 9;
+            cy = 536 + Math.max(0, Math.sin(p * Math.PI)) * 6;
+          } else if (t < 4.94) {
+            // Ballistic drop across Gap 1 onto EXCEL
+            const p = range(t, 4.3, 4.94);
+            cx = lerp(616, 656, p);
+            cy = lerp(536, 932, p * p);
+            rot = lerp(9, 15, p);
+          } else if (t < 5.38) {
+            // Squash impact on EXCEL under key `2`!
+            const p = range(t, 4.94, 5.38);
+            cx = 656;
+            cy = 932;
+            const sq = Math.exp(-p * 9) * Math.cos(p * 18);
+            sx = 1 + 0.16 * sq;
+            sy = 1 - 0.18 * sq;
+            rot = lerp(10, 0, easeOutCubic(p));
+          } else if (t < 8.45) {
+            // Roll LEFT on EXCEL belt
+            const p = easeInOutCubic(range(t, 5.38, 8.45));
+            cx = lerp(656, 300, p);
+            cy = 932;
+          } else if (t < 8.95) {
+            // Picked clumsily by servo claw over Gap 2
+            const p = easeInOutCubic(range(t, 8.45, 8.95));
+            cx = lerp(300, 215, p);
+            cy = lerp(932, 1185, p);
+            rot = lerp(0, -10, p);
+          } else if (t < 9.34) {
+            // Dropped crooked down to CRM
+            const p = range(t, 8.95, 9.34);
+            cx = lerp(215, 255, p);
+            cy = lerp(1185, 1334, p * p);
+            rot = lerp(-10, -14, p);
+          } else if (t < 9.85) {
+            // Wobbly impact settle on CRM
+            const p = range(t, 9.34, 9.85);
+            cx = 255;
+            cy = 1334;
+            const sq = Math.exp(-p * 8.5);
+            sx = 1 + 0.13 * sq * Math.cos(p * 16);
+            sy = 1 - 0.14 * sq * Math.cos(p * 16);
+            rot = Math.sin(p * 19) * 9 * sq;
+          } else if (t < 11.95) {
+            // Roll RIGHT along CRM belt
+            cx = lerp(255, 650, easeInOutCubic(range(t, 9.85, 11.95)));
+            cy = 1334;
+          } else if (t < 12.56) {
+            // Drop down Gap 3 into FACTURA bay
+            const p = range(t, 11.95, 12.56);
+            cx = lerp(650, 480, easeOutCubic(p));
+            cy = lerp(1334, 1974, p * p);
+            rot = lerp(0, 8, p);
+          } else {
+            // wedged in pileup shaking during jam/press!
+            const shake = t > 13.15 && t < 17.6 ? Math.sin(t * 58) * 3.0 : 0;
+            const squashPress =
+              t > 14.5 && t < 14.78 ? 0.78 : t > 15.8 && t < 16.08 ? 0.74 : 1.0;
+            cx = 480 + shake;
+            cy = 1974 + (1 - squashPress) * 28;
+            rot = 3 + shake * 0.4;
+            sy = squashPress;
+            sx = 1 + (1 - squashPress) * 0.14;
+          }
+
+          crate408.setAttribute(
+            "transform",
+            `translate(${cx.toFixed(1)}, ${cy.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`,
+          );
+
+          // Split-flap flip `12 UDS` -> `21 UDS` at t = 4.98..5.18
+          if (t < 4.96) {
+            c408Qty.textContent = "12 UDS";
+            c408Qty.setAttribute("fill", "#141917");
+            c408Price.textContent = "$1.200";
+            c408Price.setAttribute("fill", "#8AE0B8");
+            c408Bg.setAttribute("stroke", "#141917");
+            c408Bg.setAttribute("fill", "#FFFFFF");
+            c408Hdr.setAttribute("fill", "#141917");
+            c408FlapBg.setAttribute("fill", "#F2EFE9");
+            c408Flap.setAttribute("transform", "translate(0, 6) scale(1, 1)");
+          } else if (t < 5.18) {
+            const p = range(t, 4.96, 5.18);
+            const flip = Math.abs(Math.cos(p * Math.PI));
+            c408Flap.setAttribute(
+              "transform",
+              `translate(0, 6) scale(1, ${Math.max(0.08, flip).toFixed(3)})`,
+            );
+            if (p >= 0.5) {
+              c408Qty.textContent = "21 UDS";
+              c408Qty.setAttribute("fill", "#C92A1D");
+              c408Price.textContent = "$2.100";
+              c408Price.setAttribute("fill", "#FFD1CC");
+              c408Bg.setAttribute("stroke", "#C92A1D");
+              c408Bg.setAttribute("fill", "#FFF7F6");
+              c408Hdr.setAttribute("fill", "#B8271B");
+              c408FlapBg.setAttribute("fill", "#FCEAEA");
+            }
+          } else {
+            c408Qty.textContent = "21 UDS";
+            c408Qty.setAttribute("fill", "#C92A1D");
+            c408Price.textContent = "$2.100";
+            c408Price.setAttribute("fill", "#FFD1CC");
+            c408Bg.setAttribute("stroke", "#C92A1D");
+            c408Bg.setAttribute("fill", "#FFF7F6");
+            c408Hdr.setAttribute("fill", "#B8271B");
+            c408FlapBg.setAttribute("fill", "#FCEAEA");
+            c408Flap.setAttribute("transform", "translate(0, 6) scale(1, 1)");
+          }
+
+          // Salto 1 Keycap slam animation
+          const keyDown =
+            easeInCubic(range(t, 4.78, 4.94)) -
+            easeOutBack(range(t, 5.14, 5.5)) * 1;
+          const kY = clamp01(keyDown) * 74;
+          keyPlunger.setAttribute(
+            "transform",
+            `translate(0, ${kY.toFixed(1)})`,
+          );
+          $("salto1-callout").setAttribute(
+            "opacity",
+            (
+              easeOutExpo(range(t, 5.02, 5.28)) *
+              (1 - easeInCubic(range(t, 12.9, 13.45)))
+            ).toFixed(3),
+          );
+          $("err-tag-1").setAttribute(
+            "opacity",
+            easeOutExpo(range(t, 5.24, 5.52)).toFixed(3),
+          );
+
+          // Salto 2 Servo claw + ripping address tag
+          const clawReach = easeInOutCubic(range(t, 8.2, 8.65));
+          const clawDrop = easeInOutCubic(range(t, 8.65, 9.05));
+          const clawLift = easeOutCubic(range(t, 9.05, 9.8));
+          const clawY = clawDrop * 72 - clawLift * 45;
+          const clawSwing =
+            Math.sin(range(t, 8.2, 9.3) * Math.PI * 2) * 14 * (1 - clawLift);
+          clawArm.setAttribute(
+            "transform",
+            `translate(0, ${clawY.toFixed(1)}) rotate(${clawSwing.toFixed(1)})`,
+          );
+          const openAng = t < 8.92 ? -14 + clawReach * 18 : 26;
+          clawLeft.setAttribute("transform", `rotate(${openAng}, 0, 92)`);
+          clawRight.setAttribute("transform", `rotate(${-openAng}, 0, 92)`);
+
+          if (t < 9.38) {
+            c408TagAttached.setAttribute("opacity", "1");
+            c408SlotTxt.setAttribute("opacity", "0");
+            tornTag.setAttribute("opacity", "0");
+          } else {
+            c408TagAttached.setAttribute("opacity", "0");
+            c408SlotTxt.setAttribute(
+              "opacity",
+              easeOutExpo(range(t, 9.65, 9.82)).toFixed(3),
+            );
+            const tp = range(t, 9.38, 10.65);
+            if (tp < 1) {
+              const txTag = 255 + tp * 145;
+              const tyTag = 1390 + tp * tp * 430;
+              const rotTag = tp * 260;
+              tornTag.setAttribute(
+                "opacity",
+                (1 - Math.max(0, (tp - 0.7) / 0.3)).toFixed(3),
+              );
+              tornTag.setAttribute(
+                "transform",
+                `translate(${txTag.toFixed(1)}, ${tyTag.toFixed(1)}) rotate(${rotTag.toFixed(1)})`,
+              );
+            } else {
+              tornTag.setAttribute("opacity", "0");
+            }
+          }
+          $("salto2-callout").setAttribute(
+            "opacity",
+            easeOutExpo(range(t, 9.48, 9.75)).toFixed(3),
+          );
+          $("err-tag-2").setAttribute(
+            "opacity",
+            easeOutExpo(range(t, 9.76, 10.02)).toFixed(3),
+          );
+
+          // Crate #409 slamming into FACTURA jam
+          if (t >= 12.65) {
+            const p = range(t, 12.65, 13.18);
+            crate409.setAttribute("opacity", "1");
+            const x409 = lerp(165, 198, easeOutCubic(p));
+            const y409 = lerp(1620, 1984, p * p);
+            const r409 = lerp(-15, -5, p);
+            const sh = t > 13.2 && t < 17.6 ? Math.sin(t * 53 + 1.2) * 2.5 : 0;
+            crate409.setAttribute(
+              "transform",
+              `translate(${(x409 + sh).toFixed(1)}, ${y409.toFixed(1)}) rotate(${(r409 + sh * 0.4).toFixed(1)})`,
+            );
+          } else {
+            crate409.setAttribute("opacity", "0");
+          }
+
+          // Crate #407 trembling during jam
+          const sh407 =
+            t > 12.55 && t < 17.6 ? Math.sin(t * 62 + 0.5) * 3.0 : 0;
+          crate407.setAttribute(
+            "transform",
+            `translate(${(762 + sh407).toFixed(1)}, 1978) rotate(${(-5 + sh407 * 0.4).toFixed(1)})`,
+          );
+
+          // Beacon rotating pulse cones
+          const bOn =
+            t >= 13.2
+              ? 0.35 +
+                0.55 * Math.pow(Math.max(0, Math.sin((t - 13.2) * 10.5)), 2)
+              : 0;
+          beaconConeL.setAttribute("opacity", (bOn * 0.36).toFixed(3));
+          beaconConeR.setAttribute("opacity", (bOn * 0.25).toFixed(3));
+
+          // Giant Pneumatic Press `REPROCESO` slamming TWICE (14.52 and 15.82)
+          let pressY = -20;
+          if (t < 13.95) pressY = -20;
+          else if (t < 14.38)
+            pressY = lerp(-20, -42, easeOutCubic(range(t, 13.95, 14.38)));
+          else if (t < 14.54)
+            pressY = lerp(-42, 165, easeInCubic(range(t, 14.38, 14.54)));
+          else if (t < 15.2)
+            pressY = lerp(165, -36, easeOutCubic(range(t, 14.7, 15.2)));
+          else if (t < 15.68)
+            pressY = lerp(-36, -45, easeOutCubic(range(t, 15.2, 15.68)));
+          else if (t < 15.84)
+            pressY = lerp(-45, 170, easeInCubic(range(t, 15.68, 15.84)));
+          else pressY = lerp(170, -20, easeOutCubic(range(t, 16.05, 16.65)));
+          pressHead.setAttribute(
+            "transform",
+            `translate(0, ${pressY.toFixed(1)})`,
+          );
+
+          // Big REPROCESO ×2 ink stamp cleanly positioned above jam pile
+          const stIn = range(t, 15.86, 16.05);
+          reprocesoStamp.setAttribute("opacity", stIn > 0 ? "1" : "0");
+          const stScale = stIn > 0 ? lerp(1.5, 1.0, easeOutBack(stIn, 1.3)) : 1;
+          reprocesoStamp.setAttribute(
+            "transform",
+            `translate(480, 1735) rotate(-5) scale(${stScale.toFixed(3)})`,
+          );
+
+          // VFX pools synced to exact foley hits!
+          updateBurst(burstKey, 656, 865, t, 4.94, 0.44);
+          updateRing(ringKey, 656, 880, t, 4.94, 170, 0.45);
+          updateBurst(burstTag, 255, 1375, t, 9.35, 0.42);
+          updateBurst(burstPress, 480, 1930, t, 14.52, 0.48);
+          updateRing(ringPress1, 480, 1940, t, 14.52, 230, 0.5);
+          updateRing(ringPress2, 480, 1940, t, 15.82, 270, 0.55);
+
+          // Hide Act 2 DOM overlays
+          silenceCard.style.opacity = "0";
+          closingHeader.style.opacity = "0";
+          verdictRow.style.opacity = "0";
+        } else {
+          // ── ACT 2: DIRECT JADE GLASS DUCT (18.16 – 30.0 s) ──
+          hookBanner.style.opacity = "0";
+          climaxTitle.style.opacity = "0";
+
+          // Dramatic silence title card (18.22 – 18.92 s)
+          const silIn = easeOutExpo(range(t, 18.2, 18.42));
+          const silOut = easeInCubic(range(t, 18.74, 19.0));
+          silenceCard.style.opacity = (silIn * (1 - silOut)).toFixed(3);
+          silenceCard.style.transform = `scale(${lerp(0.95, 1.0, silIn).toFixed(3)}) translateY(${(-silOut * 60).toFixed(1)}px)`;
+
+          // Draw continuous glass S-curve seamlessly (18.90 – 19.95 s)
+          const drawP = easeInOutCubic(range(t, 18.88, 19.92));
+          ductDrawEls.forEach((el) => {
+            el.setAttribute(
+              "stroke-dashoffset",
+              (ductLen * (1 - drawP)).toFixed(1),
+            );
+          });
+
+          // Moving airflow dashes inside tube (hidden cleanly during dramatic silence!)
+          $("duct-flow").setAttribute(
+            "opacity",
+            (0.45 * clamp01(range(t, 18.95, 19.35))).toFixed(3),
+          );
+          $("duct-flow").setAttribute(
+            "stroke-dashoffset",
+            (-(t - 18.8) * 185).toFixed(1),
+          );
+
+          // Three glass sensor rings snap open cleanly (C5 / E5 / G5 notes!)
+          [
+            {
+              id: "ring-1",
+              ok: "ring-1-ok",
+              pulse: "ring-1-pulse",
+              tLock: 19.22,
+              tPass: 20.62,
+            },
+            {
+              id: "ring-2",
+              ok: "ring-2-ok",
+              pulse: "ring-2-pulse",
+              tLock: 19.48,
+              tPass: 21.82,
+            },
+            {
+              id: "ring-3",
+              ok: "ring-3-ok",
+              pulse: "ring-3-pulse",
+              tLock: 19.74,
+              tPass: 23.02,
+            },
+          ].forEach((r) => {
+            const pLock = range(t, r.tLock, r.tLock + 0.24);
+            $(r.id).setAttribute("opacity", pLock > 0 ? "1" : "0");
+            const sc =
+              pLock > 0 ? lerp(0.55, 1.0, easeOutBack(pLock, 1.5)) : 0.55;
+            const coords =
+              r.id === "ring-1"
+                ? [260, 520]
+                : r.id === "ring-2"
+                  ? [510, 950]
+                  : [740, 1380];
+            $(r.id).setAttribute(
+              "transform",
+              `translate(${coords[0]}, ${coords[1]}) scale(${sc.toFixed(3)})`,
+            );
+
+            // Pass flash pulse + ✓ OK badge
+            const pOk = easeOutExpo(range(t, r.tPass, r.tPass + 0.22));
+            $(r.ok).setAttribute("opacity", pOk.toFixed(3));
+            const pulseP = range(t, r.tPass, r.tPass + 0.55);
+            const pel = $(r.pulse);
+            if (pulseP > 0 && pulseP < 1) {
+              pel.setAttribute("r", (64 + easeOutExpo(pulseP) * 90).toFixed(1));
+              pel.setAttribute("opacity", (1 - pulseP).toFixed(3));
+            } else {
+              pel.setAttribute("opacity", "0");
+            }
+          });
+
+          // Live status pill (shows during express run 20.0 – 24.5 s)
+          const bIn = easeOutExpo(range(t, 19.95, 20.28));
+          const bOut = easeInCubic(range(t, 24.3, 24.65));
+          $("duct-live-badge").setAttribute(
+            "opacity",
+            (bIn * (1 - bOut)).toFixed(3),
+          );
+
+          // Capsules gliding continuously along exact cubic Bézier S-curve!
+          if (t < 24.6) {
+            const f408 = range(t, 20.1, 23.65);
+            const f409 = range(t, 21.15, 24.7);
+            const f410 = range(t, 22.15, 25.7);
+            placeCapsule($("cap-408"), f408);
+            placeCapsule($("cap-409"), f409);
+            placeCapsule($("cap-410"), f410);
+          } else {
+            // Looping live ambient flow through closing verdict (zero dead freeze!)
+            const loop = ((t - 24.6) * 0.28) % 1;
+            placeCapsule($("cap-408"), (loop + 0.12) % 1);
+            placeCapsule($("cap-409"), (loop + 0.48) % 1);
+            placeCapsule($("cap-410"), (loop + 0.8) % 1);
+          }
+
+          // Panoramic pull-out for closing split verdict (24.5 – 30.0 s)
+          const pull = easeInOutCubic(range(t, 24.48, 25.32));
+          const s2 = lerp(1.0, 0.7, pull);
+          const ox = lerp(0, 160, pull);
+          const oy = lerp(0, 515, pull);
+          cam2.setAttribute(
+            "transform",
+            `translate(${ox.toFixed(1)}, ${oy.toFixed(1)}) scale(${s2.toFixed(4)})`,
+          );
+
+          // Closing headlines & comparison cards
+          const chIn = easeOutExpo(range(t, 24.72, 25.22));
+          closingHeader.style.opacity = chIn.toFixed(3);
+          closingHeader.style.transform = `translateY(${lerp(28, 0, chIn).toFixed(1)}px)`;
+
+          const vrIn = easeOutExpo(range(t, 25.05, 25.55));
+          verdictRow.style.opacity = vrIn.toFixed(3);
+          verdictRow.style.transform = `translateY(${lerp(24, 0, vrIn).toFixed(1)}px)`;
+        }
+      }
+
+      // Initialize at t = 0 immediately (Frame 0 ready before seek!)
+      render(0);
+
+      const state = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.to(state, {
+        t: 30,
+        duration: 30,
+        ease: "none",
+        onUpdate: () => render(state.t),
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["escena"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,1684 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 6,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "missing_or_empty_sub_composition",
+        "severity": "error",
+        "message": "data-composition-src references \"compositions/escena.html\", but the file's resolved content has no element with a data-composition-id attribute.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Fix this before rendering: the render pre-flight rejects unusable sub-compositions. Write valid HTML into \"compositions/escena.html\". It needs a <template> or <body> containing an element with data-composition-id, data-width, and data-height. Preview/studio still tolerates and skips the scene while you author it. If a scene-authoring step is still running, wait for it to finish before referencing the file, or re-run the step that generates it."
+      },
+      {
+        "code": "missing_or_empty_sub_composition",
+        "severity": "error",
+        "message": "data-composition-src references \"compositions/captions.html\", but the file's resolved content has no element with a data-composition-id attribute.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Fix this before rendering: the render pre-flight rejects unusable sub-compositions. Write valid HTML into \"compositions/captions.html\". It needs a <template> or <body> containing an element with data-composition-id, data-width, and data-height. Preview/studio still tolerates and skips the scene while you author it. If a scene-authoring step is still running, wait for it to finish before referencing the file, or re-run the step that generates it."
+      },
+      {
+        "code": "root_missing_composition_id",
+        "severity": "error",
+        "message": "Root composition is missing `data-composition-id`.",
+        "selector": "#cap-root",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-chatgpt-datos-api\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable `data-composition-id` to the entry composition wrapper."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"captions\" but no element has data-composition-id=\"captions\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-chatgpt-datos-api\\compositions\\captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"captions\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "root_missing_composition_id",
+        "severity": "error",
+        "message": "Root composition is missing `data-composition-id`.",
+        "selector": "#scene-root",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-chatgpt-datos-api\\compositions\\escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add a stable `data-composition-id` to the entry composition wrapper."
+      },
+      {
+        "code": "timeline_id_mismatch",
+        "severity": "error",
+        "message": "Timeline registered as \"escena\" but no element has data-composition-id=\"escena\". The runtime cannot auto-nest this timeline.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-chatgpt-datos-api\\compositions\\escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Change window.__timelines[\"escena\"] to match the data-composition-id attribute, or vice versa."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 837 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-chatgpt-datos-api\\compositions\\escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": false,
+    "errorCount": 63,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute r: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "line": 324
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 0,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cy: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "console_error",
+        "severity": "error",
+        "message": "Error: <circle> attribute cx: Expected length, \"NaN\".",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "34.4",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 1.911,
+        "url": "http://127.0.0.1:50836/assets/gsap.min.js",
+        "line": 9
+      },
+      {
+        "code": "check_runtime_failure",
+        "severity": "error",
+        "message": "Failed to set the 'y' property on 'SVGPoint': The provided float value is non-finite.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 0,
+    "samples": [],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": false,
+      "reason": "the check stopped before looking for faces under text"
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [],
+    "checked": 0,
+    "passed": 0
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "step": 0,
+    "samples": 0
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

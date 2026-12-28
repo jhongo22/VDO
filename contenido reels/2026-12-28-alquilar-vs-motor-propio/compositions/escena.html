@@ -1,0 +1,1067 @@
+<template>
+  <style>
+    @font-face { font-family: 'Bricolage'; src: url('assets/motor/fuentes/bricolage-700.ttf') format('truetype'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-500.woff2') format('woff2'); font-weight: 500; font-display: block; }
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'Mono'; src: url('assets/motor/fuentes/jetbrainsmono-700.woff') format('woff'); font-weight: 700; font-display: block; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #esc-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #050706;
+      font-family: 'Figtree', sans-serif;
+      color: #eef3f0;
+    }
+    #cam {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 540px 640px;
+      will-change: transform;
+    }
+    #stage {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    /* HUD overlay anchored cleanly outside #cam? No — beat header stays sharp & steady inside safe zone! */
+    #top-band {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 126px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      pointer-events: none;
+      z-index: 15;
+    }
+    #kicker {
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f5b041;
+      padding: 6px 18px;
+      border-radius: 999px;
+      background: rgba(18, 24, 21, 0.92);
+      border: 1.5px solid rgba(245, 176, 65, 0.45);
+      margin-bottom: 12px;
+      white-space: nowrap;
+    }
+    #headline {
+      font-family: 'Bricolage', sans-serif;
+      font-weight: 700;
+      font-size: 62px;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      color: #f4f7f5;
+      text-shadow: 0 8px 26px rgba(0, 0, 0, 0.85);
+      max-width: 900px;
+    }
+    #headline .c-coral { color: #ff6b6b; }
+    #headline .c-jade { color: #55d099; }
+    #headline .c-amber { color: #f5b041; }
+
+    #metric-line {
+      margin-top: 10px;
+      font-family: 'Mono', monospace;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: -0.01em;
+      color: #cbd5d0;
+      padding: 6px 20px;
+      border-radius: 8px;
+      background: rgba(10, 14, 12, 0.88);
+      border: 1px solid rgba(164, 206, 187, 0.22);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Vignette edges */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse 76% 64% at 50% 45%, rgba(5,7,6,0) 48%, rgba(5,7,6,0.72) 100%);
+      z-index: 8;
+    }
+  </style>
+
+  <div id="esc-root" data-composition-id="escena" data-start="0" data-duration="35.85" data-width="1080" data-height="1920">
+    <!-- Camera container wrapping the full precision mechanism -->
+    <div id="cam">
+      <svg id="stage" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <!-- Technical background gradient -->
+          <radialGradient id="bg-glow" cx="50%" cy="41%" r="58%">
+            <stop offset="0%" stop-color="#141d19" />
+            <stop offset="55%" stop-color="#090d0b" />
+            <stop offset="100%" stop-color="#050706" />
+          </radialGradient>
+
+          <!-- Brushed neutral steel gradients -->
+          <linearGradient id="steel-h" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#3c4743" />
+            <stop offset="45%" stop-color="#27302c" />
+            <stop offset="100%" stop-color="#181f1c" />
+          </linearGradient>
+          <linearGradient id="steel-v" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#1b221f" />
+            <stop offset="42%" stop-color="#394440" />
+            <stop offset="100%" stop-color="#161d1a" />
+          </linearGradient>
+          <linearGradient id="chassis-panel" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#161d1a" />
+            <stop offset="100%" stop-color="#0c110f" />
+          </linearGradient>
+
+          <!-- Coral (SaaS) machined gradient -->
+          <linearGradient id="coral-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff8a8a" />
+            <stop offset="55%" stop-color="#ff6b6b" />
+            <stop offset="100%" stop-color="#b83c3c" />
+          </linearGradient>
+          <linearGradient id="coral-area" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ff6b6b" stop-opacity="0.28" />
+            <stop offset="100%" stop-color="#ff6b6b" stop-opacity="0.02" />
+          </linearGradient>
+
+          <!-- Mineral Jade (Motor Propio) machined gradient -->
+          <linearGradient id="jade-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#7ce3b5" />
+            <stop offset="55%" stop-color="#55d099" />
+            <stop offset="100%" stop-color="#277353" />
+          </linearGradient>
+          <linearGradient id="jade-area" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#55d099" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="#55d099" stop-opacity="0.02" />
+          </linearGradient>
+
+          <!-- Amber crossover band -->
+          <linearGradient id="amber-band" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#f5b041" stop-opacity="0.20" />
+            <stop offset="50%" stop-color="#f5b041" stop-opacity="0.10" />
+            <stop offset="100%" stop-color="#f5b041" stop-opacity="0.03" />
+          </linearGradient>
+          <linearGradient id="amber-metal" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#ffd07b" />
+            <stop offset="100%" stop-color="#b87618" />
+          </linearGradient>
+
+          <!-- Subtle drafting grid pattern -->
+          <pattern id="grid-sm" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(164,206,187,0.045)" stroke-width="1" />
+          </pattern>
+          <pattern id="grid-lg" width="200" height="200" patternUnits="userSpaceOnUse">
+            <rect width="200" height="200" fill="url(#grid-sm)" />
+            <path d="M 200 0 L 0 0 0 200" fill="none" stroke="rgba(164,206,187,0.095)" stroke-width="1.2" />
+          </pattern>
+          <pattern id="hatch-amber" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(245,176,65,0.22)" stroke-width="2" />
+          </pattern>
+          <pattern id="hatch-coral" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(255,107,107,0.28)" stroke-width="1.6" />
+          </pattern>
+          <pattern id="hatch-jade" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="10" stroke="rgba(85,208,153,0.24)" stroke-width="1.6" />
+          </pattern>
+
+          <!-- Subtle machined drop shadow -->
+          <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#000000" flood-opacity="0.55" />
+          </filter>
+          <filter id="glow-coral" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="glow-jade" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="8" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <filter id="glow-amber" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="10" result="b" />
+            <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+          </filter>
+          <clipPath id="chart-clip">
+            <rect x="132" y="960" width="816" height="232" />
+          </clipPath>
+        </defs>
+
+        <!-- LAYER 1: Drafting Blueprint Background -->
+        <rect x="0" y="0" width="1080" height="1920" fill="url(#bg-glow)" />
+        <rect x="0" y="0" width="1080" height="1920" fill="url(#grid-lg)" />
+
+        <!-- Subtle drafting ticks on sides -->
+        <g opacity="0.32" stroke="#8d9b94" stroke-width="1.2">
+          <line x1="66" y1="320" x2="66" y2="1280" />
+          <line x1="1014" y1="320" x2="1014" y2="1280" />
+          <line x1="56" y1="320" x2="76" y2="320" />
+          <line x1="56" y1="590" x2="76" y2="590" />
+          <line x1="56" y1="885" x2="76" y2="885" />
+          <line x1="56" y1="1280" x2="76" y2="1280" />
+          <line x1="1004" y1="320" x2="1024" y2="320" />
+          <line x1="1004" y1="590" x2="1024" y2="590" />
+          <line x1="1004" y1="885" x2="1024" y2="885" />
+          <line x1="1004" y1="1280" x2="1024" y2="1280" />
+        </g>
+
+        <!-- LAYER 2: Main Structural Chassis Plates (Neutral Gray Technical Frame) -->
+        <g id="chassis-frame">
+          <!-- Upper machine frame backdrop -->
+          <rect x="86" y="316" width="908" height="552" rx="22" fill="url(#chassis-panel)" stroke="#2f3a35" stroke-width="2.5" filter="url(#soft-shadow)" />
+          <!-- Recessed Left Housing (SaaS) -->
+          <rect id="housing-left" x="108" y="336" width="388" height="512" rx="14" fill="#101513" stroke="rgba(255,107,107,0.42)" stroke-width="2" />
+          <!-- Recessed Right Housing (Motor Propio) -->
+          <rect id="housing-right" x="584" y="336" width="388" height="512" rx="14" fill="#101513" stroke="#36423d" stroke-width="2" />
+          <!-- Jade tint overlay that activates when Motor Propio lights up -->
+          <rect id="housing-right-jade" x="584" y="336" width="388" height="512" rx="14" fill="rgba(85,208,153,0.06)" stroke="#55d099" stroke-width="2.5" opacity="0" />
+
+          <!-- Chassis corner bolts -->
+          <g fill="#2b3430" stroke="#53615b" stroke-width="1.5">
+            <circle cx="112" cy="340" r="6" /><circle cx="968" cy="340" r="6" />
+            <circle cx="112" cy="844" r="6" /><circle cx="968" cy="844" r="6" />
+          </g>
+
+          <!-- Subsystem plate labels (top of each recessed bay) -->
+          <g font-family="Mono, monospace" font-weight="700" font-size="20" letter-spacing="1.4">
+            <!-- Left tag -->
+            <rect x="126" y="352" width="218" height="32" rx="6" fill="rgba(255,107,107,0.16)" stroke="rgba(255,107,107,0.65)" stroke-width="1.4" />
+            <text x="142" y="375" fill="#ff8a8a">SAAS · ALQUILER</text>
+            <!-- Right tag -->
+            <rect id="right-tag-bg" x="748" y="352" width="204" height="32" rx="6" fill="#1b2320" stroke="#47544f" stroke-width="1.4" />
+            <text id="right-tag-txt" x="765" y="375" fill="#8d9b94">MOTOR PROPIO</text>
+          </g>
+
+          <!-- Vertical Linkage Rods coupling Upper Balance Mechanism to Lower Chart -->
+          <g id="linkage-rods" opacity="0.72">
+            <rect x="294" y="868" width="12" height="44" fill="url(#steel-v)" stroke="#4c5954" stroke-width="1" />
+            <rect x="534" y="868" width="12" height="44" fill="url(#steel-v)" stroke="#4c5954" stroke-width="1" />
+            <rect x="774" y="868" width="12" height="44" fill="url(#steel-v)" stroke="#4c5954" stroke-width="1" />
+            <circle cx="300" cy="868" r="7" fill="#3a4641" stroke="#7a8983" stroke-width="1.5" />
+            <circle cx="540" cy="868" r="7" fill="#3a4641" stroke="#7a8983" stroke-width="1.5" />
+            <circle cx="780" cy="868" r="7" fill="#3a4641" stroke="#7a8983" stroke-width="1.5" />
+            <circle cx="300" cy="912" r="7" fill="#3a4641" stroke="#7a8983" stroke-width="1.5" />
+            <circle cx="540" cy="912" r="7" fill="#3a4641" stroke="#7a8983" stroke-width="1.5" />
+            <circle cx="780" cy="912" r="7" fill="#3a4641" stroke="#7a8983" stroke-width="1.5" />
+          </g>
+        </g>
+
+        <!-- LAYER 3: Coupled Twin Involute Gear Trains (populated by JS with exact z/m math) -->
+        <g id="gear-train-left">
+          <!-- Static backing bridge bar connecting exact gear centers -->
+          <path d="M 218 474 L 285.1 509.7 L 348.5 484.1" fill="none" stroke="#28322e" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 218 474 L 285.1 509.7 L 348.5 484.1" fill="none" stroke="#47544f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <g id="left-gears-mount"></g>
+        </g>
+
+        <g id="gear-train-right">
+          <path d="M 862 474 L 794.9 509.7 L 731.5 484.1" fill="none" stroke="#28322e" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 862 474 L 794.9 509.7 L 731.5 484.1" fill="none" stroke="#47544f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <g id="right-gears-mount"></g>
+        </g>
+
+        <!-- Left Chute (drops user tokens STRAIGHT onto the SaaS cost pan!) -->
+        <g id="chute-left">
+          <path d="M 218 416 L 218 430" fill="none" stroke="#ff6b6b" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7" />
+          <rect x="172" y="392" width="92" height="24" rx="5" fill="#1e2522" stroke="#ff6b6b" stroke-width="1.6" />
+          <text x="218" y="409" text-anchor="middle" font-family="Mono, monospace" font-size="13" font-weight="700" fill="#ff8a8a">+$60/MES</text>
+        </g>
+
+        <!-- Right Bypass Chute (routed cleanly around right edge of gear train — ZERO slice through teeth!) -->
+        <g id="chute-right">
+          <path id="bypass-rail-bg" d="M 920 420 L 920 510 Q 920 528 932 536 Q 948 546 948 566 L 948 776 Q 948 794 930 794 L 882 794" fill="none" stroke="#252e2a" stroke-width="15" stroke-linecap="round" />
+          <path id="bypass-rail-jade" d="M 920 420 L 920 510 Q 920 528 932 536 Q 948 546 948 566 L 948 776 Q 948 794 930 794 L 882 794" fill="none" stroke="#55d099" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round" opacity="0.22" />
+          <!-- Diverter gate valve pivot -->
+          <g id="bypass-gate" transform="translate(920, 496)">
+            <rect x="-22" y="-7" width="44" height="14" rx="7" fill="#202a26" stroke="#52625c" stroke-width="2" />
+            <circle cx="0" cy="0" r="5" fill="#7c8c85" />
+          </g>
+          <!-- +$0 badge on bypass rail -->
+          <g id="zero-badge" opacity="0.35">
+            <rect x="876" y="542" width="84" height="28" rx="6" fill="#10291e" stroke="#55d099" stroke-width="1.8" />
+            <text x="918" y="562" text-anchor="middle" font-family="Mono, monospace" font-size="16" font-weight="700" fill="#55d099">+$0</text>
+          </g>
+          <!-- Side shelf holding bypassed new users (NO WEIGHT on pan!) -->
+          <rect x="794" y="802" width="160" height="14" rx="4" fill="#1e2a25" stroke="#55d099" stroke-width="1.6" opacity="0.55" id="shelf-right" />
+          <text x="874" y="833" text-anchor="middle" font-family="Mono, monospace" font-size="14" font-weight="700" fill="#7ce3b5" opacity="0.65" id="shelf-label">EQUIPO (+0 $/U)</text>
+          <g id="bypassed-tokens"></g>
+        </g>
+
+        <!-- LAYER 4: Central Precision Fulcrum, Calibrated Amber Dial & Double Balance Beam -->
+        <g id="balance-system">
+          <!-- Central support pillar -->
+          <path d="M 498 848 L 526 575 L 554 575 L 582 848 Z" fill="url(#steel-v)" stroke="#4c5b55" stroke-width="2" />
+          <rect x="466" y="828" width="148" height="20" rx="5" fill="#222a27" stroke="#566660" stroke-width="2" />
+          <!-- Structural cross-brace rivets -->
+          <circle cx="540" cy="672" r="5" fill="#141a17" stroke="#5f6f68" stroke-width="1.5" />
+          <circle cx="540" cy="742" r="5" fill="#141a17" stroke="#5f6f68" stroke-width="1.5" />
+          <circle cx="540" cy="806" r="5" fill="#141a17" stroke="#5f6f68" stroke-width="1.5" />
+
+          <!-- Calibrated Month Gauge Arc (MES 1 → MES 14) above fulcrum -->
+          <g id="month-dial" transform="translate(540, 560)">
+            <path d="M -116 -46 A 125 125 0 0 1 116 -46" fill="none" stroke="#242e2a" stroke-width="16" stroke-linecap="round" />
+            <!-- Amber crossover arc zone (MES 10–14) -->
+            <path d="M 38 -119 A 125 125 0 0 1 116 -46" fill="none" stroke="#f5b041" stroke-width="14" stroke-linecap="round" opacity="0.75" />
+            <!-- Progress arc swept by active month -->
+            <path id="dial-progress" d="M -116 -46 A 125 125 0 0 1 -116 -46" fill="none" stroke="#f5b041" stroke-width="6" stroke-linecap="round" />
+            <g id="dial-ticks"></g>
+            <!-- Central month readout plaque -->
+            <rect x="-66" y="-108" width="132" height="50" rx="10" fill="#101513" stroke="#f5b041" stroke-width="2.2" />
+            <text x="0" y="-88" text-anchor="middle" font-family="Mono, monospace" font-size="13" font-weight="700" fill="#a8b4ae" letter-spacing="1.2">EXPERIMENTO</text>
+            <text id="dial-month-txt" x="0" y="-67" text-anchor="middle" font-family="Mono, monospace" font-size="24" font-weight="700" fill="#f5b041">MES 1</text>
+            <!-- Amber sweeping pointer needle -->
+            <g id="dial-needle" transform="rotate(-68)">
+              <path d="M -4 8 L 0 -114 L 4 8 Z" fill="#f5b041" />
+              <circle cx="0" cy="0" r="8" fill="#111614" stroke="#f5b041" stroke-width="2.5" />
+            </g>
+          </g>
+
+          <!-- Pivoting Balance Beam Assembly -->
+          <g id="balance-beam" transform="translate(540, 588) rotate(0)">
+            <!-- Truss beam -->
+            <path d="M -262 -10 L 0 -22 L 262 -10 L 262 8 L 0 18 L -262 8 Z" fill="url(#steel-h)" stroke="#62736c" stroke-width="2.2" filter="url(#soft-shadow)" />
+            <!-- Recessed cutout slots inside truss -->
+            <path d="M -210 -6 L -60 -12 L -60 4 L -210 2 Z" fill="#0f1412" stroke="#3a4742" stroke-width="1.2" />
+            <path d="M 60 -12 L 210 -6 L 210 2 L 60 4 Z" fill="#0f1412" stroke="#3a4742" stroke-width="1.2" />
+            <!-- Active side accent strips -->
+            <line id="beam-coral-bar" x1="-256" y1="9" x2="-36" y2="14" stroke="#ff6b6b" stroke-width="5" stroke-linecap="round" />
+            <line id="beam-jade-bar" x1="36" y1="14" x2="256" y2="9" stroke="#47554f" stroke-width="5" stroke-linecap="round" />
+
+            <!-- Left Pan Assembly (Coral SaaS — counter-rotated to stay level!) -->
+            <g id="pan-left-anchor" transform="translate(-248, 0)">
+              <g id="pan-left-level" transform="rotate(0)">
+                <!-- Suspension rods -->
+                <line x1="0" y1="0" x2="-78" y2="148" stroke="#6d7d76" stroke-width="2.5" />
+                <line x1="0" y1="0" x2="78" y2="148" stroke="#6d7d76" stroke-width="2.5" />
+                <circle cx="0" cy="0" r="8" fill="#181f1c" stroke="#ff6b6b" stroke-width="2.5" />
+                <!-- Tray base -->
+                <path d="M -100 148 L 100 148 L 88 168 L -88 168 Z" fill="url(#coral-metal)" stroke="#ffaeae" stroke-width="1.8" />
+                <!-- Stack of Coral Seat Tokens (populated & animated by JS) -->
+                <g id="coral-token-stack"></g>
+                <!-- Live counter plaque pinned underneath Left Tray -->
+                <rect x="-102" y="176" width="204" height="58" rx="10" fill="#1c0d0e" stroke="#ff6b6b" stroke-width="2" />
+                <text id="left-users-txt" x="0" y="199" text-anchor="middle" font-family="Mono, monospace" font-size="16" font-weight="700" fill="#ff9c9c">20 USUARIOS</text>
+                <text id="left-cost-txt" x="0" y="224" text-anchor="middle" font-family="Mono, monospace" font-size="24" font-weight="700" fill="#ffffff">$1.200/MES</text>
+              </g>
+            </g>
+
+            <!-- Right Pan Assembly (Mineral Jade Motor Propio — counter-rotated to stay level!) -->
+            <g id="pan-right-anchor" transform="translate(248, 0)">
+              <g id="pan-right-level" transform="rotate(0)">
+                <!-- Suspension rods -->
+                <line x1="0" y1="0" x2="-78" y2="148" stroke="#6d7d76" stroke-width="2.5" />
+                <line x1="0" y1="0" x2="78" y2="148" stroke="#6d7d76" stroke-width="2.5" />
+                <circle id="right-pivot-ring" cx="0" cy="0" r="8" fill="#181f1c" stroke="#7d8a84" stroke-width="2.5" />
+                <!-- Tray base -->
+                <path id="right-tray-bg" d="M -98 148 L 98 148 L 86 168 L -86 168 Z" fill="url(#steel-h)" stroke="#5c6c66" stroke-width="1.8" />
+                <!-- One-time Build Block (CÓDIGO + BD) — NO invented dollar price! -->
+                <g id="jade-block">
+                  <rect id="jade-block-body" x="-78" y="88" width="156" height="60" rx="8" fill="#232c28" stroke="#5c6b65" stroke-width="2.2" />
+                  <rect id="jade-block-hatch" x="-72" y="94" width="144" height="48" rx="5" fill="url(#hatch-jade)" opacity="0" />
+                  <text id="jade-block-title" x="0" y="114" text-anchor="middle" font-family="Mono, monospace" font-size="16" font-weight="700" fill="#c2ccc7">CÓDIGO + BD</text>
+                  <text id="jade-block-sub" x="0" y="136" text-anchor="middle" font-family="Mono, monospace" font-size="13" font-weight="700" fill="#7d8a84">PAGO ÚNICO</text>
+                  <!-- Lock bolts -->
+                  <circle cx="-64" cy="100" r="3" fill="#4f5f58" /><circle cx="64" cy="100" r="3" fill="#4f5f58" />
+                </g>
+                <!-- Live plaque underneath Right Tray -->
+                <rect id="right-plaque-bg" x="-102" y="176" width="204" height="58" rx="10" fill="#141a17" stroke="#566660" stroke-width="2" />
+                <text id="right-plaque-top" x="0" y="199" text-anchor="middle" font-family="Mono, monospace" font-size="15" font-weight="700" fill="#9aa8a2">ASIENTO NUEVO</text>
+                <text id="right-plaque-val" x="0" y="224" text-anchor="middle" font-family="Mono, monospace" font-size="24" font-weight="700" fill="#d8e2dd">+$0/MES</text>
+              </g>
+            </g>
+
+            <!-- Central fulcrum jewel bearing cap -->
+            <circle cx="0" cy="0" r="24" fill="#161d1a" stroke="#7d8d86" stroke-width="3" />
+            <circle cx="0" cy="0" r="13" fill="#2a3430" stroke="#f5b041" stroke-width="2.5" />
+            <circle cx="0" cy="0" r="4" fill="#f5b041" />
+          </g>
+        </g>
+
+        <!-- Dynamic flying tokens layer (hero $60 drop, +5 SaaS slam, +5 Jade bypass) -->
+        <g id="flying-tokens"></g>
+
+        <!-- Hero $60/MES stamp token (used in Beat 1 Base SaaS) -->
+        <g id="hero-token-60" transform="translate(292, 420) scale(0)" opacity="0" filter="url(#soft-shadow)">
+          <circle cx="0" cy="0" r="56" fill="url(#coral-metal)" stroke="#ffd2d2" stroke-width="4" />
+          <circle cx="0" cy="0" r="44" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.8" stroke-dasharray="6 5" />
+          <text x="0" y="-4" text-anchor="middle" font-family="Mono, monospace" font-size="30" font-weight="700" fill="#ffffff">$60</text>
+          <text x="0" y="20" text-anchor="middle" font-family="Mono, monospace" font-size="14" font-weight="700" fill="#ffe4e4">/MES</text>
+        </g>
+
+        <!-- LAYER 5: Coupled Mechanical XY Chart (MES 1 → MES 14) + Integrated Color Legend -->
+        <g id="chart-chassis">
+          <rect x="86" y="906" width="908" height="350" rx="22" fill="url(#chassis-panel)" stroke="#2f3a35" stroke-width="2.5" filter="url(#soft-shadow)" />
+
+          <!-- Chart header bar -->
+          <text x="132" y="943" font-family="Mono, monospace" font-weight="700" font-size="19" fill="#d8e2dd" letter-spacing="1">COSTO ACUMULADO · MES 1 → MES 14</text>
+          <text id="chart-status" x="948" y="943" text-anchor="end" font-family="Mono, monospace" font-weight="700" font-size="18" fill="#f5b041">CRUCE EN MES 10–14</text>
+
+          <!-- Plot area frame -->
+          <rect x="132" y="960" width="816" height="232" rx="6" fill="#090d0b" stroke="#28332f" stroke-width="1.5" />
+
+          <!-- Subtle horizontal grid lines -->
+          <g stroke="rgba(164,206,187,0.09)" stroke-width="1" stroke-dasharray="5 5">
+            <line x1="132" y1="1006" x2="948" y2="1006" />
+            <line x1="132" y1="1052" x2="948" y2="1052" />
+            <line x1="132" y1="1098" x2="948" y2="1098" />
+            <line x1="132" y1="1144" x2="948" y2="1144" />
+          </g>
+
+          <!-- ÁMBAR Crossover Zone Band (MES 10 → MES 14): x = mapMonth(10) to mapMonth(14) -->
+          <rect id="amber-zone-bg" x="697" y="960" width="251" height="232" fill="url(#amber-band)" />
+          <rect id="amber-zone-hatch" x="697" y="960" width="251" height="232" fill="url(#hatch-amber)" opacity="0.45" />
+          <line x1="697" y1="960" x2="697" y2="1192" stroke="#f5b041" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.7" />
+          <text x="822" y="1177" text-anchor="middle" font-family="Mono, monospace" font-size="15" font-weight="700" fill="#f5b041" letter-spacing="1.2" opacity="0.9">ZONA DE CRUCE</text>
+
+          <!-- Shaded savings wedge AFTER crossover (clipped cleanly by chart-clip & playhead) -->
+          <g clip-path="url(#chart-clip)">
+            <path id="savings-wedge" d="" fill="url(#jade-area)" opacity="0" />
+            <path id="saas-fill" d="" fill="url(#coral-area)" />
+            <!-- Jade flat line (Motor Propio) -->
+            <path id="line-jade" d="" fill="none" stroke="#55d099" stroke-width="6" stroke-linecap="round" />
+            <!-- Coral rising line (SaaS rental) -->
+            <path id="line-coral" d="" fill="none" stroke="#ff6b6b" stroke-width="6" stroke-linecap="round" />
+          </g>
+
+          <!-- Active Month Playhead cursor -->
+          <line id="chart-playhead" x1="132" y1="960" x2="132" y2="1192" stroke="#f5b041" stroke-width="2.2" opacity="0.85" />
+          <!-- Mechanical Pen Nibs riding the curves -->
+          <circle id="nib-jade" cx="132" cy="1018" r="8" fill="#55d099" stroke="#050706" stroke-width="2.5" />
+          <circle id="nib-coral" cx="132" cy="1178" r="8" fill="#ff6b6b" stroke="#050706" stroke-width="2.5" />
+
+          <!-- Crossover lock ring (outer fixed slot + inner animated group = DEAD CENTER on exact M11 intersection!) -->
+          <g id="cross-slot" transform="translate(760, 1018)">
+            <g id="cross-marker" opacity="0">
+              <circle cx="0" cy="0" r="21" fill="rgba(245,176,65,0.22)" stroke="#f5b041" stroke-width="3" />
+              <circle cx="0" cy="0" r="8" fill="#f5b041" />
+              <line x1="-15" y1="15" x2="-62" y2="50" stroke="#f5b041" stroke-width="2" />
+              <rect x="-258" y="42" width="224" height="38" rx="8" fill="#2b1e07" stroke="#f5b041" stroke-width="2.2" />
+              <text x="-146" y="67" text-anchor="middle" font-family="Mono, monospace" font-size="17" font-weight="700" fill="#ffd482">CRUCE · MES 10–14</text>
+            </g>
+          </g>
+
+          <!-- Inline series labels (cleanly separated above/below curves!) -->
+          <text id="label-coral-end" x="850" y="982" text-anchor="end" font-family="Mono, monospace" font-size="16" font-weight="700" fill="#ff8a8a" opacity="0">SAAS ↑ SIN TOPE</text>
+          <text id="label-jade-end" x="936" y="1062" text-anchor="end" font-family="Mono, monospace" font-size="16" font-weight="700" fill="#7ce3b5" opacity="0">PROPIO · +$0/U</text>
+
+          <!-- X-axis month ticks (1, 4, 7, 10, 12, 14) -->
+          <g id="chart-x-axis" font-family="Mono, monospace" font-size="18" font-weight="700" fill="#8e9c95"></g>
+
+          <!-- Integrated color legend cleanly below X-axis (scales with camera, ZERO overlap!) -->
+          <g id="svg-legend" transform="translate(540, 1296)" font-family="Mono, monospace" font-size="19" font-weight="700" fill="#b8c2bd">
+            <rect x="-315" y="-11" width="13" height="13" rx="3" fill="#ff6b6b" />
+            <text x="-294" y="2">RENTA SAAS</text>
+            <rect x="-112" y="-11" width="13" height="13" rx="3" fill="#55d099" />
+            <text x="-91" y="2">MOTOR PROPIO</text>
+            <rect x="115" y="-11" width="13" height="13" rx="3" fill="#f5b041" />
+            <text x="136" y="2">CRUCE MES 10–14</text>
+          </g>
+        </g>
+
+        <!-- FX procedural overlay layer appended cleanly via JS -->
+      </svg>
+    </div>
+
+    <!-- Vignette -->
+    <div id="vignette" data-layout-ignore="true"></div>
+
+    <!-- Top Title Band (inside safe zone, zero card clutter) -->
+    <div id="top-band">
+      <div id="kicker">MES 1 · EXPERIMENTO</div>
+      <div id="headline">Alquilar vs. <span class="c-jade">ser dueño</span></div>
+      <div id="metric-line"><span style="color:#ff6b6b">20 USUARIOS</span> × $60 = <span style="color:#ffffff">$1.200/MES</span></div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const SVG_NS = 'http://www.w3.org/2000/svg';
+      function el(tag, attrs, parent) {
+        const node = document.createElementNS(SVG_NS, tag);
+        for (const [k, v] of Object.entries(attrs || {})) node.setAttribute(k, v);
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      // ── 1. Exact Involute-Style Precision Gear Generator ────────────────────────
+      function gearPath(z, m) {
+        const rp = (z * m) / 2;
+        const ro = rp + m * 0.92;
+        const rr = Math.max(8, rp - m * 1.15);
+        const step = (2 * Math.PI) / z;
+        let d = '';
+        for (let i = 0; i < z; i++) {
+          const a = i * step;
+          const a0 = a - step * 0.36;
+          const a1 = a - step * 0.22;
+          const a2 = a - step * 0.14;
+          const a3 = a + step * 0.14;
+          const a4 = a + step * 0.22;
+          const a5 = a + step * 0.36;
+          const p = (r, ang) => `${(Math.cos(ang) * r).toFixed(2)} ${(Math.sin(ang) * r).toFixed(2)}`;
+          d += (i === 0 ? `M ${p(rr, a0)} ` : `L ${p(rr, a0)} `);
+          d += `L ${p(rp, a1)} L ${p(ro, a2)} L ${p(ro, a3)} L ${p(rp, a4)} L ${p(rr, a5)} `;
+        }
+        return d + 'Z';
+      }
+
+      function createGearGroup(parent, id, z, m, x, y, strokeCol, fillCol, hubCol) {
+        const rp = (z * m) / 2;
+        const g = el('g', { id, transform: `translate(${x.toFixed(1)}, ${y.toFixed(1)})` }, parent);
+        const rot = el('g', { id: `${id}-rot` }, g);
+        el('path', { d: gearPath(z, m), fill: fillCol, stroke: strokeCol, 'stroke-width': '2', 'stroke-linejoin': 'round' }, rot);
+        // Pitch circle faint drafting guide
+        el('circle', { cx: 0, cy: 0, r: rp.toFixed(1), fill: 'none', stroke: strokeCol, 'stroke-width': '0.9', 'stroke-dasharray': '4 4', opacity: '0.45' }, rot);
+        // Lightening spokes/holes
+        const spokeR = rp * 0.56;
+        const holes = z >= 22 ? 6 : (z >= 18 ? 5 : 4);
+        for (let i = 0; i < holes; i++) {
+          const ang = (i * 2 * Math.PI) / holes;
+          el('circle', {
+            cx: (Math.cos(ang) * spokeR).toFixed(1),
+            cy: (Math.sin(ang) * spokeR).toFixed(1),
+            r: (rp * 0.16).toFixed(1),
+            fill: '#0d1210',
+            stroke: strokeCol,
+            'stroke-width': '1.2',
+            opacity: '0.85'
+          }, rot);
+        }
+        // Center shaft hub
+        el('circle', { cx: 0, cy: 0, r: (rp * 0.24).toFixed(1), fill: '#151c19', stroke: hubCol, 'stroke-width': '2.4' }, rot);
+        el('circle', { cx: 0, cy: 0, r: (rp * 0.09).toFixed(1), fill: hubCol }, rot);
+        return { g, rot, z, rp, x, y };
+      }
+
+      // Exact center-to-center meshing math (m = 3.8, z1 = 24, z2 = 16, z3 = 20)
+      const M = 3.8;
+      const Z1 = 24, Z2 = 16, Z3 = 20;
+      const d12 = (Z1 + Z2) * M / 2; // 76.0 px EXACT
+      const d23 = (Z2 + Z3) * M / 2; // 68.4 px EXACT
+      const ang12 = (28 * Math.PI) / 180;
+      const ang23 = (-22 * Math.PI) / 180;
+
+      const LA = { x: 218, y: 474 };
+      const LB = { x: LA.x + Math.cos(ang12) * d12, y: LA.y + Math.sin(ang12) * d12 };
+      const LC = { x: LB.x + Math.cos(ang23) * d23, y: LB.y + Math.sin(ang23) * d23 };
+
+      const RA = { x: 1080 - LA.x, y: LA.y };
+      const RB = { x: 1080 - LB.x, y: LB.y };
+      const RC = { x: 1080 - LC.x, y: LC.y };
+
+      const leftMount = document.getElementById('left-gears-mount');
+      const rightMount = document.getElementById('right-gears-mount');
+
+      const gL1 = createGearGroup(leftMount, 'gL1', Z1, M, LA.x, LA.y, '#ff8585', '#3a1a1b', '#ff6b6b');
+      const gL2 = createGearGroup(leftMount, 'gL2', Z2, M, LB.x, LB.y, '#ff6b6b', '#2c1819', '#ff9b9b');
+      const gL3 = createGearGroup(leftMount, 'gL3', Z3, M, LC.x, LC.y, '#d65a5a', '#241a1a', '#ff6b6b');
+
+      // Right gears start in neutral technical steel gray and dye to Mineral Jade at t ≈ 18.1s
+      const gR1 = createGearGroup(rightMount, 'gR1', Z1, M, RA.x, RA.y, '#64746d', '#222b27', '#8b9b94');
+      const gR2 = createGearGroup(rightMount, 'gR2', Z2, M, RB.x, RB.y, '#5a6a63', '#1c2420', '#8b9b94');
+      const gR3 = createGearGroup(rightMount, 'gR3', Z3, M, RC.x, RC.y, '#53625c', '#19211d', '#8b9b94');
+
+      const rightGearMeshes = [gR1, gR2, gR3].map(g => ({
+        body: g.rot.querySelector('path'),
+        rims: Array.from(g.rot.querySelectorAll('circle')),
+      }));
+
+      // ── 2. Dial Ticks (MES 1 → MES 14) ─────────────────────────────────────────
+      const dialTicks = document.getElementById('dial-ticks');
+      function monthToDialDeg(m) {
+        return -68 + ((m - 1) / 13) * 136; // -68° to +68°
+      }
+      for (let m = 1; m <= 14; m++) {
+        const deg = monthToDialDeg(m);
+        const rad = ((deg - 90) * Math.PI) / 180;
+        const isMajor = m === 1 || m === 5 || m === 10 || m === 14;
+        const rIn = isMajor ? 105 : 112;
+        const rOut = 122;
+        const col = m >= 10 ? '#f5b041' : '#8d9b94';
+        el('line', {
+          x1: (Math.cos(rad) * rIn).toFixed(1),
+          y1: (Math.sin(rad) * rIn).toFixed(1),
+          x2: (Math.cos(rad) * rOut).toFixed(1),
+          y2: (Math.sin(rad) * rOut).toFixed(1),
+          stroke: col,
+          'stroke-width': isMajor ? '3' : '1.6'
+        }, dialTicks);
+        if (isMajor) {
+          el('text', {
+            x: (Math.cos(rad) * 149).toFixed(1),
+            y: (Math.sin(rad) * 149 + 5).toFixed(1),
+            'text-anchor': 'middle',
+            'font-family': 'Mono, monospace',
+            'font-size': '15',
+            'font-weight': '700',
+            fill: m >= 10 ? '#f5b041' : '#b2beb8'
+          }, dialTicks).textContent = `M${m}`;
+        }
+      }
+
+      // ── 3. Coral Seat Tokens Stack (25 slots in 5×5 crisp columns — outer slot + inner anim group!) ──
+      const tokenStack = document.getElementById('coral-token-stack');
+      const tokenEls = [];
+      for (let i = 0; i < 25; i++) {
+        const col = i % 5;
+        const row = Math.floor(i / 5);
+        const tx = -64 + col * 32;
+        const ty = 138 - row * 14;
+        const isExtra5 = i >= 20;
+        const slot = el('g', { transform: `translate(${tx}, ${ty})` }, tokenStack);
+        const inner = el('g', { opacity: i < 20 ? '1' : '0' }, slot);
+        el('rect', {
+          x: -13, y: -5.5, width: 26, height: 11, rx: 3,
+          fill: isExtra5 ? '#ff4f4f' : '#ff6b6b',
+          stroke: isExtra5 ? '#ffe0e0' : '#ffb3b3',
+          'stroke-width': isExtra5 ? '1.8' : '1.1'
+        }, inner);
+        el('line', { x1: -7, y1: -1.5, x2: 7, y2: -1.5, stroke: 'rgba(255,255,255,0.45)', 'stroke-width': '1.2' }, inner);
+        tokenEls.push({ g: inner, x: tx, y: ty, isExtra5 });
+      }
+
+      // 5 bypassed user tokens resting on side shelf (right side, +$0 weight — outer slot + inner anim group!)
+      const bypassedMount = document.getElementById('bypassed-tokens');
+      const bypassTokens = [];
+      for (let i = 0; i < 5; i++) {
+        const bx = 814 + i * 29;
+        const by = 787;
+        const slot = el('g', { transform: `translate(${bx}, ${by})` }, bypassedMount);
+        const inner = el('g', { opacity: '0' }, slot);
+        el('circle', { cx: 0, cy: -8, r: 6, fill: '#55d099', stroke: '#d6fff0', 'stroke-width': '1.4' }, inner);
+        el('path', { d: 'M -9 10 C -9 0, 9 0, 9 10 Z', fill: '#55d099', stroke: '#c7ffe9', 'stroke-width': '1.2' }, inner);
+        bypassTokens.push({ g: inner, endX: bx, endY: by });
+      }
+
+      // ── 4. Coupled XY Chart Geometry (exact MES 11.0 crossover!) ───────────────
+      const CX0 = 132, CX1 = 948, CY0 = 1192, CY1 = 960;
+      const CW = CX1 - CX0; // 816
+      const CH = CY0 - CY1; // 232
+      function mx(m) { return CX0 + ((m - 1) / 13) * CW; }
+      // Normalized cost ∈ [0, 1] (no closed fake dev price!)
+      function saasNorm(m) { return 0.068 * m; }  // m=1: 0.068 · m=11: 0.748 · m=14: 0.952
+      function ownNorm(m) { return 0.748; }       // flat line after initial build → exact cross at m=11.0!
+      function my(norm) { return CY0 - norm * CH; }
+
+      // X-axis ticks
+      const xAxis = document.getElementById('chart-x-axis');
+      [1, 4, 7, 10, 12, 14].forEach(m => {
+        const px = mx(m);
+        el('line', { x1: px, y1: CY0, x2: px, y2: CY0 + 9, stroke: m >= 10 ? '#f5b041' : '#596761', 'stroke-width': '2' }, xAxis);
+        el('text', {
+          x: px, y: CY0 + 32,
+          'text-anchor': m === 1 ? 'start' : (m === 14 ? 'end' : 'middle'),
+          fill: m >= 10 ? '#f5b041' : '#8e9c95'
+        }, xAxis).textContent = `M${m}`;
+      });
+
+      const lineCoral = document.getElementById('line-coral');
+      const lineJade = document.getElementById('line-jade');
+      const saasFill = document.getElementById('saas-fill');
+      const savingsWedge = document.getElementById('savings-wedge');
+      const chartPlayhead = document.getElementById('chart-playhead');
+      const nibCoral = document.getElementById('nib-coral');
+      const nibJade = document.getElementById('nib-jade');
+      const crossMarker = document.getElementById('cross-marker');
+      const dialProgress = document.getElementById('dial-progress');
+      const dialNeedle = document.getElementById('dial-needle');
+      const dialMonthTxt = document.getElementById('dial-month-txt');
+
+      // Exact cross position SVG coords (on fixed outer slot!)
+      const crossSlot = document.getElementById('cross-slot');
+      const crossX = mx(11.0);
+      const crossY = my(saasNorm(11.0));
+      crossSlot.setAttribute('transform', `translate(${crossX.toFixed(1)}, ${crossY.toFixed(1)})`);
+
+      function describeArc(cx, cy, r, startDeg, endDeg) {
+        const s = ((startDeg - 90) * Math.PI) / 180;
+        const e = ((endDeg - 90) * Math.PI) / 180;
+        const sx = cx + r * Math.cos(s), sy = cy + r * Math.sin(s);
+        const ex = cx + r * Math.cos(e), ey = cy + r * Math.sin(e);
+        const large = Math.abs(endDeg - startDeg) > 180 ? 1 : 0;
+        return `M ${sx.toFixed(1)} ${sy.toFixed(1)} A ${r} ${r} 0 ${large} 1 ${ex.toFixed(1)} ${ey.toFixed(1)}`;
+      }
+
+      // Update chart & dial purely from month m ∈ [1, 14]
+      function updateChart(m) {
+        const clamped = Math.max(1, Math.min(14, m));
+        const px = mx(clamped);
+        const pyC = my(saasNorm(clamped));
+        const pyJ = my(ownNorm(clamped));
+
+        // Straight segments
+        const p0x = mx(1), p0C = my(saasNorm(1)), p0J = my(ownNorm(1));
+        lineCoral.setAttribute('d', `M ${p0x.toFixed(1)} ${p0C.toFixed(1)} L ${px.toFixed(1)} ${pyC.toFixed(1)}`);
+        lineJade.setAttribute('d', `M ${p0x.toFixed(1)} ${p0J.toFixed(1)} L ${px.toFixed(1)} ${pyJ.toFixed(1)}`);
+        saasFill.setAttribute('d', `M ${p0x.toFixed(1)} ${CY0} L ${p0x.toFixed(1)} ${p0C.toFixed(1)} L ${px.toFixed(1)} ${pyC.toFixed(1)} L ${px.toFixed(1)} ${CY0} Z`);
+
+        if (clamped > 11.0) {
+          savingsWedge.setAttribute('d', `M ${crossX.toFixed(1)} ${crossY.toFixed(1)} L ${px.toFixed(1)} ${pyC.toFixed(1)} L ${px.toFixed(1)} ${pyJ.toFixed(1)} Z`);
+          savingsWedge.setAttribute('opacity', String(Math.min(1, (clamped - 11.0) / 1.4)));
+        } else {
+          savingsWedge.setAttribute('opacity', '0');
+        }
+
+        chartPlayhead.setAttribute('x1', px.toFixed(1));
+        chartPlayhead.setAttribute('x2', px.toFixed(1));
+        nibCoral.setAttribute('cx', px.toFixed(1));
+        nibCoral.setAttribute('cy', pyC.toFixed(1));
+        nibJade.setAttribute('cx', px.toFixed(1));
+        nibJade.setAttribute('cy', pyJ.toFixed(1));
+
+        // Dial
+        const deg = monthToDialDeg(clamped);
+        dialNeedle.setAttribute('transform', `rotate(${deg.toFixed(2)})`);
+        dialProgress.setAttribute('d', clamped > 1.05 ? describeArc(0, 0, 125, -68, deg) : '');
+        dialMonthTxt.textContent = `MES ${Math.round(clamped)}`;
+      }
+
+      // ── 5. Master Deterministic Timeline driven by Adam's REAL word timestamps ──
+      const tl = gsap.timeline({ paused: true });
+      const fxSvg = FX.ensureLayer('#cam', 'fx-mech', 1080, 1920);
+      const { curve } = MotionKit;
+
+      // Utility to swap top band text cleanly (hard cut — editorial confidence!)
+      const kickerEl = document.getElementById('kicker');
+      const headEl = document.getElementById('headline');
+      const metricEl = document.getElementById('metric-line');
+      const leftUsersTxt = document.getElementById('left-users-txt');
+      const leftCostTxt = document.getElementById('left-cost-txt');
+      const chartStatus = document.getElementById('chart-status');
+
+      // Continuous mechanical state object (100% seek-safe pure function of time!)
+      const mech = {
+        time: 0,
+        angle: 0,
+        rightSpeedFactor: 0.65,
+        beamDeg: -10.5, // Negative tilts LEFT side DOWN (SaaS heavy!)
+        month: 1.0,
+        jadeMix: 0.0,
+        gateDeg: 0,
+        users: 20,
+        cost: 1200,
+      };
+
+      const BANNERS = [
+        { t: 0.00, kicker: 'MES 1 · EXPERIMENTO', color: '#f5b041', head: 'Alquilar vs. <span class="c-jade">ser dueño</span>', metric: '<span style="color:#ff6b6b">20 USUARIOS</span> × $60 = <span style="color:#ffffff">$1.200/MES</span>' },
+        { t: 3.35, kicker: 'COSTO POR ASIENTO', color: '#ff6b6b', head: '<span class="c-coral">$45–$80</span> / usuario', metric: 'EJEMPLO REAL: <span style="color:#ff8a8a">$60 USD / MES</span>' },
+        { t: 8.10, kicker: '20 PERSONAS EN EQUIPO', color: '#ff6b6b', head: '20 usuarios = <span class="c-coral">$1.200/mes</span>', metric: 'CADA MES: <span style="color:#ff8a8a">20 × $60 = $1.200</span>' },
+        { t: 12.60, kicker: 'CONTRATAS 5 MÁS', color: '#ff6b6b', head: '25 usuarios = <span class="c-coral">$1.500/mes</span>', metric: '<span style="color:#ff8a8a">+$300/MES</span> CADA VEZ QUE CRECES' },
+        { t: 17.30, kicker: 'SEGUNDA MÁQUINA', color: '#55d099', head: 'Motor <span class="c-jade">propio</span>', metric: 'CÓDIGO Y BASE DE DATOS <span style="color:#7ce3b5">100 % TUYOS</span>' },
+        { t: 20.90, kicker: 'COSTO MARGINAL CERO', color: '#55d099', head: '<span class="c-jade">+$0</span> por usuario nuevo', metric: 'CONSTRUYES UNA VEZ · <span style="color:#7ce3b5">ESCALAS SIN RENTA</span>' },
+        { t: 26.70, kicker: 'PUNTO DE EQUILIBRIO', color: '#f5b041', head: 'Cruce: <span class="c-amber">MES 10–14</span>', metric: 'LA CURVA <span style="color:#ff6b6b">CORAL</span> SUPERA AL <span style="color:#55d099">PROPIO</span>' },
+        { t: 31.65, kicker: 'DESDE EL MES 14', color: '#55d099', head: 'El código es <span class="c-jade">100 % tuyo</span>', metric: 'SIN RENTA POR USUARIO · <span style="color:#7ce3b5">+$0 / ASIENTO</span>' },
+      ];
+      let lastBannerIdx = -1;
+      function setBanner(t) {
+        let idx = 0;
+        for (let i = 0; i < BANNERS.length; i++) {
+          if (t >= BANNERS[i].t) idx = i;
+        }
+        if (idx !== lastBannerIdx) {
+          lastBannerIdx = idx;
+          const b = BANNERS[idx];
+          kickerEl.textContent = b.kicker;
+          kickerEl.style.color = b.color;
+          kickerEl.style.borderColor = b.color;
+          headEl.innerHTML = b.head;
+          metricEl.innerHTML = b.metric;
+        }
+        if (t >= 30.60) {
+          chartStatus.textContent = '✓ PROPIO MÁS BARATO';
+          chartStatus.style.fill = '#55d099';
+        } else {
+          chartStatus.textContent = 'CRUCE EN MES 10–14';
+          chartStatus.style.fill = '#f5b041';
+        }
+      }
+
+      const beamEl = document.getElementById('balance-beam');
+      const panLeftLv = document.getElementById('pan-left-level');
+      const panRightLv = document.getElementById('pan-right-level');
+      const bypassGate = document.getElementById('bypass-gate');
+      const beamJadeBar = document.getElementById('beam-jade-bar');
+      const housingRightJade = document.getElementById('housing-right-jade');
+      const rightTagBg = document.getElementById('right-tag-bg');
+      const rightTagTxt = document.getElementById('right-tag-txt');
+      const rightTrayBg = document.getElementById('right-tray-bg');
+      const rightPivotRing = document.getElementById('right-pivot-ring');
+      const jadeBlockBody = document.getElementById('jade-block-body');
+      const jadeBlockHatch = document.getElementById('jade-block-hatch');
+      const jadeBlockTitle = document.getElementById('jade-block-title');
+      const jadeBlockSub = document.getElementById('jade-block-sub');
+      const rightPlaqueBg = document.getElementById('right-plaque-bg');
+      const rightPlaqueTop = document.getElementById('right-plaque-top');
+      const rightPlaqueVal = document.getElementById('right-plaque-val');
+      const bypassRailJade = document.getElementById('bypass-rail-jade');
+      const zeroBadge = document.getElementById('zero-badge');
+      const shelfRight = document.getElementById('shelf-right');
+      const shelfLabel = document.getElementById('shelf-label');
+
+      function lerpColor(r1, g1, b1, r2, g2, b2, t) {
+        return `rgb(${Math.round(r1 + (r2 - r1) * t)}, ${Math.round(g1 + (g2 - g1) * t)}, ${Math.round(b1 + (b2 - b1) * t)})`;
+      }
+
+      // Compute exact non-slipping meshed rotation for a 3-gear train
+      const phi12Deg = (ang12 * 180) / Math.PI;
+      const phi23Deg = (ang23 * 180) / Math.PI;
+
+      function applyGearAngles(t1Left, t1Right) {
+        // Left train exact meshing
+        const l2 = phi12Deg + 180 - (t1Left - phi12Deg) * (Z1 / Z2) + 180 / Z2;
+        const l3 = phi23Deg + 180 - (l2 - phi23Deg) * (Z2 / Z3) + 180 / Z3;
+        gL1.rot.setAttribute('transform', `rotate(${t1Left.toFixed(2)})`);
+        gL2.rot.setAttribute('transform', `rotate(${l2.toFixed(2)})`);
+        gL3.rot.setAttribute('transform', `rotate(${l3.toFixed(2)})`);
+
+        // Right train mirrored exact meshing
+        const rPhi12 = 180 - phi12Deg;
+        const rPhi23 = 180 - phi23Deg;
+        const r2 = rPhi12 + 180 - (t1Right - rPhi12) * (Z1 / Z2) + 180 / Z2;
+        const r3 = rPhi23 + 180 - (r2 - rPhi23) * (Z2 / Z3) + 180 / Z3;
+        gR1.rot.setAttribute('transform', `rotate(${t1Right.toFixed(2)})`);
+        gR2.rot.setAttribute('transform', `rotate(${r2.toFixed(2)})`);
+        gR3.rot.setAttribute('transform', `rotate(${r3.toFixed(2)})`);
+      }
+
+      function renderMech() {
+        applyGearAngles(mech.angle, -mech.angle * mech.rightSpeedFactor);
+
+        // Balance beam + ALWAYS-level counter-rotated pans!
+        const deg = mech.beamDeg;
+        beamEl.setAttribute('transform', `translate(540, 588) rotate(${deg.toFixed(2)})`);
+        panLeftLv.setAttribute('transform', `rotate(${(-deg).toFixed(2)})`);
+        panRightLv.setAttribute('transform', `rotate(${(-deg).toFixed(2)})`);
+
+        // Bypass diverter gate
+        bypassGate.setAttribute('transform', `translate(920, 496) rotate(${mech.gateDeg.toFixed(1)})`);
+
+        // Jade color flood progress
+        const j = Math.max(0, Math.min(1, mech.jadeMix));
+        housingRightJade.setAttribute('opacity', j.toFixed(2));
+        beamJadeBar.setAttribute('stroke', lerpColor(71, 85, 79, 85, 208, 153, j));
+        rightPivotRing.setAttribute('stroke', lerpColor(125, 138, 132, 85, 208, 153, j));
+        rightTagBg.setAttribute('fill', lerpColor(27, 35, 32, 16, 48, 34, j));
+        rightTagBg.setAttribute('stroke', lerpColor(71, 84, 79, 85, 208, 153, j));
+        rightTagTxt.setAttribute('fill', lerpColor(141, 155, 148, 124, 227, 181, j));
+        rightTrayBg.setAttribute('fill', j > 0.25 ? 'url(#jade-metal)' : 'url(#steel-h)');
+        rightTrayBg.setAttribute('stroke', lerpColor(92, 108, 102, 164, 206, 187, j));
+        jadeBlockBody.setAttribute('fill', lerpColor(35, 44, 40, 18, 54, 39, j));
+        jadeBlockBody.setAttribute('stroke', lerpColor(92, 107, 101, 85, 208, 153, j));
+        jadeBlockHatch.setAttribute('opacity', (j * 0.9).toFixed(2));
+        jadeBlockTitle.setAttribute('fill', lerpColor(194, 204, 199, 240, 255, 248, j));
+        jadeBlockSub.setAttribute('fill', lerpColor(125, 138, 132, 124, 227, 181, j));
+        rightPlaqueBg.setAttribute('fill', lerpColor(20, 26, 23, 12, 34, 25, j));
+        rightPlaqueBg.setAttribute('stroke', lerpColor(86, 102, 96, 85, 208, 153, j));
+        rightPlaqueTop.setAttribute('fill', lerpColor(154, 168, 162, 124, 227, 181, j));
+        rightPlaqueVal.setAttribute('fill', lerpColor(216, 226, 221, 255, 255, 255, j));
+        bypassRailJade.setAttribute('opacity', (0.22 + j * 0.78).toFixed(2));
+        zeroBadge.setAttribute('opacity', (0.35 + j * 0.65).toFixed(2));
+        shelfRight.setAttribute('opacity', (0.55 + j * 0.45).toFixed(2));
+        shelfLabel.setAttribute('opacity', (0.65 + j * 0.35).toFixed(2));
+
+        // Dye right gear train strokes & fills smoothly into Mineral Jade!
+        const rStroke = lerpColor(100, 116, 109, 85, 208, 153, j);
+        const rFill = lerpColor(34, 43, 39, 20, 56, 40, j);
+        const rHub = lerpColor(139, 155, 148, 164, 206, 187, j);
+        rightGearMeshes.forEach(gm => {
+          gm.body.setAttribute('stroke', rStroke);
+          gm.body.setAttribute('fill', rFill);
+          gm.rims[gm.rims.length - 1].setAttribute('fill', rHub);
+          gm.rims[gm.rims.length - 2].setAttribute('stroke', rHub);
+        });
+
+        // Chart + Month dial
+        updateChart(mech.month);
+
+        // Left pan counter plaque
+        const u = Math.round(mech.users);
+        const c = Math.round(mech.cost);
+        leftUsersTxt.textContent = `${u} USUARIOS`;
+        leftCostTxt.textContent = `$${c.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')}/MES`;
+
+        // Seek-safe pure-time banner & chart status
+        setBanner(mech.time);
+      }
+
+      // ── 100% Pure-Time Closed-Form Evaluator (ZERO tween overwrite/seek bugs!) ──
+      function clamp01(x) { return x < 0 ? 0 : (x > 1 ? 1 : x); }
+      function easeOutCubic(u) { return 1 - Math.pow(1 - u, 3); }
+      function easeInQuad(u) { return u * u; }
+      function easeInOutCubic(u) { return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2; }
+      function seg(t, t0, t1) { return clamp01((t - t0) / (t1 - t0)); }
+
+      function evalMech(t) {
+        mech.time = t;
+        // Continuous gear angle (accelerates cleanly once 25 users hit)
+        mech.angle = t * 38.0 + Math.max(0, t - 13.5) * 14.0;
+        // Right gear speed matches once Motor Propio lights up
+        mech.rightSpeedFactor = 0.62 + 0.38 * easeOutCubic(seg(t, 18.85, 20.0));
+
+        // Jade color dye flood across right bay
+        mech.jadeMix = easeOutCubic(seg(t, 18.75, 19.75));
+        // Bypass diverter gate opens cleanly before +5 tokens route
+        mech.gateDeg = -34 * easeOutCubic(seg(t, 23.70, 24.08));
+
+        // Users & monthly cost counter (20 → 25 on "cinco más")
+        const uMix = easeInOutCubic(seg(t, 13.42, 14.35));
+        mech.users = 20 + 5 * uMix;
+        mech.cost = 1200 + 300 * uMix;
+
+        // Balance beam tilt: Coral heavy (-12° -> -16.7°), then rises right-side clearly without clipping EQUIPO shelf (+0.2° -> +1.6°)
+        let deg = -10.5 - 2.3 * easeOutCubic(seg(t, 0.05, 0.55));
+        deg -= 1.5 * easeInOutCubic(seg(t, 9.75, 10.35));
+        deg -= 2.4 * easeInOutCubic(seg(t, 13.85, 14.55));
+        deg += 18.2 * easeInOutCubic(seg(t, 30.58, 31.85));
+        mech.beamDeg = deg;
+
+        // Month dial & coupled XY chart: EXACT crossover MES 11.0 at t = 30.592s ("se cruzan")!
+        if (t <= 26.94) {
+          mech.month = 1.0;
+        } else if (t <= 30.592) {
+          mech.month = 1.0 + 10.0 * easeInQuad(seg(t, 26.94, 30.592));
+        } else {
+          mech.month = 11.0 + 3.0 * easeOutCubic(seg(t, 30.592, 31.88));
+        }
+        renderMech();
+      }
+
+      // Pure-time hero $60/MES badge visibility & squash centered at left bay
+      const heroToken = document.getElementById('hero-token-60');
+      const evalHeroToken = (t) => {
+        if (t < 5.25 || t > 7.90) {
+          heroToken.setAttribute('opacity', '0');
+        } else {
+          const inU = easeOutCubic(seg(t, 5.25, 5.56));
+          const outU = easeInQuad(seg(t, 7.45, 7.88));
+          const sc = (0.45 + 0.55 * inU) * (1 - 0.65 * outU);
+          const yy = 452 - 90 * (1 - inU) + 120 * outU;
+          heroToken.setAttribute('transform', `translate(292, ${yy.toFixed(1)}) scale(${sc.toFixed(3)})`);
+          heroToken.setAttribute('opacity', String(Math.min(inU, 1 - outU)));
+        }
+
+        // Pure-time crossover marker EXACTLY centered on (crossX, crossY) inside crossSlot!
+        if (t < 30.58) {
+          crossMarker.setAttribute('opacity', '0');
+          crossMarker.setAttribute('transform', 'scale(0.6)');
+        } else {
+          const cu = easeOutCubic(seg(t, 30.58, 30.88));
+          const csc = 0.65 + 0.35 * cu;
+          crossMarker.setAttribute('opacity', String(cu));
+          crossMarker.setAttribute('transform', `scale(${csc.toFixed(3)})`);
+        }
+      };
+
+      const clockProxy = { t: 0 };
+      const origEvalMech = evalMech;
+      const tickAll = (t) => {
+        origEvalMech(t);
+        evalHeroToken(t);
+      };
+      tickAll(0);
+      tl.to(clockProxy, {
+        t: 35.85,
+        duration: 35.85,
+        ease: 'none',
+        onUpdate: () => tickAll(clockProxy.t)
+      }, 0);
+
+      // ── BEAT 0: HOOK (0.00 → 3.35s) — Frame 0 live, punch on "factura" (1.834s) ──
+      FX.cameraPunch(tl, '#cam', 0.0, { scale: 1.045, returnScale: 1.0, intensity: 4, duration: 0.34, seed: 2 });
+      FX.speedLines(tl, fxSvg, 0.0, { mode: 'radial', count: 16, color: '#ff6b6b', opacity: 0.22, duration: 0.35, cx: 540, cy: 610, seed: 9 });
+      FX.cameraPunch(tl, '#cam', 1.82, { scale: 1.065, returnScale: 1.0, intensity: 7, duration: 0.32, seed: 4 });
+      FX.shockwave(tl, fxSvg, 292, 740, 1.82, { rings: 2, fromR: 18, toR: 145, color: '#ff6b6b', strokeWidth: 4, duration: 0.46 });
+
+      // ── BEAT 1: BASE SAAS (3.35 → 8.10s) — Zoom left + Hero $60/MES token ──────
+      tl.fromTo('#top-band', { y: 12, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.22, ease: curve('kit.reveal'), immediateRender: false }, 3.35);
+      tl.to('#cam', { scale: 1.24, x: 145, y: 112, duration: 0.72, ease: curve('kit.heavy') }, 3.40);
+      FX.burst(tl, fxSvg, 292, 452, 5.56, { count: 12, radius: 135, colors: ['#ff6b6b', '#ffc4c4', '#ffffff'], seed: 5 });
+      FX.shockwave(tl, fxSvg, 292, 452, 5.56, { rings: 2, fromR: 48, toR: 148, color: '#ff6b6b', strokeWidth: 4, duration: 0.46 });
+
+      // ── BEAT 2: ESCALA 20 (8.10 → 12.60s) — 20 tokens slam, beam sinks ─────────
+      tl.fromTo('#top-band', { y: 12, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.22, ease: curve('kit.reveal'), immediateRender: false }, 8.10);
+      tl.to('#cam', { scale: 1.13, x: 88, y: 52, duration: 0.62, ease: curve('kit.heavy') }, 8.10);
+      tokenEls.slice(0, 20).forEach((tok, idx) => {
+        tl.fromTo(tok.g,
+          { y: -58, opacity: 0.2 },
+          { y: 0, opacity: 1, duration: 0.24, ease: curve('kit.land'), immediateRender: false },
+          8.50 + idx * 0.042
+        );
+      });
+      FX.cameraPunch(tl, '#cam', 10.02, { scale: 1.18, returnScale: 1.13, intensity: 7, duration: 0.32, seed: 8 });
+      FX.shockwave(tl, fxSvg, 292, 760, 10.02, { rings: 2, toR: 160, color: '#ff6b6b', strokeWidth: 4, duration: 0.5 });
+
+      // ── BEAT 3: ESCALA 25 (12.60 → 17.30s) — +5 tokens slam → $1.500/MES! ──────
+      tl.fromTo('#top-band', { y: 12, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.22, ease: curve('kit.reveal'), immediateRender: false }, 12.60);
+      tokenEls.slice(20, 25).forEach((tok, idx) => {
+        const at = 13.42 + idx * 0.14;
+        tl.fromTo(tok.g,
+          { y: -155, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.30, ease: curve('kit.land'), immediateRender: false },
+          at
+        );
+        FX.burst(tl, fxSvg, 292 + tok.x, 660 + tok.y - 138, at + 0.24, { count: 6, radius: 52, color: '#ff6b6b', size: 8, seed: 10 + idx });
+      });
+      FX.cameraPunch(tl, '#cam', 15.78, { scale: 1.21, returnScale: 1.13, intensity: 10, duration: 0.36, seed: 12 });
+      FX.shockwave(tl, fxSvg, 292, 735, 15.78, { rings: 3, toR: 205, color: '#ff6b6b', strokeWidth: 5, duration: 0.55 });
+
+      // ── BEAT 4: MÁQUINA 2 · MOTOR PROPIO (17.30 → 20.90s) — Glide & Jade Dye ───
+      tl.fromTo('#top-band', { y: 12, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.22, ease: curve('kit.reveal'), immediateRender: false }, 17.30);
+      tl.to('#cam', { scale: 1.24, x: -162, y: 102, duration: 0.72, ease: curve('kit.heavy') }, 17.32);
+      FX.shockwave(tl, fxSvg, 788, 660, 19.55, { rings: 2, toR: 215, color: '#55d099', strokeWidth: 5, duration: 0.6 });
+      FX.burst(tl, fxSvg, 788, 695, 19.61, { count: 14, radius: 165, colors: ['#55d099', '#a4cebb', '#ffffff'], seed: 19 });
+
+      // ── BEAT 5: COSTO $0 POR USUARIO NUEVO (20.90 → 26.70s) — Bypass Chute! ───
+      tl.fromTo('#top-band', { y: 12, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.22, ease: curve('kit.reveal'), immediateRender: false }, 20.90);
+      FX.squashImpact(tl, '#jade-block', 21.82, { dropY: -26, scaleX: 1.11, scaleY: 0.89, duration: 0.34, transformOrigin: '50% 100%' });
+      bypassTokens.forEach((bt, idx) => {
+        const at = 24.05 + idx * 0.28;
+        tl.fromTo(bt.g,
+          { x: 42, y: -290, opacity: 0 },
+          { x: 0, y: 0, opacity: 1, duration: 0.40, ease: curve('kit.land'), immediateRender: false },
+          at
+        );
+      });
+      FX.sparkTrail(tl, fxSvg, [
+        { x: 920, y: 428 }, { x: 920, y: 525 }, { x: 948, y: 565 }, { x: 948, y: 785 }, { x: 882, y: 794 }
+      ], 24.05, { count: 22, color: '#55d099', size: 8, spread: 12, duration: 1.35, seed: 24 });
+      FX.cameraPunch(tl, '#cam', 25.68, { scale: 1.29, returnScale: 1.24, intensity: 7, duration: 0.30, seed: 25 });
+      FX.burst(tl, fxSvg, 918, 556, 25.68, { count: 10, radius: 100, colors: ['#55d099', '#ffffff'], seed: 26 });
+
+      // ── BEAT 6: ACELERACIÓN MES 1 → 14 & CRUCE! (26.70 → 31.65s) ──────────────
+      tl.fromTo('#top-band', { y: 12, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.22, ease: curve('kit.reveal'), immediateRender: false }, 26.70);
+      tl.to('#cam', { scale: 1.0, x: 0, y: 0, duration: 0.68, ease: curve('kit.heavy') }, 26.70);
+
+      // SIGNATURE MOVE: EXACT CROSSOVER IMPACT AT 30.592s ("se cruzan")!
+      FX.cameraPunch(tl, '#cam', 30.59, { scale: 1.055, returnScale: 1.0, intensity: 12, shakes: 5, duration: 0.42, seed: 30 });
+      FX.speedLines(tl, fxSvg, 30.55, { mode: 'radial', count: 22, color: '#f5b041', opacity: 0.38, duration: 0.36, cx: crossX, cy: crossY, seed: 31 });
+      FX.burst(tl, fxSvg, crossX, crossY, 30.59, { count: 18, radius: 175, colors: ['#f5b041', '#55d099', '#ff6b6b', '#ffffff'], seed: 32 });
+      FX.shockwave(tl, fxSvg, crossX, crossY, 30.59, { rings: 3, fromR: 12, toR: 215, color: '#f5b041', strokeWidth: 5.5, duration: 0.60 });
+
+      tl.to('#label-coral-end', { opacity: 1, duration: 0.30, ease: curve('kit.reveal') }, 31.10);
+      tl.to('#label-jade-end', { opacity: 1, duration: 0.30, ease: curve('kit.reveal') }, 31.26);
+
+      // ── BEAT 7: PAYOFF (31.65 → 35.85s) — Dejas de pagar renta, código tuyo ───
+      tl.fromTo('#top-band', { y: 12, opacity: 0.5 }, { y: 0, opacity: 1, duration: 0.22, ease: curve('kit.reveal'), immediateRender: false }, 31.65);
+      tl.to('#cam', { scale: 1.028, y: -10, duration: 3.4, ease: curve('kit.drift') }, 31.80);
+
+      // Clean hold into seam exit at 35.48s (handled in index.html master timeline)
+      tl.to({}, { duration: 35.85 }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['escena'] = tl;
+    })();
+  </script>
+</template>

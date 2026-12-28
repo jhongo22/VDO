@@ -1,0 +1,132 @@
+<template>
+  <style>
+    @font-face { font-family: 'Figtree'; src: url('assets/motor/fuentes/figtree-700.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    #cap-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    #cap-stage {
+      position: absolute;
+      left: 72px;
+      right: 72px;
+      top: 1384px;
+      height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cap-page {
+      position: absolute;
+      display: flex;
+      flex-wrap: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 16px 34px;
+      border-radius: 20px;
+      background: rgba(6, 9, 8, 0.92);
+      border: 1.5px solid rgba(164, 206, 187, 0.28);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.68);
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .cap-word {
+      font-family: 'Figtree', sans-serif;
+      font-weight: 700;
+      font-size: 50px;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: rgba(238, 243, 240, 0.56);
+      display: inline-block;
+      padding: 0 2px;
+      transform-origin: 50% 60%;
+    }
+  </style>
+
+  <div id="cap-root" data-composition-id="captions" data-start="0" data-duration="42.642" data-width="1080" data-height="1920">
+    <div id="cap-stage"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const stage = document.getElementById('cap-stage');
+      const tl = gsap.timeline({ paused: true });
+      const data = window.TIMELINE || { palabras: [] };
+      const words = data.palabras || [];
+
+      // Accent classification matching strict /precise-mechanism color semantics!
+      function accentFor(raw) {
+        const w = raw.toLowerCase().replace(/[¿?¡!.,:;]/g, '');
+        if (['factura', 'alquilar', 'sesenta', 'veinte', 'doscientos', 'cinco', 'quinientos', 'renta'].includes(w)) return '#ff6b6b';
+        if (['propio', 'cero', 'tuyo', 'autonomek', 'construirlo', 'sistema'].includes(w)) return '#55d099';
+        if (['diez', 'catorce', 'cruzan', 'mes'].includes(w)) return '#f5b041';
+        return '#ffffff';
+      }
+
+      // Chunk words into crisp 2–4 word pages breaking on sentence punctuation or long pauses
+      const pages = [];
+      let cur = [];
+      words.forEach((p, i) => {
+        cur.push(p);
+        const endsSentence = /[.?!:,]$/.test(p.w);
+        const nextGap = i + 1 < words.length ? (words[i + 1].s - p.e) : 99;
+        const maxLen = cur.map(x => x.w).join(' ').length > 21;
+        if (cur.length >= 4 || endsSentence || nextGap > 0.24 || maxLen || i === words.length - 1) {
+          pages.push(cur);
+          cur = [];
+        }
+      });
+
+      pages.forEach((page, pi) => {
+        const pageStart = Math.max(0, page[0].s - 0.04);
+        const nextStart = pi + 1 < pages.length ? Math.max(page[page.length - 1].e + 0.04, pages[pi + 1][0].s - 0.04) : (data.dur + 0.5);
+        const pageEnd = Math.min(nextStart, page[page.length - 1].e + 0.36);
+
+        const elPage = document.createElement('div');
+        elPage.className = 'cap-page';
+        const wordEls = page.map(wObj => {
+          const span = document.createElement('span');
+          span.className = 'cap-word';
+          span.textContent = wObj.w;
+          elPage.appendChild(span);
+          return { el: span, ...wObj };
+        });
+        stage.appendChild(elPage);
+
+        // Hard show/hide for instant crisp readability
+        tl.set(elPage, { opacity: 0, y: 10 }, 0);
+        tl.fromTo(elPage, { opacity: 0, y: 10, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.12, ease: 'power3.out' }, pageStart);
+        tl.set(elPage, { opacity: 0 }, pageEnd);
+
+        // Word-by-word karaoke highlight synced to EXACT ElevenLabs timestamps!
+        wordEls.forEach((w) => {
+          const col = accentFor(w.w);
+          const isSpecial = col !== '#ffffff';
+          tl.to(w.el, {
+            color: col,
+            scale: isSpecial ? 1.07 : 1.03,
+            duration: 0.09,
+            ease: 'power3.out'
+          }, Math.max(0, w.s - 0.02));
+          tl.to(w.el, {
+            color: isSpecial ? col : 'rgba(238,243,240,0.88)',
+            scale: 1.0,
+            duration: 0.14,
+            ease: 'power2.out'
+          }, Math.max(w.s + 0.05, w.e));
+        });
+      });
+
+      tl.to({}, { duration: (data.dur || 41.842) + 0.8 }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

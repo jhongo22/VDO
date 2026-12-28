@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>¿Qué ocurre en 1,1 segundos dentro de un agente?</title>
+  <style>
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-600-normal.woff2') format('woff2');
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter';
+      src: url('assets/fonts/inter-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'Inter Tight';
+      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
+      font-weight: 800;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+      font-weight: 500;
+      font-style: normal;
+      font-display: block;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F2EFE9;
+      font-family: 'Inter', sans-serif;
+    }
+    #root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #F2EFE9;
+    }
+    .clip {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+  </style>
+  <script src="assets/gsap.min.js"></script>
+</head>
+<body>
+  <div id="root"
+       data-composition-id="root"
+       data-width="1080"
+       data-height="1920"
+       data-fps="60"
+       data-duration="39.995"
+       data-start="0">
+
+    <audio id="audio-principal"
+           src="assets/voz/mezcla.wav"
+           data-start="0"
+           data-duration="39.995"
+           data-volume="1"></audio>
+
+    <div id="escena"
+         class="clip"
+         data-composition-src="compositions/escena.html"
+         data-composition-id="escena"
+         data-track-kind="graphics"
+         data-track-index="0"
+         data-start="0"
+         data-duration="39.995"
+         style="z-index: 10;"></div>
+
+    <div id="captions"
+         class="clip"
+         data-composition-src="compositions/captions.html"
+         data-composition-id="captions"
+         data-track-kind="captions"
+         data-track-index="1"
+         data-start="0"
+         data-duration="39.995"
+         style="z-index: 50;"></div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      // Master clock span matches full audio duration + 0.8s tail
+      tl.to({}, { duration: 39.995 }, 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines['root'] = tl;
+    })();
+  </script>
+</body>
+</html>

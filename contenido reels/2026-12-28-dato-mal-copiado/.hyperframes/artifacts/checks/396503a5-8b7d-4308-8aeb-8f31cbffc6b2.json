@@ -1,0 +1,4122 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_callback_dom_measurement",
+        "severity": "warning",
+        "message": "Timeline callback reaches DOM measurement (getBoundingClientRect/getTotalLength/getComputedStyle/...). The renderer seeks with suppressEvents=false, so callbacks re-fire on every seek, and a cold render worker runs them against whatever DOM state its own non-linear seek order produced. Measured geometry is seek-order-dependent, and values measured at build time (before the callback ran) are stale or zero.",
+        "selector": "onUpdate: () => render(state.t)",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-dato-mal-copiado\\compositions\\escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Do all measurement and DOM setup synchronously at build time, before registering the timeline, or derive geometry from fixed composition coordinates instead of measuring."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 1008 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "D:\\Jhongo\\COSAS DE GCRISK\\Proyectos\\VDO\\contenido reels\\2026-12-28-dato-mal-copiado\\compositions\\escena.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 2
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 5,
+    "warningCount": 55,
+    "infoCount": 20,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 11.667,
+        "selector": "#press-head > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 329.69,
+          "top": 1043.58,
+          "right": 669.81,
+          "bottom": 1107.01,
+          "width": 340.12,
+          "height": 63.43
+        },
+        "containerSelector": "#err-tag-2 > text:nth-of-type(1)",
+        "text": "REPROCESO",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 329.69,
+          "y": 1043.58,
+          "width": 340.12,
+          "height": 63.43
+        },
+        "firstSeen": 9.888,
+        "lastSeen": 17.933,
+        "occurrences": 39,
+        "heldMs": 4022.9999999999995,
+        "times": [
+          9.888,
+          10.056,
+          10.223,
+          10.391,
+          10.559,
+          10.726,
+          10.894,
+          11.061,
+          11.229,
+          11.397,
+          11.564,
+          11.667,
+          11.732,
+          11.899,
+          12.067,
+          12.235,
+          12.402,
+          12.57,
+          12.737,
+          12.905,
+          13.073,
+          13.24,
+          13.408,
+          13.575,
+          13.743,
+          13.911,
+          14.916,
+          15.922,
+          16.089,
+          16.425,
+          16.592,
+          16.76,
+          16.927,
+          17.095,
+          17.263,
+          17.43,
+          17.598,
+          17.765,
+          17.933
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 15.922,
+        "selector": "#crate-408-inner > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 377.95,
+          "top": 1317.16,
+          "right": 541.4,
+          "bottom": 1349.87,
+          "width": 163.45,
+          "height": 32.71
+        },
+        "containerSelector": "#reproceso-stamp > text:nth-of-type(1)",
+        "text": "PEDIDO #408",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 377.95,
+          "y": 1317.16,
+          "width": 163.45,
+          "height": 32.71
+        },
+        "firstSeen": 12.402,
+        "lastSeen": 17.933,
+        "occurrences": 14,
+        "heldMs": 2010.9999999999993,
+        "times": [
+          12.402,
+          15.922,
+          16.089,
+          16.257,
+          16.425,
+          16.592,
+          16.76,
+          16.927,
+          17.095,
+          17.263,
+          17.43,
+          17.598,
+          17.765,
+          17.933
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 15.922,
+        "selector": "#crate-407 > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 635.09,
+          "top": 1318.44,
+          "right": 690.78,
+          "bottom": 1352.21,
+          "width": 55.69,
+          "height": 33.77
+        },
+        "containerSelector": "#reproceso-stamp > text:nth-of-type(1)",
+        "text": "#407",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 635.09,
+          "y": 1318.44,
+          "width": 55.69,
+          "height": 33.77
+        },
+        "firstSeen": 15.922,
+        "lastSeen": 17.933,
+        "occurrences": 13,
+        "heldMs": 2010.9999999999993,
+        "times": [
+          15.922,
+          16.089,
+          16.257,
+          16.425,
+          16.592,
+          16.76,
+          16.927,
+          17.095,
+          17.263,
+          17.43,
+          17.598,
+          17.765,
+          17.933
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 15.922,
+        "selector": "#c408-price",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 530.66,
+          "top": 1328.62,
+          "right": 620.52,
+          "bottom": 1355.81,
+          "width": 89.86,
+          "height": 27.19
+        },
+        "containerSelector": "#reproceso-stamp > text:nth-of-type(1)",
+        "text": "$2.100",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 530.66,
+          "y": 1328.62,
+          "width": 89.86,
+          "height": 27.19
+        },
+        "firstSeen": 15.922,
+        "lastSeen": 17.933,
+        "occurrences": 13,
+        "heldMs": 2010.9999999999993,
+        "times": [
+          15.922,
+          16.089,
+          16.257,
+          16.425,
+          16.592,
+          16.76,
+          16.927,
+          17.095,
+          17.263,
+          17.43,
+          17.598,
+          17.765,
+          17.933
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 29.967,
+        "selector": "#cap-408 > text:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 291.43,
+          "top": 1205.78,
+          "right": 361.13,
+          "bottom": 1254.68,
+          "width": 69.7,
+          "height": 48.9
+        },
+        "containerSelector": "#cap-408 > text:nth-of-type(3)",
+        "text": "12 UDS",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 291.43,
+          "y": 1205.78,
+          "width": 69.7,
+          "height": 48.9
+        },
+        "firstSeen": 21.117,
+        "lastSeen": 30,
+        "occurrences": 19,
+        "heldMs": 1675.9999999999984,
+        "times": [
+          21.117,
+          21.285,
+          21.453,
+          22.291,
+          22.458,
+          22.626,
+          25.14,
+          25.307,
+          25.475,
+          26.313,
+          26.48,
+          26.648,
+          26.816,
+          28.659,
+          28.827,
+          28.994,
+          29.162,
+          29.967,
+          30
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 1.667,
+        "selector": "#st-excel > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 784.91,
+          "top": 1089.43,
+          "right": 860.8,
+          "bottom": 1123.84,
+          "width": 75.89,
+          "height": 34.41
+        },
+        "containerSelector": "#cam1 > g:nth-of-type(1) > rect:nth-of-type(2)",
+        "text": "EXCEL",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 855.74,
+          "top": 709.97,
+          "right": 878,
+          "bottom": 2116.51,
+          "width": 22.26,
+          "height": 1406.54
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 784.91,
+          "y": 1089.43,
+          "width": 75.89,
+          "height": 34.41
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 8.333,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 1.667,
+        "selector": "#key-plunger > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 631.9,
+          "top": 742.35,
+          "right": 682.91,
+          "bottom": 760.56,
+          "width": 51.01,
+          "height": 18.21
+        },
+        "containerSelector": "#key-assembly > rect:nth-of-type(1)",
+        "text": "CTRL+V",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 645.26,
+          "top": 701.87,
+          "right": 669.55,
+          "bottom": 784.85,
+          "width": 24.29,
+          "height": 82.98
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 631.9,
+          "y": 742.35,
+          "width": 51.01,
+          "height": 18.21
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 15,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 1.667,
+        "selector": "#st-crm > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 131.22,
+          "top": 1496.21,
+          "right": 176.75,
+          "bottom": 1530.62,
+          "width": 45.53,
+          "height": 34.41
+        },
+        "containerSelector": "#cam1 > g:nth-of-type(1) > rect:nth-of-type(1)",
+        "text": "CRM",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 127.17,
+          "top": 477.23,
+          "right": 149.43,
+          "bottom": 2116.51,
+          "width": 22.26,
+          "height": 1639.28
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 131.22,
+          "y": 1496.21,
+          "width": 45.53,
+          "height": 34.41
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 15,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333,
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 1.667,
+        "selector": "#crate-407 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 629.64,
+          "top": 1824.81,
+          "right": 685.86,
+          "bottom": 1859.58,
+          "width": 56.22,
+          "height": 34.77
+        },
+        "containerSelector": "#press-rig > rect:nth-of-type(4)",
+        "text": "#407",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 666.51,
+          "top": 1519.49,
+          "right": 686.75,
+          "bottom": 1904.01,
+          "width": 20.24,
+          "height": 384.52
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 629.64,
+          "y": 1824.81,
+          "width": 56.22,
+          "height": 34.77
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 15,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333,
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 1.667,
+        "selector": "#c408-qty",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 435.14,
+          "top": 499.49,
+          "right": 579.54,
+          "bottom": 554.14,
+          "width": 144.4,
+          "height": 54.65
+        },
+        "containerSelector": "#c408-flap > line:nth-of-type(1)",
+        "text": "12 UDS",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 398.06,
+          "top": 527.83,
+          "right": 616.63,
+          "bottom": 527.83,
+          "width": 218.57,
+          "height": 0
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 435.14,
+          "y": 499.49,
+          "width": 144.4,
+          "height": 54.65
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 15,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333,
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 1.667,
+        "selector": "#press-head > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 328.65,
+          "top": 1503.3,
+          "right": 670.45,
+          "bottom": 1567.05,
+          "width": 341.8,
+          "height": 63.75
+        },
+        "containerSelector": "#press-rig > rect:nth-of-type(3)",
+        "text": "REPROCESO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 312.35,
+          "top": 1519.49,
+          "right": 332.59,
+          "bottom": 1904.01,
+          "width": 20.24,
+          "height": 384.52
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 328.65,
+          "y": 1503.3,
+          "width": 341.8,
+          "height": 63.75
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 15,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333,
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 1.667,
+        "selector": "#shutter",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1120,
+          "top": 0,
+          "right": 2240,
+          "bottom": 1920,
+          "width": 1120,
+          "height": 1920
+        },
+        "containerSelector": "#escena > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "right": 1160
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 1120,
+          "y": 0,
+          "width": 1120,
+          "height": 1920
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 29.967,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333,
+          11.667,
+          15,
+          18.333,
+          21.667,
+          25,
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 5,
+        "selector": "#crate-407 > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 635.72,
+          "top": 1775.73,
+          "right": 792.13,
+          "bottom": 1837.34,
+          "width": 156.41,
+          "height": 61.61
+        },
+        "containerSelector": "#press-rig > rect:nth-of-type(4)",
+        "text": "ATASCO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 666.63,
+          "top": 1432.88,
+          "right": 687.5,
+          "bottom": 1829.52,
+          "width": 20.88,
+          "height": 396.64
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 635.72,
+          "y": 1775.73,
+          "width": 156.41,
+          "height": 61.61
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 15,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333,
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 11.667,
+        "selector": "#salto1-callout > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 666.49,
+          "top": 237.05,
+          "right": 912.99,
+          "bottom": 268.26,
+          "width": 246.5,
+          "height": 31.21
+        },
+        "containerSelector": "#cam1 > g:nth-of-type(1) > rect:nth-of-type(2)",
+        "text": "SALTO 1 · 12 → 21",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 854.18,
+          "top": 254.17,
+          "right": 876.33,
+          "bottom": 1653.76,
+          "width": 22.15,
+          "height": 1399.59
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 666.49,
+          "y": 237.05,
+          "width": 246.5,
+          "height": 31.21
+        },
+        "firstSeen": 11.667,
+        "lastSeen": 15,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 11.667,
+        "selector": "#key-plunger > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 644.53,
+          "top": 243.09,
+          "right": 669.12,
+          "bottom": 292.43,
+          "width": 24.59,
+          "height": 49.34
+        },
+        "containerSelector": "#key-assembly > rect:nth-of-type(1)",
+        "text": "2",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 644.74,
+          "top": 246.11,
+          "right": 668.91,
+          "bottom": 328.68,
+          "width": 24.17,
+          "height": 82.57
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 644.53,
+          "y": 243.09,
+          "width": 24.59,
+          "height": 49.34
+        },
+        "firstSeen": 11.667,
+        "lastSeen": 15,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 11.667,
+        "selector": "#st-factura > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 139.28,
+          "top": 1587.3,
+          "right": 245,
+          "bottom": 1621.54,
+          "width": 105.72,
+          "height": 34.24
+        },
+        "containerSelector": "#cam1 > g:nth-of-type(1) > rect:nth-of-type(1)",
+        "text": "FACTURA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 129.21,
+          "top": 22.58,
+          "right": 151.36,
+          "bottom": 1653.76,
+          "width": 22.15,
+          "height": 1631.18
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 139.28,
+          "y": 1587.3,
+          "width": 105.72,
+          "height": 34.24
+        },
+        "firstSeen": 11.667,
+        "lastSeen": 15,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "connector_orphan",
+        "severity": "warning",
+        "time": 18.333,
+        "selector": "#duct-flow",
+        "message": "Connector shaft is visible while its endpoint #verdict-row is not on stage.",
+        "rect": {
+          "left": 110,
+          "top": 520,
+          "right": 920,
+          "bottom": 1380,
+          "width": 810,
+          "height": 860
+        },
+        "containerSelector": "#scene-svg",
+        "fixHint": "Show the shaft only after both ends are on, and hide it with the earlier exit. Do not give the line its own clock.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 110,
+          "y": 520,
+          "width": 810,
+          "height": 860
+        },
+        "firstSeen": 18.333,
+        "lastSeen": 29.967,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          18.333,
+          21.667,
+          25,
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 21.667,
+        "selector": "#cap-408 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 556.19,
+          "top": 936,
+          "right": 609.01,
+          "bottom": 965,
+          "width": 52.82,
+          "height": 29
+        },
+        "containerSelector": "#duct-outer",
+        "text": "#408",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 110,
+          "top": 520,
+          "right": 920,
+          "bottom": 1380,
+          "width": 810,
+          "height": 860
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 556.19,
+          "y": 936,
+          "width": 52.82,
+          "height": 29
+        },
+        "firstSeen": 21.667,
+        "lastSeen": 28.333,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          21.667,
+          25,
+          28.333
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 21.667,
+        "selector": "#cap-408 > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 637.19,
+          "top": 919,
+          "right": 728.01,
+          "bottom": 953,
+          "width": 90.82,
+          "height": 34
+        },
+        "containerSelector": "#duct-outer",
+        "text": "12 UDS",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 110,
+          "top": 520,
+          "right": 920,
+          "bottom": 1380,
+          "width": 810,
+          "height": 860
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 637.19,
+          "y": 919,
+          "width": 90.82,
+          "height": 34
+        },
+        "firstSeen": 21.667,
+        "lastSeen": 29.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          21.667,
+          25,
+          29.967
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 21.667,
+        "selector": "#cap-409 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 459.81,
+          "top": 505,
+          "right": 549.79,
+          "bottom": 536,
+          "width": 89.98,
+          "height": 31
+        },
+        "containerSelector": "#duct-outer",
+        "text": "#409 ✓",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 110,
+          "top": 520,
+          "right": 920,
+          "bottom": 1380,
+          "width": 810,
+          "height": 860
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 459.81,
+          "y": 505,
+          "width": 89.98,
+          "height": 31
+        },
+        "firstSeen": 21.667,
+        "lastSeen": 29.967,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          21.667,
+          25,
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 25,
+        "selector": "#cap-408 > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 672,
+          "top": 805.73,
+          "right": 743.64,
+          "bottom": 834.68,
+          "width": 71.64,
+          "height": 28.95
+        },
+        "containerSelector": "#duct-outer",
+        "text": "$1.200 ✓",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 202.81,
+          "top": 792.09,
+          "right": 836.15,
+          "bottom": 1464.52,
+          "width": 633.34,
+          "height": 672.43
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 672,
+          "y": 805.73,
+          "width": 71.64,
+          "height": 28.95
+        },
+        "firstSeen": 25,
+        "lastSeen": 29.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          25,
+          29.967
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 25,
+        "selector": "#cap-410 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 631.84,
+          "top": 1452.79,
+          "right": 702.2,
+          "bottom": 1477.03,
+          "width": 70.36,
+          "height": 24.24
+        },
+        "containerSelector": "#duct-outer",
+        "text": "#410 ✓",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 202.81,
+          "top": 792.09,
+          "right": 836.15,
+          "bottom": 1464.52,
+          "width": 633.34,
+          "height": 672.43
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 631.84,
+          "y": 1452.79,
+          "width": 70.36,
+          "height": 24.24
+        },
+        "firstSeen": 25,
+        "lastSeen": 29.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          25,
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "code": "rotation_pivot_drift",
+        "severity": "warning",
+        "time": 29.967,
+        "selector": "#cap-410",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 659.46,
+          "y": 934.6999999999999,
+          "width": 142.3,
+          "height": 107.72
+        },
+        "rect": {
+          "left": 659.46,
+          "top": 934.6999999999999,
+          "right": 801.76,
+          "bottom": 1042.4199999999998,
+          "width": 142.3,
+          "height": 107.72
+        },
+        "message": "Rotating element's bounding-box center drifts 546px across rotation — it is not spinning about its own center (check transformOrigin/svgOrigin).",
+        "fixHint": "The bounding-box center should stay fixed while the element spins; check its transformOrigin/svgOrigin so rotation pivots about the element's own center rather than a point in a coordinate space it was resized out of.",
+        "firstSeen": 29.967,
+        "lastSeen": 29.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.967
+        ]
+      },
+      {
+        "selector": "#st-excel > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 784.91,
+          "y": 1089.43,
+          "width": 75.89,
+          "height": 34.41
+        },
+        "time": 1.667,
+        "rect": {
+          "left": 784.91,
+          "top": 1089.43,
+          "right": 860.8,
+          "bottom": 1123.84,
+          "width": 75.89,
+          "height": 34.41
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "EXCEL",
+        "message": "<text> \"EXCEL\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.667,
+        "lastSeen": 8.333,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333
+        ]
+      },
+      {
+        "selector": "#st-crm > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 131.22,
+          "y": 1496.21,
+          "width": 45.53,
+          "height": 34.41
+        },
+        "time": 1.667,
+        "rect": {
+          "left": 131.22,
+          "top": 1496.21,
+          "right": 176.75,
+          "bottom": 1530.62,
+          "width": 45.53,
+          "height": 34.41
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CRM",
+        "message": "<text> \"CRM\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.667,
+        "lastSeen": 8.333,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333
+        ]
+      },
+      {
+        "selector": "#crate-407 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 629.64,
+          "y": 1824.81,
+          "width": 56.22,
+          "height": 34.77
+        },
+        "time": 1.667,
+        "rect": {
+          "left": 629.64,
+          "top": 1824.81,
+          "right": 685.86,
+          "bottom": 1859.58,
+          "width": 56.22,
+          "height": 34.77
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "#407",
+        "message": "<text> \"#407\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.667,
+        "lastSeen": 15,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333,
+          11.667,
+          15
+        ]
+      },
+      {
+        "selector": "#crate-407 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 636.55,
+          "y": 1851.87,
+          "width": 151.63,
+          "height": 59.73
+        },
+        "time": 1.667,
+        "rect": {
+          "left": 636.55,
+          "top": 1851.87,
+          "right": 788.18,
+          "bottom": 1911.6,
+          "width": 151.63,
+          "height": 59.73
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ATASCO",
+        "message": "<text> \"ATASCO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.667,
+        "lastSeen": 15,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333,
+          11.667,
+          15
+        ]
+      },
+      {
+        "selector": "#crate-407 > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 660.46,
+          "y": 1899.17,
+          "width": 111.43,
+          "height": 20.83
+        },
+        "time": 1.667,
+        "rect": {
+          "left": 660.46,
+          "top": 1899.17,
+          "right": 771.89,
+          "bottom": 1920,
+          "width": 111.43,
+          "height": 20.83
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "DUPLICADO",
+        "message": "<text> \"DUPLICADO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.667,
+        "lastSeen": 15,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333,
+          11.667,
+          15
+        ]
+      },
+      {
+        "selector": "#press-head > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 328.65,
+          "y": 1503.3,
+          "width": 341.8,
+          "height": 63.75
+        },
+        "time": 1.667,
+        "rect": {
+          "left": 328.65,
+          "top": 1503.3,
+          "right": 670.45,
+          "bottom": 1567.05,
+          "width": 341.8,
+          "height": 63.75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "REPROCESO",
+        "message": "<text> \"REPROCESO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.667,
+        "lastSeen": 8.333,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333
+        ]
+      },
+      {
+        "selector": "#hook-banner > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 84,
+          "y": 158,
+          "width": 535.92,
+          "height": 37
+        },
+        "time": 1.667,
+        "rect": {
+          "left": 84,
+          "top": 158,
+          "right": 619.92,
+          "bottom": 195,
+          "width": 535.92,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PEDIDO #408 · 12 UDS · $1.200",
+        "message": "<div> \"PEDIDO #408 · 12 UDS · $1.200\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.667,
+        "lastSeen": 1.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.667
+        ]
+      },
+      {
+        "selector": "#hook-banner > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 84,
+          "y": 195,
+          "width": 506.77,
+          "height": 188.27
+        },
+        "time": 1.667,
+        "rect": {
+          "left": 84,
+          "top": 195,
+          "right": 590.77,
+          "bottom": 383.27,
+          "width": 506.77,
+          "height": 188.27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Un solo salto. Todo mal.",
+        "message": "<div> \"Un solo salto. Todo mal.\" is outside the safe area: TikTok (left and top edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 1.667,
+        "lastSeen": 1.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.667
+        ]
+      },
+      {
+        "selector": "#st-whatsapp > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 110.28,
+          "y": 251.29,
+          "width": 125.26,
+          "height": 35.49
+        },
+        "time": 5,
+        "rect": {
+          "left": 110.28,
+          "top": 251.29,
+          "right": 235.54,
+          "bottom": 286.78,
+          "width": 125.26,
+          "height": 35.49
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "WHATSAPP",
+        "message": "<text> \"WHATSAPP\" is outside the safe area: TikTok (left edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 5,
+        "lastSeen": 8.333,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          5,
+          8.333
+        ]
+      },
+      {
+        "selector": "#salto1-callout > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 674.39,
+          "y": 575.01,
+          "width": 261.94,
+          "height": 33.17
+        },
+        "time": 8.333,
+        "rect": {
+          "left": 674.39,
+          "top": 575.01,
+          "right": 936.33,
+          "bottom": 608.18,
+          "width": 261.94,
+          "height": 33.17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SALTO 1 · 12 → 21",
+        "message": "<text> \"SALTO 1 · 12 → 21\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.333,
+        "lastSeen": 15,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          8.333,
+          11.667,
+          15
+        ]
+      },
+      {
+        "selector": "#err-tag-1 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 535.72,
+          "y": 1024.41,
+          "width": 256.8,
+          "height": 36.38
+        },
+        "time": 8.333,
+        "rect": {
+          "left": 535.72,
+          "top": 1024.41,
+          "right": 792.52,
+          "bottom": 1060.79,
+          "width": 256.8,
+          "height": 36.38
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ERROR #1 · +$900",
+        "message": "<text> \"ERROR #1 · +$900\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.333,
+        "lastSeen": 8.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.333
+        ]
+      },
+      {
+        "selector": "#key-plunger > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 644.53,
+          "y": 243.09,
+          "width": 24.59,
+          "height": 49.34
+        },
+        "time": 11.667,
+        "rect": {
+          "left": 644.53,
+          "top": 243.09,
+          "right": 669.12,
+          "bottom": 292.43,
+          "width": 24.59,
+          "height": 49.34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2",
+        "message": "<text> \"2\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.667,
+        "lastSeen": 15,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.667,
+          15
+        ]
+      },
+      {
+        "selector": "#key-plunger > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 631.45,
+          "y": 286.39,
+          "width": 50.75,
+          "height": 18.12
+        },
+        "time": 11.667,
+        "rect": {
+          "left": 631.45,
+          "top": 286.39,
+          "right": 682.2,
+          "bottom": 304.51,
+          "width": 50.75,
+          "height": 18.12
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CTRL+V",
+        "message": "<text> \"CTRL+V\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.667,
+        "lastSeen": 15,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.667,
+          15
+        ]
+      },
+      {
+        "selector": "#st-factura > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 139.28,
+          "y": 1587.3,
+          "width": 105.72,
+          "height": 34.24
+        },
+        "time": 11.667,
+        "rect": {
+          "left": 139.28,
+          "top": 1587.3,
+          "right": 245,
+          "bottom": 1621.54,
+          "width": 105.72,
+          "height": 34.24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FACTURA",
+        "message": "<text> \"FACTURA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 11.667,
+        "lastSeen": 15,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.667,
+          15
+        ]
+      },
+      {
+        "selector": "#crate-409 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 181.89,
+          "y": 1314.88,
+          "width": 56.41,
+          "height": 36.24
+        },
+        "time": 15,
+        "rect": {
+          "left": 181.89,
+          "top": 1314.88,
+          "right": 238.3,
+          "bottom": 1351.12,
+          "width": 56.41,
+          "height": 36.24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "#409",
+        "message": "<text> \"#409\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "selector": "#crate-409 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 204.45,
+          "y": 1339.84,
+          "width": 122.16,
+          "height": 60.25
+        },
+        "time": 15,
+        "rect": {
+          "left": 204.45,
+          "top": 1339.84,
+          "right": 326.61,
+          "bottom": 1400.09,
+          "width": 122.16,
+          "height": 60.25
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ERROR",
+        "message": "<text> \"ERROR\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "selector": "#crate-409 > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 215.36,
+          "y": 1385.03,
+          "width": 110.6,
+          "height": 41.14
+        },
+        "time": 15,
+        "rect": {
+          "left": 215.36,
+          "top": 1385.03,
+          "right": 325.96,
+          "bottom": 1426.17,
+          "width": 110.6,
+          "height": 41.14
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SIN STOCK",
+        "message": "<text> \"SIN STOCK\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "selector": "#crate-408-inner > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 388.57,
+          "y": 1269.89,
+          "width": 153.95,
+          "height": 44.03
+        },
+        "time": 15,
+        "rect": {
+          "left": 388.57,
+          "top": 1269.89,
+          "right": 542.52,
+          "bottom": 1313.92,
+          "width": 153.95,
+          "height": 44.03
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PEDIDO #408",
+        "message": "<text> \"PEDIDO #408\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "selector": "#c408-price",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 531.13,
+          "y": 1283.24,
+          "width": 85.25,
+          "height": 37.59
+        },
+        "time": 15,
+        "rect": {
+          "left": 531.13,
+          "top": 1283.24,
+          "right": 616.38,
+          "bottom": 1320.83,
+          "width": 85.25,
+          "height": 37.59
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$2.100",
+        "message": "<text> \"$2.100\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "selector": "#c408-qty",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 421.86,
+          "y": 1326.45,
+          "width": 147.12,
+          "height": 67.07
+        },
+        "time": 15,
+        "rect": {
+          "left": 421.86,
+          "top": 1326.45,
+          "right": 568.98,
+          "bottom": 1393.52,
+          "width": 147.12,
+          "height": 67.07
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "21 UDS",
+        "message": "<text> \"21 UDS\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "selector": "#c408-slot-txt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 436.51,
+          "y": 1393.89,
+          "width": 107.85,
+          "height": 38.72
+        },
+        "time": 15,
+        "rect": {
+          "left": 436.51,
+          "top": 1393.89,
+          "right": 544.36,
+          "bottom": 1432.61,
+          "width": 107.85,
+          "height": 38.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SIN DIR.",
+        "message": "<text> \"SIN DIR.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "selector": "#climax-title > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 84,
+          "y": 170,
+          "width": 480.48,
+          "height": 37
+        },
+        "time": 15,
+        "rect": {
+          "left": 84,
+          "top": 170,
+          "right": 564.48,
+          "bottom": 207,
+          "width": 480.48,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CADENA DE 4 HOJAS MANUALES",
+        "message": "<div> \"CADENA DE 4 HOJAS MANUALES\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "selector": "#climax-title > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 84,
+          "y": 207,
+          "width": 386.06,
+          "height": 188.27
+        },
+        "time": 15,
+        "rect": {
+          "left": 84,
+          "top": 207,
+          "right": 470.06,
+          "bottom": 395.27,
+          "width": 386.06,
+          "height": 188.27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "3 saltos. Todo roto.",
+        "message": "<div> \"3 saltos. Todo roto.\" is outside the safe area: TikTok (left and top edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "selector": "#ring-3 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 689.59,
+          "y": 1253,
+          "width": 100.82,
+          "height": 31
+        },
+        "time": 21.667,
+        "rect": {
+          "left": 689.59,
+          "top": 1253,
+          "right": 790.41,
+          "bottom": 1284,
+          "width": 100.82,
+          "height": 31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FACTURA",
+        "message": "<text> \"FACTURA\" is outside the safe area: TikTok (right and bottom edges), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.667,
+        "lastSeen": 29.967,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          21.667,
+          25,
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "selector": "#duct-live-badge > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 338,
+          "y": 221,
+          "width": 360,
+          "height": 40
+        },
+        "time": 21.667,
+        "rect": {
+          "left": 338,
+          "top": 221,
+          "right": 698,
+          "bottom": 261,
+          "width": 360,
+          "height": 40
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0 ERRORES · 0 SALTOS",
+        "message": "<text> \"0 ERRORES · 0 SALTOS\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 21.667,
+        "lastSeen": 21.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          21.667
+        ]
+      },
+      {
+        "selector": "#ring-3-ok > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 673.48,
+          "y": 1538.8,
+          "width": 43.86,
+          "height": 22.68
+        },
+        "time": 25,
+        "rect": {
+          "left": 673.48,
+          "top": 1538.8,
+          "right": 717.34,
+          "bottom": 1561.48,
+          "width": 43.86,
+          "height": 22.68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓ OK",
+        "message": "<text> \"✓ OK\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 25,
+        "lastSeen": 29.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          25,
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "selector": "#cap-410 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 631.84,
+          "y": 1452.79,
+          "width": 70.36,
+          "height": 24.24
+        },
+        "time": 25,
+        "rect": {
+          "left": 631.84,
+          "top": 1452.79,
+          "right": 702.2,
+          "bottom": 1477.03,
+          "width": 70.36,
+          "height": 24.24
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "#410 ✓",
+        "message": "<text> \"#410 ✓\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 25,
+        "lastSeen": 28.333,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          25,
+          28.333
+        ]
+      },
+      {
+        "selector": "div.closing-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 84,
+          "y": 159.6,
+          "width": 468.97,
+          "height": 197.19
+        },
+        "time": 25,
+        "rect": {
+          "left": 84,
+          "top": 159.6,
+          "right": 552.97,
+          "bottom": 356.79,
+          "width": 468.97,
+          "height": 197.19
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "COPIAR ≠ CONECTAR",
+        "message": "<div> \"COPIAR ≠ CONECTAR\" is outside the safe area: TikTok (left and top edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 25,
+        "lastSeen": 29.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          25,
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "selector": "div.closing-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 84,
+          "y": 364.98,
+          "width": 810.27,
+          "height": 39
+        },
+        "time": 25,
+        "rect": {
+          "left": 84,
+          "top": 364.98,
+          "right": 894.27,
+          "bottom": 403.98,
+          "width": 810.27,
+          "height": 39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Mándaselo a quien sigue pasando datos entre hoja",
+        "message": "<div> \"Mándaselo a quien sigue pasando datos entre hoja\" is outside the safe area: TikTok (left edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 25,
+        "lastSeen": 29.967,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          25,
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "selector": "#ring-2-ok > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 497.01,
+          "y": 1247.4,
+          "width": 40.38,
+          "height": 20.88
+        },
+        "time": 28.333,
+        "rect": {
+          "left": 497.01,
+          "top": 1247.4,
+          "right": 537.39,
+          "bottom": 1268.28,
+          "width": 40.38,
+          "height": 20.88
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "✓ OK",
+        "message": "<text> \"✓ OK\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.333,
+        "lastSeen": 29.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "selector": "div.verdict-card.bad > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 109,
+          "y": 548,
+          "width": 264.61,
+          "height": 37
+        },
+        "time": 28.333,
+        "rect": {
+          "left": 109,
+          "top": 548,
+          "right": 373.61,
+          "bottom": 585,
+          "width": 264.61,
+          "height": 37
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "SALTOS MANUALES",
+        "message": "<div> \"SALTOS MANUALES\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.333,
+        "lastSeen": 29.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "selector": "div.verdict-card.bad > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 109,
+          "y": 587,
+          "width": 243.8,
+          "height": 56
+        },
+        "time": 28.333,
+        "rect": {
+          "left": 109,
+          "top": 587,
+          "right": 352.8,
+          "bottom": 643,
+          "width": 243.8,
+          "height": 56
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "3 ERRORES",
+        "message": "<div> \"3 ERRORES\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.333,
+        "lastSeen": 29.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "selector": "div.verdict-card.bad > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 109,
+          "y": 643.3,
+          "width": 223.17,
+          "height": 68
+        },
+        "time": 28.333,
+        "rect": {
+          "left": 109,
+          "top": 643.3,
+          "right": 332.17,
+          "bottom": 711.3,
+          "width": 223.17,
+          "height": 68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "+$900 · Sin dir. · Reproceso",
+        "message": "<div> \"+$900 · Sin dir. · Reproceso\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.333,
+        "lastSeen": 29.967,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.333,
+          29.967
+        ]
+      },
+      {
+        "selector": "#cap-408 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 243.1,
+          "y": 1251.73,
+          "width": 43.22,
+          "height": 34.51
+        },
+        "time": 29.967,
+        "rect": {
+          "left": 243.1,
+          "top": 1251.73,
+          "right": 286.32,
+          "bottom": 1286.24,
+          "width": 43.22,
+          "height": 34.51
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "#408",
+        "message": "<text> \"#408\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.967,
+        "lastSeen": 29.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.967
+        ]
+      },
+      {
+        "selector": "#cap-408 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 291.43,
+          "y": 1205.78,
+          "width": 69.7,
+          "height": 48.9
+        },
+        "time": 29.967,
+        "rect": {
+          "left": 291.43,
+          "top": 1205.78,
+          "right": 361.13,
+          "bottom": 1254.68,
+          "width": 69.7,
+          "height": 48.9
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "12 UDS",
+        "message": "<text> \"12 UDS\" is outside the safe area: Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.967,
+        "lastSeen": 29.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.967
+        ]
+      },
+      {
+        "selector": "#cap-408 > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 302.52,
+          "y": 1229.72,
+          "width": 65.35,
+          "height": 41.16
+        },
+        "time": 29.967,
+        "rect": {
+          "left": 302.52,
+          "top": 1229.72,
+          "right": 367.87,
+          "bottom": 1270.88,
+          "width": 65.35,
+          "height": 41.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$1.200 ✓",
+        "message": "<text> \"$1.200 ✓\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.967,
+        "lastSeen": 29.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.967
+        ]
+      },
+      {
+        "selector": "#cap-409 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 757.4,
+          "y": 1477.8,
+          "width": 64.79,
+          "height": 22.32
+        },
+        "time": 29.967,
+        "rect": {
+          "left": 757.4,
+          "top": 1477.8,
+          "right": 822.19,
+          "bottom": 1500.12,
+          "width": 64.79,
+          "height": 22.32
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "#409 ✓",
+        "message": "<text> \"#409 ✓\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.967,
+        "lastSeen": 29.967,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.967
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.667,
+        "selector": "#st-factura > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 137.29,
+          "top": 2049.72,
+          "right": 243.54,
+          "bottom": 2084.13,
+          "width": 106.25,
+          "height": 34.41
+        },
+        "containerSelector": "#root",
+        "text": "FACTURA",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 164.13
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 137.29,
+          "y": 2049.72,
+          "width": 106.25,
+          "height": 34.41
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 8.333,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333
+        ]
+      },
+      {
+        "code": "text_box_overflow",
+        "severity": "info",
+        "time": 1.667,
+        "selector": "#crate-407 > text:nth-of-type(3)",
+        "message": "Text extends outside its nearest visual/container box.",
+        "rect": {
+          "left": 660.46,
+          "top": 1906.4,
+          "right": 771.89,
+          "bottom": 1929.52,
+          "width": 111.43,
+          "height": 23.12
+        },
+        "containerSelector": "#scene-svg",
+        "text": "DUPLICADO",
+        "fixHint": "Text is 111px x 23px inside 1080px x 1920px and overflows by up to 10px; increase the container height to at least ~1930px, or allow wrapping with max-width/fitTextFontSize.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 9.52
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 660.46,
+          "y": 1906.4,
+          "width": 111.43,
+          "height": 23.12
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 1.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.667
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 1.667,
+        "selector": "#crate-407 > text:nth-of-type(3)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 660.46,
+          "top": 1899.17,
+          "right": 771.89,
+          "bottom": 1936.75,
+          "width": 111.43,
+          "height": 37.58
+        },
+        "containerSelector": "#root",
+        "text": "DUPLICADO",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 16.75
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 660.46,
+          "y": 1899.17,
+          "width": 111.43,
+          "height": 37.58
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 1.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.667
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 1.667,
+        "selector": "#crate-407 > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 660.46,
+          "top": 1899.17,
+          "right": 771.89,
+          "bottom": 1920,
+          "width": 111.43,
+          "height": 20.83
+        },
+        "containerSelector": "#press-rig > rect:nth-of-type(4)",
+        "text": "DUPLICADO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 666.51,
+          "top": 1519.49,
+          "right": 686.75,
+          "bottom": 1904.01,
+          "width": 20.24,
+          "height": 384.52
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 660.46,
+          "y": 1899.17,
+          "width": 111.43,
+          "height": 20.83
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 1.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          1.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 1.667,
+        "selector": "#act1-layer",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -6.4,
+          "top": -18.6,
+          "right": 1010.56,
+          "bottom": 2116.51,
+          "width": 1016.96,
+          "height": 2135.11
+        },
+        "containerSelector": "#scene-svg",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 6.4,
+          "top": 18.6,
+          "bottom": 196.51
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": -6.4,
+          "y": -18.6,
+          "width": 1016.96,
+          "height": 2135.11
+        },
+        "firstSeen": 1.667,
+        "lastSeen": 15,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          1.667,
+          5,
+          8.333,
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 4.693,
+        "selector": "#key-plunger > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 646.9,
+          "top": 599.37,
+          "right": 672.06,
+          "bottom": 649.84,
+          "width": 25.16,
+          "height": 50.47
+        },
+        "containerSelector": "#c408-tag-attached > text:nth-of-type(1)",
+        "text": "2",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 646.9,
+          "y": 599.37,
+          "width": 25.16,
+          "height": 50.47
+        },
+        "firstSeen": 4.693,
+        "lastSeen": 4.86,
+        "occurrences": 2,
+        "heldMs": 167.0000000000007,
+        "times": [
+          4.693,
+          4.86
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 4.86,
+        "selector": "#key-plunger > text:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 633.52,
+          "top": 643.85,
+          "right": 685.44,
+          "bottom": 662.39,
+          "width": 51.92,
+          "height": 18.54
+        },
+        "containerSelector": "#crate-408-inner > text:nth-of-type(1)",
+        "text": "CTRL+V",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 633.52,
+          "y": 643.85,
+          "width": 51.92,
+          "height": 18.54
+        },
+        "firstSeen": 4.86,
+        "lastSeen": 4.86,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.86
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 5,
+        "selector": "#crate-408-inner > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 550.98,
+          "top": 723.34,
+          "right": 706.42,
+          "bottom": 772.87,
+          "width": 155.44,
+          "height": 49.53
+        },
+        "containerSelector": "#key-plunger > path:nth-of-type(1)",
+        "text": "PEDIDO #408",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 630.09,
+          "top": 733.53,
+          "right": 684.37,
+          "bottom": 764.84,
+          "width": 54.28,
+          "height": 31.31
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 550.98,
+          "y": 723.34,
+          "width": 155.44,
+          "height": 49.53
+        },
+        "firstSeen": 5,
+        "lastSeen": 15,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          5,
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 5,
+        "selector": "#c408-tag-attached > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 589.18,
+          "top": 857.77,
+          "right": 711.51,
+          "bottom": 902.49,
+          "width": 122.33,
+          "height": 44.72
+        },
+        "containerSelector": "#c408-slot-bg",
+        "text": "CLL 14 #8",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 541.05,
+          "top": 849.72,
+          "right": 758.82,
+          "bottom": 908.56,
+          "width": 217.77,
+          "height": 58.85
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 589.18,
+          "y": 857.77,
+          "width": 122.33,
+          "height": 44.72
+        },
+        "firstSeen": 5,
+        "lastSeen": 5,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          5
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 9.721,
+        "selector": "#c408-slot-txt",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 192.04,
+          "top": 1093.46,
+          "right": 300.82,
+          "bottom": 1123.37,
+          "width": 108.78,
+          "height": 29.91
+        },
+        "containerSelector": "#torn-tag > text:nth-of-type(1)",
+        "text": "SIN DIR.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 192.04,
+          "y": 1093.46,
+          "width": 108.78,
+          "height": 29.91
+        },
+        "firstSeen": 9.721,
+        "lastSeen": 9.721,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          9.721
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 11.667,
+        "selector": "#st-whatsapp > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 129.21,
+          "top": -80.12,
+          "right": 250.04,
+          "bottom": -45.89,
+          "width": 120.83,
+          "height": 34.23
+        },
+        "containerSelector": "#root",
+        "text": "WHATSAPP",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 80.12
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 129.21,
+          "y": -80.12,
+          "width": 120.83,
+          "height": 34.23
+        },
+        "firstSeen": 11.667,
+        "lastSeen": 15,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          11.667,
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 11.667,
+        "selector": "#salto2-callout > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 354.15,
+          "top": 756.61,
+          "right": 615.14,
+          "bottom": 787.82,
+          "width": 260.99,
+          "height": 31.21
+        },
+        "containerSelector": "#press-head > rect:nth-of-type(1)",
+        "text": "SALTO 2 · SIN DIR.",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 467.53,
+          "top": 732.45,
+          "right": 531.97,
+          "bottom": 1044.58,
+          "width": 64.44,
+          "height": 312.14
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 354.15,
+          "y": 756.61,
+          "width": 260.99,
+          "height": 31.21
+        },
+        "firstSeen": 11.667,
+        "lastSeen": 11.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          11.667
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 12.737,
+        "selector": "#st-crm > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 134.54,
+          "top": 982.59,
+          "right": 179.68,
+          "bottom": 1016.7,
+          "width": 45.14,
+          "height": 34.11
+        },
+        "containerSelector": "#crate-409 > text:nth-of-type(1)",
+        "text": "CRM",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 134.54,
+          "y": 982.59,
+          "width": 45.14,
+          "height": 34.11
+        },
+        "firstSeen": 12.737,
+        "lastSeen": 12.737,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          12.737
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 15,
+        "selector": "#crate-409 > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 204.45,
+          "top": 1339.84,
+          "right": 326.61,
+          "bottom": 1400.09,
+          "width": 122.16,
+          "height": 60.25
+        },
+        "containerSelector": "#press-rig > rect:nth-of-type(3)",
+        "text": "ERROR",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 315,
+          "top": 1005,
+          "right": 335,
+          "bottom": 1385,
+          "width": 20,
+          "height": 380
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 204.45,
+          "y": 1339.84,
+          "width": 122.16,
+          "height": 60.25
+        },
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 15,
+        "selector": "#crate-409 > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 215.36,
+          "top": 1385.03,
+          "right": 325.96,
+          "bottom": 1426.17,
+          "width": 110.6,
+          "height": 41.14
+        },
+        "containerSelector": "#crate-409 > rect:nth-of-type(1)",
+        "text": "SIN STOCK",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 167.43,
+          "top": 1298.69,
+          "right": 362.04,
+          "bottom": 1435.66,
+          "width": 194.61,
+          "height": 136.98
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 215.36,
+          "y": 1385.03,
+          "width": 110.6,
+          "height": 41.14
+        },
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 15,
+        "selector": "#c408-slot-txt",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 436.51,
+          "top": 1393.89,
+          "right": 544.36,
+          "bottom": 1432.61,
+          "width": 107.85,
+          "height": 38.72
+        },
+        "containerSelector": "#c408-slot-bg",
+        "text": "SIN DIR.",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 381.9,
+          "top": 1386.32,
+          "right": 598.33,
+          "bottom": 1438.46,
+          "width": 216.43,
+          "height": 52.14
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 436.51,
+          "y": 1393.89,
+          "width": 107.85,
+          "height": 38.72
+        },
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 15,
+        "selector": "#err-tag-2 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 377.5,
+          "top": 1018,
+          "right": 662.5,
+          "bottom": 1052,
+          "width": 285,
+          "height": 34
+        },
+        "containerSelector": "#press-head > rect:nth-of-type(2)",
+        "text": "ERROR #2 · SIN DIR.",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 290,
+          "top": 948.5,
+          "right": 710,
+          "bottom": 1044.5,
+          "width": 420,
+          "height": 96
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 377.5,
+          "y": 1018,
+          "width": 285,
+          "height": 34
+        },
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 15,
+        "selector": "#climax-title > div:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 84,
+          "top": 170,
+          "right": 564.48,
+          "bottom": 207,
+          "width": 480.48,
+          "height": 37
+        },
+        "containerSelector": "#cam1 > g:nth-of-type(1) > rect:nth-of-type(1)",
+        "text": "CADENA DE 4 HOJAS MANUALES",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 132,
+          "top": -25,
+          "right": 154,
+          "bottom": 1595,
+          "width": 22,
+          "height": 1620
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 84,
+          "y": 170,
+          "width": 480.48,
+          "height": 37
+        },
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 15,
+        "selector": "#climax-title > div:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 84,
+          "top": 207,
+          "right": 406.52,
+          "bottom": 311,
+          "width": 322.52,
+          "height": 104
+        },
+        "containerSelector": "#cam1 > g:nth-of-type(1) > rect:nth-of-type(1)",
+        "text": "3 saltos.",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 132,
+          "top": -25,
+          "right": 154,
+          "bottom": 1595,
+          "width": 22,
+          "height": 1620
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 84,
+          "y": 207,
+          "width": 322.52,
+          "height": 104
+        },
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 15,
+        "selector": "#climax-title > div:nth-of-type(2) > span:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 84,
+          "top": 291.27,
+          "right": 470.06,
+          "bottom": 395.27,
+          "width": 386.06,
+          "height": 104
+        },
+        "containerSelector": "#cam1 > g:nth-of-type(1) > rect:nth-of-type(1)",
+        "text": "Todo roto.",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 132,
+          "top": -25,
+          "right": 154,
+          "bottom": 1595,
+          "width": 22,
+          "height": 1620
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 30
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 84,
+          "y": 291.27,
+          "width": 386.06,
+          "height": 104
+        },
+        "firstSeen": 15,
+        "lastSeen": 15,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          15
+        ]
+      }
+    ],
+    "duration": 30,
+    "samples": [
+      1.667,
+      5,
+      8.333,
+      11.667,
+      15,
+      18.333,
+      21.667,
+      25,
+      28.333,
+      29.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 85,
+    "truncated": true,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 3.24:1; WCAG AA requires 4.5:1.",
+        "text": "SIN DIR.",
+        "fg": "rgb(184,107,17)",
+        "bg": "rgb(233,229,220)",
+        "ratio": 3.24,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(150,87,14)",
+        "large": false,
+        "selector": "#c408-slot-txt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 436.5053405761719,
+          "y": 1393.8935546875,
+          "width": 107.85324096679688,
+          "height": 38.7205810546875
+        },
+        "time": 15,
+        "times": [
+          15
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.667,
+      8.333,
+      15,
+      21.667,
+      28.333
+    ],
+    "checked": 83,
+    "passed": 82
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 15,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"CTRL+V\" renders at 14 px for 18.25 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CTRL+V",
+        "selector": "#key-plunger > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 630.8,
+          "y": 752,
+          "width": 50.4,
+          "height": 18
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 14,
+        "floorPx": 28,
+        "seconds": 18.25,
+        "elements": [
+          {
+            "selector": "#key-plunger > text:nth-of-type(2)",
+            "text": "CTRL+V",
+            "fontPx": 14,
+            "time": 0,
+            "seconds": 18.25,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, all at about 20 px (e.g. \"PEDIDO #408\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "PEDIDO #408",
+        "selector": "#crate-408-inner > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 98,
+          "y": 459,
+          "width": 151.81,
+          "height": 30
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          12.75,
+          24.75
+        ],
+        "fontPx": 19.57,
+        "floorPx": 28,
+        "seconds": 18.25,
+        "elements": [
+          {
+            "selector": "#crate-408-inner > text:nth-of-type(1)",
+            "text": "PEDIDO #408",
+            "fontPx": 19.57,
+            "time": 0,
+            "seconds": 18.25,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#c408-price",
+            "text": "$1.200",
+            "fontPx": 19.57,
+            "time": 0,
+            "seconds": 18.25,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#crate-407 > text:nth-of-type(3)",
+            "text": "DUPLICADO",
+            "fontPx": 20,
+            "time": 0,
+            "seconds": 18.25,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#crate-409 > text:nth-of-type(3)",
+            "text": "SIN STOCK",
+            "fontPx": 20,
+            "time": 12.75,
+            "seconds": 5.5,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#cap-408 > text:nth-of-type(2)",
+            "text": "12 UDS",
+            "fontPx": 20.16,
+            "time": 24.75,
+            "seconds": 3,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, all at about 22 px (e.g. \"#407\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "#407",
+        "selector": "#crate-407 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 628.56,
+          "y": 1821.73,
+          "width": 55.56,
+          "height": 34.36
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          12.75
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 18.25,
+        "elements": [
+          {
+            "selector": "#crate-407 > text:nth-of-type(1)",
+            "text": "#407",
+            "fontPx": 22,
+            "time": 0,
+            "seconds": 18.25,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#c408-tag-attached > text:nth-of-type(1)",
+            "text": "CLL 14 #8",
+            "fontPx": 22,
+            "time": 0,
+            "seconds": 9.5,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#crate-409 > text:nth-of-type(1)",
+            "text": "#409",
+            "fontPx": 22,
+            "time": 12.75,
+            "seconds": 5.5,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, all at about 25 px (e.g. \"WHATSAPP\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "WHATSAPP",
+        "selector": "#st-whatsapp > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 132,
+          "y": 388,
+          "width": 120,
+          "height": 34
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          5.375,
+          9,
+          9.875
+        ],
+        "fontPx": 25,
+        "floorPx": 28,
+        "seconds": 11.625,
+        "elements": [
+          {
+            "selector": "#st-whatsapp > text:nth-of-type(1)",
+            "text": "WHATSAPP",
+            "fontPx": 25,
+            "time": 0,
+            "seconds": 11.625,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#st-excel > text:nth-of-type(1)",
+            "text": "EXCEL",
+            "fontPx": 25,
+            "time": 0,
+            "seconds": 18.25,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#st-crm > text:nth-of-type(1)",
+            "text": "CRM",
+            "fontPx": 25,
+            "time": 0,
+            "seconds": 18.25,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#err-tag-1 > text:nth-of-type(1)",
+            "text": "ERROR #1 · +$900",
+            "fontPx": 25,
+            "time": 5.375,
+            "seconds": 12.875,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#st-factura > text:nth-of-type(1)",
+            "text": "FACTURA",
+            "fontPx": 25,
+            "time": 9,
+            "seconds": 9.25,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#err-tag-2 > text:nth-of-type(1)",
+            "text": "ERROR #2 · SIN DIR.",
+            "fontPx": 25,
+            "time": 9.875,
+            "seconds": 8.375,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, all at about 24 px (e.g. \"SALTO 1 · 12 → 21\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "SALTO 1 · 12 → 21",
+        "selector": "#salto1-callout > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 670.52,
+          "y": 584.08,
+          "width": 252.99,
+          "height": 32.04
+        },
+        "time": 5.125,
+        "times": [
+          5.125,
+          9.625
+        ],
+        "fontPx": 24,
+        "floorPx": 28,
+        "seconds": 13.125,
+        "elements": [
+          {
+            "selector": "#salto1-callout > text:nth-of-type(1)",
+            "text": "SALTO 1 · 12 → 21",
+            "fontPx": 24,
+            "time": 5.125,
+            "seconds": 13.125,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#salto2-callout > text:nth-of-type(1)",
+            "text": "SALTO 2 · SIN DIR.",
+            "fontPx": 24,
+            "time": 9.625,
+            "seconds": 8.625,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"CLL 14 #8\" renders at 23 px for 1.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CLL 14 #8",
+        "selector": "#torn-tag > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 197.02,
+          "y": 1074.18,
+          "width": 124.13,
+          "height": 78.37
+        },
+        "time": 9.5,
+        "times": [
+          9.5
+        ],
+        "fontPx": 22.66,
+        "floorPx": 28,
+        "seconds": 1,
+        "elements": [
+          {
+            "selector": "#torn-tag > text:nth-of-type(1)",
+            "text": "CLL 14 #8",
+            "fontPx": 22.66,
+            "time": 9.5,
+            "seconds": 1,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"SIN DIR.\" renders at 19 px for 8.50 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "SIN DIR.",
+        "selector": "#c408-slot-txt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 192.06,
+          "y": 1093.48,
+          "width": 108.78,
+          "height": 29.87
+        },
+        "time": 9.75,
+        "times": [
+          9.75
+        ],
+        "fontPx": 18.72,
+        "floorPx": 28,
+        "seconds": 8.5,
+        "elements": [
+          {
+            "selector": "#c408-slot-txt",
+            "text": "SIN DIR.",
+            "fontPx": 18.72,
+            "time": 9.75,
+            "seconds": 8.5,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"1 entrada. 0 saltos.\" (4 words) is on screen 0.72 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "1 entrada. 0 saltos.",
+        "selector": "div.silence-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 311.1,
+          "y": 751.41,
+          "width": 415.78,
+          "height": 216.7600000000001
+        },
+        "time": 18.234,
+        "words": 4,
+        "seconds": 0.719,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 17.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.25,
+            "opacity": 0.79,
+            "heightPx": 217
+          },
+          {
+            "time": 18.375,
+            "opacity": 1,
+            "heightPx": 219
+          },
+          {
+            "time": 18.5,
+            "opacity": 1,
+            "heightPx": 219
+          },
+          {
+            "time": 18.625,
+            "opacity": 1,
+            "heightPx": 219
+          },
+          {
+            "time": 18.75,
+            "opacity": 1,
+            "heightPx": 219
+          },
+          {
+            "time": 18.875,
+            "opacity": 0.88,
+            "heightPx": 219
+          },
+          {
+            "time": 19,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.25,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"SIN COPIAR · SIN PEGAR\" (4 words) is on screen 0.72 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "SIN COPIAR · SIN PEGAR",
+        "selector": "div.silence-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 309.91,
+          "y": 981,
+          "width": 418.18,
+          "height": 39.60000000000002
+        },
+        "time": 18.234,
+        "words": 4,
+        "seconds": 0.719,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 17.875,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 18.25,
+            "opacity": 0.79,
+            "heightPx": 40
+          },
+          {
+            "time": 18.375,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 18.5,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 18.625,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 18.75,
+            "opacity": 1,
+            "heightPx": 40
+          },
+          {
+            "time": 18.875,
+            "opacity": 0.88,
+            "heightPx": 40
+          },
+          {
+            "time": 19,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.125,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.25,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, all at about 17 px (e.g. \"REGISTRO\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "REGISTRO",
+        "selector": "#ring-2 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 469.62,
+          "y": 860.97,
+          "width": 80.76,
+          "height": 21.73
+        },
+        "time": 19.5,
+        "times": [
+          19.25,
+          19.5,
+          21.375,
+          25.5
+        ],
+        "fontPx": 16.82,
+        "floorPx": 28,
+        "seconds": 10.5,
+        "elements": [
+          {
+            "selector": "#ring-2 > text:nth-of-type(1)",
+            "text": "REGISTRO",
+            "fontPx": 16.82,
+            "time": 19.5,
+            "seconds": 10.5,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#ring-1 > text:nth-of-type(1)",
+            "text": "WHATSAPP",
+            "fontPx": 17.28,
+            "time": 19.25,
+            "seconds": 10.75,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#cap-409 > text:nth-of-type(1)",
+            "text": "#409 ✓",
+            "fontPx": 17.28,
+            "time": 21.375,
+            "seconds": 5,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#cap-410 > text:nth-of-type(1)",
+            "text": "#410 ✓",
+            "fontPx": 17.28,
+            "time": 25.5,
+            "seconds": 3.375,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"FACTURA\" renders at 15 px for 10.25 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "FACTURA",
+        "selector": "#ring-3 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 708.24,
+          "y": 1299.99,
+          "width": 63.52,
+          "height": 19.53
+        },
+        "time": 19.75,
+        "times": [
+          19.75
+        ],
+        "fontPx": 15.12,
+        "floorPx": 28,
+        "seconds": 10.25,
+        "elements": [
+          {
+            "selector": "#ring-3 > text:nth-of-type(1)",
+            "text": "FACTURA",
+            "fontPx": 15.12,
+            "time": 19.75,
+            "seconds": 10.25,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"$1.200 ✓\" renders at 13 px for 3.38 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "$1.200 ✓",
+        "selector": "#cap-408 > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 220.05,
+          "y": 525,
+          "width": 89.1,
+          "height": 23
+        },
+        "time": 20.25,
+        "times": [
+          20.25
+        ],
+        "fontPx": 12.96,
+        "floorPx": 28,
+        "seconds": 3.375,
+        "elements": [
+          {
+            "selector": "#cap-408 > text:nth-of-type(3)",
+            "text": "$1.200 ✓",
+            "fontPx": 12.96,
+            "time": 20.25,
+            "seconds": 3.375,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, all at about 16 px (e.g. \"#408\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "#408",
+        "selector": "#cap-408 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 138.19,
+          "y": 506,
+          "width": 52.82,
+          "height": 29
+        },
+        "time": 20.25,
+        "times": [
+          20.25,
+          20.75,
+          21.875,
+          23.125
+        ],
+        "fontPx": 15.84,
+        "floorPx": 28,
+        "seconds": 3.375,
+        "elements": [
+          {
+            "selector": "#cap-408 > text:nth-of-type(1)",
+            "text": "#408",
+            "fontPx": 15.84,
+            "time": 20.25,
+            "seconds": 3.375,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#ring-1-ok > text:nth-of-type(1)",
+            "text": "✓ OK",
+            "fontPx": 15.84,
+            "time": 20.75,
+            "seconds": 9.25,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#ring-2-ok > text:nth-of-type(1)",
+            "text": "✓ OK",
+            "fontPx": 15.84,
+            "time": 21.875,
+            "seconds": 8.125,
+            "sourceFile": "compositions/escena.html"
+          },
+          {
+            "selector": "#ring-3-ok > text:nth-of-type(1)",
+            "text": "✓ OK",
+            "fontPx": 15.84,
+            "time": 23.125,
+            "seconds": 6.875,
+            "sourceFile": "compositions/escena.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's closing card (2 lines) is on screen 0.21 s (±0.01 s), under the 2.00 s its longest line \"12 UDS\" needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "12 UDS",
+        "selector": "#cap-408 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 321.71,
+          "y": 1168.23,
+          "width": 69.62,
+          "height": 41.77999999999997
+        },
+        "time": 29.789,
+        "words": 2,
+        "seconds": 0.215,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 29.5,
+            "opacity": 1,
+            "heightPx": 24
+          },
+          {
+            "time": 29.625,
+            "opacity": 1,
+            "heightPx": 24
+          },
+          {
+            "time": 29.75,
+            "opacity": 1,
+            "heightPx": 27
+          },
+          {
+            "time": 29.875,
+            "opacity": 1,
+            "heightPx": 42
+          }
+        ],
+        "elements": [
+          {
+            "selector": "#cap-410 > text:nth-of-type(1)",
+            "text": "#410 ✓",
+            "words": 1,
+            "time": 29.703,
+            "seconds": 0.301
+          },
+          {
+            "selector": "#cap-408 > text:nth-of-type(2)",
+            "text": "12 UDS",
+            "words": 2,
+            "time": 29.789,
+            "seconds": 0.215
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's closing card (2 lines) is on screen 0.17 s (±0.01 s), under the 2.00 s its longest line \"$1.200 ✓\" needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "$1.200 ✓",
+        "selector": "#cap-408 > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/escena.html",
+        "bbox": {
+          "x": 329.55,
+          "y": 1193.29,
+          "width": 66.21999999999997,
+          "height": 33.82999999999993
+        },
+        "time": 29.836,
+        "words": 1,
+        "seconds": 0.168,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 29.5,
+            "opacity": 1,
+            "heightPx": 17
+          },
+          {
+            "time": 29.625,
+            "opacity": 1,
+            "heightPx": 17
+          },
+          {
+            "time": 29.75,
+            "opacity": 1,
+            "heightPx": 19
+          },
+          {
+            "time": 29.875,
+            "opacity": 1,
+            "heightPx": 34
+          }
+        ],
+        "elements": [
+          {
+            "selector": "#cap-408 > text:nth-of-type(3)",
+            "text": "$1.200 ✓",
+            "words": 1,
+            "time": 29.836,
+            "seconds": 0.168
+          },
+          {
+            "selector": "#cap-408 > text:nth-of-type(1)",
+            "text": "#408",
+            "words": 1,
+            "time": 29.867,
+            "seconds": 0.137
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 240
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

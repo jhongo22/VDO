@@ -1,0 +1,20 @@
+{
+  "musica": "assets/voz/musica-corte.wav",
+  "musica_db": -22,
+  "sfx_db": -10,
+  "voz_fx": "natural",
+  "sonidos": [
+    { "t": 0.02, "tipo": "whoosh", "ganancia": 0.45 },
+    { "en": "factura", "offset": -0.02, "tipo": "click", "ganancia": 0.6 },
+    { "en": "Sesenta", "offset": -0.04, "tipo": "dinero", "ganancia": 0.55 },
+    { "en": "veinte", "offset": 0.0, "tipo": "click", "ganancia": 0.5 },
+    { "en": "mil doscientos", "offset": -0.03, "tipo": "pop", "ganancia": 0.55 },
+    { "en": "cinco", "offset": -0.05, "tipo": "click", "ganancia": 0.6 },
+    { "en": "mil quinientos", "offset": -0.02, "tipo": "dinero", "ganancia": 0.5 },
+    { "en": "sistema propio", "offset": -0.05, "tipo": "feedback", "ganancia": 0.48 },
+    { "en": "construirlo", "offset": -0.02, "tipo": "click", "ganancia": 0.65 },
+    { "en": "cero", "offset": -0.04, "tipo": "pop", "ganancia": 0.5 },
+    { "t": 35.62, "tipo": "whoosh", "ganancia": 0.45 },
+    { "en": "Autonomek", "offset": -0.04, "tipo": "notificacion", "ganancia": 0.42 }
+  ]
+}

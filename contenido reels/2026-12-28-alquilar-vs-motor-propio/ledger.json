@@ -1,0 +1,39 @@
+{
+  "fps": 60,
+  "width": 1080,
+  "height": 1920,
+  "current": "Z_BACK",
+  "clips": [
+    {
+      "id": "escena",
+      "src": "compositions/escena.html",
+      "start": 0,
+      "duration": 35.85,
+      "trackIndex": 0
+    },
+    {
+      "id": "cierre",
+      "src": "compositions/cierre.html",
+      "start": 35.48,
+      "duration": 7.162,
+      "trackIndex": 1
+    }
+  ],
+  "seams": [
+    {
+      "from": "escena",
+      "to": "cierre",
+      "at": 35.72,
+      "type": "inverse-zoom-through",
+      "axis": "Z",
+      "direction": "BACK",
+      "outDuration": 0.24,
+      "inDuration": 0.28,
+      "outScale": 0.86,
+      "inScale": 1.18,
+      "outEase": "power4.in",
+      "inEase": "power4.out",
+      "note": "Pull-out desde la máquina en sincronía hacia el cierre sobrio con isotipo oficial Keystone A (mismo signo d(scale)/dt < 0 en ambos lados)."
+    }
+  ]
+}

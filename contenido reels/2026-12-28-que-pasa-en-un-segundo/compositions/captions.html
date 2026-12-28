@@ -1,0 +1,124 @@
+<template>
+  <style>
+    #captions-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: transparent;
+      pointer-events: none;
+    }
+    .cap-stage {
+      position: absolute;
+      left: 84px;
+      width: 876px; /* despeja rail derecho (x > 960) */
+      top: 1352px;  /* zona segura 9:16 por encima de los 320px inferiores (y > 1600) */
+      height: 196px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .cap-page {
+      position: absolute;
+      max-width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px 15px;
+      padding: 15px 28px;
+      background: rgba(242, 239, 233, 0.95);
+      border: 2.2px solid #161B22;
+      border-radius: 5px;
+      box-shadow: 4px 4px 0 rgba(22, 27, 34, 0.16);
+      opacity: 0;
+    }
+    .cap-word {
+      display: inline-block;
+      font-family: 'Inter Tight', 'Inter', sans-serif;
+      font-weight: 800;
+      font-size: 55px;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #6B7280;
+      transform-origin: 50% 68%;
+    }
+  </style>
+
+  <div id="captions-root" data-composition-id="captions" data-width="1080" data-height="1920" data-duration="39.995">
+    <div id="cap-stage" class="cap-stage"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const stage = document.getElementById('cap-stage');
+      const tl = gsap.timeline({ paused: true });
+
+      const raw = window.TIMELINE || {};
+      const arr = Array.isArray(raw) ? raw : (raw.palabras || raw.words || []);
+      const tokens = arr.map((w) => ({
+        text: String(w.w ?? w.palabra ?? w.text ?? '').trim(),
+        start: Number(w.s ?? w.inicio ?? w.start ?? 0),
+        end: Number(w.e ?? w.fin ?? w.end ?? 0)
+      })).filter((w) => w.text.length > 0);
+
+      const pages = [];
+      let cur = [];
+      for (let i = 0; i < tokens.length; i++) {
+        const tok = tokens[i];
+        const prev = cur[cur.length - 1];
+        const gap = prev ? tok.start - prev.end : 0;
+        const endsSent = prev && /[.?!…]$/.test(prev.text);
+        const endsClause = prev && /[,;:]$/.test(prev.text);
+        if (cur.length >= 3 || (cur.length > 0 && (gap > 0.30 || endsSent || endsClause))) {
+          pages.push(cur);
+          cur = [];
+        }
+        cur.push(tok);
+      }
+      if (cur.length) pages.push(cur);
+
+      const INK = '#161B22';
+      const COBALT = '#1D4ED8';
+      const MUTED = '#7A8390';
+
+      pages.forEach((page, pIdx) => {
+        const pageStart = pIdx === 0 ? 0 : Math.max(0, page[0].start - 0.03);
+        const nextPage = pages[pIdx + 1];
+        const nextStart = nextPage ? Math.max(pageStart + 0.08, nextPage[0].start - 0.03) : null;
+        const naturalEnd = page[page.length - 1].end + 0.35;
+        const pageEnd = nextStart !== null ? Math.min(nextStart, naturalEnd) : naturalEnd + 0.25;
+
+        const pageEl = document.createElement('div');
+        pageEl.className = 'cap-page';
+        stage.appendChild(pageEl);
+
+        if (pIdx === 0) {
+          tl.set(pageEl, { opacity: 1, y: 0 }, 0);
+        } else {
+          tl.set(pageEl, { opacity: 0, y: 0 }, 0);
+          tl.set(pageEl, { opacity: 1, y: 0 }, pageStart);
+        }
+        // Corte limpio sin solapamiento entre páginas de subtítulo
+        tl.set(pageEl, { opacity: 0 }, pageEnd);
+
+        page.forEach((w) => {
+          const span = document.createElement('span');
+          span.className = 'cap-word';
+          span.textContent = w.text;
+          pageEl.appendChild(span);
+
+          const wDur = Math.max(0.08, w.end - w.start);
+          tl.set(span, { color: MUTED, scale: 0.94, y: 3 }, 0);
+          tl.to(span, { scale: 1.06, y: 0, color: COBALT, duration: 0.09, ease: 'power3.out' }, w.start);
+          tl.to(span, { scale: 1.0, y: 0, color: INK, duration: 0.11, ease: 'power2.out' }, w.start + wDur);
+        });
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>

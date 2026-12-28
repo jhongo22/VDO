@@ -1,0 +1,173 @@
+<template>
+  <style>
+    #cap-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      pointer-events: none;
+      font-family: 'InterTightHF', 'InterHF', sans-serif;
+    }
+    /* Safe zone 900x1400: x 90..960, y 120..1600 -> captions anchored at y ~1390..1520 */
+    #cap-stage {
+      position: absolute;
+      left: 84px;
+      width: 876px;
+      top: 1388px;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cap-page {
+      position: absolute;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 14px 28px 16px 28px;
+      background: #15181C;
+      border: 2.5px solid #15181C;
+      box-shadow: 6px 6px 0 rgba(21, 24, 28, 0.16);
+      visibility: hidden;
+      opacity: 0;
+      max-width: 860px;
+      white-space: nowrap;
+    }
+    .cap-word {
+      display: inline-block;
+      font-family: 'InterTightHF', sans-serif;
+      font-weight: 800;
+      font-size: 54px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #D7D2C8;
+      transform-origin: 50% 72%;
+      position: relative;
+    }
+    .cap-word.is-warn {
+      color: #F2EFE9;
+    }
+    .cap-word-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -4px;
+      height: 5px;
+      background: #D23A3A;
+      transform: scaleX(0);
+      transform-origin: 0% 50%;
+    }
+    .cap-word.line-ink .cap-word-line {
+      background: #F2EFE9;
+    }
+  </style>
+
+  <div id="cap-root" data-composition-id="captions" data-start="0" data-duration="34.4" data-width="1080" data-height="1920">
+    <div id="cap-stage"></div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/voz/timeline.js"></script>
+  <script>
+    (function () {
+      const stage = document.getElementById('cap-stage');
+      const tl = gsap.timeline({ paused: true });
+      const data = window.TIMELINE || { palabras: [], dur: 33.6 };
+      const words = data.palabras || [];
+
+      // Group words into crisp 2-3 word pages (max 21 chars per page for instant mobile scan)
+      const pages = [];
+      let cur = [];
+      for (let i = 0; i < words.length; i++) {
+        const w = words[i];
+        const prev = cur[cur.length - 1];
+        const gap = prev ? (w.s - prev.e) : 0;
+        const curLen = cur.map(x => x.w).join(' ').length;
+        const endsPunct = prev && /[.?!]$/.test(prev.w);
+        if (cur.length && (endsPunct || gap > 0.28 || cur.length >= 3 || (curLen + w.w.length + 1) > 20)) {
+          pages.push(cur);
+          cur = [];
+        }
+        cur.push(w);
+      }
+      if (cur.length) pages.push(cur);
+
+      // Words highlighted in #D23A3A (public leak / risk warning) — single-accent discipline
+      const redWords = new Set(['pega', 'pegas', 'gratis', 'pública', 'publica', 'entrenar', 'modelos', 'calle', 'terceros', 'chat']);
+      const isAlertBeat = (t) => (t < 8.8) || (t >= 31.8);
+
+      const { curve } = MotionKit;
+      const popEase = curve('kit.whip');
+      const leaveEase = curve('kit.leave');
+
+      pages.forEach((pg, pi) => {
+        const pageEl = document.createElement('div');
+        pageEl.className = 'cap-page';
+        const pageStart = Math.max(0, pg[0].s - 0.04);
+        const nextStart = pages[pi + 1] ? Math.max(0, pages[pi + 1][0].s - 0.04) : (pg[pg.length - 1].e + 0.38);
+        const pageEnd = Math.min(nextStart, pg[pg.length - 1].e + 0.42);
+
+        const spans = pg.map((w) => {
+          const span = document.createElement('span');
+          const clean = w.w.toLowerCase().replace(/[^a-záéíóúüñ0-9]/g, '');
+          const useRed = isAlertBeat(w.s) || redWords.has(clean);
+          span.className = 'cap-word' + (useRed ? '' : ' line-ink');
+          span.textContent = w.w;
+          const bar = document.createElement('span');
+          bar.className = 'cap-word-line';
+          span.appendChild(bar);
+          pageEl.appendChild(span);
+          return { span, bar, w, useRed, clean };
+        });
+
+        stage.appendChild(pageEl);
+
+        // Hard crisp drafting-plate entrance on frame 0 (zero washed-out mid-fade!)
+        if (pi === 0) {
+          tl.set(pageEl, { autoAlpha: 1, y: 0, scale: 1 }, 0);
+        } else {
+          tl.set(pageEl, { autoAlpha: 1, y: 8, scale: 0.97 }, pageStart);
+          tl.to(pageEl, { y: 0, scale: 1, duration: 0.08, ease: popEase }, pageStart);
+        }
+
+        // Per-word active illumination synced to real ElevenLabs timestamps
+        spans.forEach(({ span, bar, w, useRed }) => {
+          const activeColor = useRed ? '#FF6A64' : '#FAF8F4';
+          const settledColor = '#E6E1D8';
+          const ws = Math.max(0, w.s);
+          const we = Math.max(ws + 0.08, w.e);
+
+          tl.fromTo(span,
+            { color: '#ABA59B', scale: 0.95 },
+            { color: activeColor, scale: 1.07, duration: 0.10, ease: popEase, immediateRender: false },
+            ws
+          );
+          tl.fromTo(bar,
+            { scaleX: 0 },
+            { scaleX: 1, duration: Math.min(0.18, Math.max(0.08, (we - ws) * 0.7)), ease: curve('kit.reveal'), immediateRender: false },
+            ws
+          );
+          tl.to(span,
+            { color: settledColor, scale: 1.0, duration: 0.12, ease: curve('kit.land') },
+            we
+          );
+          tl.to(bar,
+            { scaleX: 0, opacity: 0.4, duration: 0.10, ease: leaveEase },
+            we
+          );
+        });
+
+        // Instant clean cut out before next page (zero grey semi-transparent transition frames!)
+        tl.set(pageEl, { autoAlpha: 0 }, Math.max(pageStart + 0.12, pageEnd));
+      });
+
+      // Ensure timeline extends cleanly to root duration
+      tl.to({}, { duration: 34.4 }, 0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['captions'] = tl;
+    })();
+  </script>
+</template>
