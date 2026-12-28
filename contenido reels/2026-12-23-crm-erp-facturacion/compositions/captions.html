@@ -14,13 +14,13 @@
       pointer-events: none;
       overflow: hidden;
     }
-    /* Positioned safely in y=1260..1470 (above Reels bottom 320px UI, below title block at y=1196) */
+    /* Safe zone 9:16: x=70..960 (clears 120px right UI), y=1404..1580 (below Zone 3 at 1376, clears 320px bottom UI) */
     #cap-box {
       position: absolute;
-      left: 76px;
-      width: 874px;
-      top: 1264px;
-      height: 190px;
+      left: 70px;
+      width: 890px;
+      top: 1404px;
+      height: 176px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -31,7 +31,7 @@
       flex-wrap: wrap;
       justify-content: center;
       align-items: center;
-      gap: 14px 22px;
+      gap: 12px 20px;
       max-width: 860px;
       padding: 16px 28px;
       background: #25282D;
@@ -43,7 +43,7 @@
     .cap-word {
       font-family: 'Inter Tight', sans-serif;
       font-weight: 800;
-      font-size: 52px;
+      font-size: 50px;
       line-height: 1.08;
       letter-spacing: -0.015em;
       color: #F3F0EA;
@@ -52,7 +52,7 @@
     }
   </style>
 
-  <div id="cap-root" data-composition-id="captions" data-width="1080" data-height="1920" data-start="0" data-duration="44.10">
+  <div id="cap-root" data-composition-id="captions" data-width="1080" data-height="1920" data-start="0" data-duration="52.558">
     <div id="cap-box"></div>
   </div>
 
@@ -60,8 +60,10 @@
   <script src="assets/voz/timeline.js"></script>
   <script>
     (function () {
+      const DUR = 52.558;
       const box = document.getElementById('cap-box');
-      const raw = (window.__TIMELINE && window.__TIMELINE.palabras) ? window.__TIMELINE.palabras : [];
+      const tlData = window.__TIMELINE || window.TIMELINE || {};
+      const raw = Array.isArray(tlData.palabras) ? tlData.palabras : [];
 
       // Merge spelled acronyms ("C R M" -> "CRM", "E R P" -> "ERP")
       const words = [];
@@ -87,17 +89,17 @@
         words.push({ w: cur.w, s: cur.s, e: cur.e });
       }
 
-      // Color highlight per concept (matches exact mechanism coding!)
+      // Color highlight synced to mechanism color coding (high contrast on #25282D)
       function activeColor(txt) {
         const t = txt.toLowerCase();
-        if (t.includes('crm') || t.includes('antes')) return '#6CB4DF';
-        if (t.includes('erp') || t.includes('durante') || t.includes('inventario') || t.includes('costos') || t.includes('operación')) return '#F5C463';
-        if (t.includes('facturación') || t.includes('facturas') || t.includes('después') || t.includes('cobro') || t.includes('engran')) return '#55D099';
-        if (t.includes('stock') || t.includes('quita') || t.includes('doble') || t.includes('recomprar') || t.includes('mezclas')) return '#FF7A61';
+        if (/(crm|cliente|clientes|contacto|memoria|vendedor|ana|atrapa|llamarla)/.test(t)) return '#6CB4DF';
+        if (/(erp|bodega|inventario|entregar|costaron|negocio|descuenta|cincuenta|camisetas)/.test(t)) return '#F5C463';
+        if (/(facturación|factura|legal|impuestos|pago|cobrar|dinero)/.test(t)) return '#55D099';
+        if (/(mala|noticia|saca|existen|espera|vuelve|rompe|reemplaza|hará)/.test(t)) return '#FF7A61';
         return '#F5C463';
       }
 
-      // Group into crisp 2-4 word pages (break on sentence punctuation or max 4 words / 22 chars)
+      // Group into crisp 2-4 word pages
       const pages = [];
       let buf = [];
       for (let i = 0; i < words.length; i++) {
@@ -125,7 +127,7 @@
         box.appendChild(div);
 
         const pStart = Math.max(0, pg[0].s - 0.04);
-        const nextStart = (pi < pages.length - 1) ? Math.max(pStart + 0.12, pages[pi + 1][0].s - 0.05) : 44.08;
+        const nextStart = (pi < pages.length - 1) ? Math.max(pStart + 0.12, pages[pi + 1][0].s - 0.05) : DUR - 0.02;
         const pEnd = Math.min(nextStart, pg[pg.length - 1].e + 0.38);
 
         tl.set(div, { opacity: 1 }, pStart);
@@ -148,6 +150,7 @@
         });
       });
 
+      tl.set({}, {}, DUR);
       window.__timelines = window.__timelines || {};
       window.__timelines['captions'] = tl;
     })();

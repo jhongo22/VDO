@@ -1,0 +1,4850 @@
+﻿node.exe : [hyperframes] .env: ignoring CARTESIA_API_KEY, XKIRO_API_KEY (a project .env only sets the CLI's own 
+settings)
+En línea: 1 Carácter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([hyperframes] ....s own settings):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[hyperframes] check: the report is saved to C:\Users\Usuario\Desktop\Proyectos\AUTONOMEK\VDO\contenido 
+reels\2026-12-23-crm-erp-facturacion\.hyperframes\artifacts\checks\62fcc687-6972-4f9f-9b7f-83b02473a5b9.json when the 
+check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] still looking at the project's files, large new ones take a while
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 3/10
+[hyperframes] check: samples 6/10
+[hyperframes] check: samples 9/10
+[hyperframes] check: samples 10/10
+[hyperframes] check: running the overlap pass
+[hyperframes] check: still running the overlap pass — craft frames from 8.989s (0 s in this step)
+[hyperframes] check: craft 106/421
+[hyperframes] check: craft 212/421
+[hyperframes] check: craft 318/421
+[hyperframes] check: craft 421/421
+[hyperframes] check: overlap 6/23
+[hyperframes] check: overlap 12/23
+[hyperframes] check: still running the overlap pass — overlap probes from 37.583s (0 s in this step)
+[hyperframes] check: overlap 18/23
+[hyperframes] check: overlap 23/23
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 640 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\VDO\\contenido reels\\2026-12-23-crm-erp-facturacion\\compositions\\mechanism.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"mechanism\", a tween on scale, x, y, rotation of #punch ends at 50.356 s, 0.016 s after a later tween on scale, x, y, rotation ends at 50.340 s. For that tail the earlier tween takes scale, x, y, rotation back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 50.299 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60",
+          "data-start": "0",
+          "data-duration": "52.558"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 50.339999999999996
+      },
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"mechanism\", a tween on scale, x, y, rotation of #punch ends at 50.476 s, 0.038 s after a later tween on scale, x, y, rotation ends at 50.438 s. For that tail the earlier tween takes scale, x, y, rotation back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 50.397 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-fps": "60",
+          "data-start": "0",
+          "data-duration": "52.558"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1080,
+          "height": 1920
+        },
+        "time": 50.437599999999996
+      }
+    ]
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 15,
+    "warningCount": 65,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 854.54,
+          "top": 307.07,
+          "right": 968.79,
+          "bottom": 334.07,
+          "width": 114.25,
+          "height": 27
+        },
+        "containerSelector": "#hud-band",
+        "text": "01 · CRM",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 854.54,
+          "y": 307.07,
+          "width": 114.25,
+          "height": 27
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 261.22,
+          "top": 338.07,
+          "right": 344.12,
+          "bottom": 356.07,
+          "width": 82.9,
+          "height": 18
+        },
+        "containerSelector": "#hud-band",
+        "text": "CLIENTES",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 261.22,
+          "y": 338.07,
+          "width": 82.9,
+          "height": 18
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 43.798,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          20.439,
+          26.279,
+          37.959,
+          43.798
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 16.443,
+        "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 756.68,
+          "top": 1502.87,
+          "right": 1035.44,
+          "bottom": 1535.81,
+          "width": 278.76,
+          "height": 32.94
+        },
+        "containerSelector": "#cap-box > div:nth-of-type(12) > span:nth-of-type(4)",
+        "text": "03 · FACTURACIÓN",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 756.68,
+          "y": 1502.87,
+          "width": 278.76,
+          "height": 32.94
+        },
+        "firstSeen": 16.443,
+        "lastSeen": 17.03,
+        "occurrences": 3,
+        "heldMs": 586.9999999999998,
+        "times": [
+          16.443,
+          16.736,
+          17.03
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 20.439,
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(3)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 766.83,
+          "top": 326.85,
+          "right": 987.57,
+          "bottom": 351.54,
+          "width": 220.74,
+          "height": 24.69
+        },
+        "containerSelector": "#hud-band",
+        "text": "FICHA DEL CLIENTE",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 766.83,
+          "y": 326.85,
+          "width": 220.74,
+          "height": 24.69
+        },
+        "firstSeen": 20.439,
+        "lastSeen": 26.279,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20.439,
+          26.279
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 20.439,
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 580.81,
+          "top": 691.67,
+          "right": 658.05,
+          "bottom": 714.97,
+          "width": 77.24,
+          "height": 23.3
+        },
+        "containerSelector": "#mech > g:nth-of-type(8) > g:nth-of-type(7) > text:nth-of-type(1)",
+        "text": "BODEGA",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 580.81,
+          "y": 691.67,
+          "width": 77.24,
+          "height": 23.3
+        },
+        "firstSeen": 19.085,
+        "lastSeen": 25.839,
+        "occurrences": 25,
+        "heldMs": 6753.999999999998,
+        "times": [
+          19.085,
+          19.379,
+          19.673,
+          19.966,
+          20.26,
+          20.439,
+          20.553,
+          20.847,
+          21.141,
+          21.434,
+          21.728,
+          22.022,
+          22.315,
+          22.609,
+          22.902,
+          23.196,
+          23.49,
+          23.783,
+          24.077,
+          24.37,
+          24.664,
+          24.958,
+          25.251,
+          25.545,
+          25.839
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 26.279,
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 534.7,
+          "top": 349.72,
+          "right": 636.14,
+          "bottom": 376.17,
+          "width": 101.44,
+          "height": 26.45
+        },
+        "containerSelector": "#hud-band",
+        "text": "MEMORIA",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.33,
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 534.7,
+          "y": 349.72,
+          "width": 101.44,
+          "height": 26.45
+        },
+        "firstSeen": 26.279,
+        "lastSeen": 32.119,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.279,
+          32.119
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 26.279,
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(11) > text:nth-of-type(2)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 801.62,
+          "top": 311.77,
+          "right": 993.15,
+          "bottom": 343.97,
+          "width": 191.53,
+          "height": 32.2
+        },
+        "containerSelector": "#hud-band",
+        "text": "Ana · 555 0123",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 801.62,
+          "y": 311.77,
+          "width": 191.53,
+          "height": 32.2
+        },
+        "firstSeen": 26.279,
+        "lastSeen": 32.119,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.279,
+          32.119
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 26.279,
+        "selector": "#mech > g:nth-of-type(7) > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 7.26,
+          "top": 333.62,
+          "right": 59.58,
+          "bottom": 353.17,
+          "width": 52.32,
+          "height": 19.55
+        },
+        "containerSelector": "#hud-band",
+        "text": "MOTOR",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 7.26,
+          "y": 333.62,
+          "width": 52.32,
+          "height": 19.55
+        },
+        "firstSeen": 26.279,
+        "lastSeen": 32.119,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          26.279,
+          32.119
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 774.34,
+          "top": 754.94,
+          "right": 954.42,
+          "bottom": 777.94,
+          "width": 180.08,
+          "height": 23
+        },
+        "containerSelector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(3) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "text": "Ana · 50 camisetas",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 774.34,
+          "y": 754.94,
+          "width": 180.08,
+          "height": 23
+        },
+        "firstSeen": 32.005,
+        "lastSeen": 52.558,
+        "occurrences": 76,
+        "heldMs": 20552.999999999996,
+        "times": [
+          32.005,
+          32.119,
+          32.298,
+          32.592,
+          32.885,
+          33.179,
+          33.473,
+          33.766,
+          34.06,
+          34.354,
+          34.647,
+          34.941,
+          35.234,
+          35.528,
+          35.822,
+          36.115,
+          36.409,
+          36.703,
+          36.996,
+          37.29,
+          37.583,
+          37.877,
+          37.959,
+          38.171,
+          38.464,
+          38.758,
+          39.051,
+          39.345,
+          39.639,
+          39.932,
+          40.226,
+          40.52,
+          40.813,
+          41.107,
+          41.4,
+          41.694,
+          41.988,
+          42.281,
+          42.575,
+          42.869,
+          43.162,
+          43.456,
+          43.749,
+          43.798,
+          44.043,
+          44.337,
+          44.63,
+          44.924,
+          45.217,
+          45.511,
+          45.805,
+          46.098,
+          46.392,
+          46.686,
+          46.979,
+          47.273,
+          47.566,
+          47.86,
+          48.154,
+          48.447,
+          48.741,
+          49.035,
+          49.328,
+          49.622,
+          49.638,
+          49.915,
+          50.209,
+          50.503,
+          50.796,
+          51.09,
+          51.384,
+          51.677,
+          51.971,
+          52.264,
+          52.525,
+          52.558
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 774.34,
+          "top": 789.44,
+          "right": 891.26,
+          "bottom": 812.44,
+          "width": 116.92,
+          "height": 23
+        },
+        "containerSelector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(3) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "text": "+ Impuestos",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 774.34,
+          "y": 789.44,
+          "width": 116.92,
+          "height": 23
+        },
+        "firstSeen": 32.005,
+        "lastSeen": 52.558,
+        "occurrences": 76,
+        "heldMs": 20552.999999999996,
+        "times": [
+          32.005,
+          32.119,
+          32.298,
+          32.592,
+          32.885,
+          33.179,
+          33.473,
+          33.766,
+          34.06,
+          34.354,
+          34.647,
+          34.941,
+          35.234,
+          35.528,
+          35.822,
+          36.115,
+          36.409,
+          36.703,
+          36.996,
+          37.29,
+          37.583,
+          37.877,
+          37.959,
+          38.171,
+          38.464,
+          38.758,
+          39.051,
+          39.345,
+          39.639,
+          39.932,
+          40.226,
+          40.52,
+          40.813,
+          41.107,
+          41.4,
+          41.694,
+          41.988,
+          42.281,
+          42.575,
+          42.869,
+          43.162,
+          43.456,
+          43.749,
+          43.798,
+          44.043,
+          44.337,
+          44.63,
+          44.924,
+          45.217,
+          45.511,
+          45.805,
+          46.098,
+          46.392,
+          46.686,
+          46.979,
+          47.273,
+          47.566,
+          47.86,
+          48.154,
+          48.447,
+          48.741,
+          49.035,
+          49.328,
+          49.622,
+          49.638,
+          49.915,
+          50.209,
+          50.503,
+          50.796,
+          51.09,
+          51.384,
+          51.677,
+          51.971,
+          52.264,
+          52.525,
+          52.558
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(2) > text:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 991.76,
+          "top": 789.44,
+          "right": 1038.84,
+          "bottom": 812.44,
+          "width": 47.08,
+          "height": 23
+        },
+        "containerSelector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(3) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "text": "$143",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 991.76,
+          "y": 789.44,
+          "width": 47.08,
+          "height": 23
+        },
+        "firstSeen": 32.005,
+        "lastSeen": 52.558,
+        "occurrences": 76,
+        "heldMs": 20552.999999999996,
+        "times": [
+          32.005,
+          32.119,
+          32.298,
+          32.592,
+          32.885,
+          33.179,
+          33.473,
+          33.766,
+          34.06,
+          34.354,
+          34.647,
+          34.941,
+          35.234,
+          35.528,
+          35.822,
+          36.115,
+          36.409,
+          36.703,
+          36.996,
+          37.29,
+          37.583,
+          37.877,
+          37.959,
+          38.171,
+          38.464,
+          38.758,
+          39.051,
+          39.345,
+          39.639,
+          39.932,
+          40.226,
+          40.52,
+          40.813,
+          41.107,
+          41.4,
+          41.694,
+          41.988,
+          42.281,
+          42.575,
+          42.869,
+          43.162,
+          43.456,
+          43.749,
+          43.798,
+          44.043,
+          44.337,
+          44.63,
+          44.924,
+          45.217,
+          45.511,
+          45.805,
+          46.098,
+          46.392,
+          46.686,
+          46.979,
+          47.273,
+          47.566,
+          47.86,
+          48.154,
+          48.447,
+          48.741,
+          49.035,
+          49.328,
+          49.622,
+          49.638,
+          49.915,
+          50.209,
+          50.503,
+          50.796,
+          51.09,
+          51.384,
+          51.677,
+          51.971,
+          52.264,
+          52.525,
+          52.558
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 41.107,
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(12) > text:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 734.37,
+          "top": 657.86,
+          "right": 900.42,
+          "bottom": 688.66,
+          "width": 166.05,
+          "height": 30.8
+        },
+        "containerSelector": "#mech > g:nth-of-type(8) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "text": "50 camisetas",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 734.37,
+          "y": 657.86,
+          "width": 166.05,
+          "height": 30.8
+        },
+        "firstSeen": 41.107,
+        "lastSeen": 42.281,
+        "occurrences": 5,
+        "heldMs": 1173.9999999999995,
+        "times": [
+          41.107,
+          41.4,
+          41.694,
+          41.988,
+          42.281
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 41.107,
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(13) > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 734.37,
+          "top": 700.76,
+          "right": 796.16,
+          "bottom": 719.46,
+          "width": 61.79,
+          "height": 18.7
+        },
+        "containerSelector": "#mech > g:nth-of-type(8) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "text": "LLAMAR",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 734.37,
+          "y": 700.76,
+          "width": 61.79,
+          "height": 18.7
+        },
+        "firstSeen": 41.107,
+        "lastSeen": 42.281,
+        "occurrences": 5,
+        "heldMs": 1173.9999999999995,
+        "times": [
+          41.107,
+          41.4,
+          41.694,
+          41.988,
+          42.281
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 41.107,
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(13) > text:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 734.37,
+          "top": 717.26,
+          "right": 900.01,
+          "bottom": 748.06,
+          "width": 165.64,
+          "height": 30.8
+        },
+        "containerSelector": "#mech > g:nth-of-type(8) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "text": "Jueves 10:00",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 734.37,
+          "y": 717.26,
+          "width": 165.64,
+          "height": 30.8
+        },
+        "firstSeen": 41.107,
+        "lastSeen": 42.281,
+        "occurrences": 5,
+        "heldMs": 1173.9999999999995,
+        "times": [
+          41.107,
+          41.4,
+          41.694,
+          41.988,
+          42.281
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 52.525,
+        "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 757.03,
+          "top": 324.17,
+          "right": 773.85,
+          "bottom": 361.2,
+          "width": 16.82,
+          "height": 37.03
+        },
+        "containerSelector": "#hud-band",
+        "text": "?",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 757.03,
+          "y": 324.17,
+          "width": 16.82,
+          "height": 37.03
+        },
+        "firstSeen": 52.525,
+        "lastSeen": 52.525,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 854.54,
+          "top": 655.07,
+          "right": 968.79,
+          "bottom": 682.07,
+          "width": 114.25,
+          "height": 27
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(21)",
+        "text": "02 · ERP",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 862.67,
+          "top": 300.07,
+          "right": 862.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 854.54,
+          "y": 655.07,
+          "width": 114.25,
+          "height": 27
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 747.43,
+          "top": 1023.07,
+          "right": 975.91,
+          "bottom": 1050.07,
+          "width": 228.48,
+          "height": 27
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "03 · FACTURACIÓN",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 782.67,
+          "top": 300.07,
+          "right": 782.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 747.43,
+          "y": 1023.07,
+          "width": 228.48,
+          "height": 27
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 548.57,
+          "top": 487.07,
+          "right": 636.77,
+          "bottom": 510.07,
+          "width": 88.2,
+          "height": 23
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(14)",
+        "text": "MEMORIA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 582.67,
+          "top": 300.07,
+          "right": 582.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 548.57,
+          "y": 487.07,
+          "width": 88.2,
+          "height": 23
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 736.67,
+          "top": 396.07,
+          "right": 927.08,
+          "bottom": 417.07,
+          "width": 190.41,
+          "height": 21
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(18)",
+        "text": "FICHA DEL CLIENTE",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 742.67,
+          "top": 300.07,
+          "right": 742.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 736.67,
+          "y": 396.07,
+          "width": 190.41,
+          "height": 21
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 576.67,
+          "top": 711.07,
+          "right": 643.28,
+          "bottom": 731.07,
+          "width": 66.61,
+          "height": 20
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(14)",
+        "text": "BODEGA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 582.67,
+          "top": 300.07,
+          "right": 582.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 576.67,
+          "y": 711.07,
+          "width": 66.61,
+          "height": 20
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 916.07,
+          "top": 778.07,
+          "right": 959.27,
+          "bottom": 794.07,
+          "width": 43.2,
+          "height": 16
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(23)",
+        "text": "COSTO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 942.67,
+          "top": 300.07,
+          "right": 942.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 916.07,
+          "y": 778.07,
+          "width": 43.2,
+          "height": 16
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 910.37,
+          "top": 809.07,
+          "right": 964.97,
+          "bottom": 845.07,
+          "width": 54.6,
+          "height": 36
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(23)",
+        "text": "$ —",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 942.67,
+          "top": 300.07,
+          "right": 942.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 910.37,
+          "y": 809.07,
+          "width": 54.6,
+          "height": 36
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(4)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 917.32,
+          "top": 857.07,
+          "right": 958.02,
+          "bottom": 871.07,
+          "width": 40.7,
+          "height": 14
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(23)",
+        "text": "STOCK",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 942.67,
+          "top": 300.07,
+          "right": 942.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 917.32,
+          "y": 857.07,
+          "width": 40.7,
+          "height": 14
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(5)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 919.27,
+          "top": 869.07,
+          "right": 956.07,
+          "bottom": 903.07,
+          "width": 36.8,
+          "height": 34
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(23)",
+        "text": "50",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 942.67,
+          "top": 300.07,
+          "right": 942.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 919.27,
+          "y": 869.07,
+          "width": 36.8,
+          "height": 34
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 188.67,
+          "top": 1289.07,
+          "right": 275.26,
+          "bottom": 1306.07,
+          "width": 86.59,
+          "height": 17
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(5)",
+        "text": "IMPUESTOS",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 222.67,
+          "top": 300.07,
+          "right": 222.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 188.67,
+          "y": 1289.07,
+          "width": 86.59,
+          "height": 17
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 298.67,
+          "top": 1311.07,
+          "right": 406.67,
+          "bottom": 1359.07,
+          "width": 108,
+          "height": 48
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(7)",
+        "text": "$ 000",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 302.67,
+          "top": 300.07,
+          "right": 302.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 298.67,
+          "y": 1311.07,
+          "width": 108,
+          "height": 48
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 754.67,
+          "top": 1297.07,
+          "right": 822.01,
+          "bottom": 1314.07,
+          "width": 67.34,
+          "height": 17
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "COBRADO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 782.67,
+          "top": 300.07,
+          "right": 782.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 754.67,
+          "y": 1297.07,
+          "width": 67.34,
+          "height": 17
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(4)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 938,
+          "top": 1317.07,
+          "right": 982.67,
+          "bottom": 1358.07,
+          "width": 44.67,
+          "height": 41
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(23)",
+        "text": "$0",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 942.67,
+          "top": 300.07,
+          "right": 942.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 938,
+          "y": 1317.07,
+          "width": 44.67,
+          "height": 41
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.92,
+        "selector": "#mech > g:nth-of-type(7) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 89.92,
+          "top": 473.07,
+          "right": 135.42,
+          "bottom": 490.07,
+          "width": 45.5,
+          "height": 17
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(2)",
+        "text": "MOTOR",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 102.67,
+          "top": 300.07,
+          "right": 102.67,
+          "bottom": 1400.07,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 89.92,
+          "y": 473.07,
+          "width": 45.5,
+          "height": 17
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          20.439,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 8.76,
+        "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 866.43,
+          "top": 544.02,
+          "right": 994.39,
+          "bottom": 574.26,
+          "width": 127.96,
+          "height": 30.24
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(21)",
+        "text": "01 · CRM",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 875.53,
+          "top": 536.18,
+          "right": 875.53,
+          "bottom": 1768.18,
+          "width": 0,
+          "height": 1232
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 866.43,
+          "y": 544.02,
+          "width": 127.96,
+          "height": 30.24
+        },
+        "firstSeen": 8.76,
+        "lastSeen": 14.599,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          8.76,
+          14.599
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 8.76,
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 201.91,
+          "top": 578.74,
+          "right": 294.75,
+          "bottom": 598.9,
+          "width": 92.84,
+          "height": 20.16
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(7)",
+        "text": "CLIENTES",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 248.33,
+          "top": 536.18,
+          "right": 248.33,
+          "bottom": 1768.18,
+          "width": 0,
+          "height": 1232
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 201.91,
+          "y": 578.74,
+          "width": 92.84,
+          "height": 20.16
+        },
+        "firstSeen": 8.76,
+        "lastSeen": 52.525,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          8.76,
+          14.599,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 14.599,
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(11) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 797.74,
+          "top": 793.03,
+          "right": 889.11,
+          "bottom": 813.77,
+          "width": 91.37,
+          "height": 20.74
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "CONTACTO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 800.18,
+          "top": 623.45,
+          "right": 800.18,
+          "bottom": 1965.45,
+          "width": 0,
+          "height": 1342
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 793.03,
+          "width": 91.37,
+          "height": 20.74
+        },
+        "firstSeen": 14.599,
+        "lastSeen": 52.525,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          20.439,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 14.599,
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(11) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 797.74,
+          "top": 811.33,
+          "right": 1000.93,
+          "bottom": 845.49,
+          "width": 203.19,
+          "height": 34.16
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "Ana · 555 0123",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 800.18,
+          "top": 623.45,
+          "right": 800.18,
+          "bottom": 1965.45,
+          "width": 0,
+          "height": 1342
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 811.33,
+          "width": 203.19,
+          "height": 34.16
+        },
+        "firstSeen": 14.599,
+        "lastSeen": 52.525,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          20.439,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 14.599,
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(12) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 797.74,
+          "top": 858.91,
+          "right": 866.27,
+          "bottom": 879.65,
+          "width": 68.53,
+          "height": 20.74
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "PEDIDO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 800.18,
+          "top": 623.45,
+          "right": 800.18,
+          "bottom": 1965.45,
+          "width": 0,
+          "height": 1342
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 858.91,
+          "width": 68.53,
+          "height": 20.74
+        },
+        "firstSeen": 14.599,
+        "lastSeen": 52.525,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 14.599,
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(12) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 797.74,
+          "top": 877.21,
+          "right": 981.9,
+          "bottom": 911.37,
+          "width": 184.16,
+          "height": 34.16
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "50 camisetas",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 800.18,
+          "top": 623.45,
+          "right": 800.18,
+          "bottom": 1965.45,
+          "width": 0,
+          "height": 1342
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 877.21,
+          "width": 184.16,
+          "height": 34.16
+        },
+        "firstSeen": 14.599,
+        "lastSeen": 52.525,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 14.599,
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(13) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 797.74,
+          "top": 924.79,
+          "right": 866.27,
+          "bottom": 945.53,
+          "width": 68.53,
+          "height": 20.74
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "LLAMAR",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 800.18,
+          "top": 623.45,
+          "right": 800.18,
+          "bottom": 1965.45,
+          "width": 0,
+          "height": 1342
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 924.79,
+          "width": 68.53,
+          "height": 20.74
+        },
+        "firstSeen": 14.599,
+        "lastSeen": 52.525,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 14.599,
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(13) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 797.74,
+          "top": 943.09,
+          "right": 981.45,
+          "bottom": 977.25,
+          "width": 183.71,
+          "height": 34.16
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "Jueves 10:00",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 800.18,
+          "top": 623.45,
+          "right": 800.18,
+          "bottom": 1965.45,
+          "width": 0,
+          "height": 1342
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 943.09,
+          "width": 183.71,
+          "height": 34.16
+        },
+        "firstSeen": 14.599,
+        "lastSeen": 52.525,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 774.34,
+          "top": 703.19,
+          "right": 975.37,
+          "bottom": 733.09,
+          "width": 201.03,
+          "height": 29.9
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "FACTURA LEGAL",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 808.84,
+          "top": -192.66,
+          "right": 808.84,
+          "bottom": 1072.34,
+          "width": 0,
+          "height": 1265
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 774.34,
+          "y": 703.19,
+          "width": 201.03,
+          "height": 29.9
+        },
+        "firstSeen": 32.119,
+        "lastSeen": 52.525,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 971.21,
+          "top": 711.24,
+          "right": 1038.84,
+          "bottom": 731.94,
+          "width": 67.63,
+          "height": 20.7
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(23)",
+        "text": "Nº 0001",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 992.84,
+          "top": -192.66,
+          "right": 992.84,
+          "bottom": 1072.34,
+          "width": 0,
+          "height": 1265
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 971.21,
+          "y": 711.24,
+          "width": 67.63,
+          "height": 20.7
+        },
+        "firstSeen": 32.119,
+        "lastSeen": 52.525,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 774.34,
+          "top": 754.94,
+          "right": 954.42,
+          "bottom": 777.94,
+          "width": 180.08,
+          "height": 23
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "Ana · 50 camisetas",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 808.84,
+          "top": -192.66,
+          "right": 808.84,
+          "bottom": 1072.34,
+          "width": 0,
+          "height": 1265
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 774.34,
+          "y": 754.94,
+          "width": 180.08,
+          "height": 23
+        },
+        "firstSeen": 32.119,
+        "lastSeen": 52.525,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(4)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 989.52,
+          "top": 754.94,
+          "right": 1038.84,
+          "bottom": 777.94,
+          "width": 49.32,
+          "height": 23
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(23)",
+        "text": "$750",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 992.84,
+          "top": -192.66,
+          "right": 992.84,
+          "bottom": 1072.34,
+          "width": 0,
+          "height": 1265
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 989.52,
+          "y": 754.94,
+          "width": 49.32,
+          "height": 23
+        },
+        "firstSeen": 32.119,
+        "lastSeen": 52.525,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 774.34,
+          "top": 789.44,
+          "right": 891.26,
+          "bottom": 812.44,
+          "width": 116.92,
+          "height": 23
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "+ Impuestos",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 808.84,
+          "top": -192.66,
+          "right": 808.84,
+          "bottom": 1072.34,
+          "width": 0,
+          "height": 1265
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 774.34,
+          "y": 789.44,
+          "width": 116.92,
+          "height": 23
+        },
+        "firstSeen": 32.119,
+        "lastSeen": 52.525,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(2) > text:nth-of-type(2)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 991.76,
+          "top": 789.44,
+          "right": 1038.84,
+          "bottom": 812.44,
+          "width": 47.08,
+          "height": 23
+        },
+        "containerSelector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(3) > g:nth-of-type(1) > rect:nth-of-type(1)",
+        "text": "$143",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 794.76,
+          "top": 741.4,
+          "right": 1020.72,
+          "bottom": 851.28,
+          "width": 225.96,
+          "height": 109.89
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 991.76,
+          "y": 789.44,
+          "width": 47.08,
+          "height": 23
+        },
+        "firstSeen": 32.119,
+        "lastSeen": 52.525,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(2) > text:nth-of-type(3)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 774.34,
+          "top": 841.19,
+          "right": 862.31,
+          "bottom": 874.54,
+          "width": 87.97,
+          "height": 33.35
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "TOTAL",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 808.84,
+          "top": -192.66,
+          "right": 808.84,
+          "bottom": 1072.34,
+          "width": 0,
+          "height": 1265
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 774.34,
+          "y": 841.19,
+          "width": 87.97,
+          "height": 33.35
+        },
+        "firstSeen": 32.119,
+        "lastSeen": 52.525,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(2) > text:nth-of-type(4)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 949.98,
+          "top": 834.29,
+          "right": 1038.84,
+          "bottom": 875.69,
+          "width": 88.86,
+          "height": 41.4
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(23)",
+        "text": "$893",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 992.84,
+          "top": -192.66,
+          "right": 992.84,
+          "bottom": 1072.34,
+          "width": 0,
+          "height": 1265
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 949.98,
+          "y": 834.29,
+          "width": 88.86,
+          "height": 41.4
+        },
+        "firstSeen": 32.119,
+        "lastSeen": 52.525,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 32.119,
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(3) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 813.03,
+          "top": 750.43,
+          "right": 1001.97,
+          "bottom": 840,
+          "width": 188.94,
+          "height": 89.57
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(20)",
+        "text": "PAGADO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 854.84,
+          "top": -192.66,
+          "right": 854.84,
+          "bottom": 1072.34,
+          "width": 0,
+          "height": 1265
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 813.03,
+          "y": 750.43,
+          "width": 188.94,
+          "height": 89.57
+        },
+        "firstSeen": 32.119,
+        "lastSeen": 52.525,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 43.798,
+        "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(11) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 388.15,
+          "top": 593.95,
+          "right": 727.69,
+          "bottom": 634.95,
+          "width": 339.54,
+          "height": 41
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(10)",
+        "text": "CONSIGUE CLIENTES",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 417.92,
+          "top": 298.95,
+          "right": 417.92,
+          "bottom": 1398.95,
+          "width": 0,
+          "height": 1100
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 388.15,
+          "y": 593.95,
+          "width": 339.54,
+          "height": 41
+        },
+        "firstSeen": 43.798,
+        "lastSeen": 52.525,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 49.638,
+        "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(12) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 555.75,
+          "top": 961.9,
+          "right": 858.1,
+          "bottom": 1000.04,
+          "width": 302.35,
+          "height": 38.14
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(14)",
+        "text": "MUEVE EL NEGOCIO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 576.67,
+          "top": 339.46,
+          "right": 576.67,
+          "bottom": 1362.9,
+          "width": 0,
+          "height": 1023.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 555.75,
+          "y": 961.9,
+          "width": 302.35,
+          "height": 38.14
+        },
+        "firstSeen": 49.638,
+        "lastSeen": 52.525,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 49.638,
+        "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(13) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 435.26,
+          "top": 1190.78,
+          "right": 680.87,
+          "bottom": 1228.92,
+          "width": 245.61,
+          "height": 38.14
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(11)",
+        "text": "TRAE EL DINERO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 465.02,
+          "top": 339.46,
+          "right": 465.02,
+          "bottom": 1362.9,
+          "width": 0,
+          "height": 1023.44
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 435.26,
+          "y": 1190.78,
+          "width": 245.61,
+          "height": 38.14
+        },
+        "firstSeen": 49.638,
+        "lastSeen": 52.525,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "warning",
+        "time": 52.525,
+        "selector": "#mech",
+        "message": "SVG graphic extends outside the composition canvas.",
+        "rect": {
+          "left": -25.79,
+          "top": -11.27,
+          "right": 1000.89,
+          "bottom": 1346.67,
+          "width": 1026.68,
+          "height": 1357.94
+        },
+        "containerSelector": "#root",
+        "text": "01 · CRM02 · ERP03 · FACTURACIÓNCLIENTESMEMORIAF",
+        "fixHint": "Move or resize the SVG inward, or mark intentional off-canvas art with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 25.79,
+          "top": 11.27
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": -25.79,
+          "y": -11.27,
+          "width": 1026.68,
+          "height": 1357.94
+        },
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 52.525,
+        "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(2) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 757.03,
+          "top": 654.56,
+          "right": 773.85,
+          "bottom": 691.59,
+          "width": 16.82,
+          "height": 37.03
+        },
+        "containerSelector": "#mech > g:nth-of-type(1) > line:nth-of-type(19)",
+        "text": "?",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 765.44,
+          "top": 325.12,
+          "right": 765.44,
+          "bottom": 1369.46,
+          "width": 0,
+          "height": 1044.34
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 757.03,
+          "y": 654.56,
+          "width": 16.82,
+          "height": 37.03
+        },
+        "firstSeen": 52.525,
+        "lastSeen": 52.525,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          52.525
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 52.525,
+        "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(3) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 662.09,
+          "top": 1003.94,
+          "right": 678.91,
+          "bottom": 1040.97,
+          "width": 16.82,
+          "height": 37.03
+        },
+        "containerSelector": "#mech > g:nth-of-type(2) > rect:nth-of-type(5)",
+        "text": "?",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 74.28,
+          "top": 1023.88,
+          "right": 1000.89,
+          "bottom": 1346.67,
+          "width": 926.61,
+          "height": 322.8
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 52.558
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 662.09,
+          "y": 1003.94,
+          "width": 16.82,
+          "height": 37.03
+        },
+        "firstSeen": 52.525,
+        "lastSeen": 52.525,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 854.54,
+          "y": 307.07,
+          "width": 114.25,
+          "height": 27
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 854.54,
+          "top": 307.07,
+          "right": 968.79,
+          "bottom": 334.07,
+          "width": 114.25,
+          "height": 27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "01 · CRM",
+        "message": "<text> \"01 · CRM\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 854.54,
+          "y": 655.07,
+          "width": 114.25,
+          "height": 27
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 854.54,
+          "top": 655.07,
+          "right": 968.79,
+          "bottom": 682.07,
+          "width": 114.25,
+          "height": 27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "02 · ERP",
+        "message": "<text> \"02 · ERP\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 747.43,
+          "y": 1023.07,
+          "width": 228.48,
+          "height": 27
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 747.43,
+          "top": 1023.07,
+          "right": 975.91,
+          "bottom": 1050.07,
+          "width": 228.48,
+          "height": 27
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "03 · FACTURACIÓN",
+        "message": "<text> \"03 · FACTURACIÓN\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 736.67,
+          "y": 396.07,
+          "width": 190.41,
+          "height": 21
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 736.67,
+          "top": 396.07,
+          "right": 927.08,
+          "bottom": 417.07,
+          "width": 190.41,
+          "height": 21
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FICHA DEL CLIENTE",
+        "message": "<text> \"FICHA DEL CLIENTE\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 916.07,
+          "y": 778.07,
+          "width": 43.2,
+          "height": 16
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 916.07,
+          "top": 778.07,
+          "right": 959.27,
+          "bottom": 794.07,
+          "width": 43.2,
+          "height": 16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "COSTO",
+        "message": "<text> \"COSTO\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 910.37,
+          "y": 809.07,
+          "width": 54.6,
+          "height": 36
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 910.37,
+          "top": 809.07,
+          "right": 964.97,
+          "bottom": 845.07,
+          "width": 54.6,
+          "height": 36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$ —",
+        "message": "<text> \"$ —\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 917.32,
+          "y": 857.07,
+          "width": 40.7,
+          "height": 14
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 917.32,
+          "top": 857.07,
+          "right": 958.02,
+          "bottom": 871.07,
+          "width": 40.7,
+          "height": 14
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "STOCK",
+        "message": "<text> \"STOCK\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 919.27,
+          "y": 869.07,
+          "width": 36.8,
+          "height": 34
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 919.27,
+          "top": 869.07,
+          "right": 956.07,
+          "bottom": 903.07,
+          "width": 36.8,
+          "height": 34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "50",
+        "message": "<text> \"50\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 188.67,
+          "y": 1289.07,
+          "width": 86.59,
+          "height": 17
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 188.67,
+          "top": 1289.07,
+          "right": 275.26,
+          "bottom": 1306.07,
+          "width": 86.59,
+          "height": 17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "IMPUESTOS",
+        "message": "<text> \"IMPUESTOS\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 298.67,
+          "y": 1311.07,
+          "width": 108,
+          "height": 48
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 298.67,
+          "top": 1311.07,
+          "right": 406.67,
+          "bottom": 1359.07,
+          "width": 108,
+          "height": 48
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$ 000",
+        "message": "<text> \"$ 000\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 754.67,
+          "y": 1297.07,
+          "width": 67.34,
+          "height": 17
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 754.67,
+          "top": 1297.07,
+          "right": 822.01,
+          "bottom": 1314.07,
+          "width": 67.34,
+          "height": 17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "COBRADO",
+        "message": "<text> \"COBRADO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 938,
+          "y": 1317.07,
+          "width": 44.67,
+          "height": 41
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 938,
+          "top": 1317.07,
+          "right": 982.67,
+          "bottom": 1358.07,
+          "width": 44.67,
+          "height": 41
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "$0",
+        "message": "<text> \"$0\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(7) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 89.92,
+          "y": 473.07,
+          "width": 45.5,
+          "height": 17
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 89.92,
+          "top": 473.07,
+          "right": 135.42,
+          "bottom": 490.07,
+          "width": 45.5,
+          "height": 17
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MOTOR",
+        "message": "<text> \"MOTOR\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#fig",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 247.39,
+          "y": 126,
+          "width": 585.2,
+          "height": 29
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 247.39,
+          "top": 126,
+          "right": 832.59,
+          "bottom": 155,
+          "width": 585.2,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FIG. 02 · UN PEDIDO · TRES MÁQUINAS",
+        "message": "<div> \"FIG. 02 · UN PEDIDO · TRES MÁQUINAS\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 52.525,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#hud > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 267.5,
+          "y": 167,
+          "width": 545,
+          "height": 75
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 267.5,
+          "top": 167,
+          "right": 812.5,
+          "bottom": 242,
+          "width": 545,
+          "height": 75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿CRM = inventario?",
+        "message": "<div> \"¿CRM = inventario?\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 2.92,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.92
+        ]
+      },
+      {
+        "selector": "#clip-captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-height": "1920",
+          "data-width": "1080",
+          "data-composition-id": "captions",
+          "data-track-kind": "captions",
+          "data-track-index": "1",
+          "data-start": "0",
+          "data-hf-authored-duration": "52.558"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 244.38,
+          "y": 1460.41,
+          "width": 546.75,
+          "height": 62.7
+        },
+        "time": 2.92,
+        "rect": {
+          "left": 244.38,
+          "top": 1460.41,
+          "right": 791.13,
+          "bottom": 1523.11,
+          "width": 546.75,
+          "height": 62.7
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "controlar tu inventario.",
+        "message": "<div> \"controlar tu inventario.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.92,
+        "lastSeen": 49.638,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.92,
+          8.76,
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638
+        ]
+      },
+      {
+        "selector": "#hud > div:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 272.13,
+          "y": 167,
+          "width": 535.75,
+          "height": 75
+        },
+        "time": 8.76,
+        "rect": {
+          "left": 272.13,
+          "top": 167,
+          "right": 807.88,
+          "bottom": 242,
+          "width": 535.75,
+          "height": 75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ana · 50 camisetas",
+        "message": "<div> \"Ana · 50 camisetas\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 8.76,
+        "lastSeen": 8.76,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.76
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(11) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 793.03,
+          "width": 91.37,
+          "height": 20.74
+        },
+        "time": 14.599,
+        "rect": {
+          "left": 797.74,
+          "top": 793.03,
+          "right": 889.11,
+          "bottom": 813.77,
+          "width": 91.37,
+          "height": 20.74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CONTACTO",
+        "message": "<text> \"CONTACTO\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.599,
+        "lastSeen": 20.439,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          20.439
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(11) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 811.33,
+          "width": 203.19,
+          "height": 34.16
+        },
+        "time": 14.599,
+        "rect": {
+          "left": 797.74,
+          "top": 811.33,
+          "right": 1000.93,
+          "bottom": 845.49,
+          "width": 203.19,
+          "height": 34.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ana · 555 0123",
+        "message": "<text> \"Ana · 555 0123\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.599,
+        "lastSeen": 52.525,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(12) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 858.91,
+          "width": 68.53,
+          "height": 20.74
+        },
+        "time": 14.599,
+        "rect": {
+          "left": 797.74,
+          "top": 858.91,
+          "right": 866.27,
+          "bottom": 879.65,
+          "width": 68.53,
+          "height": 20.74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PEDIDO",
+        "message": "<text> \"PEDIDO\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.599,
+        "lastSeen": 32.119,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          32.119
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(12) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 877.21,
+          "width": 184.16,
+          "height": 34.16
+        },
+        "time": 14.599,
+        "rect": {
+          "left": 797.74,
+          "top": 877.21,
+          "right": 981.9,
+          "bottom": 911.37,
+          "width": 184.16,
+          "height": 34.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "50 camisetas",
+        "message": "<text> \"50 camisetas\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.599,
+        "lastSeen": 52.525,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(13) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 924.79,
+          "width": 68.53,
+          "height": 20.74
+        },
+        "time": 14.599,
+        "rect": {
+          "left": 797.74,
+          "top": 924.79,
+          "right": 866.27,
+          "bottom": 945.53,
+          "width": 68.53,
+          "height": 20.74
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "LLAMAR",
+        "message": "<text> \"LLAMAR\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.599,
+        "lastSeen": 32.119,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          32.119
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(13) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.74,
+          "y": 943.09,
+          "width": 183.71,
+          "height": 34.16
+        },
+        "time": 14.599,
+        "rect": {
+          "left": 797.74,
+          "top": 943.09,
+          "right": 981.45,
+          "bottom": 977.25,
+          "width": 183.71,
+          "height": 34.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Jueves 10:00",
+        "message": "<text> \"Jueves 10:00\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.599,
+        "lastSeen": 52.525,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          14.599,
+          20.439,
+          26.279,
+          32.119,
+          37.959,
+          43.798,
+          49.638,
+          52.525
+        ]
+      },
+      {
+        "selector": "#hud > div:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 232.08,
+          "y": 167,
+          "width": 615.84,
+          "height": 75
+        },
+        "time": 14.599,
+        "rect": {
+          "left": 232.08,
+          "top": 167,
+          "right": 847.92,
+          "bottom": 242,
+          "width": 615.84,
+          "height": 75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CRM · atrapa al cliente",
+        "message": "<div> \"CRM · atrapa al cliente\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 14.599,
+        "lastSeen": 14.599,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          14.599
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 215.86,
+          "y": 258.76,
+          "width": 96.11,
+          "height": 21.01
+        },
+        "time": 20.439,
+        "rect": {
+          "left": 215.86,
+          "top": 258.76,
+          "right": 311.97,
+          "bottom": 279.77,
+          "width": 96.11,
+          "height": 21.01
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CLIENTES",
+        "message": "<text> \"CLIENTES\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.439,
+        "lastSeen": 26.279,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          20.439,
+          26.279
+        ]
+      },
+      {
+        "selector": "#hud > div:nth-of-type(8)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 223.61,
+          "y": 167,
+          "width": 632.77,
+          "height": 75
+        },
+        "time": 20.439,
+        "rect": {
+          "left": 223.61,
+          "top": 167,
+          "right": 856.38,
+          "bottom": 242,
+          "width": 632.77,
+          "height": 75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ERP · entrega el pedido",
+        "message": "<div> \"ERP · entrega el pedido\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 20.439,
+        "lastSeen": 20.439,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          20.439
+        ]
+      },
+      {
+        "selector": "#hud > div:nth-of-type(9)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 296.25,
+          "y": 167,
+          "width": 487.48,
+          "height": 75
+        },
+        "time": 26.279,
+        "rect": {
+          "left": 296.25,
+          "top": 167,
+          "right": 783.73,
+          "bottom": 242,
+          "width": 487.48,
+          "height": 75
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Entregar ≠ cobrar",
+        "message": "<div> \"Entregar ≠ cobrar\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 26.279,
+        "lastSeen": 26.279,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          26.279
+        ]
+      },
+      {
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 539.62,
+          "y": 22.39,
+          "width": 101.44,
+          "height": 26.45
+        },
+        "time": 32.119,
+        "rect": {
+          "left": 539.62,
+          "top": 22.39,
+          "right": 641.06,
+          "bottom": 48.84,
+          "width": 101.44,
+          "height": 26.45
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "MEMORIA",
+        "message": "<text> \"MEMORIA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 32.119,
+        "lastSeen": 32.119,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          32.119
+        ]
+      }
+    ],
+    "duration": 52.558,
+    "samples": [
+      2.92,
+      8.76,
+      14.599,
+      20.439,
+      26.279,
+      32.119,
+      37.959,
+      43.798,
+      49.638,
+      52.525
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 120,
+    "truncated": true,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.14:1; WCAG AA requires 4.5:1.",
+        "text": "01 · CRM",
+        "fg": "rgb(255,255,255)",
+        "bg": "rgb(243,240,234)",
+        "ratio": 1.14,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(109,109,109)",
+        "large": false,
+        "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 886.5762329101562,
+          "y": 142.71998596191406,
+          "width": 131.387451171875,
+          "height": 31.050018310546875
+        },
+        "time": 26.279,
+        "times": [
+          2.92,
+          26.279,
+          37.959,
+          49.638
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.92,
+      14.599,
+      26.279,
+      37.959,
+      49.638
+    ],
+    "checked": 157,
+    "passed": 153
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 19,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, all at about 10 px (e.g. \"STOCK\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "STOCK",
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 974.11,
+          "y": 1091.7,
+          "width": 44.78,
+          "height": 15.4
+        },
+        "time": 0,
+        "times": [
+          0,
+          35.455
+        ],
+        "fontPx": 10.23,
+        "floorPx": 28,
+        "seconds": 52.558,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(4)",
+            "text": "STOCK",
+            "fontPx": 10.23,
+            "time": 0,
+            "seconds": 52.558,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(9) > text:nth-of-type(1)",
+            "text": "50 CAMISETAS",
+            "fontPx": 10.45,
+            "time": 35.455,
+            "seconds": 3.745,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"COSTO\" renders at 11 px for 52.56 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "COSTO",
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 972.74,
+          "y": 1004.8,
+          "width": 47.52,
+          "height": 17.6
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 11.16,
+        "floorPx": 28,
+        "seconds": 52.558,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(2)",
+            "text": "COSTO",
+            "fontPx": 11.16,
+            "time": 0,
+            "seconds": 52.558,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, all at about 12 px (e.g. \"IMPUESTOS\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "IMPUESTOS",
+        "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 172.6,
+          "y": 1566.9,
+          "width": 95.25,
+          "height": 18.7
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          12.609,
+          13.857,
+          32.833
+        ],
+        "fontPx": 12.09,
+        "floorPx": 28,
+        "seconds": 52.558,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(1)",
+            "text": "IMPUESTOS",
+            "fontPx": 12.09,
+            "time": 0,
+            "seconds": 52.558,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(6) > text:nth-of-type(3)",
+            "text": "COBRADO",
+            "fontPx": 12.09,
+            "time": 0,
+            "seconds": 52.558,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(7) > text:nth-of-type(1)",
+            "text": "MOTOR",
+            "fontPx": 12.09,
+            "time": 0,
+            "seconds": 52.558,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(12) > text:nth-of-type(1)",
+            "text": "PEDIDO",
+            "fontPx": 12.09,
+            "time": 12.609,
+            "seconds": 39.949,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(13) > text:nth-of-type(1)",
+            "text": "LLAMAR",
+            "fontPx": 12.09,
+            "time": 13.857,
+            "seconds": 38.701,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(11) > text:nth-of-type(1)",
+            "text": "CONTACTO",
+            "fontPx": 12.09,
+            "time": 32.833,
+            "seconds": 19.725,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, all at about 13 px (e.g. \"CLIENTES\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CLIENTES",
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 252.41,
+          "y": 520.8,
+          "width": 91.18,
+          "height": 19.8
+        },
+        "time": 0,
+        "times": [
+          0,
+          29.587
+        ],
+        "fontPx": 13.02,
+        "floorPx": 28,
+        "seconds": 27.34,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(1)",
+            "text": "CLIENTES",
+            "fontPx": 13.02,
+            "time": 0,
+            "seconds": 27.34,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(2)",
+            "text": "Nº 0001",
+            "fontPx": 13.02,
+            "time": 29.587,
+            "seconds": 22.971,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"BODEGA\" renders at 14 px for 52.56 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "BODEGA",
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 599.4,
+          "y": 931.1,
+          "width": 73.27,
+          "height": 22
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 13.95,
+        "floorPx": 28,
+        "seconds": 52.558,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(1)",
+            "text": "BODEGA",
+            "fontPx": 13.95,
+            "time": 0,
+            "seconds": 52.558,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"FICHA DEL CLIENTE\" renders at 15 px for 27.34 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "FICHA DEL CLIENTE",
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 775.4,
+          "y": 584.6,
+          "width": 209.45,
+          "height": 23.1
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 14.88,
+        "floorPx": 28,
+        "seconds": 27.34,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(3)",
+            "text": "FICHA DEL CLIENTE",
+            "fontPx": 14.88,
+            "time": 0,
+            "seconds": 27.34,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"MEMORIA\" renders at 17 px for 52.56 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "MEMORIA",
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 568.49,
+          "y": 684.7,
+          "width": 97.02,
+          "height": 25.3
+        },
+        "time": 0,
+        "times": [
+          0
+        ],
+        "fontPx": 16.74,
+        "floorPx": 28,
+        "seconds": 52.558,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(2)",
+            "text": "MEMORIA",
+            "fontPx": 16.74,
+            "time": 0,
+            "seconds": 52.558,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, all at about 20 px (e.g. \"01 · CRM\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "01 · CRM",
+        "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 905.06,
+          "y": 486.7,
+          "width": 125.68,
+          "height": 29.7
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          29.587
+        ],
+        "fontPx": 19.53,
+        "floorPx": 28,
+        "seconds": 27.215,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "01 · CRM",
+            "fontPx": 19.53,
+            "time": 0,
+            "seconds": 27.215,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(2)",
+            "text": "02 · ERP",
+            "fontPx": 19.53,
+            "time": 0,
+            "seconds": 52.558,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(2) > text:nth-of-type(3)",
+            "text": "03 · FACTURACIÓN",
+            "fontPx": 19.53,
+            "time": 0,
+            "seconds": 52.558,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "FACTURA LEGAL",
+            "fontPx": 20.46,
+            "time": 29.587,
+            "seconds": 22.971,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, all at about 22 px (e.g. \"FIG. 02 · UN PEDIDO · TRES MÁQUINAS\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "FIG. 02 · UN PEDIDO · TRES MÁQUINAS",
+        "selector": "#fig",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 247.39,
+          "y": 126,
+          "width": 585.2,
+          "height": 29
+        },
+        "time": 0,
+        "times": [
+          0,
+          32.833
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 52.558,
+        "elements": [
+          {
+            "selector": "#fig",
+            "text": "FIG. 02 · UN PEDIDO · TRES MÁQUINAS",
+            "fontPx": 22,
+            "time": 0,
+            "seconds": 52.558,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(2) > text:nth-of-type(3)",
+            "text": "TOTAL",
+            "fontPx": 22.32,
+            "time": 32.833,
+            "seconds": 19.725,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"50 camisetas\" (2 words) is on screen 0.28 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "50 camisetas",
+        "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(6) > g:nth-of-type(1) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 211.22,
+          "y": 540.44,
+          "width": 153.16,
+          "height": 33.22000000000003
+        },
+        "time": 7.389,
+        "words": 2,
+        "seconds": 0.28,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 7.116,
+            "opacity": 0.83,
+            "heightPx": 35
+          },
+          {
+            "time": 7.241,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 7.366,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 7.49,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 7.615,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 7.74,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 7.865,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 7.99,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, all at about 21 px (e.g. \"Ana · 555 0123\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Ana · 555 0123",
+        "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(11) > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 797.19,
+          "y": 670.63,
+          "width": 198.75,
+          "height": 33.42
+        },
+        "time": 17.478,
+        "times": [
+          17.478,
+          17.478,
+          17.478
+        ],
+        "fontPx": 21.39,
+        "floorPx": 28,
+        "seconds": 35.08,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(11) > text:nth-of-type(2)",
+            "text": "Ana · 555 0123",
+            "fontPx": 21.39,
+            "time": 17.478,
+            "seconds": 35.08,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(12) > text:nth-of-type(2)",
+            "text": "50 camisetas",
+            "fontPx": 21.39,
+            "time": 17.478,
+            "seconds": 35.08,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(4) > g:nth-of-type(13) > text:nth-of-type(2)",
+            "text": "Jueves 10:00",
+            "fontPx": 21.39,
+            "time": 17.478,
+            "seconds": 35.08,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"PEDIDO · 50\" renders at 19 px for 6.74 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "PEDIDO · 50",
+        "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(7) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 587.99,
+          "y": 685.42,
+          "width": 137.73,
+          "height": 24.55
+        },
+        "time": 19.101,
+        "times": [
+          19.101
+        ],
+        "fontPx": 18.97,
+        "floorPx": 28,
+        "seconds": 6.741,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(7) > text:nth-of-type(1)",
+            "text": "PEDIDO · 50",
+            "fontPx": 18.97,
+            "time": 19.101,
+            "seconds": 6.741,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"✓ HAY 50\" (2 words) is on screen 0.15 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "✓ HAY 50",
+        "selector": "#mech > g:nth-of-type(5) > g:nth-of-type(13) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 775.07,
+          "y": 696.9,
+          "width": 127.25999999999999,
+          "height": 33.10000000000002
+        },
+        "time": 22.557,
+        "words": 2,
+        "seconds": 0.148,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 22.222,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.347,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 22.471,
+            "opacity": 0.29,
+            "heightPx": 9
+          },
+          {
+            "time": 22.596,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 22.721,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 22.846,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 22.971,
+            "opacity": 1,
+            "heightPx": 30
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"✓ HAY 50\" renders at 25 px for 0.62 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "✓ HAY 50",
+        "selector": "#mech > g:nth-of-type(5) > g:nth-of-type(13) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 780.94,
+          "y": 698.49,
+          "width": 114.96,
+          "height": 29.9
+        },
+        "time": 22.721,
+        "times": [
+          22.721
+        ],
+        "fontPx": 25.3,
+        "floorPx": 28,
+        "seconds": 0.624,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(5) > g:nth-of-type(13) > text:nth-of-type(1)",
+            "text": "✓ HAY 50",
+            "fontPx": 25.3,
+            "time": 22.721,
+            "seconds": 0.624,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"FACTURA LEGAL\" (2 words) is on screen 0.20 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "FACTURA LEGAL",
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 784.08,
+          "y": 704.68,
+          "width": 203.86,
+          "height": 30.909999999999968
+        },
+        "time": 29.556,
+        "words": 2,
+        "seconds": 0.195,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 29.213,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.338,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.462,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 29.587,
+            "opacity": 0.76,
+            "heightPx": 31
+          },
+          {
+            "time": 29.712,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 29.837,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 29.962,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 30.087,
+            "opacity": 1,
+            "heightPx": 30
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, all at about 16 px (e.g. \"Ana · 50 camisetas\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Ana · 50 camisetas",
+        "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 783.95,
+          "y": 757.13,
+          "width": 182.6,
+[hyperframes] check: report saved to C:\Users\Usuario\Desktop\Proyectos\AUTONOMEK\VDO\contenido 
+reels\2026-12-23-crm-erp-facturacion\.hyperframes\artifacts\checks\62fcc687-6972-4f9f-9b7f-83b02473a5b9.json
+          "height": 23.85
+        },
+        "time": 29.587,
+        "times": [
+          7.116,
+          29.587,
+          29.587,
+          30.836,
+          30.836
+        ],
+        "fontPx": 15.81,
+        "floorPx": 28,
+        "seconds": 22.971,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(3)",
+            "text": "Ana · 50 camisetas",
+            "fontPx": 15.81,
+            "time": 29.587,
+            "seconds": 22.971,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(1) > text:nth-of-type(4)",
+            "text": "$750",
+            "fontPx": 15.81,
+            "time": 29.587,
+            "seconds": 22.971,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "+ Impuestos",
+            "fontPx": 15.81,
+            "time": 30.836,
+            "seconds": 21.722,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(6) > g:nth-of-type(4) > g:nth-of-type(2) > text:nth-of-type(2)",
+            "text": "$143",
+            "fontPx": 15.81,
+            "time": 30.836,
+            "seconds": 21.722,
+            "sourceFile": "compositions/mechanism.html"
+          },
+          {
+            "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(6) > g:nth-of-type(1) > text:nth-of-type(3)",
+            "text": "50 camisetas",
+            "fontPx": 15.85,
+            "time": 7.116,
+            "seconds": 1.373,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"50 CAMISETAS\" (2 words) is on screen 0.33 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "50 CAMISETAS",
+        "selector": "#mech > g:nth-of-type(8) > g:nth-of-type(9) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 594.35,
+          "y": 1016.89,
+          "width": 152.57000000000005,
+          "height": 33.35000000000002
+        },
+        "time": 38.756,
+        "words": 2,
+        "seconds": 0.335,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 38.451,
+            "opacity": 1,
+            "heightPx": 24
+          },
+          {
+            "time": 38.576,
+            "opacity": 1,
+            "heightPx": 27
+          },
+          {
+            "time": 38.701,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 38.826,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 38.95,
+            "opacity": 0.86,
+            "heightPx": 44
+          },
+          {
+            "time": 39.075,
+            "opacity": 0.52,
+            "heightPx": 59
+          },
+          {
+            "time": 39.2,
+            "opacity": 0.14,
+            "heightPx": 83
+          },
+          {
+            "time": 39.325,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 39.45,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"ESPERANDO…\" renders at 18 px for 3.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ESPERANDO…",
+        "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(4)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 689.04,
+          "y": 533.83,
+          "width": 138.6,
+          "height": 25.3
+        },
+        "time": 39.575,
+        "times": [
+          39.575
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 2.996,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(4) > text:nth-of-type(4)",
+            "text": "ESPERANDO…",
+            "fontPx": 18,
+            "time": 39.575,
+            "seconds": 2.996,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"0\" renders at 26 px for 4.37 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "0",
+        "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/mechanism.html",
+        "bbox": {
+          "x": 917.23,
+          "y": 871.24,
+          "width": 18.56,
+          "height": 33.08
+        },
+        "time": 48.189,
+        "times": [
+          48.189
+        ],
+        "fontPx": 26.04,
+        "floorPx": 28,
+        "seconds": 4.369,
+        "elements": [
+          {
+            "selector": "#mech > g:nth-of-type(5) > text:nth-of-type(5)",
+            "text": "0",
+            "fontPx": 26.04,
+            "time": 48.189,
+            "seconds": 4.369,
+            "sourceFile": "compositions/mechanism.html"
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 421
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "62fcc687-6972-4f9f-9b7f-83b02473a5b9",
+    "revision": null,
+    "report": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\VDO\\contenido reels\\2026-12-23-crm-erp-facturacion\\.hyperframes\\artifacts\\checks\\62fcc687-6972-4f9f-9b7f-83b02473a5b9.json",
+    "attribution": "inputs-changed"
+  },
+  "_meta": {
+    "version": "0.10.79",
+    "updateAvailable": false
+  }
+}

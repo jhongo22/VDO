@@ -1,0 +1,3243 @@
+﻿{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 612 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\VDO\\contenido reels\\2026-12-23-crm-vs-arm\\compositions\\factory.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split this sub-composition further into smaller .html files, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      }
+    ],
+    "filesScanned": 3
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 39,
+    "infoCount": 19,
+    "findings": [
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.644,
+        "selector": "#num-1 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 198.72,
+          "top": 628.48,
+          "right": 209.28,
+          "bottom": 658.64,
+          "width": 10.56,
+          "height": 30.16
+        },
+        "containerSelector": "#floor-1 > rect:nth-of-type(2)",
+        "text": "1",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 143.68,
+          "top": 648.2,
+          "right": 937.12,
+          "bottom": 1019.4,
+          "width": 793.44,
+          "height": 371.2
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 47.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 198.72,
+          "y": 628.48,
+          "width": 10.56,
+          "height": 30.16
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 47.567,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.644,
+        "selector": "#floor-1 > g:nth-of-type(7) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 238.8,
+          "top": 626.16,
+          "right": 402,
+          "bottom": 660.96,
+          "width": 163.2,
+          "height": 34.8
+        },
+        "containerSelector": "#floor-1 > rect:nth-of-type(2)",
+        "text": "OPERATIVO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 143.68,
+          "top": 648.2,
+          "right": 937.12,
+          "bottom": 1019.4,
+          "width": 793.44,
+          "height": 371.2
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 47.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": 626.16,
+          "width": 163.2,
+          "height": 34.8
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 47.567,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.644,
+        "selector": "#floor-2 > g:nth-of-type(1) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 315.12,
+          "top": 1198.04,
+          "right": 352.72,
+          "bottom": 1224.72,
+          "width": 37.6,
+          "height": 26.68
+        },
+        "containerSelector": "#clock-hand-m > line:nth-of-type(1)",
+        "text": "LUN",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 333.92,
+          "top": 1202.68,
+          "right": 333.92,
+          "bottom": 1288.52,
+          "width": 0,
+          "height": 85.84
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 47.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 315.12,
+          "y": 1198.04,
+          "width": 37.6,
+          "height": 26.68
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 47.567,
+        "occurrences": 8,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          23.8,
+          29.089,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.644,
+        "selector": "#num-2 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 196.21,
+          "top": 1078.56,
+          "right": 211.79,
+          "bottom": 1108.72,
+          "width": 15.58,
+          "height": 30.16
+        },
+        "containerSelector": "#floor-2 > rect:nth-of-type(2)",
+        "text": "2",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 143.68,
+          "top": 1098.28,
+          "right": 937.12,
+          "bottom": 1469.48,
+          "width": 793.44,
+          "height": 371.2
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 47.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 196.21,
+          "y": 1078.56,
+          "width": 15.58,
+          "height": 30.16
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 47.567,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          23.8,
+          34.378,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.644,
+        "selector": "#floor-2 > g:nth-of-type(4) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 238.8,
+          "top": 1076.24,
+          "right": 474.57,
+          "bottom": 1111.04,
+          "width": 235.77,
+          "height": 34.8
+        },
+        "containerSelector": "#floor-2 > rect:nth-of-type(2)",
+        "text": "AUTOMATIZADO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 143.68,
+          "top": 1098.28,
+          "right": 937.12,
+          "bottom": 1469.48,
+          "width": 793.44,
+          "height": 371.2
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 47.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": 1076.24,
+          "width": 235.77,
+          "height": 34.8
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 47.567,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          23.8,
+          34.378,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.644,
+        "selector": "#num-3 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 195.84,
+          "top": 1528.64,
+          "right": 212.16,
+          "bottom": 1558.8,
+          "width": 16.32,
+          "height": 30.16
+        },
+        "containerSelector": "#floor-3 > rect:nth-of-type(2)",
+        "text": "3",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 143.68,
+          "top": 1548.36,
+          "right": 937.12,
+          "bottom": 1931.16,
+          "width": 793.44,
+          "height": 382.8
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 47.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 195.84,
+          "y": 1528.64,
+          "width": 16.32,
+          "height": 30.16
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 47.567,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          23.8,
+          29.089,
+          34.378,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 2.644,
+        "selector": "#floor-3 > g:nth-of-type(5) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 238.8,
+          "top": 1526.32,
+          "right": 336.87,
+          "bottom": 1561.12,
+          "width": 98.07,
+          "height": 34.8
+        },
+        "containerSelector": "#floor-2 > path:nth-of-type(4)",
+        "text": "CON IA",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 299.12,
+          "top": 1395.24,
+          "right": 299.12,
+          "bottom": 1613.32,
+          "width": 0,
+          "height": 218.08
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 47.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": 1526.32,
+          "width": 98.07,
+          "height": 34.8
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 47.567,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          23.8,
+          29.089,
+          34.378,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 2.644,
+        "selector": "#world > rect:nth-of-type(1)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -666,
+          "top": -303,
+          "right": 1746.8,
+          "bottom": 3362.6,
+          "width": 2412.8,
+          "height": 3665.6
+        },
+        "containerSelector": "#world",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -86,
+          "top": 277,
+          "right": 1166.8,
+          "bottom": 2782.6,
+          "width": 1252.8,
+          "height": 2505.6
+        },
+        "overflow": {
+          "left": 580,
+          "right": 580,
+          "top": 580,
+          "bottom": 580
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": -666,
+          "y": -303,
+          "width": 2412.8,
+          "height": 3665.6
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 47.567,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          23.8,
+          29.089,
+          34.378,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 2.644,
+        "selector": "#world > rect:nth-of-type(2)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -666,
+          "top": -303,
+          "right": 1746.8,
+          "bottom": 3362.6,
+          "width": 2412.8,
+          "height": 3665.6
+        },
+        "containerSelector": "#world",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -86,
+          "top": 277,
+          "right": 1166.8,
+          "bottom": 2782.6,
+          "width": 1252.8,
+          "height": 2505.6
+        },
+        "overflow": {
+          "left": 580,
+          "right": 580,
+          "top": 580,
+          "bottom": 580
+        },
+        "dataAttributes": {
+          "data-hf-svg-reference-aliases": "[{\"name\":\"fill\",\"localName\":\"fill\",\"namespaceURI\":null,\"before\":\"url(#paper-dots)\",\"after\":\"url(#paper-dots)\"}]"
+        },
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": -666,
+          "y": -303,
+          "width": 2412.8,
+          "height": 3665.6
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 47.567,
+        "occurrences": 10,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          23.8,
+          29.089,
+          34.378,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 18.511,
+        "selector": "#num-4 > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 195.54,
+          "top": 1540.32,
+          "right": 212.46,
+          "bottom": 1570.48,
+          "width": 16.92,
+          "height": 30.16
+        },
+        "containerSelector": "#floor-4 > rect:nth-of-type(2)",
+        "text": "4",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 143.68,
+          "top": 1560.04,
+          "right": 937.12,
+          "bottom": 1940.52,
+          "width": 793.44,
+          "height": 380.48
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 47.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 195.54,
+          "y": 1540.32,
+          "width": 16.92,
+          "height": 30.16
+        },
+        "firstSeen": 18.511,
+        "lastSeen": 47.567,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          18.511,
+          23.8,
+          29.089,
+          34.378,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "warning",
+        "time": 18.511,
+        "selector": "#floor-4 > g:nth-of-type(7) > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 238.8,
+          "top": 1538,
+          "right": 387.64,
+          "bottom": 1572.8,
+          "width": 148.84,
+          "height": 34.8
+        },
+        "containerSelector": "#floor-4 > rect:nth-of-type(2)",
+        "text": "AGÉNTICO",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 143.68,
+          "top": 1560.04,
+          "right": 937.12,
+          "bottom": 1940.52,
+          "width": 793.44,
+          "height": 380.48
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 47.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": 1538,
+          "width": 148.84,
+          "height": 34.8
+        },
+        "firstSeen": 18.511,
+        "lastSeen": 47.567,
+        "occurrences": 7,
+        "heldMs": 0,
+        "times": [
+          18.511,
+          23.8,
+          29.089,
+          34.378,
+          39.667,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 47.567,
+        "selector": "#world > g:nth-of-type(3)",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 675.36,
+          "top": 109.7,
+          "right": 704.73,
+          "bottom": 150.73,
+          "width": 29.36,
+          "height": 41.02
+        },
+        "containerSelector": "#world",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 252,
+          "top": 122,
+          "right": 824.4,
+          "bottom": 1266.8,
+          "width": 572.4,
+          "height": 1144.8
+        },
+        "overflow": {
+          "top": 12.3
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 675.36,
+          "y": 109.7,
+          "width": 29.36,
+          "height": 41.02
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 47.567,
+        "occurrences": 6,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          23.8,
+          47.567
+        ]
+      },
+      {
+        "selector": "#floor-2 > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 518.41,
+          "y": 1358.12,
+          "width": 178.54,
+          "height": 27.84
+        },
+        "time": 2.644,
+        "rect": {
+          "left": 518.41,
+          "top": 1358.12,
+          "right": 696.95,
+          "bottom": 1385.96,
+          "width": 178.54,
+          "height": 27.84
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "RECORDATORIO",
+        "message": "<text> \"RECORDATORIO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.644,
+        "lastSeen": 34.378,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          29.089,
+          34.378
+        ]
+      },
+      {
+        "selector": "#draft-sheet > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 511.94,
+          "y": 1659.72,
+          "width": 89.4,
+          "height": 19.72
+        },
+        "time": 2.644,
+        "rect": {
+          "left": 511.94,
+          "top": 1659.72,
+          "right": 601.34,
+          "bottom": 1679.44,
+          "width": 89.4,
+          "height": 19.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "BORRADOR",
+        "message": "<text> \"BORRADOR\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.644,
+        "lastSeen": 13.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222
+        ]
+      },
+      {
+        "selector": "#send-btn > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 700.46,
+          "y": 1725.84,
+          "width": 102.12,
+          "height": 33.64
+        },
+        "time": 2.644,
+        "rect": {
+          "left": 700.46,
+          "top": 1725.84,
+          "right": 802.58,
+          "bottom": 1759.48,
+          "width": 102.12,
+          "height": 33.64
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ENVIAR",
+        "message": "<text> \"ENVIAR\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.644,
+        "lastSeen": 23.8,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          23.8
+        ]
+      },
+      {
+        "selector": "#num-3 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 195.84,
+          "y": 1528.64,
+          "width": 16.32,
+          "height": 30.16
+        },
+        "time": 2.644,
+        "rect": {
+          "left": 195.84,
+          "top": 1528.64,
+          "right": 212.16,
+          "bottom": 1558.8,
+          "width": 16.32,
+          "height": 30.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "3",
+        "message": "<text> \"3\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.644,
+        "lastSeen": 13.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222
+        ]
+      },
+      {
+        "selector": "#floor-3 > g:nth-of-type(5) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": 1526.32,
+          "width": 98.07,
+          "height": 34.8
+        },
+        "time": 2.644,
+        "rect": {
+          "left": 238.8,
+          "top": 1526.32,
+          "right": 336.87,
+          "bottom": 1561.12,
+          "width": 98.07,
+          "height": 34.8
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CON IA",
+        "message": "<text> \"CON IA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.644,
+        "lastSeen": 13.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222
+        ]
+      },
+      {
+        "selector": "#hook-tag > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 118,
+          "y": 148,
+          "width": 518.52,
+          "height": 44
+        },
+        "time": 2.644,
+        "rect": {
+          "left": 118,
+          "top": 148,
+          "right": 636.52,
+          "bottom": 192,
+          "width": 518.52,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "TU CRM GUARDA. NO MUEVE.",
+        "message": "<span> \"TU CRM GUARDA. NO MUEVE.\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.644,
+        "lastSeen": 2.644,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.644
+        ]
+      },
+      {
+        "selector": "#el-captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-height": "1920",
+          "data-width": "1080",
+          "data-composition-id": "captions",
+          "data-track-kind": "captions",
+          "data-track-index": "1",
+          "data-start": "0",
+          "data-hf-authored-duration": "47.6"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 122,
+          "y": 1421.5,
+          "width": 442.68,
+          "height": 65.52
+        },
+        "time": 2.644,
+        "rect": {
+          "left": 122,
+          "top": 1421.5,
+          "right": 564.68,
+          "bottom": 1487.02,
+          "width": 442.68,
+          "height": 65.52
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "datos, pero nadie",
+        "message": "<div> \"datos, pero nadie\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.644,
+        "lastSeen": 44.956,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222,
+          18.511,
+          23.8,
+          29.089,
+          34.378,
+          39.667,
+          44.956
+        ]
+      },
+      {
+        "selector": "#gantry-sign > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 474.77,
+          "y": 248.08,
+          "width": 224.06,
+          "height": 39.44
+        },
+        "time": 18.511,
+        "rect": {
+          "left": 474.77,
+          "top": 248.08,
+          "right": 698.83,
+          "bottom": 287.52,
+          "width": 224.06,
+          "height": 39.44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CRM VS. ARM",
+        "message": "<text> \"CRM VS. ARM\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.511,
+        "lastSeen": 18.511,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.511
+        ]
+      },
+      {
+        "selector": "#gantry-sign > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 500.84,
+          "y": 286.36,
+          "width": 171.92,
+          "height": 19.72
+        },
+        "time": 18.511,
+        "rect": {
+          "left": 500.84,
+          "top": 286.36,
+          "right": 672.76,
+          "bottom": 306.08,
+          "width": 171.92,
+          "height": 19.72
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "4 ESTACIONES REALES",
+        "message": "<text> \"4 ESTACIONES REALES\" is outside the safe area: YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.511,
+        "lastSeen": 18.511,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.511
+        ]
+      },
+      {
+        "selector": "#num-1 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 198.72,
+          "y": 178.48,
+          "width": 10.56,
+          "height": 30.16
+        },
+        "time": 18.511,
+        "rect": {
+          "left": 198.72,
+          "top": 178.48,
+          "right": 209.28,
+          "bottom": 208.64,
+          "width": 10.56,
+          "height": 30.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "1",
+        "message": "<text> \"1\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.511,
+        "lastSeen": 47.567,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          18.511,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "selector": "#floor-1 > g:nth-of-type(7) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": 176.16,
+          "width": 163.2,
+          "height": 34.8
+        },
+        "time": 18.511,
+        "rect": {
+          "left": 238.8,
+          "top": 176.16,
+          "right": 402,
+          "bottom": 210.96,
+          "width": 163.2,
+          "height": 34.8
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "OPERATIVO",
+        "message": "<text> \"OPERATIVO\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.511,
+        "lastSeen": 47.567,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          18.511,
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "selector": "#floor-4 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 501.88,
+          "y": 1645.88,
+          "width": 100.24,
+          "height": 24.36
+        },
+        "time": 18.511,
+        "rect": {
+          "left": 501.88,
+          "top": 1645.88,
+          "right": 602.12,
+          "bottom": 1670.24,
+          "width": 100.24,
+          "height": 24.36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AGENTE IA",
+        "message": "<text> \"AGENTE IA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.511,
+        "lastSeen": 18.511,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.511
+        ]
+      },
+      {
+        "selector": "#perm-txt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 491.39,
+          "y": 1700.4,
+          "width": 121.22,
+          "height": 26.68
+        },
+        "time": 18.511,
+        "rect": {
+          "left": 491.39,
+          "top": 1700.4,
+          "right": 612.61,
+          "bottom": 1727.08,
+          "width": 121.22,
+          "height": 26.68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "¿PERMISO?",
+        "message": "<text> \"¿PERMISO?\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.511,
+        "lastSeen": 39.667,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          18.511,
+          23.8,
+          39.667
+        ]
+      },
+      {
+        "selector": "#floor-4 > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 487.23,
+          "y": 1765.36,
+          "width": 129.54,
+          "height": 24.36
+        },
+        "time": 18.511,
+        "rect": {
+          "left": 487.23,
+          "top": 1765.36,
+          "right": 616.77,
+          "bottom": 1789.72,
+          "width": 129.54,
+          "height": 24.36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CON LÍMITES",
+        "message": "<text> \"CON LÍMITES\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.511,
+        "lastSeen": 39.667,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          18.511,
+          23.8,
+          39.667
+        ]
+      },
+      {
+        "selector": "#floor-4 > g:nth-of-type(5) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 732.85,
+          "y": 1840.76,
+          "width": 69.82,
+          "height": 27.84
+        },
+        "time": 18.511,
+        "rect": {
+          "left": 732.85,
+          "top": 1840.76,
+          "right": 802.67,
+          "bottom": 1868.6,
+          "width": 69.82,
+          "height": 27.84
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FICHA",
+        "message": "<text> \"FICHA\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.511,
+        "lastSeen": 39.667,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          18.511,
+          23.8,
+          29.089,
+          34.378,
+          39.667
+        ]
+      },
+      {
+        "selector": "#num-4 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 195.54,
+          "y": 1540.32,
+          "width": 16.92,
+          "height": 30.16
+        },
+        "time": 18.511,
+        "rect": {
+          "left": 195.54,
+          "top": 1540.32,
+          "right": 212.46,
+          "bottom": 1570.48,
+          "width": 16.92,
+          "height": 30.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "4",
+        "message": "<text> \"4\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.511,
+        "lastSeen": 18.511,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.511
+        ]
+      },
+      {
+        "selector": "#floor-4 > g:nth-of-type(7) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": 1538,
+          "width": 148.84,
+          "height": 34.8
+        },
+        "time": 18.511,
+        "rect": {
+          "left": 238.8,
+          "top": 1538,
+          "right": 387.64,
+          "bottom": 1572.8,
+          "width": 148.84,
+          "height": 34.8
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AGÉNTICO",
+        "message": "<text> \"AGÉNTICO\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 18.511,
+        "lastSeen": 18.511,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          18.511
+        ]
+      },
+      {
+        "selector": "#num-2 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 196.21,
+          "y": 172.56,
+          "width": 15.58,
+          "height": 30.16
+        },
+        "time": 23.8,
+        "rect": {
+          "left": 196.21,
+          "top": 172.56,
+          "right": 211.79,
+          "bottom": 202.72,
+          "width": 15.58,
+          "height": 30.16
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "2",
+        "message": "<text> \"2\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.8,
+        "lastSeen": 34.378,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          23.8,
+          34.378
+        ]
+      },
+      {
+        "selector": "#floor-2 > g:nth-of-type(4) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": 170.24,
+          "width": 235.77,
+          "height": 34.8
+        },
+        "time": 23.8,
+        "rect": {
+          "left": 238.8,
+          "top": 170.24,
+          "right": 474.57,
+          "bottom": 205.04,
+          "width": 235.77,
+          "height": 34.8
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "AUTOMATIZADO",
+        "message": "<text> \"AUTOMATIZADO\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.8,
+        "lastSeen": 34.378,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          23.8,
+          34.378
+        ]
+      },
+      {
+        "selector": "#floor-2 > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 315.12,
+          "y": 16.04,
+          "width": 37.6,
+          "height": 26.68
+        },
+        "time": 29.089,
+        "rect": {
+          "left": 315.12,
+          "top": 16.04,
+          "right": 352.72,
+          "bottom": 42.72,
+          "width": 37.6,
+          "height": 26.68
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "LUN",
+        "message": "<text> \"LUN\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 29.089,
+        "lastSeen": 34.378,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          29.089,
+          34.378
+        ]
+      },
+      {
+        "selector": "#stamp-ok > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 673.71,
+          "y": 1095.11,
+          "width": 157.41,
+          "height": 22.77
+        },
+        "time": 34.378,
+        "rect": {
+          "left": 673.71,
+          "top": 1095.11,
+          "right": 831.12,
+          "bottom": 1117.88,
+          "width": 157.41,
+          "height": 22.77
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ACTUALIZADA ✓",
+        "message": "<text> \"ACTUALIZADA ✓\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.378,
+        "lastSeen": 39.667,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          34.378,
+          39.667
+        ]
+      },
+      {
+        "selector": "#t4-reglas > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 359.09,
+          "y": 1251.64,
+          "width": 42.06,
+          "height": 13.6
+        },
+        "time": 39.667,
+        "rect": {
+          "left": 359.09,
+          "top": 1251.64,
+          "right": 401.15,
+          "bottom": 1265.24,
+          "width": 42.06,
+          "height": 13.6
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "REGLAS",
+        "message": "<text> \"REGLAS\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.667,
+        "lastSeen": 39.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.667
+        ]
+      },
+      {
+        "selector": "#t4-canal > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 361.39,
+          "y": 1293.8,
+          "width": 37.46,
+          "height": 13.6
+        },
+        "time": 39.667,
+        "rect": {
+          "left": 361.39,
+          "top": 1293.8,
+          "right": 398.85,
+          "bottom": 1307.4,
+          "width": 37.46,
+          "height": 13.6
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CANAL",
+        "message": "<text> \"CANAL\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.667,
+        "lastSeen": 39.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.667
+        ]
+      },
+      {
+        "selector": "#legend-strip > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 299.02,
+          "y": 140,
+          "width": 216.64,
+          "height": 31
+        },
+        "time": 39.667,
+        "rect": {
+          "left": 299.02,
+          "top": 140,
+          "right": 515.66,
+          "bottom": 171,
+          "width": 216.64,
+          "height": 31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "CRM = MEMORIA",
+        "message": "<div> \"CRM = MEMORIA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.667,
+        "lastSeen": 39.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.667
+        ]
+      },
+      {
+        "selector": "#legend-strip > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 623.66,
+          "y": 140,
+          "width": 193.31,
+          "height": 31
+        },
+        "time": 39.667,
+        "rect": {
+          "left": 623.66,
+          "top": 140,
+          "right": 816.97,
+          "bottom": 171,
+          "width": 193.31,
+          "height": 31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ARM = ACCIÓN",
+        "message": "<div> \"ARM = ACCIÓN\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.667,
+        "lastSeen": 39.667,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.667
+        ]
+      },
+      {
+        "selector": "div.bp-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 126,
+          "y": 1436,
+          "width": 442.27,
+          "height": 23
+        },
+        "time": 44.956,
+        "rect": {
+          "left": 126,
+          "top": 1436,
+          "right": 568.27,
+          "bottom": 1459,
+          "width": 442.27,
+          "height": 23
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "DIAGNÓSTICO GRATIS · SOBRE TUS SISTEMAS",
+        "message": "<div> \"DIAGNÓSTICO GRATIS · SOBRE TUS SISTEMAS\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.956,
+        "lastSeen": 47.567,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "selector": "div.bp-cta",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 711.63,
+          "y": 1400.5,
+          "width": 213.37,
+          "height": 34
+        },
+        "time": 44.956,
+        "rect": {
+          "left": 711.63,
+          "top": 1400.5,
+          "right": 925,
+          "bottom": 1434.5,
+          "width": 213.37,
+          "height": 34
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "autonomek.com",
+        "message": "<div> \"autonomek.com\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.956,
+        "lastSeen": 47.567,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.956,
+          47.567
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 2.644,
+        "selector": "#floor-4 > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 501.88,
+          "top": 2095.88,
+          "right": 602.12,
+          "bottom": 2120.24,
+          "width": 100.24,
+          "height": 24.36
+        },
+        "containerSelector": "#root",
+        "text": "AGENTE IA",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 200.24
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 501.88,
+          "y": 2095.88,
+          "width": 100.24,
+          "height": 24.36
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 13.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 2.644,
+        "selector": "#perm-txt",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 491.39,
+          "top": 2150.4,
+          "right": 612.61,
+          "bottom": 2177.08,
+          "width": 121.22,
+          "height": 26.68
+        },
+        "containerSelector": "#root",
+        "text": "¿PERMISO?",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 257.08
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 491.39,
+          "y": 2150.4,
+          "width": 121.22,
+          "height": 26.68
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 13.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 2.644,
+        "selector": "#floor-4 > text:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 487.23,
+          "top": 2215.36,
+          "right": 616.77,
+          "bottom": 2239.72,
+          "width": 129.54,
+          "height": 24.36
+        },
+        "containerSelector": "#root",
+        "text": "CON LÍMITES",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 319.72
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 487.23,
+          "y": 2215.36,
+          "width": 129.54,
+          "height": 24.36
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 13.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 2.644,
+        "selector": "#floor-4 > g:nth-of-type(5) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 732.85,
+          "top": 2290.76,
+          "right": 802.67,
+          "bottom": 2318.6,
+          "width": 69.82,
+          "height": 27.84
+        },
+        "containerSelector": "#root",
+        "text": "FICHA",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 398.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 732.85,
+          "y": 2290.76,
+          "width": 69.82,
+          "height": 27.84
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 13.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 2.644,
+        "selector": "#num-4 > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 195.54,
+          "top": 1990.32,
+          "right": 212.46,
+          "bottom": 2020.48,
+          "width": 16.92,
+          "height": 30.16
+        },
+        "containerSelector": "#root",
+        "text": "4",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 100.48
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 195.54,
+          "y": 1990.32,
+          "width": 16.92,
+          "height": 30.16
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 13.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 2.644,
+        "selector": "#floor-4 > g:nth-of-type(7) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 238.8,
+          "top": 1988,
+          "right": 387.64,
+          "bottom": 2022.8,
+          "width": 148.84,
+          "height": 34.8
+        },
+        "containerSelector": "#root",
+        "text": "AGÉNTICO",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "bottom": 102.8
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": 1988,
+          "width": 148.84,
+          "height": 34.8
+        },
+        "firstSeen": 2.644,
+        "lastSeen": 13.222,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          2.644,
+          7.933,
+          13.222
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 8.509,
+        "selector": "#num-4 > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 288.2,
+          "top": 1444.91,
+          "right": 300.46,
+          "bottom": 1466.77,
+          "width": 12.26,
+          "height": 21.86
+        },
+        "containerSelector": "#cw-7-1",
+        "text": "4",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 288.2,
+          "y": 1444.91,
+          "width": 12.26,
+          "height": 21.86
+        },
+        "firstSeen": 8.509,
+        "lastSeen": 8.509,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.509
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 8.509,
+        "selector": "#floor-4 > g:nth-of-type(7) > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 319.56,
+          "top": 1443.22,
+          "right": 427.49,
+          "bottom": 1468.46,
+          "width": 107.93,
+          "height": 25.24
+        },
+        "containerSelector": "#cw-7-1",
+        "text": "AGÉNTICO",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 319.56,
+          "y": 1443.22,
+          "width": 107.93,
+          "height": 25.24
+        },
+        "firstSeen": 8.509,
+        "lastSeen": 8.509,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          8.509
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.8,
+        "selector": "#gantry-sign > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 474.77,
+          "top": -207.92,
+          "right": 698.83,
+          "bottom": -168.48,
+          "width": 224.06,
+          "height": 39.44
+        },
+        "containerSelector": "#root",
+        "text": "CRM VS. ARM",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 207.92
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 474.77,
+          "y": -207.92,
+          "width": 224.06,
+          "height": 39.44
+        },
+        "firstSeen": 23.8,
+        "lastSeen": 34.378,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23.8,
+          29.089,
+          34.378
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.8,
+        "selector": "#gantry-sign > text:nth-of-type(2)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 500.84,
+          "top": -169.64,
+          "right": 672.76,
+          "bottom": -149.92,
+          "width": 171.92,
+          "height": 19.72
+        },
+        "containerSelector": "#root",
+        "text": "4 ESTACIONES REALES",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 169.64
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 500.84,
+          "y": -169.64,
+          "width": 171.92,
+          "height": 19.72
+        },
+        "firstSeen": 23.8,
+        "lastSeen": 34.378,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23.8,
+          29.089,
+          34.378
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.8,
+        "selector": "#folder-1 > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 422.1,
+          "top": -82.64,
+          "right": 484.7,
+          "bottom": -52.48,
+          "width": 62.6,
+          "height": 30.16
+        },
+        "containerSelector": "#root",
+        "text": "DÍA 7",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 82.64
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 422.1,
+          "y": -82.64,
+          "width": 62.6,
+          "height": 30.16
+        },
+        "firstSeen": 23.8,
+        "lastSeen": 34.378,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23.8,
+          29.089,
+          34.378
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.8,
+        "selector": "#stamp-stall > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 383.87,
+          "top": -130.2,
+          "right": 522.93,
+          "bottom": -105.84,
+          "width": 139.06,
+          "height": 24.36
+        },
+        "containerSelector": "#root",
+        "text": "SIN LLAMADA",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 130.2
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 383.87,
+          "y": -130.2,
+          "width": 139.06,
+          "height": 24.36
+        },
+        "firstSeen": 23.8,
+        "lastSeen": 34.378,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23.8,
+          29.089,
+          34.378
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.8,
+        "selector": "#frost-1 > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 582.14,
+          "top": -107,
+          "right": 735.3,
+          "bottom": -68.72,
+          "width": 153.16,
+          "height": 38.28
+        },
+        "containerSelector": "#root",
+        "text": "SE ENFRÍA",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 107
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 582.14,
+          "y": -107,
+          "width": 153.16,
+          "height": 38.28
+        },
+        "firstSeen": 23.8,
+        "lastSeen": 34.378,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23.8,
+          29.089,
+          34.378
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.8,
+        "selector": "#num-1 > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 198.72,
+          "top": -277.52,
+          "right": 209.28,
+          "bottom": -247.36,
+          "width": 10.56,
+          "height": 30.16
+        },
+        "containerSelector": "#root",
+        "text": "1",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 277.52
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 198.72,
+          "y": -277.52,
+          "width": 10.56,
+          "height": 30.16
+        },
+        "firstSeen": 23.8,
+        "lastSeen": 34.378,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23.8,
+          29.089,
+          34.378
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 23.8,
+        "selector": "#floor-1 > g:nth-of-type(7) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 238.8,
+          "top": -279.84,
+          "right": 402,
+          "bottom": -245.04,
+          "width": 163.2,
+          "height": 34.8
+        },
+        "containerSelector": "#root",
+        "text": "OPERATIVO",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 279.84
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": -279.84,
+          "width": 163.2,
+          "height": 34.8
+        },
+        "firstSeen": 23.8,
+        "lastSeen": 34.378,
+        "occurrences": 3,
+        "heldMs": 0,
+        "times": [
+          23.8,
+          29.089,
+          34.378
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 29.089,
+        "selector": "#num-2 > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 196.21,
+          "top": -103.44,
+          "right": 211.79,
+          "bottom": -73.28,
+          "width": 15.58,
+          "height": 30.16
+        },
+        "containerSelector": "#root",
+        "text": "2",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 103.44
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 196.21,
+          "y": -103.44,
+          "width": 15.58,
+          "height": 30.16
+        },
+        "firstSeen": 29.089,
+        "lastSeen": 29.089,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.089
+        ]
+      },
+      {
+        "code": "canvas_overflow",
+        "severity": "info",
+        "time": 29.089,
+        "selector": "#floor-2 > g:nth-of-type(4) > text:nth-of-type(1)",
+        "message": "Text extends outside the composition canvas.",
+        "rect": {
+          "left": 238.8,
+          "top": -105.76,
+          "right": 474.57,
+          "bottom": -70.96,
+          "width": 235.77,
+          "height": 34.8
+        },
+        "containerSelector": "#root",
+        "text": "AUTOMATIZADO",
+        "fixHint": "Move the text inward, reduce its size, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "top": 105.76
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 238.8,
+          "y": -105.76,
+          "width": 235.77,
+          "height": 34.8
+        },
+        "firstSeen": 29.089,
+        "lastSeen": 29.089,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          29.089
+        ]
+      },
+      {
+        "code": "text_over_line",
+        "severity": "info",
+        "time": 34.378,
+        "selector": "#stamp-ok > text:nth-of-type(1)",
+        "message": "Visible SVG stroke crosses through readable text.",
+        "rect": {
+          "left": 673.71,
+          "top": 1095.11,
+          "right": 831.12,
+          "bottom": 1117.88,
+          "width": 157.41,
+          "height": 22.77
+        },
+        "containerSelector": "#w4-flag > path:nth-of-type(1)",
+        "text": "ACTUALIZADA ✓",
+        "fixHint": "Offset the label clear of the stroke, place the label on an opaque pill above the SVG, or mark intentional overlays with data-layout-allow-occlusion.",
+        "containerRect": {
+          "left": 643.42,
+          "top": 1100.2,
+          "right": 677.06,
+          "bottom": 1118.51,
+          "width": 33.64,
+          "height": 18.31
+        },
+        "lifetime": {
+          "start": 0,
+          "end": 47.6
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 673.71,
+          "y": 1095.11,
+          "width": 157.41,
+          "height": 22.77
+        },
+        "firstSeen": 34.378,
+        "lastSeen": 34.378,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.378
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 40.42,
+        "selector": "#t4-canal > text:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 365.07,
+          "top": 1266.74,
+          "right": 401.77,
+          "bottom": 1280.06,
+          "width": 36.7,
+          "height": 13.32
+        },
+        "containerSelector": "#cw-43-1",
+        "text": "CANAL",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 365.07,
+          "y": 1266.74,
+          "width": 36.7,
+          "height": 13.32
+        },
+        "firstSeen": 40.42,
+        "lastSeen": 40.42,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          40.42
+        ]
+      }
+    ],
+    "duration": 47.6,
+    "samples": [
+      2.644,
+      7.933,
+      13.222,
+      18.511,
+      23.8,
+      29.089,
+      34.378,
+      39.667,
+      44.956,
+      47.567
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 58,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": false,
+    "errorCount": 3,
+    "warningCount": 5,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 3.97:1; WCAG AA requires 4.5:1.",
+        "text": "SIN LLAMADA",
+        "fg": "rgb(251,247,238)",
+        "bg": "rgb(218,72,46)",
+        "ratio": 3.97,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(16,15,15)",
+        "large": false,
+        "selector": "#stamp-stall > text",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 383.87249755859375,
+          "y": 775.7999877929688,
+          "width": 139.76641845703125,
+          "height": 24.3599853515625
+        },
+        "time": 2.644,
+        "times": [
+          2.644,
+          13.222,
+          44.956
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 3:1.",
+        "text": "nadie",
+        "fg": "rgb(243,178,58)",
+        "bg": "rgb(251,247,238)",
+        "ratio": 1.75,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(184,135,44)",
+        "large": true,
+        "selector": "#cw-1-2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 426.260009765625,
+          "y": 1421.5020751953125,
+          "width": 138.41748046875,
+          "height": 65.52001953125
+        },
+        "time": 2.644,
+        "times": [
+          2.644
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 3:1.",
+        "text": "Si",
+        "fg": "rgb(243,178,58)",
+        "bg": "rgb(251,247,238)",
+        "ratio": 1.75,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(184,135,44)",
+        "large": true,
+        "selector": "#cw-13-0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 121.53848266601562,
+          "y": 1421.97607421875,
+          "width": 46.84979248046875,
+          "height": 65.36279296875
+        },
+        "time": 13.222,
+        "times": [
+          13.222
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 3.91:1; WCAG AA requires 4.5:1.",
+        "text": "BORRADOR",
+        "fg": "rgb(251,247,238)",
+        "bg": "rgb(45,137,131)",
+        "ratio": 3.91,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(18,17,17)",
+        "large": false,
+        "selector": "#draft-sheet > text",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 511.9437255859375,
+          "y": 753.719970703125,
+          "width": 90.69073486328125,
+          "height": 19.719970703125
+        },
+        "time": 23.8,
+        "times": [
+          23.8,
+          34.378,
+          44.956
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.75:1; WCAG AA requires 3:1.",
+        "text": "borrador.",
+        "fg": "rgb(243,178,58)",
+        "bg": "rgb(251,247,238)",
+        "ratio": 1.75,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(184,135,44)",
+        "large": true,
+        "selector": "#cw-25-0",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 117.06547546386719,
+          "y": 1420.7073974609375,
+          "width": 233.35340881347656,
+          "height": 65.7821044921875
+        },
+        "time": 23.8,
+        "times": [
+          23.8
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "error",
+        "message": "Contrast is 1.92:1; WCAG AA requires 3:1.",
+        "text": "ENVIAR",
+        "fg": "rgb(251,247,238)",
+        "bg": "rgb(83,202,149)",
+        "ratio": 1.92,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(98,97,93)",
+        "large": true,
+        "selector": "#send-btn > text",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 611.3316650390625,
+          "y": 783.969970703125,
+          "width": 47.0623779296875,
+          "height": 15.3699951171875
+        },
+        "time": 44.956,
+        "times": [
+          34.378,
+          44.956
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.81:1; WCAG AA requires 3:1.",
+        "text": "borra",
+        "fg": "rgb(85,208,153)",
+        "bg": "rgb(251,247,238)",
+        "ratio": 1.81,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(65,160,118)",
+        "large": true,
+        "selector": "#cw-37-1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 207.578125,
+          "y": 1421.5020751953125,
+          "width": 134.0625,
+          "height": 65.52001953125
+        },
+        "time": 34.378,
+        "times": [
+          34.378
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.81:1; WCAG AA requires 3:1.",
+        "text": "diagnóstico",
+        "fg": "rgb(85,208,153)",
+        "bg": "rgb(251,247,238)",
+        "ratio": 1.81,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(65,160,118)",
+        "large": true,
+        "selector": "#cw-47-2",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 315.2434387207031,
+          "y": 1226.5020751953125,
+          "width": 295.2787780761719,
+          "height": 65.52001953125
+        },
+        "time": 44.956,
+        "times": [
+          44.956
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.644,
+      13.222,
+      23.8,
+      34.378,
+      44.956
+    ],
+    "checked": 97,
+    "passed": 84
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 11,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"4 ESTACIONES REALES\" (3 words) is on screen 0.05 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "4 ESTACIONES REALES",
+        "selector": "#gantry-sign > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 507.25,
+          "y": 714.99,
+          "width": 172.98000000000002,
+          "height": 34.629999999999995
+        },
+        "time": 0,
+        "words": 3,
+        "seconds": 0.051,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 25
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 20
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 22
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, all at about 7 px (e.g. \"4 ESTACIONES REALES\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "4 ESTACIONES REALES",
+        "selector": "#gantry-sign > text:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 507.25,
+          "y": 714.99,
+          "width": 172.98,
+          "height": 34.63
+        },
+        "time": 0,
+        "times": [
+          0,
+          0
+        ],
+        "fontPx": 6.89,
+        "floorPx": 28,
+        "seconds": 20.489,
+        "elements": [
+          {
+            "selector": "#gantry-sign > text:nth-of-type(2)",
+            "text": "4 ESTACIONES REALES",
+            "fontPx": 6.89,
+            "time": 0,
+            "seconds": 20.489,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#draft-sheet > text:nth-of-type(1)",
+            "text": "BORRADOR",
+            "fontPx": 7.42,
+            "time": 0,
+            "seconds": 47.6,
+            "sourceFile": "compositions/factory.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, all at about 10 px (e.g. \"LUN\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "LUN",
+        "selector": "#floor-2 > g:nth-of-type(1) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 315.12,
+          "y": 1198.04,
+          "width": 37.6,
+          "height": 26.68
+        },
+        "time": 0,
+        "times": [
+          0,
+          2.124,
+          15.367,
+          15.367,
+          32.858
+        ],
+        "fontPx": 9.54,
+        "floorPx": 28,
+        "seconds": 47.6,
+        "elements": [
+          {
+            "selector": "#floor-2 > g:nth-of-type(1) > text:nth-of-type(1)",
+            "text": "LUN",
+            "fontPx": 9.54,
+            "time": 0,
+            "seconds": 47.6,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#stamp-stall > text:nth-of-type(1)",
+            "text": "SIN LLAMADA",
+            "fontPx": 9.54,
+            "time": 2.124,
+            "seconds": 18.365,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#floor-4 > text:nth-of-type(2)",
+            "text": "CON LÍMITES",
+            "fontPx": 9.54,
+            "time": 15.367,
+            "seconds": 32.233,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#stamp-ok > text:nth-of-type(1)",
+            "text": "ACTUALIZADA ✓",
+            "fontPx": 9.54,
+            "time": 32.858,
+            "seconds": 14.742,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#perm-txt",
+            "text": "PERMISO OK",
+            "fontPx": 10.07,
+            "time": 15.367,
+            "seconds": 32.233,
+            "sourceFile": "compositions/factory.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, all at about 11 px (e.g. \"RECORDATORIO\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "RECORDATORIO",
+        "selector": "#floor-2 > g:nth-of-type(2) > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 518.41,
+          "y": 1358.12,
+          "width": 178.54,
+          "height": 27.84
+        },
+        "time": 0,
+        "times": [
+          0,
+          15.367
+        ],
+        "fontPx": 10.6,
+        "floorPx": 28,
+        "seconds": 47.6,
+        "elements": [
+          {
+            "selector": "#floor-2 > g:nth-of-type(2) > text:nth-of-type(1)",
+            "text": "RECORDATORIO",
+            "fontPx": 10.6,
+            "time": 0,
+            "seconds": 47.6,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#floor-4 > g:nth-of-type(5) > text:nth-of-type(1)",
+            "text": "FICHA",
+            "fontPx": 10.6,
+            "time": 15.367,
+            "seconds": 32.233,
+            "sourceFile": "compositions/factory.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, all at about 12 px (e.g. \"DÍA 7\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "DÍA 7",
+        "selector": "#folder-1 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 368.74,
+          "y": 823.36,
+          "width": 62.6,
+          "height": 30.16
+        },
+        "time": 0,
+        "times": [
+          0,
+          0,
+          0,
+          0,
+          15.242
+        ],
+        "fontPx": 11.66,
+        "floorPx": 28,
+        "seconds": 20.489,
+        "elements": [
+          {
+            "selector": "#folder-1 > text:nth-of-type(1)",
+            "text": "DÍA 7",
+            "fontPx": 11.66,
+            "time": 0,
+            "seconds": 20.489,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#num-1 > text:nth-of-type(1)",
+            "text": "1",
+            "fontPx": 11.66,
+            "time": 0,
+            "seconds": 20.364,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#num-2 > text:nth-of-type(1)",
+            "text": "2",
+            "fontPx": 11.66,
+            "time": 0,
+            "seconds": 25.737,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#num-3 > text:nth-of-type(1)",
+            "text": "3",
+            "fontPx": 11.66,
+            "time": 0,
+            "seconds": 47.6,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#num-4 > text:nth-of-type(1)",
+            "text": "4",
+            "fontPx": 11.66,
+            "time": 15.242,
+            "seconds": 32.358,
+            "sourceFile": "compositions/factory.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, all at about 26 px (e.g. \"Zzz\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Zzz",
+        "selector": "#zzz-1 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 793.28,
+          "y": 885.74,
+          "width": 44.95,
+          "height": 30.16
+        },
+        "time": 13.993,
+        "times": [
+          13.993,
+          36.356,
+          36.356
+        ],
+        "fontPx": 25.52,
+        "floorPx": 28,
+        "seconds": 0.874,
+        "elements": [
+          {
+            "selector": "#zzz-1 > text:nth-of-type(1)",
+            "text": "Zzz",
+            "fontPx": 25.52,
+            "time": 13.993,
+            "seconds": 0.874,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#legend-strip > div:nth-of-type(1)",
+            "text": "CRM = MEMORIA",
+            "fontPx": 26,
+            "time": 36.356,
+            "seconds": 3.998,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#legend-strip > div:nth-of-type(2)",
+            "text": "ARM = ACCIÓN",
+            "fontPx": 26,
+            "time": 36.356,
+            "seconds": 3.998,
+            "sourceFile": "compositions/factory.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, all at about 8 px (e.g. \"AGENTE IA\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "AGENTE IA",
+        "selector": "#floor-4 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 509.2,
+          "y": 1599.97,
+          "width": 76.44,
+          "height": 18.58
+        },
+        "time": 15.367,
+        "times": [
+          15.367,
+          28.485,
+          29.485,
+          30.359
+        ],
+        "fontPx": 8.48,
+        "floorPx": 28,
+        "seconds": 32.233,
+        "elements": [
+          {
+            "selector": "#floor-4 > text:nth-of-type(1)",
+            "text": "AGENTE IA",
+            "fontPx": 8.48,
+            "time": 15.367,
+            "seconds": 32.233,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#t4-hist > text:nth-of-type(1)",
+            "text": "HISTORIAL",
+            "fontPx": 8.48,
+            "time": 28.485,
+            "seconds": 19.115,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#t4-reglas > text:nth-of-type(1)",
+            "text": "REGLAS",
+            "fontPx": 8.48,
+            "time": 29.485,
+            "seconds": 18.115,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#t4-canal > text:nth-of-type(1)",
+            "text": "CANAL",
+            "fontPx": 8.48,
+            "time": 30.359,
+            "seconds": 17.241,
+            "sourceFile": "compositions/factory.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, all at about 13 px (e.g. \"ENVIAR\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "ENVIAR",
+        "selector": "#send-btn > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 692.85,
+          "y": 1648.03,
+          "width": 97.49,
+          "height": 32.11
+        },
+        "time": 34.357,
+        "times": [
+          34.357,
+          34.357,
+          34.357,
+          34.357,
+          34.607
+        ],
+        "fontPx": 12.72,
+        "floorPx": 28,
+        "seconds": 13.243,
+        "elements": [
+          {
+            "selector": "#send-btn > text:nth-of-type(1)",
+            "text": "ENVIAR",
+            "fontPx": 12.72,
+            "time": 34.357,
+            "seconds": 13.243,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#floor-2 > g:nth-of-type(4) > text:nth-of-type(1)",
+            "text": "AUTOMATIZADO",
+            "fontPx": 13.25,
+            "time": 34.357,
+            "seconds": 13.243,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#floor-3 > g:nth-of-type(5) > text:nth-of-type(1)",
+            "text": "CON IA",
+            "fontPx": 13.25,
+            "time": 34.357,
+            "seconds": 13.243,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#floor-4 > g:nth-of-type(7) > text:nth-of-type(1)",
+            "text": "AGÉNTICO",
+            "fontPx": 13.25,
+            "time": 34.357,
+            "seconds": 13.243,
+            "sourceFile": "compositions/factory.html"
+          },
+          {
+            "selector": "#floor-1 > g:nth-of-type(7) > text:nth-of-type(1)",
+            "text": "OPERATIVO",
+            "fontPx": 13.25,
+            "time": 34.607,
+            "seconds": 12.993,
+            "sourceFile": "compositions/factory.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"SE ENFRÍA\" renders at 14 px for 13.12 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "SE ENFRÍA",
+        "selector": "#frost-1 > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 571.02,
+          "y": 81.41,
+          "width": 118.7,
+          "height": 29.66
+        },
+        "time": 34.482,
+        "times": [
+          34.482
+        ],
+        "fontPx": 14.31,
+        "floorPx": 28,
+        "seconds": 13.118,
+        "elements": [
+          {
+            "selector": "#frost-1 > text:nth-of-type(1)",
+            "text": "SE ENFRÍA",
+            "fontPx": 14.31,
+            "time": 34.482,
+            "seconds": 13.118,
+            "sourceFile": "compositions/factory.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"CRM VS. ARM\" renders at 15 px for 13.12 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "CRM VS. ARM",
+        "selector": "#gantry-sign > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 488.52,
+          "y": 533.91,
+          "width": 170.88,
+          "height": 30.08
+        },
+        "time": 34.482,
+        "times": [
+          34.482
+        ],
+        "fontPx": 14.84,
+        "floorPx": 28,
+        "seconds": 13.118,
+        "elements": [
+          {
+            "selector": "#gantry-sign > text:nth-of-type(1)",
+            "text": "CRM VS. ARM",
+            "fontPx": 14.84,
+            "time": 34.482,
+            "seconds": 13.118,
+            "sourceFile": "compositions/factory.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"DIAGNÓSTICO GRATIS · SOBRE TUS SISTEMAS\" renders at 18 px for 7.00 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "DIAGNÓSTICO GRATIS · SOBRE TUS SISTEMAS",
+        "selector": "div.bp-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/factory.html",
+        "bbox": {
+          "x": 126,
+          "y": 1444.52,
+          "width": 442.27,
+          "height": 23
+        },
+        "time": 40.604,
+        "times": [
+          40.604
+        ],
+        "fontPx": 18,
+        "floorPx": 28,
+        "seconds": 6.996,
+        "elements": [
+          {
+            "selector": "div.bp-sub",
+            "text": "DIAGNÓSTICO GRATIS · SOBRE TUS SISTEMAS",
+            "fontPx": 18,
+            "time": 40.604,
+            "seconds": 6.996,
+            "sourceFile": "compositions/factory.html"
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 381
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "061d2b06-cdbf-4939-945e-29845405b4a5",
+    "revision": null,
+    "report": "C:\\Users\\Usuario\\Desktop\\Proyectos\\AUTONOMEK\\VDO\\contenido reels\\2026-12-23-crm-vs-arm\\.hyperframes\\artifacts\\checks\\061d2b06-cdbf-4939-945e-29845405b4a5.json",
+    "attribution": "unversioned"
+  },
+  "_meta": {
+    "version": "0.10.79",
+    "updateAvailable": false
+  }
+}

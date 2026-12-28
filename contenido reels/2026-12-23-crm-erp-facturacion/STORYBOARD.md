@@ -1,27 +1,39 @@
-# STORYBOARD · CRM vs. ERP vs. Facturación (`/precise-mechanism`)
+# STORYBOARD v2 · CRM vs. ERP vs. Facturación (`/precise-mechanism`)
 
 ## PAGE
-- **Problem:** Dueños de negocio confunden CRM, ERP y sistema de facturación y terminan pagando herramientas equivocadas o duplicadas.
-- **Audience:** Dueños de pymes y gerentes operativos no técnicos (móvil `9:16`).
-- **Goal:** En ~38 s dejar claro el rol secuencial de cada pieza (*antes / durante / después*) y qué se rompe si falta una.
-- **Emotion:** Claridad mecánica inmediata ("ah, por fin entendí cómo encajan").
+- **Problema:** los dueños de negocio confunden CRM, ERP y Facturación y compran la herramienta equivocada.
+- **Mensaje único:** cada sistema cubre un momento distinto de la MISMA venta: conseguir (CRM) → entregar (ERP) → cobrar (Facturación). Ninguno reemplaza al otro.
+- **Hilo conductor:** un pedido real, *Ana · 50 camisetas*, recorre la máquina completa.
+- **Duración:** 53.0 s · voz `adam` (tensada x1.2, silencios ≤ 0.29 s).
 
-## Sistema visual único (Lámina Anatómica Mecánica)
-- **Fondo plano (opaco white-flash guard):** `#F3F0EA` con cuadrícula milimétrica sutil `#E7E1D6` y marco de lámina técnica.
-- **Neutro mecánico (chasis / puentes / engranajes sin activar):** `#DDD8CF` (sombra `#C6C0B5`, contorno `#9E978B`).
-- **Tinta tipográfica y líneas guía:** `#25282D` (`Inter` / `Inter Tight` + `JetBrains Mono` en caps).
-- **3 colores lógicos (roles fijos):**
-  - `CRM (Antes · Demanda)`: `#3B7CA5` (sombra `#2D6080`, borde `#1E3F54`)
-  - `ERP (Durante · Operación)`: `#E6A93B` (sombra `#C28C2B`, borde `#7A5518`)
-  - `Facturación (Después · Cobro)`: `#2E9B70` (sombra `#217453`, borde `#154A35`)
-- **1 acento único (fallo / alerta):** `#E8472A` (bermellón).
+## Máquina (Component Forge) — lámina técnica `#F3F0EA`
+Eje motor vertical a la izquierda (motor → piñón S1 → cadena A → S2 → cadena B → S3) que acopla 3 zonas apiladas:
 
-## Mecánica forjada para esta pieza (Component Forge)
-- **Tren de 3 engranajes involuta reales** generados por código determinista en SVG con `m = 13`, dientes `z1=14`, `z2=20`, `z3=16`, distancia exacta `d12 = 221`, `d23 = 234`, fase de engrane matemáticamente verificada.
-- **Reloj maestro de velocidad (`masterClock`):** integral numérica de `ω(t)` (normal → pulso de énfasis → paro/desacoplo → slip caótico independiente → re-acople sincronizado exacto) para que ningún diente jamás "patine" mientras está engranado.
-- **Dye Front radial:** cada engranaje se tiñe mediante un `<clipPath>` circular creciente desde su eje/punto de contacto cuando la voz lo nombra.
+| Zona | Color | Piezas |
+|---|---|---|
+| 01 · CRM (y 320–650) | `#3B7CA5` | Tolva con fichas de clientes, válvula rotativa de estrella, rampa, tambor de memoria con estrías, cinta impresa y **Ficha del cliente** (Contacto · Pedido · Llamar) |
+| 02 · ERP (y 668–1018) | `#E6A93B` | **Tren planetario real** (sol z12, 3 satélites z9, corona interna z30 + dentado externo z34) que engrana un piñón z10 → banda transportadora; **bodega** con 10 cajas (50 u.), escáner, contador de stock y dial de costo |
+| 03 · Facturación (y 1036–1376) | `#2E9B70` | Par de engranajes z18/z12, compresor, **prensa neumática** que sella 3 veces, factura legal (venta + impuestos + total), contador de impuestos y bandeja de monedas |
 
-## Reglas de seguridad 9:16
-- Todo texto clave y etiquetas dentro de `x: 70..960`, `y: 120..1580`.
-- Subtítulos karaoke (`compositions/captions.html`) fijados en `y: 1235..1470` (lejos de los 320 px inferiores y sin tapar el engranaje 3 ni el bloque de título).
-- Cero `ui-reel`, cero logo Autonomek (pieza 100 % educativa), cero mojibake UTF-8.
+Acento único de fallo: `#E8472A`.
+
+## Beats (anclados a timeline.json)
+| t | Voz | Visual | Cámara |
+|---|---|---|---|
+| 0.0 | Compraste un CRM… | Máquina entera en marcha, zona CRM azul, cable azul intenta llegar a la bodega | zoom-out 1.10→1.0 |
+| 3.45 | Mala noticia | Cable se rompe en rojo ✕ + cameraPunch, HUD "No lo hará." | punch |
+| 5.3 / 7.0 | Pedido real · Ana | Ficha "ANA · 50 camisetas" vuela en arco y cae en la tolva | push a CRM |
+| 9.47 | El CRM la atrapa | Zona 1 se tiñe azul, estrella acelera, ficha imprime Contacto / Pedido / Llamar (campana) | Z1 ×1.22 |
+| 17.1 | Vender ≠ entregar | Cápsula baja por el tubo neumático a la bodega | paneo ↓ |
+| 20.2 | Entra el ERP | Planetario se tiñe ámbar; escáner revisa 50; 10 cajas caen a la banda (50→0); dial de costo $400 | Z2 ×1.15 |
+| 26.9 | Entregar ≠ cobrar | Cápsula baja a facturación | paneo ↓ |
+| 28.4 | Facturación | Zona 3 verde; prensa sella 3 veces: factura legal / + impuestos $143 / PAGADO + monedas | Z3 ×1.15 |
+| 33.6 | Saca el ERP | Anticipación + planetario sale disparado, cadenas flojas en rojo, zona 3 se detiene, hueco punteado | plano general + punch |
+| 35.0 | CRM vende 50… | CRM gira en vacío, nuevo ticket llega a bodega en 0, cae al vacío: "NO EXISTEN" | — |
+| 39.5 | Ana espera, no vuelve | Ficha en rojo con reloj → sello "CLIENTE PERDIDO" | push Z1/Z2 |
+| 41.5 | Ninguno reemplaza… | Planetario vuelve con squash + shockwave; banners: Consigue clientes / Mueve el negocio / Trae el dinero | plano general |
+| 47.7 | ¿En qué parte se me rompe? | Las 3 zonas destellan en rojo en secuencia con "?" | pull-back 0.93 |
+
+## Seguridad 9:16
+- HUD (titular) en y 120–300 sobre banda opaca; subtítulos en y 1410–1580; máquina en y 320–1376.
+- Todo el movimiento sale de un único `render(t)` determinista (reloj integrado), sin `Math.random`.

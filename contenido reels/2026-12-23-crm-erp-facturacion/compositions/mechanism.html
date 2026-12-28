@@ -1,1116 +1,662 @@
 <template>
   <style>
-    @font-face {
-      font-family: 'Inter';
-      src: url('assets/fonts/inter-500-normal.woff2') format('woff2');
-      font-weight: 500;
-      font-style: normal;
-      font-display: block;
-    }
-    @font-face {
-      font-family: 'Inter';
-      src: url('assets/fonts/inter-600-normal.woff2') format('woff2');
-      font-weight: 600;
-      font-style: normal;
-      font-display: block;
-    }
-    @font-face {
-      font-family: 'Inter';
-      src: url('assets/fonts/inter-700-normal.woff2') format('woff2');
-      font-weight: 700;
-      font-style: normal;
-      font-display: block;
-    }
-    @font-face {
-      font-family: 'Inter Tight';
-      src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2');
-      font-weight: 700;
-      font-style: normal;
-      font-display: block;
-    }
-    @font-face {
-      font-family: 'Inter Tight';
-      src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2');
-      font-weight: 800;
-      font-style: normal;
-      font-display: block;
-    }
-    @font-face {
-      font-family: 'JetBrains Mono';
-      src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
-      font-weight: 500;
-      font-style: normal;
-      font-display: block;
-    }
-    #mech-root {
-      position: relative;
-      width: 1080px;
-      height: 1920px;
-      background: #F3F0EA;
-      overflow: hidden;
-      font-family: 'Inter', sans-serif;
-    }
-    #cam {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      transform-origin: 540px 680px;
-    }
-    #plate-svg {
-      position: absolute;
-      inset: 0;
-      width: 1080px;
-      height: 1920px;
-      display: block;
-    }
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-      letter-spacing: 0.12em;
-    }
-    .title-tight {
-      font-family: 'Inter Tight', sans-serif;
-      letter-spacing: -0.03em;
-    }
-    /* Crisp top phase headline — swaps cleanly in place, never a static white box */
-    #headline-wrap {
-      position: absolute;
-      left: 76px;
-      right: 128px;
-      top: 132px;
-      height: 162px;
-      pointer-events: none;
-      z-index: 12;
-    }
-    .hl-slot {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 0;
-      opacity: 0;
-    }
-    .hl-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #6B6A64;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .hl-dot {
-      display: inline-block;
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: #E8472A;
-    }
-    .hl-main {
-      font-family: 'Inter Tight', sans-serif;
-      font-weight: 800;
-      font-size: 62px;
-      line-height: 1.04;
-      color: #25282D;
-      letter-spacing: -0.03em;
-    }
-    .hl-main span.acc-crm { color: #2D6F97; }
-    .hl-main span.acc-erp { color: #B87B16; }
-    .hl-main span.acc-fac { color: #217A57; }
-    .hl-main span.acc-err { color: #D93C21; }
-
-    /* Bottom anatomical title block inside safe zone (above captions at y=1255) */
-    #title-block {
-      position: absolute;
-      left: 76px;
-      width: 874px;
-      top: 1054px;
-      height: 142px;
-      border-top: 2px solid #25282D;
-      border-bottom: 2px solid #25282D;
-      background: #F3F0EA;
-      display: grid;
-      grid-template-columns: 230px 1fr 224px;
-      z-index: 10;
-    }
-    .tb-cell {
-      padding: 14px 16px;
-      border-right: 1.5px solid #C8C1B4;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .tb-cell:last-child { border-right: none; }
-    .tb-lbl {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      color: #6B6A64;
-      text-transform: uppercase;
-    }
-    .tb-val {
-      font-family: 'Inter Tight', sans-serif;
-      font-size: 25px;
-      font-weight: 800;
-      color: #25282D;
-      line-height: 1.1;
-    }
-    .tb-legend {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      justify-content: center;
-    }
-    .leg-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 15px;
-      color: #25282D;
-      font-weight: 500;
-    }
-    .leg-swatch {
-      width: 14px;
-      height: 14px;
-      border-radius: 3px;
-      flex: 0 0 14px;
-    }
-    #tb-status {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 17px;
-      font-weight: 500;
-      padding: 7px 11px;
-      border-radius: 4px;
-      text-align: center;
-      background: #DDD8CF;
-      color: #25282D;
-      letter-spacing: 0.06em;
-    }
-    .tb-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      color: #6B6A64;
-      letter-spacing: 0.08em;
-    }
-
-    /* Callout cards anchored cleanly on sides */
-    .callout-card {
-      position: absolute;
-      width: 300px;
-      pointer-events: none;
-      opacity: 0;
-      z-index: 11;
-    }
-    .co-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 12px;
-      border-radius: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 16px;
-      font-weight: 500;
-      letter-spacing: 0.12em;
-      color: #FBF9F5;
-      margin-bottom: 8px;
-    }
-    .co-title {
-      font-family: 'Inter Tight', sans-serif;
-      font-size: 38px;
-      font-weight: 800;
-      color: #25282D;
-      line-height: 1.02;
-      margin-bottom: 10px;
-    }
-    .co-list {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-    .co-item {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      font-family: 'Inter', sans-serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: #25282D;
-      opacity: 0;
-    }
-    .co-bullet {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex: 0 0 8px;
-    }
-    #co-crm { left: 642px; top: 326px; width: 306px; }
-    #co-erp { left: 76px; top: 556px; width: 326px; }
-    #co-fac { left: 644px; top: 794px; width: 304px; }
-
-    /* Live mini stock counter pill inside ERP */
-    #stock-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      padding: 6px 12px;
-      border: 2px solid #7A5518;
-      background: #FBF4E4;
-      border-radius: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 18px;
-      font-weight: 500;
-      color: #5C3F0E;
-      opacity: 0;
-    }
-    /* Crisp save/CTA seal at very end */
-    #cta-ribbon {
-      position: absolute;
-      left: 76px;
-      width: 874px;
-      top: 1518px;
-      height: 62px;
-      border: 2px solid #25282D;
-      background: #25282D;
-      color: #F3F0EA;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 14px;
-      font-family: 'Inter Tight', sans-serif;
-      font-weight: 700;
-      font-size: 27px;
-      letter-spacing: 0.01em;
-      opacity: 0;
-      z-index: 15;
-    }
-    /* Fault & stamps */
-    .fault-pill {
-      position: absolute;
-      padding: 8px 16px;
-      background: #E8472A;
-      color: #FBF9F5;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
-      font-weight: 500;
-      letter-spacing: 0.08em;
-      border-radius: 4px;
-      border: 2px solid #7D1F0E;
-      opacity: 0;
-      z-index: 16;
-      pointer-events: none;
-    }
-    #stamp-double { left: 744px; top: 300px; }
-    #stamp-sinstock { left: 96px; top: 446px; }
-    #stamp-recompra { left: 652px; top: 830px; }
-    #stamp-ok {
-      left: 644px;
-      top: 992px;
-      background: #2E9B70;
-      border-color: #154A35;
-      padding: 6px 14px;
-      font-size: 18px;
-    }
-    #stamp-noalcanza {
-      left: 642px;
-      top: 526px;
-      background: #25282D;
-      border-color: #25282D;
-      font-size: 17px;
-      padding: 7px 13px;
-    }
-    /* Bottom footer micro-strip (very faint architectural frame mark inside margins) */
-    #plate-border {
-      position: absolute;
-      left: 42px;
-      top: 42px;
-      width: 996px;
-      height: 1836px;
-      border: 1.5px solid #D4CCC0;
-      pointer-events: none;
-      z-index: 1;
-    }
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/inter-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/inter-600-normal.woff2') format('woff2'); font-weight: 600; font-display: block; }
+    @font-face { font-family: 'Inter'; src: url('assets/fonts/inter-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: block; }
+    @font-face { font-family: 'Inter Tight'; src: url('assets/fonts/inter-tight-latin-800-normal.woff2') format('woff2'); font-weight: 800; font-display: block; }
+    @font-face { font-family: 'JetBrains Mono'; src: url('assets/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: block; }
+    #mech-root { position: relative; width: 1080px; height: 1920px; background: #F3F0EA; overflow: hidden; font-family: 'Inter', sans-serif; }
+    #cam-viewport { position: absolute; left: 0; top: 282px; width: 1080px; height: 1110px; overflow: hidden;
+      background: #F3F0EA; border-top: 1.5px solid #D8D1C4; border-bottom: 1.5px solid #D8D1C4; }
+    #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+    #punch { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 540px 839px; }
+    #mech { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #fig { position: absolute; left: 0; width: 1080px; top: 126px; text-align: center;
+      font-family: 'JetBrains Mono', monospace; font-weight: 500; font-size: 22px; letter-spacing: 0.16em; color: #565047; }
+    .hl { position: absolute; left: 70px; width: 940px; top: 172px; text-align: center;
+      font-family: 'Inter Tight', sans-serif; font-weight: 800; font-size: 62px; line-height: 1.05; letter-spacing: -0.02em; color: #25282D; opacity: 0; }
+    .c1 { color: #3B7CA5; } .c2 { color: #9C6A0F; } .c3 { color: #207A56; } .cr { color: #C9361C; }
   </style>
 
-  <div id="mech-root" data-composition-id="mechanism" data-width="1080" data-height="1920" data-start="0" data-duration="44.10">
-    <div id="plate-border" data-layout-ignore="true"></div>
-
-    <div id="cam">
-      <svg id="plate-svg" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <!-- Subtle millimeter grid for anatomical engineering plate -->
-          <pattern id="grid-sm" width="36" height="36" patternUnits="userSpaceOnUse">
-            <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#E8E2D7" stroke-width="1"/>
-          </pattern>
-          <pattern id="grid-lg" width="180" height="180" patternUnits="userSpaceOnUse">
-            <rect width="180" height="180" fill="url(#grid-sm)"/>
-            <path d="M 180 0 L 0 0 0 180" fill="none" stroke="#DCD5C8" stroke-width="1.4"/>
-          </pattern>
-          <!-- Diagonal 45-degree section hatch for missing ERP cavity -->
-          <pattern id="hatch-err" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="16" stroke="#E8472A" stroke-width="2" stroke-opacity="0.26"/>
-          </pattern>
-          <!-- Dye-front expanding circular clip paths (radial color spread from arbors/mesh points) -->
-          <clipPath id="dye-clip-1">
-            <circle id="dye-c1" cx="478.5" cy="477.5" r="0"/>
-          </clipPath>
-          <clipPath id="dye-clip-2">
-            <circle id="dye-c2" cx="538.8" cy="554.7" r="0"/>
-          </clipPath>
-          <clipPath id="dye-clip-3">
-            <circle id="dye-c3" cx="546.7" cy="781.1" r="0"/>
-          </clipPath>
-          <!-- Subtle shadow filter for chassis plate -->
-          <filter id="soft-plate-shadow" x="-8%" y="-8%" width="116%" height="120%">
-            <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#25282D" flood-opacity="0.09"/>
-          </filter>
-        </defs>
-
-        <!-- Flat warm off-white anatomical plate ground + fine technical grid -->
-        <rect width="1080" height="1920" fill="#F3F0EA"/>
-        <rect x="42" y="42" width="996" height="1836" fill="url(#grid-lg)" opacity="0.72"/>
-
-        <!-- Chassis base bridge plate linking the 3 arbors (light neutral #E7E2D9 with crisp rule) -->
-        <g id="chassis-bridge" filter="url(#soft-plate-shadow)">
-          <path d="M 412 372
-                   L 548 372
-                   L 744 590
-                   L 744 742
-                   L 556 972
-                   L 408 972
-                   L 352 880
-                   L 476 665
-                   L 352 465 Z"
-                fill="#EAE5DC" stroke="#CFC7BA" stroke-width="2.5" stroke-linejoin="round"/>
-          <!-- Precision center-to-center pitch lines (dashed technical axes) -->
-          <line x1="478.5" y1="477.5" x2="625.0" y2="665.0" stroke="#A79F92" stroke-width="2" stroke-dasharray="7 6"/>
-          <line x1="625.0" y1="665.0" x2="484.1" y2="873.9" stroke="#A79F92" stroke-width="2" stroke-dasharray="7 6"/>
-          <!-- Pitch circles (always true geometry reference) -->
-          <circle cx="478.5" cy="477.5" r="98" fill="none" stroke="#BDB6AA" stroke-width="1.4" stroke-dasharray="5 5"/>
-          <circle cx="625.0" cy="665.0" r="140" fill="none" stroke="#BDB6AA" stroke-width="1.4" stroke-dasharray="5 5"/>
-          <circle cx="484.1" cy="873.9" r="112" fill="none" stroke="#BDB6AA" stroke-width="1.4" stroke-dasharray="5 5"/>
-        </g>
-
-        <!-- Center socket phantom ring shown when ERP is pulled out -->
-        <g id="erp-phantom" opacity="0" data-layout-ignore="true">
-          <circle cx="625.0" cy="665.0" r="142" fill="url(#hatch-err)" stroke="#E8472A" stroke-width="4" stroke-dasharray="14 10"/>
-          <circle cx="625.0" cy="665.0" r="34" fill="#F3F0EA" stroke="#E8472A" stroke-width="3.5" stroke-dasharray="6 5"/>
-          <text x="625" y="672" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="500" fill="#D93C21">SIN ERP</text>
-        </g>
-
-        <!-- Tension ring on Frame 0 around whole train -->
-        <g id="hook-rings" data-layout-ignore="true">
-          <circle id="ring-1" cx="478.5" cy="477.5" r="126" fill="none" stroke="#E8472A" stroke-width="3" stroke-dasharray="12 10" opacity="0.8"/>
-          <circle id="ring-2" cx="625.0" cy="665.0" r="168" fill="none" stroke="#E8472A" stroke-width="3" stroke-dasharray="12 10" opacity="0.55"/>
-          <circle id="ring-3" cx="484.1" cy="873.9" r="140" fill="none" stroke="#E8472A" stroke-width="3" stroke-dasharray="12 10" opacity="0.8"/>
-        </g>
-
-        <!-- ==================== GEAR 1 · CRM (ANTES) ==================== -->
-        <g id="gear-1-pos" transform="translate(478.5, 477.5)">
-          <g id="gear-1-spin">
-            <g id="gear-1-base"></g>
-          </g>
-        </g>
-        <!-- Colored dye overlay clipped radially from Gear 1 arbor -->
-        <g id="gear-1-dye-wrap" clip-path="url(#dye-clip-1)">
-          <g transform="translate(478.5, 477.5)">
-            <g id="gear-1-dye-spin">
-              <g id="gear-1-color"></g>
-            </g>
-          </g>
-        </g>
-
-        <!-- ==================== GEAR 3 · FACTURACIÓN (DESPUÉS) ==================== -->
-        <g id="gear-3-pos" transform="translate(484.1, 873.9)">
-          <g id="gear-3-spin">
-            <g id="gear-3-base"></g>
-          </g>
-        </g>
-        <g id="gear-3-dye-wrap" clip-path="url(#dye-clip-3)">
-          <g transform="translate(484.1, 873.9)">
-            <g id="gear-3-dye-spin">
-              <g id="gear-3-color"></g>
-            </g>
-          </g>
-        </g>
-
-        <!-- ==================== GEAR 2 · ERP (DURANTE) — removable! ==================== -->
-        <g id="gear-2-slot" transform="translate(625.0, 665.0)">
-          <g id="gear-2-pull">
-            <g id="gear-2-spin">
-              <g id="gear-2-base"></g>
-            </g>
-            <!-- Note: dye circle in local coordinates around mesh point (-86.2, -110.3) -->
-            <g id="gear-2-dye-local">
-              <g id="gear-2-dye-spin">
-                <g id="gear-2-color"></g>
-              </g>
-            </g>
-            <!-- Center cap 02 moves & scales rigidly WITH Gear 2! -->
-            <g id="cap-2-pull">
-              <circle r="31" fill="#F3F0EA" stroke="#25282D" stroke-width="2.5"/>
-              <text y="7" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="22" font-weight="500" fill="#25282D">02</text>
-            </g>
-          </g>
-        </g>
-
-        <!-- Traveling energy pulses moving CRM -> ERP -> Facturación during Act 3 (BEHIND arbor caps!) -->
-        <g id="flow-dots" opacity="0" data-layout-ignore="true">
-          <circle id="fdot-1" cx="478.5" cy="477.5" r="8" fill="#3B7CA5" stroke="#F3F0EA" stroke-width="2.5"/>
-          <circle id="fdot-2" cx="625.0" cy="665.0" r="8" fill="#E6A93B" stroke="#F3F0EA" stroke-width="2.5"/>
-          <circle id="fdot-3" cx="484.1" cy="873.9" r="8" fill="#2E9B70" stroke="#F3F0EA" stroke-width="2.5"/>
-        </g>
-
-        <!-- Fixed center arbor caps (01 & 03) -->
-        <g id="cap-1" transform="translate(478.5, 477.5)">
-          <circle r="27" fill="#F3F0EA" stroke="#25282D" stroke-width="2.5"/>
-          <text y="7" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="500" fill="#25282D">01</text>
-        </g>
-        <g id="cap-3" transform="translate(484.1, 873.9)">
-          <circle r="28" fill="#F3F0EA" stroke="#25282D" stroke-width="2.5"/>
-          <text y="7" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="20" font-weight="500" fill="#25282D">03</text>
-        </g>
-
-        <!-- Mesh contact indicators (exact computed points!) -->
-        <g id="mesh-12" transform="translate(538.8, 554.7)" opacity="0" data-layout-ignore="true">
-          <circle r="13" fill="#E8472A"/>
-          <circle r="24" fill="none" stroke="#E8472A" stroke-width="3"/>
-        </g>
-        <g id="mesh-23" transform="translate(546.7, 781.1)" opacity="0" data-layout-ignore="true">
-          <circle r="13" fill="#2E9B70"/>
-          <circle r="24" fill="none" stroke="#2E9B70" stroke-width="3"/>
-        </g>
-
-        <!-- Falling ticket card when ERP is removed (CRM drops order into void!) -->
-        <g id="falling-ticket-wrap" transform="translate(535, 560)" opacity="0" data-layout-ignore="true">
-          <g id="falling-ticket">
-            <rect x="-46" y="-26" width="92" height="52" rx="6" fill="#FBF9F5" stroke="#E8472A" stroke-width="3"/>
-            <line x1="-30" y1="-8" x2="30" y2="-8" stroke="#3B7CA5" stroke-width="4" stroke-linecap="round"/>
-            <line x1="-30" y1="8" x2="10" y2="8" stroke="#C6C0B5" stroke-width="4" stroke-linecap="round"/>
-            <text x="30" y="14" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="18" font-weight="500" fill="#E8472A">?</text>
-          </g>
-        </g>
-
-        <!-- Warning ratcheting arc around Facturación during "SIN HISTORIAL" -->
-        <g id="warn-arc-3" transform="translate(484.1, 873.9)" opacity="0" data-layout-ignore="true">
-          <circle r="134" fill="none" stroke="#E8472A" stroke-width="6" stroke-dasharray="42 26"/>
-        </g>
-
-        <!-- Technical Leader lines drawn dynamically to each callout card -->
-        <g id="leaders" data-layout-ignore="true">
-          <!-- Leader 1: CRM -> right card -->
-          <path id="ldr-1" d="M 556 420 L 602 372 L 634 372" fill="none" stroke="#2D6F97" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" stroke-dashoffset="140"/>
-          <circle id="ldr-d1" cx="556" cy="420" r="6.5" fill="#3B7CA5" stroke="#F3F0EA" stroke-width="2" opacity="0"/>
-          <!-- Leader 2: ERP -> left card -->
-          <path id="ldr-2" d="M 498 638 L 440 590 L 408 590" fill="none" stroke="#B87B16" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" stroke-dashoffset="140"/>
-          <circle id="ldr-d2" cx="498" cy="638" r="6.5" fill="#E6A93B" stroke="#F3F0EA" stroke-width="2" opacity="0"/>
-          <!-- Leader 3: Facturación -> right card -->
-          <path id="ldr-3" d="M 578 860 L 608 842 L 636 842" fill="none" stroke="#217A57" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="140" stroke-dashoffset="140"/>
-          <circle id="ldr-d3" cx="578" cy="860" r="6.5" fill="#2E9B70" stroke="#F3F0EA" stroke-width="2" opacity="0"/>
-        </g>
-
-        <!-- Parked bay bracket shown faintly when ERP is removed to the right -->
-        <g id="erp-bay" opacity="0" data-layout-ignore="true">
-          <rect x="752" y="568" width="184" height="196" rx="8" fill="#EAE5DC" fill-opacity="0.72" stroke="#7A5518" stroke-width="2" stroke-dasharray="8 6"/>
-          <text x="844" y="556" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="14" fill="#7A5518" letter-spacing="0.1em">PIEZA RETIRADA</text>
-        </g>
-      </svg>
-
-      <!-- Callout 1 · CRM (right side) -->
-      <div id="co-crm" class="callout-card">
-        <div class="co-badge" style="background:#2D6F97;">01 · ANTES</div>
-        <div class="co-title">CRM</div>
-        <div class="co-list">
-          <div class="co-item" id="crm-b1"><span class="co-bullet" style="background:#3B7CA5;"></span>Quién escribió</div>
-          <div class="co-item" id="crm-b2"><span class="co-bullet" style="background:#3B7CA5;"></span>Qué pidió</div>
-          <div class="co-item" id="crm-b3"><span class="co-bullet" style="background:#3B7CA5;"></span>Cuándo llamar</div>
-        </div>
-      </div>
-
-      <!-- Callout 2 · ERP (left side) -->
-      <div id="co-erp" class="callout-card">
-        <div class="co-badge" style="background:#B87B16;">02 · DURANTE</div>
-        <div class="co-title">ERP</div>
-        <div class="co-list">
-          <div class="co-item" id="erp-b1"><span class="co-bullet" style="background:#E6A93B;"></span>Inventario</div>
-          <div class="co-item" id="erp-b2"><span class="co-bullet" style="background:#E6A93B;"></span>Costos</div>
-          <div class="co-item" id="erp-b3"><span class="co-bullet" style="background:#E6A93B;"></span>Operación</div>
-        </div>
-        <div id="stock-pill">STOCK <span id="stock-num" style="font-weight:700;">12</span> UNID.</div>
-      </div>
-
-      <!-- Callout 3 · Facturación (right side) -->
-      <div id="co-fac" class="callout-card">
-        <div class="co-badge" style="background:#217A57;">03 · DESPUÉS</div>
-        <div class="co-title">Facturación</div>
-        <div class="co-list">
-          <div class="co-item" id="fac-b1"><span class="co-bullet" style="background:#2E9B70;"></span>Documento</div>
-          <div class="co-item" id="fac-b2"><span class="co-bullet" style="background:#2E9B70;"></span>Impuestos</div>
-          <div class="co-item" id="fac-b3"><span class="co-bullet" style="background:#2E9B70;"></span>Cobro</div>
-        </div>
-      </div>
-
-      <!-- Crisp impact stamps -->
-      <div id="stamp-double" class="fault-pill">PAGO ×2</div>
-      <div id="stamp-noalcanza" class="fault-pill">VENDER ≠ ENTREGAR</div>
-      <div id="stamp-sinstock" class="fault-pill">SIN STOCK</div>
-      <div id="stamp-recompra" class="fault-pill">¿QUIÉN RECOMPRA?</div>
-      <div id="stamp-ok" class="fault-pill">COBRO ✓</div>
-    </div><!-- /#cam -->
-
-    <!-- Bottom anatomical title block FIXED outside #cam so zooms never clip or cover captions! -->
-    <div id="title-block">
-      <div class="tb-cell">
-        <div class="tb-lbl">FIG. 01</div>
-        <div class="tb-val">CICLO DE<br>VENTA</div>
-        <div class="tb-sub">REL. 14 : 20 : 16</div>
-      </div>
-      <div class="tb-cell">
-        <div class="tb-legend">
-          <div class="leg-row"><span class="leg-swatch" style="background:#3B7CA5;"></span>CRM · ANTES</div>
-          <div class="leg-row"><span class="leg-swatch" style="background:#E6A93B;"></span>ERP · DURANTE</div>
-          <div class="leg-row"><span class="leg-swatch" style="background:#2E9B70;"></span>FACT. · DESPUÉS</div>
-        </div>
-      </div>
-      <div class="tb-cell" style="justify-content:center; gap:10px;">
-        <div class="tb-lbl" style="text-align:center;">ESTADO DEL TREN</div>
-        <div id="tb-status">EN ESPERA</div>
-        <div id="tb-rate" class="tb-sub" style="text-align:center;">ω = 28.0°/s</div>
-      </div>
-    </div>
-
-    <!-- Fixed safe-zone editorial headline (swaps cleanly per beat!) -->
-    <div id="headline-wrap">
-      <div class="hl-slot" id="hl-0">
-        <div class="hl-kicker"><span class="hl-dot"></span>DICCIONARIO SIN JERGA</div>
-        <div class="hl-main">3 siglas.<br>1 sola venta.</div>
-      </div>
-      <div class="hl-slot" id="hl-1">
-        <div class="hl-kicker"><span class="hl-dot" style="background:#25282D;"></span>EL TREN COMPLETO</div>
-        <div class="hl-main">Antes · Durante<br>y Después</div>
-      </div>
-      <div class="hl-slot" id="hl-2">
-        <div class="hl-kicker"><span class="hl-dot" style="background:#3B7CA5;"></span>PIEZA 01 · DEMANDA</div>
-        <div class="hl-main"><span class="acc-crm">CRM</span> = el antes.</div>
-      </div>
-      <div class="hl-slot" id="hl-3">
-        <div class="hl-kicker"><span class="hl-dot" style="background:#E6A93B;"></span>PIEZA 02 · OPERACIÓN</div>
-        <div class="hl-main"><span class="acc-erp">ERP</span> = el durante.</div>
-      </div>
-      <div class="hl-slot" id="hl-4">
-        <div class="hl-kicker"><span class="hl-dot" style="background:#2E9B70;"></span>PIEZA 03 · CIERRE</div>
-        <div class="hl-main"><span class="acc-fac">Facturación</span><br>= el después.</div>
-      </div>
-      <div class="hl-slot" id="hl-5">
-        <div class="hl-kicker"><span class="hl-dot" style="background:#E8472A;"></span>PRUEBA DE FALLO</div>
-        <div class="hl-main">¿Y si <span class="acc-err">quitas</span><br>la del medio?</div>
-      </div>
-      <div class="hl-slot" id="hl-6">
-        <div class="hl-kicker"><span class="hl-dot" style="background:#2E9B70;"></span>EQUILIBRIO RESTAURADO</div>
-        <div class="hl-main">No compiten.<br>Se engranan.</div>
-      </div>
-    </div>
-
-    <!-- Clean final ribbon below captions (still well above bottom 320px Reels UI!) -->
-    <div id="cta-ribbon">
-      <span>Guárdalo antes de comprar tu próximo software</span>
-    </div>
+  <div id="mech-root" data-composition-id="mechanism" data-width="1080" data-height="1920" data-start="0" data-duration="52.558">
+    <div id="cam-viewport"><div id="cam"><div id="punch"><svg id="mech" viewBox="0 0 1080 1920" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg"></svg></div></div></div>
+    <div id="fig">FIG. 02 · UN PEDIDO · TRES MÁQUINAS</div>
+    <div id="hud"></div>
   </div>
 
   <script src="assets/gsap.min.js"></script>
   <script src="assets/motion-kit.js"></script>
   <script src="assets/fx-kit.js"></script>
   <script>
-    (function () {
-      const SVG_NS = 'http://www.w3.org/2000/svg';
-      function el(tag, attrs, parent) {
-        const n = document.createElementNS(SVG_NS, tag);
-        if (attrs) {
-          for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
-        }
-        if (parent) parent.appendChild(n);
-        return n;
+  (function () {
+    const DUR = 52.558;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.getElementById('mech');
+    const INK = '#25282D', BG = '#F3F0EA', RED = '#E8472A', MUTE = '#8C8579';
+    const K = MotionKit.C;
+    const backOut = gsap.parseEase('back.out(1.8)');
+    const p2in = gsap.parseEase('power2.in');
+    const p3out = gsap.parseEase('power3.out');
+
+    function E(tag, a, p) { const n = document.createElementNS(NS, tag); if (a) for (const k in a) n.setAttribute(k, a[k]); (p || svg).appendChild(n); return n; }
+    function T(x, y, s, o, p) {
+      o = o || {};
+      const n = E('text', { x, y, 'font-family': o.f || "'JetBrains Mono', monospace", 'font-weight': o.w || 500,
+        'font-size': o.s || 18, 'text-anchor': o.a || 'start', fill: o.c || INK, 'letter-spacing': o.ls || 0 }, p);
+      n.textContent = s; return n;
+    }
+    const cl = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+    const P = (t, a, b, e) => { const q = cl((t - a) / (b - a)); return e ? e(q) : q; };
+    const lerp = (a, b, q) => a + (b - a) * q;
+    const win = (t, a, b, fi = 0.28, fo = 0.22) => Math.min(P(t, a, a + fi, K.land), 1 - P(t, b - fo, b, K.leave));
+    function hex(h) { return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; }
+    function mix(a, b, q) { const A = hex(a), B = hex(b); return '#' + A.map((v, i) => Math.round(lerp(v, B[i], q)).toString(16).padStart(2, '0')).join(''); }
+    function S(n, a) { for (const k in a) n.setAttribute(k, a[k]); }
+
+    // ---------- palettes & tint registry ----------
+    const PAL = {
+      n: { face: '#DDD8CF', shade: '#C9C3B8', rim: '#8C8579', light: '#ECE8E0', txt: '#25282D', deep: '#B3AC9F' },
+      1: { face: '#3B7CA5', shade: '#2D6080', rim: '#1E3F54', light: '#D9E8F1', txt: '#FFFFFF', deep: '#24506B' },
+      2: { face: '#E6A93B', shade: '#C78E28', rim: '#7A5518', light: '#F8EACF', txt: '#25282D', deep: '#9C6E1E' },
+      3: { face: '#26805C', shade: '#1D6448', rim: '#13422F', light: '#D4EDE2', txt: '#FFFFFF', deep: '#18543B' }
+    };
+    const REG = { 1: [], 2: [], 3: [] };
+    function Z(n, zone, fill, stroke) { REG[zone].push([n, fill, stroke]); if (fill) n.setAttribute('fill', PAL.n[fill]); if (stroke) n.setAttribute('stroke', PAL.n[stroke]); return n; }
+    const lastTint = { 1: -1, 2: -1, 3: -1 };
+    function applyTint(zone, q) {
+      q = Math.round(q * 200) / 200;
+      if (q === lastTint[zone]) return; lastTint[zone] = q;
+      for (const [n, f, s] of REG[zone]) {
+        if (f) n.setAttribute('fill', mix(PAL.n[f], PAL[zone][f], q));
+        if (s) n.setAttribute('stroke', mix(PAL.n[s], PAL[zone][s], q));
       }
+    }
 
-      // ==================== TRUE INVOLUTE-LIKE MACHINED GEAR GENERATOR ====================
-      // module m=14 -> pitch = 43.98 px (bold, crisp, legible at 1080x1920)
-      const M = 14.0;
-      const Z1 = 14, Z2 = 20, Z3 = 16;
-      const RP1 = M * Z1 / 2; // 98
-      const RP2 = M * Z2 / 2; // 140
-      const RP3 = M * Z3 / 2; // 112
-
-      function gearPath(z, m) {
-        const rp = m * z / 2;
-        const ro = rp + m * 0.96;
-        const rr = rp - m * 1.18;
-        const step = (Math.PI * 2) / z;
-        // Tooth angular half-widths: wider at root, clean involute taper at pitch & tip
-        const aRoot = step * 0.31;
-        const aPitch = step * 0.235;
-        const aTip = step * 0.145;
-        let d = '';
-        for (let i = 0; i < z; i++) {
-          const c = i * step;
-          const p0 = [rr * Math.cos(c - aRoot), rr * Math.sin(c - aRoot)];
-          const p1 = [rp * Math.cos(c - aPitch), rp * Math.sin(c - aPitch)];
-          const p2 = [ro * Math.cos(c - aTip), ro * Math.sin(c - aTip)];
-          const p3 = [ro * Math.cos(c + aTip), ro * Math.sin(c + aTip)];
-          const p4 = [rp * Math.cos(c + aPitch), rp * Math.sin(c + aPitch)];
-          const p5 = [rr * Math.cos(c + aRoot), rr * Math.sin(c + aRoot)];
-          const pNext = ((i + 1) * step) - aRoot;
-          const p6 = [rr * Math.cos(pNext), rr * Math.sin(pNext)];
-          if (i === 0) d += `M ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} `;
-          else d += `L ${p0[0].toFixed(2)} ${p0[1].toFixed(2)} `;
-          d += `L ${p1[0].toFixed(2)} ${p1[1].toFixed(2)} `;
-          d += `L ${p2[0].toFixed(2)} ${p2[1].toFixed(2)} `;
-          d += `L ${p3[0].toFixed(2)} ${p3[1].toFixed(2)} `;
-          d += `L ${p4[0].toFixed(2)} ${p4[1].toFixed(2)} `;
-          d += `L ${p5[0].toFixed(2)} ${p5[1].toFixed(2)} `;
-          d += `A ${rr.toFixed(2)} ${rr.toFixed(2)} 0 0 1 ${p6[0].toFixed(2)} ${p6[1].toFixed(2)} `;
-        }
-        d += 'Z';
-        return d;
+    // ---------- gear geometry ----------
+    function toothPath(z, rp, rTip, rRoot, phase) {
+      const step = Math.PI * 2 / z, aR = step * 0.31, aP = step * 0.235, aT = step * 0.145; let d = '';
+      for (let i = 0; i < z; i++) {
+        const c = i * step + (phase || 0);
+        const pt = (r, a) => (r * Math.cos(a)).toFixed(2) + ' ' + (r * Math.sin(a)).toFixed(2);
+        d += (i === 0 ? 'M ' : 'L ') + pt(rRoot, c - aR) + ' L ' + pt(rp, c - aP) + ' L ' + pt(rTip, c - aT) + ' L ' + pt(rTip, c + aT) +
+          ' L ' + pt(rp, c + aP) + ' L ' + pt(rRoot, c + aR) + ' A ' + rRoot.toFixed(2) + ' ' + rRoot.toFixed(2) + ' 0 0 1 ' + pt(rRoot, (i + 1) * step + (phase || 0) - aR) + ' ';
       }
+      return d + 'Z';
+    }
+    function gear(parent, z, m, zone, spokes) {
+      const g = E('g', {}, parent);
+      const rp = m * z / 2, rr = rp - m * 1.18, rRim = rr * 0.8, rHub = rr * 0.38;
+      Z(E('path', { d: toothPath(z, rp, rp + m * 0.96, rr), 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, g), zone, 'face', 'rim');
+      Z(E('circle', { r: rRim, 'stroke-width': 1.8 }, g), zone, 'shade', 'rim');
+      const wr = (rRim + rHub) / 2, ws = (rRim - rHub) * 0.34;
+      for (let s = 0; s < spokes; s++) { const a = s * Math.PI * 2 / spokes; Z(E('circle', { cx: (wr * Math.cos(a)).toFixed(2), cy: (wr * Math.sin(a)).toFixed(2), r: ws.toFixed(2), fill: BG, 'stroke-width': 2 }, g), zone, null, 'rim'); }
+      Z(E('circle', { r: rHub, 'stroke-width': 2.2 }, g), zone, 'face', 'rim');
+      Z(E('circle', { cx: rp - m * 0.5, cy: 0, r: Math.max(3, m * 0.32) }, g), zone, 'rim');
+      Z(E('circle', { r: Math.max(4, rHub * 0.35) }, g), zone, 'rim');
+      return g;
+    }
+    function sprocket(parent, x, y, zone) {
+      const g = E('g', { transform: `translate(${x} ${y})` }, parent);
+      const r = E('g', {}, g); gear(r, 14, 4.6, zone, 4); return r;
+    }
+    const stadium = (x, y1, y2, r) => `M ${x - r} ${y1} L ${x - r} ${y2} A ${r} ${r} 0 0 0 ${x + r} ${y2} L ${x + r} ${y1} A ${r} ${r} 0 0 0 ${x - r} ${y1} Z`;
+    const hstadium = (x1, x2, y, r) => `M ${x1} ${y - r} L ${x2} ${y - r} A ${r} ${r} 0 0 1 ${x2} ${y + r} L ${x1} ${y + r} A ${r} ${r} 0 0 1 ${x1} ${y - r} Z`;
 
-      // Build machined two-tone flat cel gear (own-colour rim, zero black outline!)
-      function buildGear(targetId, z, m, palette, spokes) {
-        const g = document.getElementById(targetId);
-        const rp = m * z / 2;
-        const rr = rp - m * 1.18;
-        const rRim = rr * 0.80;
-        const rHub = rr * 0.40;
-        // Main tooth body (flat lit face + own-color rim)
-        el('path', {
-          d: gearPath(z, m),
-          fill: palette.face,
-          stroke: palette.rim,
-          'stroke-width': 2.6,
-          'stroke-linejoin': 'round'
-        }, g);
-        // Inner web recessed face (shade tone = x0.80 cool cel feel)
-        el('circle', {
-          r: rRim,
-          fill: palette.shade,
-          stroke: palette.rim,
-          'stroke-width': 1.8
-        }, g);
-        // Weight-reduction cutout windows (clear spinning motion on every frame!)
-        const winR = (rRim + rHub) * 0.50;
-        const winSize = (rRim - rHub) * 0.34;
-        for (let s = 0; s < spokes; s++) {
-          const ang = (s * Math.PI * 2) / spokes;
-          const cx = winR * Math.cos(ang);
-          const cy = winR * Math.sin(ang);
-          el('circle', {
-            cx: cx.toFixed(2),
-            cy: cy.toFixed(2),
-            r: winSize.toFixed(2),
-            fill: '#F3F0EA',
-            stroke: palette.rim,
-            'stroke-width': 2.0
-          }, g);
-        }
-        // Timing tick notch on outer tooth #0 so phase is visually unmistakable
-        el('circle', {
-          cx: (rp - 1.5).toFixed(2),
-          cy: 0,
-          r: 4.5,
-          fill: palette.rim
-        }, g);
-        // Hub flange
-        el('circle', {
-          r: rHub,
-          fill: palette.face,
-          stroke: palette.rim,
-          'stroke-width': 2.2
-        }, g);
-        // Keyway mark on hub
-        el('rect', {
-          x: (rHub * 0.42).toFixed(2),
-          y: -4,
-          width: (rHub * 0.38).toFixed(2),
-          height: 8,
-          rx: 2,
-          fill: palette.rim
-        }, g);
+    // ================= LAYERS =================
+    const L = { grid: E('g'), frames: E('g'), back: E('g'), z1: E('g'), z2: E('g'), z3: E('g'), spine: E('g'), over: E('g'), fx: E('g') };
+    svg.insertBefore(E('defs'), svg.firstChild);
+    const defs = svg.querySelector('defs');
+
+    // blueprint grid
+    for (let x = 60; x <= 1020; x += 40) E('line', { x1: x, y1: 300, x2: x, y2: 1400, stroke: '#E7E1D6', 'stroke-width': 1 }, L.grid);
+    for (let y = 300; y <= 1400; y += 40) E('line', { x1: 40, y1: y, x2: 1040, y2: y, stroke: '#E7E1D6', 'stroke-width': 1 }, L.grid);
+
+    // zone frames + tabs + flash overlays (tabs positioned clear of vertical pneumatic tubes!)
+    const ZONES = {
+      1: { y: 320, h: 330, name: '01 · CRM', tabW: 190, tabX: 790 },
+      2: { y: 668, h: 350, name: '02 · ERP', tabW: 190, tabX: 480 },
+      3: { y: 1036, h: 340, name: '03 · FACTURACIÓN', tabW: 290, tabX: 644 }
+    };
+    const flashRect = {}, qMark = {};
+    for (const k of [1, 2, 3]) {
+      const zz = ZONES[k];
+      Z(E('rect', { x: 52, y: zz.y, width: 976, height: zz.h, rx: 18, 'fill-opacity': 0.0, 'stroke-width': 2.2, 'stroke-dasharray': '10 6' }, L.frames), k, null, 'rim');
+      flashRect[k] = E('rect', { x: 52, y: zz.y, width: 976, height: zz.h, rx: 18, fill: 'none', stroke: PAL[k].face, 'stroke-width': 7, opacity: 0 }, L.over);
+      const tx = zz.tabX;
+      Z(E('rect', { x: tx, y: zz.y - 19, width: zz.tabW, height: 38, rx: 8, 'stroke-width': 2 }, L.frames), k, 'face', 'rim');
+      Z(T(tx + zz.tabW / 2, zz.y + 8, zz.name, { s: 21, a: 'middle', ls: '0.08em' }, L.frames), k, 'txt');
+      const q = E('g', { transform: `translate(${tx - 34} ${zz.y})`, opacity: 0 }, L.over);
+      E('circle', { r: 22, fill: RED }, q); T(0, 10, '?', { f: "'Inter Tight', sans-serif", w: 800, s: 30, a: 'middle', c: '#fff' }, q);
+      qMark[k] = q;
+    }
+
+    // ================= SPINE (motor + chains) =================
+    const SX = 110, S1Y = 540, S2Y = 845, S3Y = 1130, CR = 34;
+    // motor
+    E('rect', { x: 64, y: 372, width: 92, height: 92, rx: 12, fill: '#CFC9BE', stroke: MUTE, 'stroke-width': 2.4 }, L.spine);
+    for (let i = 0; i < 5; i++) E('line', { x1: 72, y1: 382 + i * 18, x2: 82, y2: 382 + i * 18, stroke: MUTE, 'stroke-width': 3 }, L.spine);
+    E('circle', { cx: SX + 6, cy: 418, r: 30, fill: '#E9E5DD', stroke: MUTE, 'stroke-width': 2 }, L.spine);
+    const fan = E('g', { transform: `translate(${SX + 6} 418)` }, L.spine);
+    for (let i = 0; i < 4; i++) E('path', { d: 'M 0 0 C 8 -6 20 -8 26 -2 C 18 2 8 4 0 0 Z', fill: '#9E978B', transform: `rotate(${i * 90})` }, fan);
+    E('circle', { cx: 0, cy: 0, r: 5, fill: INK }, fan);
+    T(SX, 486, 'MOTOR', { s: 13, a: 'middle', c: '#565047', ls: '0.1em' }, L.spine);
+    // belt motor -> S1
+    const beltM = E('path', { d: stadium(SX, 418, S1Y, 12), fill: 'none', stroke: '#565047', 'stroke-width': 4, 'stroke-dasharray': '8 6' }, L.spine);
+    // chains (loops) + slack versions
+    function chainLoop(y1, y2) {
+      const g = E('g', {}, L.spine);
+      E('path', { d: stadium(SX, y1, y2, CR), fill: 'none', stroke: '#4A4D52', 'stroke-width': 12 }, g);
+      const links = E('path', { d: stadium(SX, y1, y2, CR), fill: 'none', stroke: '#A39C90', 'stroke-width': 7, 'stroke-dasharray': '9 5' }, g);
+      return { g, links };
+    }
+    const chainA = chainLoop(S1Y, S2Y), chainB = chainLoop(S2Y, S3Y);
+    const slackA = E('path', { d: '', fill: 'none', stroke: RED, 'stroke-width': 9, 'stroke-dasharray': '9 5', opacity: 0 }, L.spine);
+    const slackB = E('path', { d: '', fill: 'none', stroke: RED, 'stroke-width': 9, 'stroke-dasharray': '9 5', opacity: 0 }, L.spine);
+    const s1 = sprocket(L.spine, SX, S1Y, 1);
+    const s3 = sprocket(L.spine, SX, S3Y, 3);
+
+    // ================= ZONE 1 · CRM =================
+    const z1 = L.z1;
+    // shaft S1 -> feeder
+    Z(E('rect', { x: SX, y: S1Y - 7, width: 190, height: 14, rx: 4, 'stroke-width': 2 }, z1), 1, 'shade', 'rim');
+    const shaft1 = E('line', { x1: SX + 40, y1: S1Y, x2: 296, y2: S1Y, stroke: PAL.n.rim, 'stroke-width': 3, 'stroke-dasharray': '6 10' }, z1);
+    // hopper
+    Z(E('path', { d: 'M 166 368 L 434 368 L 330 474 L 270 474 Z', 'stroke-width': 3, 'stroke-linejoin': 'round' }, z1), 1, 'light', 'rim');
+    Z(E('rect', { x: 156, y: 358, width: 288, height: 14, rx: 5, 'stroke-width': 2.4 }, z1), 1, 'face', 'rim');
+    T(300, 352, 'CLIENTES', { s: 14, a: 'middle', c: '#565047', ls: '0.14em' }, z1);
+    const tokens = [];
+    const TOK = [[222, 392], [262, 398], [304, 392], [346, 398], [384, 392], [282, 430], [322, 432]];
+    for (let i = 0; i < TOK.length; i++) {
+      const g = E('g', { transform: `translate(${TOK[i][0]} ${TOK[i][1]})` }, z1);
+      Z(E('rect', { x: -15, y: -13, width: 30, height: 26, rx: 7, 'stroke-width': 2 }, g), 1, 'face', 'rim');
+      E('circle', { cx: 0, cy: -3, r: 4.5, fill: '#fff' }, g);
+      E('path', { d: 'M -8 9 Q 0 -1 8 9 Z', fill: '#fff' }, g);
+      tokens.push(g);
+    }
+    // rotary star feeder
+    Z(E('circle', { cx: 300, cy: S1Y, r: 62, 'stroke-width': 3 }, z1), 1, 'light', 'rim');
+    const star = E('g', { transform: `translate(300 ${S1Y})` }, z1);
+    for (let i = 0; i < 6; i++) Z(E('path', { d: 'M -7 0 L -5 -54 L 5 -54 L 7 0 Z', transform: `rotate(${i * 60})`, 'stroke-width': 2 }, star), 1, 'face', 'rim');
+    Z(E('circle', { r: 16, 'stroke-width': 2 }, star), 1, 'shade', 'rim');
+    E('circle', { r: 5, fill: INK }, star);
+    // chute feeder -> drum
+    Z(E('path', { d: 'M 344 572 L 502 552 L 502 580 L 350 600 Z', 'stroke-width': 2.4 }, z1), 1, 'shade', 'rim');
+    const chuteDots = [];
+    for (let i = 0; i < 3; i++) chuteDots.push(Z(E('rect', { x: -9, y: -8, width: 18, height: 16, rx: 4, 'stroke-width': 1.6 }, z1), 1, 'face', 'rim'));
+    // memory drum
+    E('rect', { x: 500, y: 398, width: 180, height: 200, rx: 16 }, E('clipPath', { id: 'drumClip' }, defs));
+    Z(E('rect', { x: 500, y: 398, width: 180, height: 200, rx: 16, 'stroke-width': 3 }, z1), 1, 'face', 'rim');
+    const ridgeG = E('g', { 'clip-path': 'url(#drumClip)' }, z1);
+    const ridges = [];
+    for (let i = 0; i < 10; i++) ridges.push(Z(E('rect', { x: 500, y: 0, width: 180, height: 6 }, ridgeG), 1, 'shade'));
+    Z(E('ellipse', { cx: 590, cy: 398, rx: 90, ry: 14, 'stroke-width': 2.4 }, z1), 1, 'light', 'rim');
+    Z(E('rect', { x: 528, y: 478, width: 124, height: 40, rx: 8, 'stroke-width': 2 }, z1), 1, 'light', 'rim');
+    T(590, 505, 'MEMORIA', { s: 18, a: 'middle', ls: '0.1em' }, z1);
+    // tape drum -> panel
+    Z(E('rect', { x: 680, y: 470, width: 38, height: 22, 'stroke-width': 1.6 }, z1), 1, 'light', 'rim');
+    const tape = E('line', { x1: 682, y1: 481, x2: 716, y2: 481, stroke: PAL.n.rim, 'stroke-width': 2, 'stroke-dasharray': '4 4' }, z1);
+    // customer record panel
+    const panelBox = Z(E('rect', { x: 716, y: 380, width: 280, height: 232, rx: 14, 'stroke-width': 3 }, z1), 1, 'light', 'rim');
+    const panelRed = E('rect', { x: 716, y: 380, width: 280, height: 232, rx: 14, fill: 'none', stroke: RED, 'stroke-width': 5, opacity: 0 }, z1);
+    const hdr1 = T(734, 412, 'FICHA DEL CLIENTE', { s: 16, ls: '0.1em', c: '#4E5157' }, z1);
+    const hdr2 = T(734, 412, 'ESPERANDO…', { s: 18, ls: '0.1em', c: RED }, z1); hdr2.setAttribute('opacity', 0);
+    const clock = E('g', { transform: 'translate(970 405)', opacity: 0 }, z1);
+    E('circle', { r: 14, fill: '#fff', stroke: RED, 'stroke-width': 3 }, clock);
+    const clockHand = E('line', { x1: 0, y1: 0, x2: 0, y2: -9, stroke: RED, 'stroke-width': 3, 'stroke-linecap': 'round' }, clock);
+    E('line', { x1: 726, y1: 424, x2: 986, y2: 424, stroke: '#BDB6AA', 'stroke-width': 1.5 }, z1);
+    const ROWS = [['CONTACTO', 'Ana · 555 0123'], ['PEDIDO', '50 camisetas'], ['LLAMAR', 'Jueves 10:00']];
+    const rows = [];
+    ROWS.forEach((r, i) => {
+      const y = 450 + i * 44;
+      const g = E('g', { opacity: 0 }, z1);
+      const ic = E('g', { transform: `translate(750 ${y - 2})` }, g);
+      Z(E('circle', { r: 16 }, ic), 1, 'face');
+      if (i === 0) { E('circle', { cx: 0, cy: -4, r: 4.5, fill: '#fff' }, ic); E('path', { d: 'M -8 9 Q 0 -2 8 9 Z', fill: '#fff' }, ic); }
+      if (i === 1) { E('rect', { x: -7.5, y: -6.5, width: 15, height: 13, fill: '#fff' }, ic); E('line', { x1: -7.5, y1: -1.5, x2: 7.5, y2: -1.5, stroke: PAL[1].face, 'stroke-width': 2 }, ic); }
+      if (i === 2) { const b = E('g', {}, ic); E('path', { d: 'M -7.5 5.5 Q -7.5 -9.5 0 -9.5 Q 7.5 -9.5 7.5 5.5 Z', fill: '#fff' }, b); E('circle', { cx: 0, cy: 8.5, r: 2.8, fill: '#fff' }, b); g._bell = b; }
+      T(776, y - 9, r[0], { s: 12, c: '#565047', ls: '0.12em' }, g);
+      const v = T(776, y + 13, r[1], { f: "'Inter', sans-serif", w: 700, s: 22 }, g);
+      g._val = v; rows.push(g);
+    });
+    const strike = E('line', { x1: 774, y1: 457, x2: 960, y2: 457, stroke: RED, 'stroke-width': 4, 'stroke-linecap': 'round', 'stroke-dasharray': '190', 'stroke-dashoffset': '190' }, z1);
+    const lostStamp = E('g', { opacity: 0 }, L.over);
+    const lostInner = E('g', {}, lostStamp);
+    E('rect', { x: -126, y: -21, width: 252, height: 42, rx: 7, fill: '#FCEDEA', stroke: RED, 'stroke-width': 3.5 }, lostInner);
+    T(0, 8, 'CLIENTE PERDIDO', { f: "'Inter Tight', sans-serif", w: 800, s: 24, a: 'middle', c: '#C9361C' }, lostInner);
+    // tube panel -> shelf
+    Z(E('rect', { x: 846, y: 612, width: 26, height: 92, rx: 6, 'stroke-width': 2, 'fill-opacity': 0.55 }, L.back), 1, 'light', 'rim');
+    // hook link CRM -> bodega
+    const hookLink = E('path', { d: 'M 760 612 C 760 680, 700 690, 712 736', fill: 'none', stroke: PAL[1].face, 'stroke-width': 6, 'stroke-linecap': 'round', pathLength: 1, 'stroke-dasharray': '1 1', 'stroke-dashoffset': 1 }, L.over);
+    const hookX = E('g', { transform: 'translate(712 744)', opacity: 0 }, L.over);
+    E('circle', { r: 30, fill: '#fff', stroke: RED, 'stroke-width': 5 }, hookX);
+    E('path', { d: 'M -13 -13 L 13 13 M 13 -13 L -13 13', stroke: RED, 'stroke-width': 7, 'stroke-linecap': 'round' }, hookX);
+    const shelfWarn = E('rect', { x: 552, y: 694, width: 318, height: 214, rx: 10, fill: 'none', stroke: RED, 'stroke-width': 5, 'stroke-dasharray': '14 8', opacity: 0 }, L.over);
+
+    // Ana card
+    const ana = E('g', { opacity: 0 }, L.over);
+    const anaIn = E('g', {}, ana);
+    E('rect', { x: -122, y: -44, width: 244, height: 88, rx: 16, fill: '#fff', stroke: PAL[1].rim, 'stroke-width': 3 }, anaIn);
+    E('circle', { cx: -78, cy: 0, r: 28, fill: PAL[1].face }, anaIn);
+    T(-78, 11, 'A', { f: "'Inter Tight', sans-serif", w: 800, s: 30, a: 'middle', c: '#fff' }, anaIn);
+    T(-38, -6, 'ANA', { f: "'Inter Tight', sans-serif", w: 800, s: 28 }, anaIn);
+    T(-38, 24, '50 camisetas', { f: "'Inter', sans-serif", w: 600, s: 21, c: '#4E5157' }, anaIn);
+
+    // ================= ZONE 2 · ERP =================
+    const z2 = L.z2;
+    const GX = 320, GY = 845, GM = 8;
+    // conveyor
+    const BX1 = 464, BX2 = 990, BY = 946, BR = 22;
+    Z(E('path', { d: hstadium(BX1, BX2, BY, BR), 'stroke-width': 3 }, z2), 2, 'light', 'rim');
+    const beltLinks = E('path', { d: hstadium(BX1, BX2, BY, BR), fill: 'none', stroke: '#4A4D52', 'stroke-width': 6, 'stroke-dasharray': '16 10' }, z2);
+    const tailRoller = E('g', { transform: `translate(${BX2} ${BY})` }, z2);
+    Z(E('circle', { r: 18, 'stroke-width': 2 }, tailRoller), 2, 'face', 'rim');
+    const tailSpoke = E('line', { x1: -14, y1: 0, x2: 14, y2: 0, stroke: INK, 'stroke-width': 3 }, tailRoller);
+    for (const x of [560, 760, 940]) Z(E('rect', { x: x - 5, y: BY + 22, width: 10, height: 44, 'stroke-width': 1.6 }, z2), 2, 'shade', 'rim');
+    // shelf (bodega)
+    Z(E('rect', { x: 560, y: 700, width: 300, height: 200, rx: 6, 'stroke-width': 2.6, 'fill-opacity': 0.5 }, z2), 2, 'light', 'rim');
+    for (const y of [792, 896]) Z(E('rect', { x: 556, y: y, width: 308, height: 9, rx: 3, 'stroke-width': 1.8 }, z2), 2, 'shade', 'rim');
+    T(574, 726, 'BODEGA', { s: 15, ls: '0.14em', c: '#565047' }, z2);
+    const boxes = [];
+    for (let i = 0; i < 10; i++) {
+      const row = i < 5 ? 1 : 0;
+      const sx = 590 + (i % 5) * 56, sy = row ? 772 : 876;
+      const g = E('g', { transform: `translate(${sx} ${sy})` }, z2);
+      Z(E('rect', { x: -23, y: -20, width: 46, height: 40, rx: 4, 'stroke-width': 2 }, g), 2, 'face', 'rim');
+      Z(E('line', { x1: -23, y1: -6, x2: 23, y2: -6, 'stroke-width': 2 }, g), 2, null, 'rim');
+      boxes.push({ g, sx, sy, td: 23.32 + (9 - i) * 0.12 });
+    }
+    // scanner
+    const scan = E('g', { opacity: 0 }, z2);
+    E('rect', { x: -3, y: 708, width: 6, height: 186, fill: '#F2B84B' }, scan);
+    E('rect', { x: -16, y: 700, width: 32, height: 12, rx: 3, fill: INK }, scan);
+    const okBadge = E('g', { transform: 'translate(800 728)', opacity: 0 }, z2);
+    E('rect', { x: -56, y: -18, width: 112, height: 36, rx: 18, fill: PAL[2].face, stroke: PAL[2].rim, 'stroke-width': 2 }, okBadge);
+    T(0, 8, '✓ HAY 50', { f: "'Inter Tight', sans-serif", w: 800, s: 21, a: 'middle', c: PAL[2].txt }, okBadge);
+    // cost dial
+    Z(E('circle', { cx: 935, cy: 762, r: 50, 'stroke-width': 3 }, z2), 2, 'light', 'rim');
+    for (let i = 0; i <= 8; i++) { const a = (-120 + i * 30) * Math.PI / 180; E('line', { x1: 935 + 38 * Math.sin(a), y1: 762 - 38 * Math.cos(a), x2: 935 + 46 * Math.sin(a), y2: 762 - 46 * Math.cos(a), stroke: '#565047', 'stroke-width': 2 }, z2); }
+    const needle = E('line', { x1: 935, y1: 762, x2: 935, y2: 726, stroke: INK, 'stroke-width': 4, 'stroke-linecap': 'round' }, z2);
+    E('circle', { cx: 935, cy: 762, r: 6, fill: INK }, z2);
+    T(935, 790, 'COSTO', { s: 12, a: 'middle', c: '#565047', ls: '0.12em' }, z2);
+    const costTxt = T(935, 838, '$ —', { f: "'Inter Tight', sans-serif", w: 800, s: 30, a: 'middle' }, z2);
+    // stock counter
+    Z(E('rect', { x: 884, y: 852, width: 102, height: 50, rx: 8, 'stroke-width': 2.4 }, z2), 2, 'face', 'rim');
+    const stockBg = E('rect', { x: 884, y: 852, width: 102, height: 50, rx: 8, fill: RED, opacity: 0 }, z2);
+    const stockLbl = T(935, 868, 'STOCK', { s: 11, a: 'middle', c: '#25282D', ls: '0.14em' }, z2);
+    const stockTxt = T(935, 896, '50', { f: "'Inter Tight', sans-serif", w: 800, s: 28, a: 'middle', c: '#25282D' }, z2);
+    // order sticky + capsules
+    const sticky = E('g', { transform: 'translate(756 686)', opacity: 0 }, L.over);
+    E('rect', { x: -63, y: -15, width: 126, height: 30, rx: 6, fill: PAL[1].light, stroke: PAL[1].face, 'stroke-width': 2.4 }, sticky);
+    T(0, 6, 'PEDIDO · 50', { s: 16, a: 'middle', c: PAL[1].rim, ls: '0.06em' }, sticky);
+    const cap1 = E('rect', { x: 849, y: 0, width: 20, height: 30, rx: 9, fill: PAL[1].face, opacity: 0 }, L.over);
+    // removable planetary gearbox
+    const gbOuter = E('g', {}, z2), gbSq = E('g', {}, gbOuter);
+    const gb = E('g', { transform: `translate(${GX} ${GY})` }, gbSq);
+    // input shaft + S2 sprocket (part of the ERP block)
+    Z(E('rect', { x: SX - GX, y: -7, width: GX - SX, height: 14, rx: 4, 'stroke-width': 2 }, gb), 2, 'shade', 'rim');
+    // ring (external z34 + internal z30)
+    const ring = E('g', {}, gb);
+    const RING_EXT = toothPath(34, GM * 17, GM * 17 + GM * 0.96, GM * 17 - GM * 1.18);
+    const RING_INT = toothPath(30, GM * 15, GM * 15 - GM * 0.96, GM * 15 + GM * 1.18);
+    Z(E('path', { d: RING_EXT + ' ' + RING_INT, 'fill-rule': 'evenodd', 'stroke-width': 2.6, 'stroke-linejoin': 'round' }, ring), 2, 'face', 'rim');
+    for (let i = 0; i < 12; i++) { const a = i * 30 * Math.PI / 180; Z(E('circle', { cx: 128 * Math.cos(a), cy: 128 * Math.sin(a), r: 3.2 }, ring), 2, 'rim'); }
+    // carrier (fixed)
+    const carrier = E('g', {}, gb);
+    const pr = GM * 6 + GM * 4.5; // 84
+    const cpts = [0, 120, 240].map(a => [pr * Math.cos(a * Math.PI / 180), pr * Math.sin(a * Math.PI / 180)]);
+    Z(E('path', { d: `M ${cpts[0]} L ${cpts[1]} L ${cpts[2]} Z`, 'stroke-width': 18, 'stroke-linejoin': 'round', opacity: 0.55 }, carrier), 2, 'deep', 'deep');
+    const planets = cpts.map(([x, y]) => { const w = E('g', { transform: `translate(${x.toFixed(2)} ${y.toFixed(2)})` }, gb); return gear(E('g', {}, w), 9, GM, 2, 3).parentNode; });
+    const sun = E('g', {}, gb); gear(sun, 12, GM, 2, 4);
+    const s2w = E('g', { transform: `translate(${SX - GX} 0)` }, gb);
+    const s2 = E('g', {}, s2w); gear(s2, 14, 4.6, 2, 4);
+    // pinion -> conveyor head
+    const PINA = 35, PX = GX + 176 * Math.cos(PINA * Math.PI / 180), PY = GY + 176 * Math.sin(PINA * Math.PI / 180);
+    const pinW = E('g', { transform: `translate(${PX.toFixed(2)} ${PY.toFixed(2)})` }, z2);
+    const pin = E('g', {}, pinW); gear(pin, 10, GM, 2, 3);
+    const holeMark = E('g', { opacity: 0 }, L.over);
+    E('circle', { cx: GX, cy: GY, r: 150, fill: 'rgba(232,71,42,0.06)', stroke: RED, 'stroke-width': 4, 'stroke-dasharray': '14 10' }, holeMark);
+    T(GX, GY + 10, 'SIN ERP', { f: "'Inter Tight', sans-serif", w: 800, s: 36, a: 'middle', c: RED }, holeMark);
+    // failure ticket + stamp
+    const ghost = E('g', { opacity: 0 }, L.over);
+    const ghostBody = E('rect', { x: -70, y: -22, width: 140, height: 44, rx: 8, fill: PAL[1].face, stroke: PAL[1].rim, 'stroke-width': 3 }, ghost);
+    const ghostTxt = T(0, 8, '50 CAMISETAS', { f: "'Inter Tight', sans-serif", w: 800, s: 19, a: 'middle', c: '#fff' }, ghost);
+    const noStamp = E('g', { opacity: 0 }, L.over);
+    const noIn = E('g', {}, noStamp);
+    E('rect', { x: -140, y: -36, width: 280, height: 72, rx: 8, fill: '#FCEDEA', stroke: RED, 'stroke-width': 5 }, noIn);
+    T(0, 14, 'NO EXISTEN', { f: "'Inter Tight', sans-serif", w: 800, s: 40, a: 'middle', c: RED }, noIn);
+
+    // ================= ZONE 3 · FACTURACIÓN =================
+    const z3 = L.z3;
+    Z(E('rect', { x: SX, y: S3Y - 7, width: 340, height: 14, rx: 4, 'stroke-width': 2 }, z3), 3, 'shade', 'rim');
+    const shaft3 = E('line', { x1: SX + 40, y1: S3Y, x2: 446, y2: S3Y, stroke: PAL.n.rim, 'stroke-width': 3, 'stroke-dasharray': '6 10' }, z3);
+    const g3aW = E('g', { transform: `translate(290 ${S3Y})` }, z3); const g3a = E('g', {}, g3aW); gear(g3a, 18, 6, 3, 5);
+    const g3bW = E('g', { transform: `translate(290 ${S3Y + 90})` }, z3); const g3b = E('g', {}, g3bW); gear(g3b, 12, 6, 3, 3);
+    // tax odometer
+    Z(E('rect', { x: 170, y: 1280, width: 250, height: 80, rx: 10, 'stroke-width': 2.6 }, z3), 3, 'light', 'rim');
+    T(186, 1302, 'IMPUESTOS', { s: 13, c: '#565047', ls: '0.14em' }, z3);
+    const taxTxt = T(404, 1348, '$ 000', { f: "'JetBrains Mono', monospace", w: 500, s: 36, a: 'end' }, z3);
+    // compressor + hose
+    Z(E('rect', { x: 430, y: 1098, width: 70, height: 66, rx: 8, 'stroke-width': 2.4 }, z3), 3, 'face', 'rim');
+    const pumpRod = E('rect', { x: 459, y: 1070, width: 12, height: 30, fill: INK }, z3);
+    E('path', { d: 'M 465 1074 C 465 1040, 560 1040, 600 1062', fill: 'none', stroke: '#4A4D52', 'stroke-width': 7, 'stroke-linecap': 'round' }, z3);
+    // press frame
+    Z(E('path', { d: 'M 530 1060 L 690 1060 L 690 1084 L 668 1084 L 668 1300 L 700 1300 L 700 1320 L 520 1320 L 520 1300 L 552 1300 L 552 1084 L 530 1084 Z', 'stroke-width': 2.6, 'stroke-linejoin': 'round', 'fill-opacity': 0.35 }, z3), 3, 'shade', 'rim');
+    Z(E('rect', { x: 580, y: 1062, width: 60, height: 80, rx: 6, 'stroke-width': 2.6 }, z3), 3, 'face', 'rim');
+    const pressRod = E('rect', { x: 603, y: 1140, width: 14, height: 40, fill: '#565047' }, z3);
+    const ram = E('g', {}, z3);
+    Z(E('rect', { x: 562, y: 0, width: 96, height: 26, rx: 4, 'stroke-width': 2.4 }, ram), 3, 'face', 'rim');
+    Z(E('rect', { x: 572, y: 24, width: 76, height: 6, rx: 2 }, ram), 3, 'rim');
+    Z(E('rect', { x: 556, y: 1262, width: 108, height: 10, rx: 2, 'stroke-width': 2 }, z3), 3, 'shade', 'rim');
+    E('rect', { x: 570, y: 1255, width: 80, height: 7, fill: '#fff', stroke: '#BDB6AA', 'stroke-width': 1.4 }, z3);
+    const inkMarks = [0, 1, 2].map(i => E('rect', { x: 576 + i * 24, y: 1256, width: 18, height: 5, fill: PAL[3].face, opacity: 0 }, z3));
+    // invoice card
+    const inv = E('g', { opacity: 0 }, z3);
+    E('rect', { x: 734, y: 1070, width: 262, height: 192, rx: 10, fill: '#fff', stroke: '#9E978B', 'stroke-width': 2.4 }, inv);
+    const invL1 = E('g', { opacity: 0 }, inv);
+    T(750, 1096, 'FACTURA LEGAL', { f: "'Inter Tight', sans-serif", w: 800, s: 21, c: PAL[3].rim }, invL1);
+    T(980, 1096, 'Nº 0001', { s: 14, a: 'end', c: '#565047' }, invL1);
+    E('line', { x1: 748, y1: 1106, x2: 982, y2: 1106, stroke: '#D2CCC1', 'stroke-width': 1.5 }, invL1);
+    T(750, 1130, 'Ana · 50 camisetas', { f: "'Inter', sans-serif", w: 600, s: 16 }, invL1);
+    T(980, 1130, '$750', { f: "'Inter', sans-serif", w: 700, s: 16, a: 'end' }, invL1);
+    const invL2 = E('g', { opacity: 0 }, inv);
+    T(750, 1154, '+ Impuestos', { f: "'Inter', sans-serif", w: 600, s: 16, c: PAL[3].deep }, invL2);
+    T(980, 1154, '$143', { f: "'Inter', sans-serif", w: 700, s: 16, a: 'end', c: PAL[3].deep }, invL2);
+    E('line', { x1: 748, y1: 1166, x2: 982, y2: 1166, stroke: INK, 'stroke-width': 2 }, invL2);
+    T(750, 1197, 'TOTAL', { f: "'Inter Tight', sans-serif", w: 800, s: 23 }, invL2);
+    T(980, 1198, '$893', { f: "'Inter Tight', sans-serif", w: 800, s: 28, a: 'end' }, invL2);
+    const paid = E('g', { transform: 'translate(865 1234) rotate(-3)', opacity: 0 }, inv);
+    const paidIn = E('g', {}, paid);
+    E('rect', { x: -84, y: -19, width: 168, height: 38, rx: 7, fill: '#E5F4ED', stroke: PAL[3].face, 'stroke-width': 3.5 }, paidIn);
+    T(0, 9, 'PAGADO', { f: "'Inter Tight', sans-serif", w: 800, s: 26, a: 'middle', c: PAL[3].face }, paidIn);
+    // coin tray
+    Z(E('path', { d: 'M 734 1286 L 996 1286 L 984 1362 L 746 1362 Z', 'stroke-width': 2.6 }, z3), 3, 'light', 'rim');
+    T(752, 1310, 'COBRADO', { s: 13, c: '#565047', ls: '0.14em' }, z3);
+    const paidTxt = T(980, 1350, '$0', { f: "'Inter Tight', sans-serif", w: 800, s: 34, a: 'end' }, z3);
+    const coins = [];
+    for (let i = 0; i < 6; i++) {
+      const c = E('g', { opacity: 0 }, z3);
+      z3.insertBefore(c, inv);
+      E('ellipse', { rx: 20, ry: 8, fill: '#E6C35C', stroke: '#9C7A1E', 'stroke-width': 2.4 }, c);
+      coins.push({ c, x: 760 + (i % 3) * 26 + (i > 2 ? 13 : 0), y: 1348 - (i > 2 ? 10 : 0), td: 31.80 + i * 0.09 });
+    }
+    // tube ERP -> FAC
+    Z(E('rect', { x: 958, y: 968, width: 22, height: 102, rx: 6, 'stroke-width': 2, 'fill-opacity': 0.55 }, L.back), 2, 'light', 'rim');
+    const cap2 = E('rect', { x: 959, y: 0, width: 20, height: 28, rx: 9, fill: PAL[2].face, opacity: 0 }, L.over);
+
+    // final banners
+    function banner(cx, cy, txt, zone) {
+      const g = E('g', { transform: `translate(${cx} ${cy})`, opacity: 0 }, L.over); const gi = E('g', {}, g);
+      const w = txt.length * 23 + 60;
+      E('rect', { x: -w / 2, y: -32, width: w, height: 64, rx: 32, fill: PAL[zone].face, stroke: PAL[zone].rim, 'stroke-width': 3 }, gi);
+      T(0, 12, txt, { f: "'Inter Tight', sans-serif", w: 800, s: 34, a: 'middle', c: PAL[zone].txt }, gi);
+      return g;
+    }
+    const bn1 = banner(560, 616, 'CONSIGUE CLIENTES', 1);
+    const bn2 = banner(720, 990, 'MUEVE EL NEGOCIO', 2);
+    const bn3 = banner(560, 1236, 'TRAE EL DINERO', 3);
+
+    // ================= HUD =================
+    const hud = document.getElementById('hud');
+    const HL = [
+      [0.0, 3.38, '¿<span class="c1">CRM</span> = inventario?'],
+      [3.40, 5.22, '<span class="cr">No lo hará.</span>'],
+      [5.25, 6.98, 'Sigamos un pedido real'],
+      [7.0, 9.18, 'Ana · 50 camisetas'],
+      [9.2, 15.0, '<span class="c1">CRM</span> · atrapa al cliente'],
+      [15.02, 17.0, '<span class="c1">Vendedor con memoria</span>'],
+      [17.04, 19.1, 'Vender ≠ entregar'],
+      [19.12, 25.85, '<span class="c2">ERP</span> · entrega el pedido'],
+      [25.88, 27.6, 'Entregar ≠ cobrar'],
+      [27.62, 32.85, '<span class="c3">Facturación</span> · cobra'],
+      [32.88, 38.25, '<span class="cr">¿Y si sacas el ERP?</span>'],
+      [38.28, 41.42, '<span class="cr">Vendes lo que no existe</span>'],
+      [41.45, 47.65, 'Ninguno reemplaza al otro'],
+      [47.68, 53.2, '¿Dónde se te rompe a ti?']
+    ].map(([a, b, h]) => { const d = document.createElement('div'); d.className = 'hl'; d.innerHTML = h; hud.appendChild(d); return { a, b, d }; });
+
+    // ================= MASTER CLOCK =================
+    const DT = 1 / 120, N = Math.ceil((DUR + 1) / DT) + 2;
+    const th1 = new Float64Array(N), th2 = new Float64Array(N), bs = new Float64Array(N);
+    const bump = (t, a, b) => (t > a && t < b) ? Math.sin(Math.PI * (t - a) / (b - a)) : 0;
+    function w1(t) { return 55 + 45 * bump(t, 9.3, 10.6) + 80 * P(t, 34.9, 35.6, K.heavy) * (1 - P(t, 38.4, 39.2)); }
+    function gate(t) { return (1 - P(t, 33.55, 33.85)) + P(t, 41.85, 42.4); }
+    function vb(t) { return (110 + 230 * P(t, 23.1, 23.4) * (1 - P(t, 25.4, 25.9))) * gate(t); }
+    let a1 = 0, a2 = 0, b = 0;
+    for (let i = 0; i < N; i++) { const t = i * DT; th1[i] = a1; th2[i] = a2; bs[i] = b; const w = w1(t); a1 += w * DT; a2 += w * gate(t) * DT; b += vb(t) * DT; }
+    const smp = (arr, t) => { const f = cl(t / DT, 0, N - 2), i0 = f | 0, q = f - i0; return arr[i0] + (arr[i0 + 1] - arr[i0]) * q; };
+
+    // camera keys [t, scale, fx, fy] inside 1080x1110 optical drafting viewport (center y = 282 + 555 = 837)
+    const CAM = [[0, 1.00, 540, 839], [2.4, 1.02, 540, 835], [5.2, 1.00, 540, 839], [6.5, 1.12, 545, 560], [9.0, 1.12, 545, 560], [9.7, 1.16, 545, 520],
+      [16.9, 1.16, 545, 520], [18.0, 1.12, 540, 680], [19.3, 1.14, 540, 845], [25.8, 1.14, 540, 845], [26.8, 1.12, 545, 1020], [27.7, 1.14, 545, 1185],
+      [32.6, 1.14, 545, 1185], [33.35, 1.00, 540, 839], [38.2, 1.00, 540, 839], [38.75, 1.08, 560, 685], [41.2, 1.08, 560, 685], [41.75, 1.00, 540, 839],
+      [47.6, 1.00, 540, 839], [48.9, 0.94, 540, 839], [53.0, 0.96, 540, 839]];
+    function camAt(t) {
+      let i = 0; while (i < CAM.length - 2 && t > CAM[i + 1][0]) i++;
+      const A = CAM[i], B = CAM[i + 1], q = K.heavy(cl((t - A[0]) / (B[0] - A[0])));
+      return [lerp(A[1], B[1], q), lerp(A[2], B[2], q), lerp(A[3], B[3], q)];
+    }
+    const tintKeys = {
+      1: [[0, 1], [4.9, 1], [5.5, 0], [9.47, 0], [9.95, 1]],
+      2: [[0, 0], [20.2, 0], [20.7, 1], [34.3, 1], [34.9, 0.12], [41.85, 0.12], [42.3, 1]],
+      3: [[0, 0], [28.4, 0], [28.9, 1]]
+    };
+    function keyVal(keys, t) {
+      if (t <= keys[0][0]) return keys[0][1];
+      for (let i = 0; i < keys.length - 1; i++) if (t <= keys[i + 1][0]) return lerp(keys[i][1], keys[i + 1][1], K.drift(cl((t - keys[i][0]) / (keys[i + 1][0] - keys[i][0]))));
+      return keys[keys.length - 1][1];
+    }
+    const FLASH = { 1: [[9.5, 1], [43.27, 1], [50.04, 'r']], 2: [[20.25, 1], [44.67, 1], [50.26, 'r']], 3: [[28.42, 1], [46.12, 1], [50.38, 'r']] };
+    const STROKES = [29.47, 30.68, 31.78];
+
+    const camEl = document.getElementById('cam');
+    const ROT = (n, a) => n.setAttribute('transform', `rotate(${a.toFixed(2)})`);
+
+    function render(t) {
+      // camera (mapped into #cam-viewport center 540, 555)
+      const [cs, cx, cy] = camAt(t);
+      const dx = Math.sin(t * 0.7) * 2.5, dy = Math.cos(t * 0.53) * 2.5;
+      camEl.style.transform = `translate(${(540 - cx * cs + dx).toFixed(2)}px, ${(555 - cy * cs + dy).toFixed(2)}px) scale(${cs.toFixed(4)})`;
+      // tints
+      for (const k of [1, 2, 3]) applyTint(k, keyVal(tintKeys[k], t));
+      // flashes
+      for (const k of [1, 2, 3]) {
+        let op = 0, col = PAL[k].face;
+        for (const [T0, c] of FLASH[k]) if (t >= T0) { const a = Math.exp(-(t - T0) * 2.6); if (a > op) { op = a; col = c === 'r' ? RED : PAL[k].face; } }
+        if (t > 50.0) { op = Math.max(op, 0.35 + 0.25 * Math.sin((t - 50) * 6 + k)); col = RED; }
+        S(flashRect[k], { opacity: op.toFixed(3), stroke: col });
+        const qa = P(t, [50.04, 50.26, 50.38][k - 1], [50.04, 50.26, 50.38][k - 1] + 0.3, backOut);
+        S(qMark[k], { opacity: cl(qa).toFixed(3), transform: `translate(${ZONES[k].tabX - 34} ${ZONES[k].y}) scale(${Math.max(0.01, qa).toFixed(3)})` });
       }
-
-      const PAL_NEUTRAL = { face: '#DDD8CF', shade: '#C9C3B8', rim: '#8C8579' };
-      const PAL_CRM     = { face: '#3B7CA5', shade: '#2D6080', rim: '#1E3F54' };
-      const PAL_ERP     = { face: '#E6A93B', shade: '#C78E28', rim: '#7A5518' };
-      const PAL_FAC     = { face: '#2E9B70', shade: '#217453', rim: '#154A35' };
-
-      buildGear('gear-1-base',  Z1, M, PAL_NEUTRAL, 5);
-      buildGear('gear-1-color', Z1, M, PAL_CRM,     5);
-      buildGear('gear-2-base',  Z2, M, PAL_NEUTRAL, 6);
-      buildGear('gear-2-color', Z2, M, PAL_ERP,     6);
-      buildGear('gear-3-base',  Z3, M, PAL_NEUTRAL, 5);
-      buildGear('gear-3-color', Z3, M, PAL_FAC,     5);
-
-      // Prepare ERP local dye circle clip path
-      const defs = document.querySelector('#plate-svg defs');
-      const cp2 = el('clipPath', { id: 'dye-clip-2-local' }, defs);
-      const dyeC2Local = el('circle', { cx: -86.2, cy: -110.3, r: 0 }, cp2);
-      document.getElementById('gear-2-dye-local').setAttribute('clip-path', 'url(#dye-clip-2-local)');
-
-      // Exact precomputed meshing base angles (verified m12 sum=0.5000, m23 sum=0.5000)
-      const BASE_1 = 52.0;
-      const BASE_2 = 241.0;
-      const BASE_3 = 304.0;
-
-      // Exact deterministic master clock integrator (smooth speed curve, zero jumps!)
-      // Timeline duration: 44.10 s
-      const DUR = 44.10;
-      const DT = 1 / 60;
-      const N = Math.ceil(DUR / DT) + 2;
-      const dthArr = new Float32Array(N); // synchronized drive angle (deg)
-      const slip1Arr = new Float32Array(N); // extra erratic CRM spin when ERP is removed
-      const slip3Arr = new Float32Array(N); // ratchet jerk on Facturación when ERP is removed
-
-      function speedProfile(t) {
-        if (t < 0.0) return 32;
-        if (t < 29.15) {
-          // Steady clockwork drive with gentle emphasis accents on CRM / ERP / Facturación
-          if (t >= 6.8 && t <= 8.2) return 44;
-          if (t >= 17.2 && t <= 18.6) return 44;
-          if (t >= 23.3 && t <= 24.8) return 44;
-          return 28;
-        }
-        if (t < 29.75) {
-          // Smooth brake to stop right as ERP lifts out
-          const k = (t - 29.15) / 0.60;
-          return 28 * Math.max(0, 1 - k * k);
-        }
-        if (t < 39.48) {
-          // Decoupled window — master synced clock paused at exact phase!
-          return 0;
-        }
-        if (t < 40.30) {
-          // Crisp ramp back up after ERP locks back in!
-          const k = (t - 39.48) / 0.82;
-          return 38 * (k * (2 - k));
-        }
-        return 30;
+      // angles
+      const A1 = smp(th1, t), A2 = smp(th2, t), A3 = A2, BS = smp(bs, t);
+      const conA = 1 - (P(t, 33.75, 33.9) - P(t, 41.82, 41.95));
+      ROT(fan, A1 * 4); ROT(s1, A1); ROT(star, A1 * 0.8); ROT(s3, A3);
+      beltM.setAttribute('stroke-dashoffset', (-A1 * 4 * Math.PI / 180 * 12).toFixed(1));
+      shaft1.setAttribute('stroke-dashoffset', (-A1 * 0.5).toFixed(1));
+      shaft3.setAttribute('stroke-dashoffset', (-A3 * 0.5).toFixed(1));
+      chainA.links.setAttribute('stroke-dashoffset', (-A1 * Math.PI / 180 * CR).toFixed(1));
+      chainB.links.setAttribute('stroke-dashoffset', (-A2 * Math.PI / 180 * CR).toFixed(1));
+      chainA.g.setAttribute('opacity', conA.toFixed(3)); chainB.g.setAttribute('opacity', conA.toFixed(3));
+      const sw = Math.sin(t * 5) * 6;
+      slackA.setAttribute('d', `M ${SX - CR} ${S1Y} C ${SX - 60 + sw} ${S1Y + 170}, ${SX + 70 + sw} ${S1Y + 200}, ${SX + CR} ${S1Y}`);
+      slackB.setAttribute('d', `M ${SX - CR} ${S3Y} C ${SX - 70} ${S3Y + 150}, ${SX + 70} ${S3Y + 150}, ${SX + CR} ${S3Y}`);
+      slackA.setAttribute('opacity', (1 - conA).toFixed(3)); slackB.setAttribute('opacity', (1 - conA).toFixed(3));
+      // planetary
+      ROT(sun, A2); ROT(s2, A2);
+      planets.forEach(p => ROT(p, -A2 * 12 / 9));
+      const ringA = 6 - A2 * 12 / 30; ROT(ring, ringA);
+      ROT(pin, 331.6 + A2 * 0.4 * 3.4);
+      // conveyor
+      beltLinks.setAttribute('stroke-dashoffset', (-BS).toFixed(1));
+      ROT(tailSpoke, BS / BR * 180 / Math.PI);
+      // gearbox removal
+      let gx = 0, gr = 0;
+      if (t >= 33.45 && t < 33.72) gx = -22 * P(t, 33.45, 33.72, K.wind);
+      else if (t >= 33.72 && t < 41.4) { const q = P(t, 33.72, 34.3, K.leave); gx = lerp(-22, 980, q); gr = 14 * q; }
+      else if (t >= 41.4) { const q = P(t, 41.4, 41.85, K.land); gx = lerp(980, 0, q); gr = lerp(14, 0, q); }
+      gbOuter.setAttribute('transform', `translate(${gx.toFixed(1)} 0) rotate(${gr.toFixed(2)} ${GX} ${GY})`);
+      holeMark.setAttribute('opacity', win(t, 34.0, 41.55, 0.3, 0.2).toFixed(3));
+      // ZONE 1 details
+      tokens.forEach((g, i) => { const by = Math.sin(A1 * Math.PI / 180 * 2 + i * 1.3) * 3 - 9 * Math.exp(-Math.max(0, t - 8.38) * 5) * (t > 8.38 ? 1 : 0) * Math.cos((t - 8.38) * 18); g.setAttribute('transform', `translate(${TOK[i][0]} ${(TOK[i][1] + by).toFixed(1)})`); });
+      chuteDots.forEach((d, i) => { const u = ((A1 / 360) * 1.1 + i / 3) % 1; S(d, { x: (346 + u * 150 - 9).toFixed(1), y: (566 - u * 18 - 8).toFixed(1), opacity: (Math.sin(u * Math.PI)).toFixed(2) }); });
+      ridges.forEach((r, i) => r.setAttribute('y', (398 + ((i * 22 + A1 * 0.9) % 220) - 10).toFixed(1)));
+      tape.setAttribute('stroke-dashoffset', (-A1 * 0.4).toFixed(1));
+      // hook link
+      hookLink.setAttribute('stroke-dashoffset', (1 - P(t, 0.0, 1.85, K.heavy)).toFixed(3));
+      hookLink.setAttribute('stroke', t >= 3.45 ? RED : PAL[1].face);
+      hookLink.setAttribute('opacity', (1 - P(t, 4.7, 5.2)).toFixed(3));
+      const hx = P(t, 3.45, 3.75, backOut);
+      S(hookX, { opacity: (cl(hx) * (1 - P(t, 4.7, 5.2))).toFixed(3), transform: `translate(712 744) scale(${Math.max(0.01, hx).toFixed(3)})` });
+      shelfWarn.setAttribute('opacity', (P(t, 2.35, 2.6) * (1 - P(t, 4.7, 5.2)) * (0.6 + 0.4 * Math.sin(t * 14))).toFixed(3));
+      // Ana card
+      let ao = 0, ax = 1150, ay = 430, as = 1, ar = 0;
+      if (t >= 7.0 && t < 8.5) {
+        const q = P(t, 7.0, 7.62, K.land);
+        ax = (1 - q) * (1 - q) * 1150 + 2 * (1 - q) * q * 780 + q * q * 300; ay = (1 - q) * (1 - q) * 430 + 2 * (1 - q) * q * 220 + q * q * 306;
+        ar = (1 - q) * -14 + Math.sin((t - 7.0) * 9) * 2 * (1 - P(t, 7.6, 8.1));
+        ao = P(t, 7.0, 7.12);
+        if (t >= 8.08) { const d = P(t, 8.08, 8.42, p2in); ay = lerp(306, 430, d); as = lerp(1, 0.35, d); ao = 1 - P(t, 8.3, 8.45); }
       }
-
-      let acc = 0, s1 = 0, s3 = 0;
-      for (let i = 0; i < N; i++) {
-        const t = i * DT;
-        dthArr[i] = acc;
-        acc += speedProfile(t) * DT;
-
-        // Erratic slip for CRM ("vendes algo sin stock": spins fast forward into air!)
-        if (t >= 30.80 && t <= 34.10) {
-          const env = Math.sin(Math.PI * (t - 30.80) / 3.30);
-          s1 += (98 * env) * DT;
-        } else if (t > 34.10 && t < 39.45) {
-          // Return smoothly to exact 0 mod (360/Z1) before re-mesh at 39.48
-          s1 += 0;
-        }
-        // When ERP re-engages, smoothly align CRM & Facturación back to exact tooth phase (multiple of tooth pitch)
-        const pitch1 = 360 / Z1;
-        const pitch3 = 360 / Z3;
-        const targetS1 = Math.round(s1 / pitch1) * pitch1;
-        slip1Arr[i] = (t >= 38.20)
-          ? s1 + (targetS1 - s1) * Math.min(1, (t - 38.20) / 1.15)
-          : s1;
-
-        // Ratcheting blind jerk for Facturación ("cobras sin saber quién te va a recomprar")
-        if (t >= 34.25 && t <= 37.85) {
-          const ph = (t - 34.25) / 0.60;
-          const frac = ph % 1;
-          const pulse = frac < 0.25 ? Math.sin(frac / 0.25 * Math.PI) : 0;
-          s3 += pulse * 92 * DT;
-        }
-        const targetS3 = Math.round(s3 / pitch3) * pitch3;
-        slip3Arr[i] = (t >= 38.20)
-          ? s3 + (targetS3 - s3) * Math.min(1, (t - 38.20) / 1.15)
-          : s3;
+      S(ana, { opacity: ao.toFixed(3), transform: `translate(${ax.toFixed(1)} ${ay.toFixed(1)}) rotate(${ar.toFixed(2)}) scale(${as.toFixed(3)})` });
+      // record rows
+      const ROWT = [11.17, 12.56, 13.72];
+      rows.forEach((g, i) => { const q = P(t, ROWT[i], ROWT[i] + 0.3, K.land); S(g, { opacity: q.toFixed(3), transform: `translate(${((1 - q) * 30).toFixed(1)} 0)` }); });
+      if (rows[2]._bell) rows[2]._bell.setAttribute('transform', `rotate(${(Math.sin((t - 14.14) * 22) * 22 * Math.exp(-Math.max(0, t - 14.14) * 2.5) * (t > 14.14 ? 1 : 0)).toFixed(2)})`);
+      // Ana waiting / lost
+      const wait = win(t, 39.49, 42.6, 0.25, 0.4);
+      panelRed.setAttribute('opacity', wait.toFixed(3));
+      hdr2.setAttribute('opacity', wait.toFixed(3)); hdr1.setAttribute('opacity', (1 - wait).toFixed(3));
+      clock.setAttribute('opacity', wait.toFixed(3)); ROT(clockHand, (t - 39.49) * 540);
+      strike.setAttribute('stroke-dashoffset', (190 * (1 - P(t, 40.52, 40.8, K.heavy)) + 190 * P(t, 42.2, 42.6)).toFixed(1));
+      const ls = P(t, 40.77, 41.0, K.whip);
+      S(lostStamp, { opacity: (cl(ls) * (1 - P(t, 42.2, 42.6))).toFixed(3), transform: `translate(856 584) rotate(-2.5) scale(${lerp(1.5, 1, ls).toFixed(3)})` });
+      // capsule 1 (order to ERP)
+      const c1q = P(t, 18.3, 19.0, K.heavy);
+      S(cap1, { y: lerp(600, 690, c1q).toFixed(1), opacity: win(t, 18.25, 19.1, 0.1, 0.12).toFixed(3) });
+      const stq = P(t, 19.0, 19.3, backOut);
+      S(sticky, { opacity: (cl(stq) * (1 - P(t, 25.6, 26.0))).toFixed(3), transform: `translate(756 686) scale(${Math.max(0.01, stq).toFixed(3)})` });
+      // scanner + badge
+      scan.setAttribute('opacity', win(t, 21.3, 22.5, 0.12, 0.15).toFixed(3));
+      scan.setAttribute('transform', `translate(${(568 + 284 * P(t, 21.35, 22.35, K.drift)).toFixed(1)} 0)`);
+      const okq = P(t, 22.45, 22.7, backOut);
+      S(okBadge, { opacity: (cl(okq) * (1 - P(t, 23.2, 23.45))).toFixed(3), transform: `translate(800 728) scale(${Math.max(0.01, okq).toFixed(3)})` });
+      // boxes drop & ride
+      let dropped = 0;
+      boxes.forEach(bx => {
+        const u = t - bx.td;
+        if (u <= 0) { S(bx.g, { transform: `translate(${bx.sx} ${bx.sy})`, opacity: 1 }); return; }
+        if (u > 0.05) dropped++;
+        let x = bx.sx, y;
+        if (u < 0.3) { y = lerp(bx.sy, 904, p2in(u / 0.3)); }
+        else { y = 904; x = bx.sx + (BS - smp(bs, bx.td + 0.3)); }
+        S(bx.g, { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`, opacity: x > 1000 ? 0 : 1 });
+      });
+      stockTxt.textContent = String(50 - dropped * 5);
+      const blink = (t > 36.4 && t < 41.6) ? (Math.sin((t - 36.4) * 12) > 0 ? 1 : 0.25) : 0;
+      stockBg.setAttribute('opacity', blink);
+      const stCol = blink > 0.5 ? '#FFFFFF' : '#25282D';
+      stockLbl.setAttribute('fill', stCol);
+      stockTxt.setAttribute('fill', stCol);
+      // cost dial
+      const nq = P(t, 24.21, 24.95, K.heavy);
+      needle.setAttribute('transform', `rotate(${lerp(-120, 50, nq) + Math.sin((t - 24.95) * 16) * 6 * Math.exp(-Math.max(0, t - 24.95) * 4) * (t > 24.95 ? 1 : 0)} 935 762)`);
+      costTxt.textContent = t < 24.4 ? '$ —' : '$' + Math.round(400 * P(t, 24.4, 24.95, p3out));
+      // capsule 2 (ERP -> FAC)
+      const c2q = P(t, 26.95, 27.6, K.heavy);
+      S(cap2, { y: lerp(960, 1050, c2q).toFixed(1), opacity: win(t, 26.9, 27.7, 0.1, 0.12).toFixed(3) });
+      // invoice
+      inv.setAttribute('opacity', P(t, 27.62, 27.9, K.land).toFixed(3));
+      invL1.setAttribute('opacity', P(t, 29.47, 29.62).toFixed(3));
+      invL2.setAttribute('opacity', P(t, 30.68, 30.83).toFixed(3));
+      const pq = P(t, 31.78, 31.98, K.whip);
+      S(paid, { opacity: cl(pq).toFixed(3), transform: `translate(865 1234) rotate(-3) scale(${lerp(1.5, 1, pq).toFixed(3)})` });
+      // press strokes
+      let ramOff = 0;
+      STROKES.forEach((T0, i) => {
+        if (t >= T0 - 0.12 && t < T0) ramOff = Math.max(ramOff, 60 * p2in(P(t, T0 - 0.12, T0)));
+        else if (t >= T0 && t < T0 + 0.07) ramOff = Math.max(ramOff, 60);
+        else if (t >= T0 + 0.07 && t < T0 + 0.45) ramOff = Math.max(ramOff, 60 * (1 - P(t, T0 + 0.07, T0 + 0.45, K.heavy)));
+        inkMarks[i].setAttribute('opacity', t >= T0 ? 1 : 0);
+      });
+      ram.setAttribute('transform', `translate(0 ${(1170 + ramOff).toFixed(1)})`);
+      pressRod.setAttribute('height', (40 + ramOff).toFixed(1));
+      // Zone 3 gears + compressor + tax odometer
+      ROT(g3a, A3); ROT(g3b, 60 - A3 * 1.5);
+      pumpRod.setAttribute('y', (1070 + Math.sin(A3 * Math.PI / 180 * 3) * 8).toFixed(1));
+      const tax = Math.round(143 * P(t, 30.68, 31.3, p3out));
+      taxTxt.textContent = '$ ' + String(tax).padStart(3, '0');
+      // coins
+      let paidN = 0;
+      coins.forEach(cn => {
+        const u = t - cn.td;
+        if (u < 0) { cn.c.setAttribute('opacity', 0); return; }
+        paidN++;
+        const y = u < 0.28 ? lerp(1240, cn.y, p2in(u / 0.28)) : cn.y + Math.sin((u - 0.28) * 30) * 3 * Math.exp(-(u - 0.28) * 10);
+        S(cn.c, { opacity: 1, transform: `translate(${cn.x} ${y.toFixed(1)})` });
+      });
+      paidTxt.textContent = paidN === 0 ? '$0' : '$' + Math.round(893 * P(t, 31.8, 32.4, p3out));
+      // failure ticket
+      let go = 0, gxx = 860, gyy = 600, grr = 0, gs = 1;
+      if (t >= 35.3 && t < 39.3) {
+        go = P(t, 35.3, 35.45);
+        if (t < 35.95) { gyy = lerp(600, 690, P(t, 35.3, 35.95, K.heavy)); gs = 0.55; }
+        else if (t < 36.4) { const q = P(t, 35.95, 36.4, K.land); gxx = lerp(860, 712, q); gyy = lerp(690, 800, q) - Math.sin(q * Math.PI) * 60; gs = lerp(0.55, 1, q); }
+        else if (t < 38.42) { gxx = 712; gyy = 800 + Math.sin((t - 36.4) * 7) * 3; }
+        else { const q = P(t, 38.42, 39.25, p2in); gxx = 712 + q * 40; gyy = 800 + q * 420; grr = q * 28; go = 1 - P(t, 38.9, 39.25); }
       }
+      const ghostOn = t >= 38.34;
+      S(ghostBody, { fill: ghostOn ? 'rgba(232,71,42,0.08)' : PAL[1].face, stroke: ghostOn ? RED : PAL[1].rim, 'stroke-dasharray': ghostOn ? '10 7' : 'none' });
+      ghostTxt.setAttribute('fill', ghostOn ? RED : '#fff');
+      S(ghost, { opacity: go.toFixed(3), transform: `translate(${gxx.toFixed(1)} ${gyy.toFixed(1)}) rotate(${grr.toFixed(2)}) scale(${gs.toFixed(3)})` });
+      const nsq = P(t, 38.48, 38.7, K.whip);
+      S(noStamp, { opacity: (cl(nsq) * (1 - P(t, 41.2, 41.5))).toFixed(3), transform: `translate(710 790) rotate(-8) scale(${lerp(1.7, 1, nsq).toFixed(3)})` });
+      // banners
+      [[bn1, 43.27, 560, 616], [bn2, 44.67, 720, 990], [bn3, 46.12, 560, 1236]].forEach(([g, T0, x, y]) => {
+        const q = P(t, T0, T0 + 0.34, backOut);
+        S(g, { opacity: cl(q * 1.5).toFixed(3), transform: `translate(${x} ${y}) scale(${Math.max(0.01, q).toFixed(3)})` });
+      });
+      // HUD headlines
+      HL.forEach(h => {
+        const qi = P(t, h.a, h.a + 0.3, K.land), qo = P(t, h.b - 0.16, h.b, K.leave);
+        const op = (t < h.a || t > h.b) ? 0 : Math.min(qi, 1 - qo);
+        h.d.style.opacity = (h.a === 0 ? (t <= h.b ? 1 - qo : 0) : op).toFixed(3);
+        h.d.style.transform = `translateY(${((h.a === 0 ? 0 : (1 - qi) * 34) - qo * 22).toFixed(1)}px)`;
+      });
+    }
 
-      function sampleArr(arr, t) {
-        const f = Math.max(0, Math.min(N - 2, t / DT));
-        const i0 = f | 0;
-        const a = f - i0;
-        return arr[i0] + (arr[i0 + 1] - arr[i0]) * a;
-      }
+    // ================= TIMELINE =================
+    const tl = gsap.timeline({ paused: true });
+    const clock0 = { t: 0 };
+    render(0);
+    tl.to(clock0, { t: DUR, duration: DUR, ease: 'none', onUpdate: () => render(clock0.t) }, 0);
+    const fx = L.fx;
+    const punch = (at, s, i, d) => FX.cameraPunch(tl, '#punch', at, { scale: s, returnScale: 1, intensity: i, duration: d || 0.3, seed: Math.round(at * 10) });
+    punch(0.02, 1.025, 4); punch(3.45, 1.05, 9); punch(8.38, 1.02, 4); punch(9.5, 1.03, 5); punch(20.22, 1.03, 5); punch(28.42, 1.03, 5);
+    STROKES.forEach(s => punch(s, 1.02, 4));
+    punch(34.15, 1.07, 12); punch(38.48, 1.05, 9); punch(40.77, 1.04, 7); punch(41.85, 1.06, 10);
+    punch(50.04, 1.015, 3, 0.16); punch(50.26, 1.015, 3, 0.10); punch(50.38, 1.02, 4, 0.24);
+    FX.burst(tl, fx, 712, 744, 3.47, { count: 10, radius: 80, colors: [RED, INK], strokeWidth: 4, seed: 2 });
+    FX.burst(tl, fx, 300, 440, 8.4, { count: 8, radius: 70, colors: [PAL[1].face], strokeWidth: 4, seed: 3 });
+    FX.shockwave(tl, fx, 300, 540, 9.5, { rings: 2, fromR: 30, toR: 170, color: PAL[1].face, strokeWidth: 4 });
+    FX.shockwave(tl, fx, 590, 498, 9.62, { rings: 1, fromR: 40, toR: 150, color: PAL[1].face, strokeWidth: 3 });
+    FX.burst(tl, fx, 750, 536, 14.14, { count: 6, radius: 44, colors: [PAL[1].face], strokeWidth: 3, seed: 4 });
+    FX.shockwave(tl, fx, GX, GY, 20.22, { rings: 2, fromR: 40, toR: 220, color: PAL[2].face, strokeWidth: 5 });
+    FX.burst(tl, fx, 935, 762, 24.95, { count: 8, radius: 70, colors: [PAL[2].face], strokeWidth: 3, seed: 5 });
+    FX.shockwave(tl, fx, 610, 1200, 28.42, { rings: 2, fromR: 40, toR: 200, color: PAL[3].face, strokeWidth: 5 });
+    STROKES.forEach((s, i) => FX.burst(tl, fx, 610, 1258, s, { count: 9, radius: 70, colors: [PAL[3].face, INK], strokeWidth: 4, seed: 10 + i }));
+    FX.burst(tl, fx, 860, 1330, 32.05, { count: 8, radius: 60, colors: ['#E6C35C'], strokeWidth: 4, seed: 20 });
+    FX.burst(tl, fx, GX + 60, GY, 33.95, { count: 12, radius: 120, colors: [RED, INK], strokeWidth: 5, seed: 21 });
+    FX.burst(tl, fx, 712, 800, 38.48, { count: 12, radius: 110, colors: [RED], strokeWidth: 5, seed: 22 });
+    FX.burst(tl, fx, 856, 584, 40.8, { count: 8, radius: 72, colors: [RED], strokeWidth: 4, seed: 23 });
+    FX.squashImpact(tl, gbSq, 41.62, { scaleX: 1.08, scaleY: 0.92, dropY: 0, duration: 0.42, transformOrigin: `${GX}px ${GY + 150}px` });
+    FX.shockwave(tl, fx, GX, GY, 41.86, { rings: 3, fromR: 60, toR: 320, color: PAL[2].face, strokeWidth: 6 });
+    FX.burst(tl, fx, GX, GY, 41.86, { count: 14, radius: 200, innerRadius: 150, colors: [PAL[2].face, INK], strokeWidth: 5, seed: 24 });
+    [[43.27, 560, 616, 1], [44.67, 720, 990, 2], [46.12, 560, 1236, 3]].forEach(([at, x, y, k]) => FX.burst(tl, fx, x, y, at + 0.05, { count: 10, radius: 220, innerRadius: 160, colors: [PAL[k].face], strokeWidth: 4, seed: 30 + k }));
+    tl.set({}, {}, DUR);
 
-      // Elements for rotation
-      const g1s = document.getElementById('gear-1-spin');
-      const g1ds = document.getElementById('gear-1-dye-spin');
-      const g2s = document.getElementById('gear-2-spin');
-      const g2ds = document.getElementById('gear-2-dye-spin');
-      const g3s = document.getElementById('gear-3-spin');
-      const g3ds = document.getElementById('gear-3-dye-spin');
-      const ring1 = document.getElementById('ring-1');
-      const ring2 = document.getElementById('ring-2');
-      const ring3 = document.getElementById('ring-3');
-      const warnArc3 = document.getElementById('warn-arc-3');
-      const tbRate = document.getElementById('tb-rate');
-      const fdot1 = document.getElementById('fdot-1');
-      const fdot2 = document.getElementById('fdot-2');
-      const fdot3 = document.getElementById('fdot-3');
-
-      function applyClock(t) {
-        const dth = sampleArr(dthArr, t);
-        const s1v = sampleArr(slip1Arr, t);
-        const s3v = sampleArr(slip3Arr, t);
-
-        const a1 = BASE_1 + dth + s1v;
-        const a2 = BASE_2 - dth * (Z1 / Z2);
-        const a3 = BASE_3 + dth * (Z1 / Z3) + s3v;
-
-        g1s.setAttribute('transform', `rotate(${a1.toFixed(3)})`);
-        g1ds.setAttribute('transform', `rotate(${a1.toFixed(3)})`);
-        g2s.setAttribute('transform', `rotate(${a2.toFixed(3)})`);
-        g2ds.setAttribute('transform', `rotate(${a2.toFixed(3)})`);
-        g3s.setAttribute('transform', `rotate(${a3.toFixed(3)})`);
-        g3ds.setAttribute('transform', `rotate(${a3.toFixed(3)})`);
-
-        ring1.setAttribute('transform', `rotate(${(-t * 14).toFixed(2)} 478.5 477.5)`);
-        ring2.setAttribute('transform', `rotate(${(t * 10).toFixed(2)} 625.0 665.0)`);
-        ring3.setAttribute('transform', `rotate(${(-t * 12).toFixed(2)} 484.1 873.9)`);
-        warnArc3.setAttribute('transform', `translate(484.1, 873.9) rotate(${(t * 68).toFixed(2)})`);
-
-        // Flow pulses looping along pitch path during Act 3 (t >= 39.6)
-        if (t >= 39.6) {
-          const u = ((t - 39.6) * 0.52) % 1;
-          // Segment A: G1(478.5,477.5) -> Mesh12(538.8,554.7) -> G2(625,665) -> Mesh23(546.7,781.1) -> G3(484.1,873.9)
-          const pts = [[478.5, 477.5], [538.8, 554.7], [625.0, 665.0], [546.7, 781.1], [484.1, 873.9]];
-          function placeDot(dot, off) {
-            const p = ((u + off) % 1) * (pts.length - 1);
-            const idx = Math.min(pts.length - 2, p | 0);
-            const frac = p - idx;
-            const x = pts[idx][0] + (pts[idx + 1][0] - pts[idx][0]) * frac;
-            const y = pts[idx][1] + (pts[idx + 1][1] - pts[idx][1]) * frac;
-            dot.setAttribute('cx', x.toFixed(1));
-            dot.setAttribute('cy', y.toFixed(1));
-          }
-          placeDot(fdot1, 0.0);
-          placeDot(fdot2, 0.33);
-          placeDot(fdot3, 0.66);
-        }
-
-        // Update live telemetry rate
-        const w = speedProfile(t);
-        tbRate.textContent = w === 0 ? 'DESACOPLE' : `ω = ${w.toFixed(1)}°/s`;
-      }
-
-      // ==================== MASTER TIMELINE ====================
-      const tl = gsap.timeline({ paused: true });
-      const { curve } = MotionKit;
-      const fxSvg = FX.ensureLayer('#mech-root', 'fx-mech', 1080, 1920);
-      const clockProxy = { t: 0 };
-
-      // Drive the deterministic mechanical clock over the entire 44.10 s
-      applyClock(0);
-      tl.to(clockProxy, {
-        t: DUR,
-        duration: DUR,
-        ease: 'none',
-        onUpdate: () => applyClock(clockProxy.t)
-      }, 0);
-
-      // Headline swap helper (crisp vertical mask-feel move, zero sluggish fade)
-      function swapHL(hideId, showId, at) {
-        if (hideId) {
-          tl.to(hideId, { opacity: 0, y: -22, duration: 0.24, ease: curve('kit.leave') }, at);
-        }
-        tl.fromTo(showId,
-          { opacity: 0, y: 26 },
-          { opacity: 1, y: 0, duration: 0.36, ease: curve('kit.land') },
-          hideId ? at + 0.08 : at
-        );
-      }
-
-      // ---------- BEAT 1 · FRAME 0 ACTIVE HOOK (0.00–3.60 s) ----------
-      gsap.set('#hl-0', { opacity: 1, y: 0 });
-      gsap.set('.co-item', { x: -10 });
-      gsap.set('#stock-pill', { scale: 0.9 });
-      gsap.set('#cta-ribbon', { y: 20 });
-      const tbStatus = document.getElementById('tb-status');
-      tl.call(() => { tbStatus.textContent = 'MEZCLADO ?'; tbStatus.style.background = '#F8DCD6'; tbStatus.style.color = '#9E230E'; }, null, 0.0);
-
-      // Immediate punch on "siglas," (1.05 s) and "pagas doble" (1.71 s)
-      FX.cameraPunch(tl, '#cam', 0.05, { scale: 1.03, returnScale: 1.0, intensity: 4, duration: 0.28 });
-      FX.cameraPunch(tl, '#cam', 1.71, { scale: 1.045, returnScale: 1.0, intensity: 7, duration: 0.30 });
-      tl.fromTo('#stamp-double',
-        { opacity: 0, scale: 0.72, rotation: -6 },
-        { opacity: 1, scale: 1, rotation: -4, duration: 0.26, ease: curve('kit.whip') },
-        1.71
-      );
-      FX.burst(tl, fxSvg, 815, 322, 1.74, { count: 9, radius: 78, colors: ['#E8472A', '#25282D'], strokeWidth: 4 });
-      tl.to('#stamp-double', { opacity: 0, scale: 0.85, duration: 0.22, ease: curve('kit.leave') }, 3.30);
-
-      // ---------- BEAT 2 · STRUCTURE ("Una sola venta pasa por tres engranajes", 3.62–6.70 s) ----------
-      swapHL('#hl-0', '#hl-1', 3.55);
-      tl.to('#hook-rings', { opacity: 0, duration: 0.38, ease: curve('kit.leave') }, 3.62);
-      tl.call(() => { tbStatus.textContent = '3 ENGRANAJES'; tbStatus.style.background = '#DDD8CF'; tbStatus.style.color = '#25282D'; }, null, 3.62);
-      // Slight pull-in framing the whole S-curve train
-      tl.to('#cam', { scale: 1.04, y: -12, duration: 0.65, ease: curve('kit.heavy') }, 3.62);
-      FX.shockwave(tl, fxSvg, 478.5, 477.5, 5.14, { rings: 1, fromR: 28, toR: 135, color: '#25282D', strokeWidth: 3, duration: 0.48 });
-      FX.shockwave(tl, fxSvg, 625.0, 665.0, 5.26, { rings: 1, fromR: 32, toR: 175, color: '#25282D', strokeWidth: 3, duration: 0.48 });
-      FX.shockwave(tl, fxSvg, 484.1, 873.9, 5.38, { rings: 1, fromR: 28, toR: 148, color: '#25282D', strokeWidth: 3, duration: 0.48 });
-
-      // ---------- BEAT 3 · CRM DYE FRONT ("C R M", 6.92–12.40 s) ----------
-      swapHL('#hl-1', '#hl-2', 6.45);
-      tl.to('#cam', { scale: 1.055, x: -16, y: 42, duration: 0.65, ease: curve('kit.heavy') }, 6.45);
-      // Radial dye front spreading outward from Gear 1 arbor!
-      tl.to('#dye-c1', { attr: { r: 130 }, duration: 0.85, ease: curve('kit.reveal') }, 6.92);
-      tl.call(() => { tbStatus.textContent = '01 · CRM ACTIVO'; tbStatus.style.background = '#D3E4EF'; tbStatus.style.color = '#1B4B6B'; }, null, 6.92);
-      FX.burst(tl, fxSvg, 478.5, 477.5, 6.98, { count: 10, radius: 135, colors: ['#3B7CA5', '#2D6080'], strokeWidth: 4, seed: 2 });
-
-      // Leader 1 draws right + card slides in
-      tl.to('#ldr-d1', { opacity: 1, duration: 0.18 }, 7.15);
-      tl.to('#ldr-1', { attr: { 'stroke-dashoffset': 0 }, duration: 0.36, ease: curve('kit.reveal') }, 7.18);
-      tl.fromTo('#co-crm', { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.34, ease: curve('kit.land') }, 7.40);
-      tl.to('#crm-b1', { opacity: 1, x: 0, duration: 0.28, ease: curve('kit.land') }, 9.06);
-      tl.to('#crm-b2', { opacity: 1, x: 0, duration: 0.28, ease: curve('kit.land') }, 10.52);
-      tl.to('#crm-b3', { opacity: 1, x: 0, duration: 0.28, ease: curve('kit.land') }, 11.38);
-
-      // ---------- BEAT 4 · CAUSAL BRIDGE ("Pero vender no basta", 12.46–16.30 s) ----------
-      tl.to('#cam', { scale: 1.07, x: -18, y: 20, duration: 0.72, ease: curve('kit.heavy') }, 12.46);
-      tl.fromTo('#mesh-12', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: curve('kit.whip'), transformOrigin: '50% 50%' }, 12.70);
-      FX.shockwave(tl, fxSvg, 538.8, 554.7, 12.72, { rings: 2, fromR: 16, toR: 110, color: '#E8472A', strokeWidth: 4, duration: 0.55 });
-      tl.fromTo('#stamp-noalcanza',
-        { opacity: 0, scale: 0.85, y: 10 },
-        { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: curve('kit.whip') },
-        13.25
-      );
-      tl.to('#stamp-noalcanza', { opacity: 0, y: -12, duration: 0.24, ease: curve('kit.leave') }, 16.05);
-      tl.to('#mesh-12', { opacity: 0, duration: 0.25 }, 16.40);
-
-      // ---------- BEAT 5 · ERP DYE FRONT ("E R P", 16.34–22.25 s) ----------
-      swapHL('#hl-2', '#hl-3', 16.50);
-      tl.to('#cam', { scale: 1.05, x: 10, y: 10, duration: 0.65, ease: curve('kit.heavy') }, 16.50);
-      // Dye radiates directly from Mesh 1-2 contact point into Gear 2!
-      tl.to(dyeC2Local, { attr: { r: 340 }, duration: 0.90, ease: curve('kit.reveal') }, 17.36);
-      tl.call(() => { tbStatus.textContent = '02 · ERP ACTIVO'; tbStatus.style.background = '#F7E7C4'; tbStatus.style.color = '#6F4A0E'; }, null, 17.36);
-      FX.burst(tl, fxSvg, 625.0, 665.0, 17.42, { count: 12, radius: 175, colors: ['#E6A93B', '#B87B16'], strokeWidth: 4, seed: 5 });
-
-      tl.to('#ldr-d2', { opacity: 1, duration: 0.18 }, 17.62);
-      tl.to('#ldr-2', { attr: { 'stroke-dashoffset': 0 }, duration: 0.36, ease: curve('kit.reveal') }, 17.66);
-      tl.fromTo('#co-erp', { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.34, ease: curve('kit.land') }, 17.85);
-      tl.to('#erp-b1', { opacity: 1, x: 0, duration: 0.28, ease: curve('kit.land') }, 19.20);
-      tl.to('#stock-pill', { opacity: 1, scale: 1, duration: 0.28, ease: curve('kit.whip') }, 19.35);
-      FX.counterRoll(tl, '#stock-num', 12, 11, 19.64, { duration: 0.28, decimals: 0 });
-      tl.to('#erp-b2', { opacity: 1, x: 0, duration: 0.28, ease: curve('kit.land') }, 20.23);
-      tl.to('#erp-b3', { opacity: 1, x: 0, duration: 0.28, ease: curve('kit.land') }, 21.14);
-
-      // ---------- BEAT 6 · FACTURACIÓN DYE FRONT ("Facturación", 22.31–29.10 s) ----------
-      swapHL('#hl-3', '#hl-4', 22.35);
-      tl.to('#cam', { scale: 1.045, x: -10, y: -14, duration: 0.65, ease: curve('kit.heavy') }, 22.35);
-      tl.fromTo('#mesh-23', { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.28, ease: curve('kit.whip'), transformOrigin: '50% 50%' }, 22.70);
-      FX.shockwave(tl, fxSvg, 546.7, 781.1, 22.74, { rings: 2, fromR: 16, toR: 112, color: '#2E9B70', strokeWidth: 4, duration: 0.55 });
-      tl.to('#mesh-23', { opacity: 0, duration: 0.25 }, 23.40);
-
-      tl.to('#dye-c3', { attr: { r: 280 }, duration: 0.90, ease: curve('kit.reveal') }, 23.47);
-      tl.call(() => { tbStatus.textContent = '03 · COBRO LISTO'; tbStatus.style.background = '#CBEADF'; tbStatus.style.color = '#154A35'; }, null, 23.47);
-      FX.burst(tl, fxSvg, 484.1, 873.9, 23.54, { count: 10, radius: 148, colors: ['#2E9B70', '#55D099'], strokeWidth: 4, seed: 8 });
-
-      tl.to('#ldr-d3', { opacity: 1, duration: 0.18 }, 23.75);
-      tl.to('#ldr-3', { attr: { 'stroke-dashoffset': 0 }, duration: 0.36, ease: curve('kit.reveal') }, 23.80);
-      tl.fromTo('#co-fac', { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.34, ease: curve('kit.land') }, 24.02);
-      tl.to('#fac-b1', { opacity: 1, x: 0, duration: 0.28, ease: curve('kit.land') }, 25.52);
-      tl.to('#fac-b2', { opacity: 1, x: 0, duration: 0.28, ease: curve('kit.land') }, 26.86);
-      tl.to('#fac-b3', { opacity: 1, x: 0, duration: 0.28, ease: curve('kit.land') }, 28.07);
-      tl.fromTo('#stamp-ok',
-        { opacity: 0, scale: 0.72, rotation: -3 },
-        { opacity: 1, scale: 1, rotation: 0, duration: 0.26, ease: curve('kit.whip') },
-        28.35
-      );
-
-      // ---------- BEAT 7 · ACT 2 SIGNATURE FAILURE MOVE ("Ahora quita la pieza del medio", 29.17–37.85 s) ----------
-      swapHL('#hl-4', '#hl-5', 29.15);
-      tl.to('#stamp-ok', { opacity: 0, duration: 0.2 }, 29.10);
-      tl.to(['#co-crm', '#co-erp', '#co-fac', '#ldr-1', '#ldr-2', '#ldr-3', '#ldr-d1', '#ldr-d2', '#ldr-d3'],
-        { opacity: 0, duration: 0.28, ease: curve('kit.leave') },
-        29.15
-      );
-      tl.to('#cam', { scale: 1.0, x: 0, y: 0, duration: 0.34, ease: curve('kit.heavy') }, 29.15);
-      FX.cameraPunch(tl, '#cam', 29.50, { scale: 1.04, returnScale: 1.0, intensity: 10, duration: 0.34, seed: 4 });
-
-      // Direct SVG transform proxy for Gear 2 pull-out & return (100% exact, zero GSAP svgOrigin drift!)
-      const g2PullEl = document.getElementById('gear-2-pull');
-      const g2PullState = { x: 0, y: 0, s: 1, o: 1 };
-      function applyG2Pull() {
-        g2PullEl.setAttribute('transform', `translate(${g2PullState.x.toFixed(2)}, ${g2PullState.y.toFixed(2)}) scale(${g2PullState.s.toFixed(4)})`);
-        g2PullEl.setAttribute('opacity', g2PullState.o.toFixed(3));
-      }
-      applyG2Pull();
-
-      // Slide ERP gear physically OUT to parked bay on right!
-      tl.to('#erp-bay', { opacity: 1, duration: 0.28 }, 29.40);
-      tl.to('#erp-phantom', { opacity: 1, duration: 0.28 }, 29.50);
-      tl.to(g2PullState, {
-        x: 219, y: 1, s: 0.50, o: 0.80,
-        duration: 0.65,
-        ease: curve('kit.heavy'),
-        onUpdate: applyG2Pull
-      }, 29.50);
-      tl.call(() => { tbStatus.textContent = 'FALLO: SIN ERP'; tbStatus.style.background = '#E8472A'; tbStatus.style.color = '#FBF9F5'; }, null, 29.55);
-
-      // CRM failure: ticket falls straight through the missing ERP gap + "SIN STOCK"
-      tl.fromTo('#falling-ticket-wrap', { opacity: 0 }, { opacity: 1, duration: 0.12 }, 31.10);
-      tl.fromTo('#falling-ticket',
-        { y: -20, x: -30, rotation: -8 },
-        { y: 170, x: 78, rotation: 24, duration: 1.15, ease: curve('kit.leave') },
-        31.15
-      );
-      tl.to('#falling-ticket-wrap', { opacity: 0, duration: 0.2 }, 32.35);
-      tl.fromTo('#stamp-sinstock',
-        { opacity: 0, scale: 0.72, rotation: -6 },
-        { opacity: 1, scale: 1, rotation: -3, duration: 0.26, ease: curve('kit.whip') },
-        32.55
-      );
-      FX.burst(tl, fxSvg, 212, 468, 32.60, { count: 9, radius: 92, colors: ['#E8472A', '#7D1F0E'], strokeWidth: 4, seed: 9 });
-
-      // Facturación failure: ratcheting warning arc + "¿QUIÉN RECOMPRA?"
-      tl.to('#warn-arc-3', { opacity: 1, duration: 0.22 }, 34.25);
-      tl.fromTo('#stamp-recompra',
-        { opacity: 0, scale: 0.72, rotation: 5 },
-        { opacity: 1, scale: 1, rotation: 2, duration: 0.26, ease: curve('kit.whip') },
-        35.30
-      );
-      FX.burst(tl, fxSvg, 780, 774, 35.35, { count: 9, radius: 92, colors: ['#E8472A', '#7D1F0E'], strokeWidth: 4, seed: 12 });
-
-      // ---------- BEAT 8 · ACT 3 RESTORATION ("No compiten entre sí: cada una mueve su turno", 37.92–41.00 s) ----------
-      swapHL('#hl-5', '#hl-6', 37.92);
-      tl.to(['#stamp-sinstock', '#stamp-recompra', '#warn-arc-3'], { opacity: 0, duration: 0.26, ease: curve('kit.leave') }, 37.95);
-      tl.to('#erp-bay', { opacity: 0, duration: 0.26 }, 38.60);
-
-      // Slam ERP right back into exact mesh phase! (0.00px drift)
-      tl.to(g2PullState, {
-        x: 0, y: 0, s: 1, o: 1,
-        duration: 0.56,
-        ease: curve('kit.heavy'),
-        onUpdate: applyG2Pull
-      }, 38.92);
-      tl.to('#erp-phantom', { opacity: 0, duration: 0.22 }, 39.42);
-      FX.cameraPunch(tl, '#cam', 39.48, { scale: 1.055, returnScale: 1.0, intensity: 10, duration: 0.34, seed: 6 });
-      FX.burst(tl, fxSvg, 625.0, 665.0, 39.48, { count: 16, radius: 205, colors: ['#E6A93B', '#3B7CA5', '#2E9B70'], strokeWidth: 5, seed: 15 });
-      FX.shockwave(tl, fxSvg, 625.0, 665.0, 39.48, { rings: 2, fromR: 30, toR: 250, color: '#2E9B70', strokeWidth: 5, duration: 0.60 });
-      tl.call(() => { tbStatus.textContent = 'SINCRONIZADO ✓'; tbStatus.style.background = '#2E9B70'; tbStatus.style.color = '#FBF9F5'; }, null, 39.48);
-
-      // Restore full labels crisp & bright + turn on flow dots
-      tl.to(['#co-crm', '#co-erp', '#co-fac', '#ldr-1', '#ldr-2', '#ldr-3', '#ldr-d1', '#ldr-d2', '#ldr-d3'],
-        { opacity: 1, duration: 0.38, ease: curve('kit.land') },
-        39.55
-      );
-      tl.to('#flow-dots', { opacity: 1, duration: 0.35 }, 39.65);
-
-      // ---------- BEAT 9 · FINAL PULL-BACK + SAVE CTA (41.01–44.10 s) ----------
-      tl.to('#cam', { scale: 0.96, y: 12, duration: 0.72, ease: curve('kit.heavy') }, 41.01);
-      tl.to('#cta-ribbon', { opacity: 1, y: 0, duration: 0.36, ease: curve('kit.land') }, 41.05);
-      // Keep gentle kinetic pulse on title-block status at 42.60 to keep end alive cleanly before 0.88s hold
-      FX.accentUnderline(tl, fxSvg, 78, 302, 470, 302, 41.80, { color: '#2E9B70', strokeWidth: 6, curve: 3, duration: 0.38 });
-
-      window.__timelines = window.__timelines || {};
-      window.__timelines['mechanism'] = tl;
-    })();
+    window.__timelines = window.__timelines || {};
+    window.__timelines['mechanism'] = tl;
+  })();
   </script>
 </template>
