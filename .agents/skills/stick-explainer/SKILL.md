@@ -43,7 +43,7 @@ Explica ideas complejas, redes de contactos, hábitos o dolores de negocio con *
 
 ## 5. Voz Oficial, Foley y Audio
 
-- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `liam` en API gratuita o `fernando` con plan pago/`--alinear`.
+- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `liam` (ágil / API gratis) o `antonio` (principal, plan pago/`--alinear`); alternativa `martin`.
 - **Mezcla y foley:** configura `estilo.json` y mezcla con `.agents/skills/videos-explicativos-claude/scripts/mezcla.py` (`−14 LUFS`, `musica_db <= -21`). Acompaña cada gesto físico (paso, golpe, pop de idea, *whoosh* de cambio de pose) con un SFX corto sincronizado a la palabra ancla en `assets/voz/timeline.json`.
 
 ---

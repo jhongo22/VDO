@@ -22,7 +22,7 @@ Lee `references/judgment.md` cuando necesites profundizar en cada ley con eviden
 3. **Cada beat provoca al siguiente.** Los objetos se transforman en la siguiente escena (`morph`, `match-cut`, cámara que viaja a través de un detalle). Cada corte duro tiene intención.
 4. **El énfasis se gasta, no se reparte.** Lo grande necesita espacio pequeño alrededor; máximo un héroe iluminado por cuadro; el final suele aterrizar más sobrio y preciso que el clímax.
 5. **El tiempo respira con ritmo real.** Pausa breve antes de lo importante (`0.3–0.75 s`), tiempo exacto de lectura, corte en movimiento, cierre firme sin alargarse.
-6. **Suena como la marca.** Locución natural (para Autonomek, exclusivamente las 4 voces oficiales en `VDO/AGENTS.md` + `videos-explicativos-claude/scripts/voz.py`), silencios previos al impacto y mezcla equilibrada (`-14 LUFS`).
+6. **Suena como la marca.** Locución natural (para Autonomek, exclusivamente las 3 voces oficiales en `VDO/AGENTS.md` + `videos-explicativos-claude/scripts/voz.py`), silencios previos al impacto y mezcla equilibrada (`-14 LUFS`).
 7. **Un solo mundo coherente.** Una única lógica de luz, material, lente y dibujo. El fondo es una superficie con atmósfera, profundidad o textura, nunca un color plano sin intención.
 8. **Ambición en el momento héroe.** La escena principal merece captura de pantalla: 3D, sección transversal animada, UI real ampliada en cámara, morphing complejo o VFX con `fx-kit.js`.
 
@@ -87,7 +87,7 @@ Lee `references/idea.md`, `references/director.md` y los controles de variedad (
    - Asegura al menos **1 componente o mecánica visual única** forjada para esa pieza (`references/component-forge.md`).
 
 ### Fase 2 · Guion y Audio (la voz manda el reloj)
-- **Para Autonomek / español:** usa exclusivamente las **4 voces oficiales** en `VDO/AGENTS.md` mediante `videos-explicativos-claude/scripts/voz.py` y mezcla a `-14 LUFS` con `mezcla.py` + catálogo compartido en `videos-explicativos-claude/musica/`.
+- **Para Autonomek / español:** usa exclusivamente las **3 voces oficiales** en `VDO/AGENTS.md` mediante `videos-explicativos-claude/scripts/voz.py` y mezcla a `-14 LUFS` con `mezcla.py` + catálogo compartido en `videos-explicativos-claude/musica/`.
 - **Otros proyectos / música / SFX extra:** usa `/media-use` o pistas nativas `<audio id="...">` en `index.html`.
 - Nunca animes a ciegas con tiempos estimados: genera la voz primero y amarra cada entrada e impacto al timestamp real de la palabra.
 

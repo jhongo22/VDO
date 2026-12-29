@@ -1,0 +1,372 @@
+<template>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    #s2-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        radial-gradient(920px 680px at 50% 10%, rgba(255, 255, 255, 0.96) 0%, rgba(236, 239, 244, 0) 68%),
+        #ECEFF4;
+      font-family: 'Inter', sans-serif;
+    }
+    #s2-cam {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 42%;
+    }
+    /* AI Site Builder window */
+    #s2-builder {
+      position: absolute;
+      left: 72px;
+      top: 170px;
+      width: 936px;
+      height: 980px;
+      border-radius: 28px;
+      background: #FFFFFF;
+      box-shadow: 0 38px 86px -26px rgba(15, 23, 42, 0.22);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .s2-topbar {
+      height: 96px;
+      background: #0F172A;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .s2-prompt-box {
+      flex: 1;
+      height: 56px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #F8FAFC;
+      font-size: 24px;
+      font-weight: 500;
+    }
+    #s2-timer {
+      min-width: 152px;
+      height: 56px;
+      padding: 0 20px;
+      border-radius: 14px;
+      background: #4338CA;
+      color: #FFFFFF;
+      font-family: 'JetBrainsMono', monospace;
+      font-weight: 700;
+      font-size: 30px;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .s2-canvas {
+      position: relative;
+      flex: 1;
+      padding: 58px 50px 44px;
+      background:
+        radial-gradient(600px 360px at 82% 20%, rgba(56, 189, 248, 0.14) 0%, transparent 72%),
+        radial-gradient(560px 340px at 14% 26%, rgba(79, 70, 229, 0.12) 0%, transparent 72%),
+        #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #s2-hero-wrap {
+      position: relative;
+      width: 100%;
+      padding: 48px 28px 40px;
+      border-radius: 22px;
+      text-align: center;
+      transform-origin: 50% 45%;
+    }
+    #s2-headline-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 14px;
+    }
+    #s2-sel-bg {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: rgba(79, 70, 229, 0.22);
+      border: 2px solid #4F46E5;
+      transform-origin: 0% 50%;
+    }
+    .s2-strike {
+      position: absolute;
+      left: -6px;
+      right: -6px;
+      height: 11px;
+      border-radius: 99px;
+      background: #BE123C;
+      transform-origin: 0% 50%;
+      z-index: 6;
+      pointer-events: none;
+    }
+    #s2-headline {
+      position: relative;
+      z-index: 2;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 62px;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: #0F172A;
+    }
+    #s2-subcopy {
+      margin-top: 24px;
+      font-size: 28px;
+      line-height: 1.4;
+      color: #475569;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #s2-wire-blocks {
+      margin-top: 48px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .s2-wblk {
+      height: 220px;
+      border-radius: 18px;
+      background: #F1F5F9;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 12px;
+    }
+    .s2-wline { height: 16px; border-radius: 8px; background: #CBD5E1; }
+    .s2-wline.sm { width: 65%; height: 13px; background: #DDE3EC; }
+    #s2-wire-cta {
+      margin-top: 44px;
+      padding: 18px 46px;
+      border-radius: 16px;
+      background: #4338CA;
+      color: #FFFFFF;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    /* Oversized tactile cursor */
+    #s2-cursor {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 68px;
+      height: 68px;
+      z-index: 45;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
+      filter: drop-shadow(0 12px 18px rgba(15, 23, 42, 0.32));
+    }
+    /* Frosted inspection plaques (Glass Focus) */
+    #s2-plaques {
+      position: absolute;
+      left: 100px;
+      top: 660px;
+      width: 880px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      z-index: 32;
+    }
+    .s2-plaque {
+      width: 880px;
+      padding: 28px 34px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px) saturate(140%);
+      box-shadow:
+        0 26px 56px -18px rgba(15, 23, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .s2-pico {
+      width: 76px;
+      height: 76px;
+      border-radius: 20px;
+      background: #FFE4E6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .s2-ptitle {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      color: #0F172A;
+    }
+    .s2-psub {
+      margin-top: 6px;
+      font-size: 28px;
+      font-weight: 500;
+      color: #9F1239;
+    }
+  </style>
+
+  <div id="s2-root" data-composition-id="scene2" data-start="9.10" data-duration="9.80" data-width="1080" data-height="1920">
+    <svg id="fx-s2" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:40;"></svg>
+    <div id="s2-cam">
+      <div id="s2-builder" data-ui="true">
+        <div class="s2-topbar">
+          <div class="s2-prompt-box">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#818CF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6 7 18.2l1.9-5.8L4 8.8h6.1z"/></svg>
+            <span id="s2-prompt-txt">Crea una web para mi empresa</span>
+          </div>
+          <div id="s2-timer">00:00</div>
+        </div>
+
+        <div class="s2-canvas">
+          <div id="s2-hero-wrap">
+            <div id="s2-headline-wrap">
+              <div id="s2-sel-bg"></div>
+              <div id="s2-headline">Impulsamos el futuro de tu transformación</div>
+              <div id="s2-st1" class="s2-strike" style="top: 30%; transform: rotate(-1.2deg);"></div>
+              <div id="s2-st2" class="s2-strike" style="top: 72%; left: 10%; right: 10%; transform: rotate(1.1deg);"></div>
+            </div>
+            <div id="s2-subcopy">Soluciones sinérgicas para llevar tu negocio al siguiente nivel.</div>
+          </div>
+
+          <div id="s2-wire-cta">Descubrir más</div>
+
+          <div id="s2-wire-blocks">
+            <div class="s2-wblk"><div class="s2-wline"></div><div class="s2-wline sm"></div></div>
+            <div class="s2-wblk"><div class="s2-wline"></div><div class="s2-wline sm"></div></div>
+            <div class="s2-wblk"><div class="s2-wline"></div><div class="s2-wline sm"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <svg id="s2-cursor" viewBox="0 0 48 48" fill="none">
+        <path d="M8 6L38 22L23 25L18 40L8 6Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="3.2" stroke-linejoin="round"/>
+      </svg>
+
+      <div id="s2-plaques">
+        <div id="s2-p1" class="s2-plaque" data-ui="true">
+          <div class="s2-pico">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3.3 8L12 13l8.7-5M12 22V13"/></svg>
+          </div>
+          <div>
+            <div class="s2-ptitle">¿Qué vendes?</div>
+            <div class="s2-psub">Sin oferta ni servicio concreto</div>
+          </div>
+        </div>
+
+        <div id="s2-p2" class="s2-plaque" data-ui="true">
+          <div class="s2-pico">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4"/></svg>
+          </div>
+          <div>
+            <div class="s2-ptitle">¿Quién eres?</div>
+            <div class="s2-psub">Sin marca, prueba ni respaldo</div>
+          </div>
+        </div>
+
+        <div id="s2-p3" class="s2-plaque" data-ui="true">
+          <div class="s2-pico">
+            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#BE123C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 6-9 12-9 12S3 16 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <div class="s2-ptitle">¿En qué ciudad?</div>
+            <div class="s2-psub">Cero señal de ubicación local</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve, arc, react } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fx = FX.ensureLayer('#s2-root', 'fx-s2', 1080, 1920);
+      gsap.set('#s2-sel-bg', { scaleX: 0 });
+      gsap.set(['#s2-st1', '#s2-st2'], { scaleX: 0, autoAlpha: 0 });
+
+      // Part 1: Builder UI generates site in 00:00 -> 05:00 (master 9.10 -> 12.60)
+      FX.counterRoll(tl, '#s2-timer', 0, 300, 0.90, {
+        duration: 2.30,
+        ease: 'power2.inOut',
+        formatter: (v) => {
+          const s = Math.round(v);
+          const mm = String(Math.floor(s / 60)).padStart(2, '0');
+          const ss = String(s % 60).padStart(2, '0');
+          return mm + ':' + ss;
+        }
+      });
+      tl.fromTo('#s2-hero-wrap', { y: 42, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.65, ease: curve('kit.land') }, 0.35);
+      tl.fromTo('#s2-wire-cta', { scale: 0.86, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: curve('kit.land') }, 1.15);
+      document.querySelectorAll('.s2-wblk').forEach((el, i) => {
+        tl.fromTo(el, { y: 56, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: curve('kit.land') }, 1.50 + react(i, 1.3));
+      });
+      tl.to('#s2-timer', { backgroundColor: '#BE123C', duration: 0.25 }, 3.10);
+
+      // Part 2: "Primero:" @ local 3.60 -> punch deep into the empty hero headline
+      tl.to('#s2-cam', { scale: 1.16, y: -42, duration: 0.68, ease: curve('kit.heavy') }, 3.55);
+      tl.to(['#s2-wire-blocks', '#s2-wire-cta'], { opacity: 0.22, duration: 0.4 }, 3.60);
+
+      // Part 3: Magnetic Cursor sweeps across & strikes out "frases vacías" (local 4.85 -> 6.15)
+      tl.set('#s2-cursor', { autoAlpha: 1 }, 4.65);
+      arc(tl, '#s2-cursor', { x: 960, y: 760 }, { x: 160, y: 472 }, 4.65, { duration: 0.52, weight: 0.85 });
+      tl.to('#s2-cursor', { x: 900, y: 520, duration: 0.62, ease: curve('kit.whip') }, 5.20);
+      tl.to('#s2-sel-bg', { scaleX: 1, duration: 0.62, ease: curve('kit.whip') }, 5.20);
+
+      // Click & strike through on "vacías" (local 5.82) — DOM bars locked to headline!
+      tl.to('#s2-cursor', { scale: 0.82, duration: 0.06, ease: 'power2.in' }, 5.82);
+      tl.to('#s2-cursor', { scale: 1.0, duration: 0.14, ease: curve('kit.land') }, 5.88);
+      tl.set(['#s2-st1', '#s2-st2'], { autoAlpha: 1 }, 5.82);
+      tl.to('#s2-st1', { scaleX: 1, duration: 0.24, ease: curve('kit.whip') }, 5.82);
+      tl.to('#s2-st2', { scaleX: 1, duration: 0.24, ease: curve('kit.whip') }, 5.94);
+      FX.burst(tl, fx, 900, 520, 5.84, { count: 12, radius: 135, colors: ['#BE123C', '#4338CA', '#0F172A'], duration: 0.42, seed: 41 });
+      FX.cameraPunch(tl, '#s2-cam', 5.84, { scale: 1.20, returnScale: 1.0, intensity: 10, duration: 0.34, seed: 42 });
+
+      // Part 4: Glass Focus plaques for "¿Qué vendes?", "¿Quién eres?", "¿En qué ciudad?"
+      tl.to('#s2-cursor', { autoAlpha: 0, duration: 0.18 }, 6.45);
+      tl.to('#s2-builder', { filter: 'blur(5px)', opacity: 0.48, scale: 0.94, y: -115, duration: 0.56, ease: curve('kit.heavy') }, 6.50);
+      tl.to('#s2-cam', { scale: 1.0, y: 0, duration: 0.56, ease: curve('kit.heavy') }, 6.50);
+
+      // local 7.05 ("qué vendes")
+      tl.set('#s2-p1', { autoAlpha: 1 }, 6.98);
+      tl.fromTo('#s2-p1', { y: 90, x: -30, scale: 0.94 }, { y: 0, x: 0, scale: 1, duration: 0.42, ease: curve('kit.land') }, 6.98);
+      FX.shockwave(tl, fx, 185, 725, 7.08, { rings: 1, fromR: 18, toR: 92, color: '#BE123C', strokeWidth: 5, duration: 0.35 });
+
+      // local 7.88 ("quién eres")
+      tl.set('#s2-p2', { autoAlpha: 1 }, 7.82);
+      tl.fromTo('#s2-p2', { y: 95, x: 34, scale: 0.94 }, { y: 0, x: 0, scale: 1, duration: 0.42, ease: curve('kit.land') }, 7.82);
+      FX.shockwave(tl, fx, 185, 882, 7.92, { rings: 1, fromR: 18, toR: 92, color: '#BE123C', strokeWidth: 5, duration: 0.35 });
+
+      // local 8.80 ("en qué ciudad estás")
+      tl.set('#s2-p3', { autoAlpha: 1 }, 8.74);
+      tl.fromTo('#s2-p3', { y: 100, x: -24, scale: 0.94 }, { y: 0, x: 0, scale: 1, duration: 0.42, ease: curve('kit.land') }, 8.74);
+      FX.burst(tl, fx, 900, 1038, 8.86, { count: 10, radius: 105, colors: ['#BE123C', '#FB7185'], duration: 0.38, seed: 47 });
+      tl.to('#s2-plaques', { y: -14, duration: 1.0, ease: curve('kit.drift') }, 8.80);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene2'] = tl;
+    })();
+  </script>
+</template>

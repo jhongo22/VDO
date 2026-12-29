@@ -96,7 +96,7 @@ Enséñalo junto al **plan de planos**: una línea por idea con la palabra ancla
      parecido 0,8, estilo 0,25. Guarda la respuesta (audio en base64 + alignment) en `assets/voz/eleven.json` y ejecuta
      `python <skill>/scripts/voz.py "<proyecto>" --elevenlabs assets/voz/eleven.json`.
      Si la herramienta solo devuelve audio (sin tiempos): guárdalo y usa `--alinear assets/voz/voz.mp3` (Whisper).
-   - **API:** `python <skill>/scripts/voz.py "<proyecto>" --api --voz adam` (clave en `ELEVENLABS_API_KEY`, en el `.env` de la raíz de `VDO` —ignorado en `.gitignore`—; nunca la imprimas ni la subas al repositorio). **Política Autonomek (`VDO/AGENTS.md`):** usa exclusivamente las 4 voces oficiales (`fernando`, `antonio`, `liam`, `adam` — por defecto API: `adam`, `pNInz6obpgDQGcFmaJgB`). Prohibido usar `Eric` o voces ajenas en entregas de Autonomek.
+   - **API:** `python <skill>/scripts/voz.py "<proyecto>" --api --voz antonio` (clave en `ELEVENLABS_API_KEY`, en el `.env` de la raíz de `VDO` —ignorado en `.gitignore`—; nunca la imprimas ni la subas al repositorio). **Política Autonomek (`VDO/AGENTS.md`):** usa exclusivamente las 3 voces oficiales (`antonio`, `martin`, `liam` — principal por defecto: `antonio`, `htFfPSZGJwjBv1CL0aMD`; en plan gratuito de API usa `--voz liam` o genera `antonio`/`martin` en `elevenlabs.io` + `--alinear`). Prohibido usar `adam`, `Eric` o voces ajenas en entregas de Autonomek.
    - **Su propia voz:** `--alinear <audio>`. **Prueba:** `--prueba --permitir-prueba` (voz del sistema + Whisper; solo
      para ensayar el ritmo, NUNCA en un vídeo que se publica: para publicar, siempre ElevenLabs).
    Salen `assets/voz/voz.wav`, `assets/voz/timeline.json` y `assets/voz/timeline.js`, y **el script actualiza

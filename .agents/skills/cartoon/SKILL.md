@@ -20,8 +20,8 @@ Cuenta historias memorables mediante **escenarios ilustrados vivos, personajes c
 
 ## 2. Voz Oficial Recomendada (ElevenLabs)
 
-- **API gratis:** `liam` (energía ágil, expresiva y cercana para historias).
-- **Plan pago / `--alinear`:** `fernando`.
+- **Principal / API gratis:** `antonio` (narración clara y amable; [enlace](https://elevenlabs.io/voices/htFfPSZGJwjBv1CL0aMD)) o `liam` (energía ágil, expresiva y disponible en API gratis).
+- **Alternativa / `--alinear`:** `martin` (Martín Álvarez, storytelling cálido; [enlace](https://elevenlabs.io/voices/Wl3O9lmFSMgGFTTwuS6f)).
 
 ---
 

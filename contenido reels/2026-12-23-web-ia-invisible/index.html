@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>Tu web hecha con IA es invisible · Autonomek</title>
+  <title>Tu web hecha con IA es invisible · Autonomek v2</title>
   <style>
     @font-face {
       font-family: 'Inter';
@@ -57,13 +57,21 @@
       font-family: 'Inter', sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    /* White-flash guard: opaque base inside #root */
+    /* White-flash guard: opaque base starting light, flipping to #050706 inside portal */
     #root {
       position: relative;
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: #EEF2F7;
+      background: #ECEFF4;
+    }
+    .seam-wrap {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      z-index: 10;
     }
     .clip {
       position: absolute;
@@ -72,51 +80,147 @@
       height: 1920px;
       overflow: hidden;
     }
-    #clip-act-light { z-index: 10; }
-    #clip-act-jade  { z-index: 20; }
-    #clip-captions  { z-index: 50; pointer-events: none; }
+    #clip-captions { z-index: 50; pointer-events: none; }
   </style>
 </head>
 <body>
   <div id="root" data-composition-id="main" data-start="0" data-duration="47.2" data-width="1080" data-height="1920">
-    <audio id="audio-main" src="assets/voz/mezcla.wav" data-start="0" data-duration="47.2"></audio>
+    <!-- Voiceover + music master (-14.1 LUFS, -1.4 dBTP) -->
+    <audio id="audio-main" src="assets/voz/mezcla.wav" data-start="0" data-duration="47.2" data-volume="1.0"></audio>
 
-    <div id="clip-act-light" class="clip"
-         data-composition-id="act-light"
-         data-composition-src="compositions/act-light.html"
-         data-track-kind="graphics"
-         data-track-index="0"
-         data-start="0"
-         data-duration="38.10"
-         data-width="1080"
-         data-height="1920"></div>
+    <!-- Restrained UI Foley SFX matched exactly to real WAV durations -->
+    <audio id="sfx-s1-stamp" src="assets/sfx/error-1.wav" data-start="4.20" data-duration="0.68" data-volume="0.28"></audio>
+    <audio id="sfx-s1-r1" src="assets/sfx/pop-1.wav" data-start="5.20" data-duration="0.16" data-volume="0.24"></audio>
+    <audio id="sfx-s1-r2" src="assets/sfx/click-mecanico.wav" data-start="6.48" data-duration="0.12" data-volume="0.26"></audio>
+    <audio id="sfx-s1-r3" src="assets/sfx/error-zumbido.wav" data-start="7.80" data-duration="0.69" data-volume="0.22"></audio>
 
-    <div id="clip-act-jade" class="clip"
-         data-composition-id="act-jade"
-         data-composition-src="compositions/act-jade.html"
-         data-track-kind="graphics"
-         data-track-index="1"
-         data-start="37.40"
-         data-duration="9.80"
-         data-width="1080"
-         data-height="1920"></div>
+    <audio id="sfx-cut-1" src="assets/sfx/whoosh-corto-1.wav" data-start="8.98" data-duration="0.32" data-volume="0.24"></audio>
+    <audio id="sfx-s2-cnt" src="assets/sfx/contador-rafaga.wav" data-start="10.10" data-duration="0.62" data-volume="0.18"></audio>
+    <audio id="sfx-s2-clk" src="assets/sfx/click-mecanico.wav" data-start="14.92" data-duration="0.12" data-volume="0.28"></audio>
+    <audio id="sfx-s2-p1" src="assets/sfx/pop-1.wav" data-start="16.10" data-duration="0.16" data-volume="0.24"></audio>
+
+    <audio id="sfx-cut-2" src="assets/sfx/whoosh-corto-1.wav" data-start="18.78" data-duration="0.32" data-volume="0.24"></audio>
+    <audio id="sfx-s3-png" src="assets/sfx/error-1.wav" data-start="20.68" data-duration="0.68" data-volume="0.22"></audio>
+    <audio id="sfx-s3-webp" src="assets/sfx/pop-doble.wav" data-start="22.40" data-duration="0.25" data-volume="0.26"></audio>
+    <audio id="sfx-s3-tap" src="assets/sfx/click-suave.wav" data-start="24.78" data-duration="0.05" data-volume="0.28"></audio>
+
+    <audio id="sfx-cut-3" src="assets/sfx/whoosh-medio-1.wav" data-start="26.68" data-duration="0.60" data-volume="0.26"></audio>
+    <audio id="sfx-s4-i1" src="assets/sfx/click-mecanico.wav" data-start="27.84" data-duration="0.12" data-volume="0.24"></audio>
+    <audio id="sfx-s4-i2" src="assets/sfx/click-mecanico.wav" data-start="29.08" data-duration="0.12" data-volume="0.24"></audio>
+    <audio id="sfx-s4-i3" src="assets/sfx/error-1.wav" data-start="30.26" data-duration="0.68" data-volume="0.24"></audio>
+    <audio id="sfx-s4-scan" src="assets/sfx/error-zumbido.wav" data-start="32.02" data-duration="0.69" data-volume="0.20"></audio>
+
+    <audio id="sfx-portal" src="assets/sfx/whoosh-grave.wav" data-start="36.94" data-duration="0.70" data-volume="0.30"></audio>
+
+    <audio id="sfx-s6-ok1" src="assets/sfx/correcto-1.wav" data-start="42.19" data-duration="0.68" data-volume="0.26"></audio>
+    <audio id="sfx-s6-d1" src="assets/sfx/ding-1.wav" data-start="44.47" data-duration="0.95" data-volume="0.22"></audio>
+    <audio id="sfx-s6-ok2" src="assets/sfx/correcto-2.wav" data-start="45.30" data-duration="0.68" data-volume="0.24"></audio>
+
+    <!-- 6 Bespoke Scenes wrapped in non-clip seam wrappers (track ping-pong 0 / 1) -->
+    <div id="wrap-s1" class="seam-wrap">
+      <div id="clip-s1" class="clip"
+           data-composition-id="scene1"
+           data-composition-src="compositions/scene1-facade.html"
+           data-track-kind="graphics" data-track-index="0"
+           data-start="0" data-duration="9.10"
+           data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="wrap-s2" class="seam-wrap">
+      <div id="clip-s2" class="clip"
+           data-composition-id="scene2"
+           data-composition-src="compositions/scene2-empty-copy.html"
+           data-track-kind="graphics" data-track-index="1"
+           data-start="9.10" data-duration="9.80"
+           data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="wrap-s3" class="seam-wrap">
+      <div id="clip-s3" class="clip"
+           data-composition-id="scene3"
+           data-composition-src="compositions/scene3-mobile-stall.html"
+           data-track-kind="graphics" data-track-index="0"
+           data-start="18.90" data-duration="7.70"
+           data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="wrap-s4" class="seam-wrap">
+      <div id="clip-s4" class="clip"
+           data-composition-id="scene4"
+           data-composition-src="compositions/scene4-xray-code.html"
+           data-track-kind="graphics" data-track-index="1"
+           data-start="26.60" data-duration="8.00"
+           data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="wrap-s5" class="seam-wrap">
+      <div id="clip-s5" class="clip"
+           data-composition-id="scene5"
+           data-composition-src="compositions/scene5-thesis-portal.html"
+           data-track-kind="graphics" data-track-index="0"
+           data-start="34.60" data-duration="4.75"
+           data-width="1080" data-height="1920"></div>
+    </div>
+
+    <div id="wrap-s6" class="seam-wrap">
+      <div id="clip-s6" class="clip"
+           data-composition-id="scene6"
+           data-composition-src="compositions/scene6-autonomek-engine.html"
+           data-track-kind="graphics" data-track-index="1"
+           data-start="39.35" data-duration="7.85"
+           data-width="1080" data-height="1920"></div>
+    </div>
 
     <div id="clip-captions" class="clip"
          data-composition-id="captions"
          data-composition-src="compositions/captions.html"
-         data-track-kind="captions"
-         data-track-index="2"
-         data-start="0"
-         data-duration="47.2"
-         data-width="1080"
-         data-height="1920"></div>
+         data-track-kind="captions" data-track-index="2"
+         data-start="0" data-duration="47.2"
+         data-width="1080" data-height="1920"></div>
   </div>
 
   <script src="assets/gsap.min.js"></script>
   <script>
     (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.set('#root', { backgroundColor: '#050706' }, 37.80);
+      tl.to({}, { duration: 47.2 }, 0);
       window.__timelines = window.__timelines || {};
-      window.__timelines['main'] = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+
+      // <seams:auto> — generated by seam-stamp.mjs from ledger.json; do not hand-edit.
+      // Regenerate: node <motion-doctrine>/scripts/seam-stamp.mjs --ledger ledger.json --write index.html
+      gsap.set("#wrap-s1", { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set(["#wrap-s2","#wrap-s3","#wrap-s4","#wrap-s5"], { autoAlpha: 0, xPercent: 0, yPercent: 0, scale: 1, filter: "blur(0px)", transformOrigin: "50% 50%" });
+      gsap.set("#wrap-s6", { autoAlpha: 0, scale: 0.78, filter: "blur(14px)", xPercent: 0, yPercent: 0, transformOrigin: "50% 50%" });
+      
+      // SEAM — s1→s2 : cut-the-curve LEFT (cut @9.1)
+      tl.to("#wrap-s1", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 8.76);
+      tl.set("#wrap-s1", { autoAlpha: 0 }, 9.1);
+      tl.fromTo("#wrap-s2", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 9.1);
+      
+      // SEAM — s2→s3 : cut-the-curve LEFT (cut @18.9)
+      tl.to("#wrap-s2", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 18.56);
+      tl.set("#wrap-s2", { autoAlpha: 0 }, 18.9);
+      tl.fromTo("#wrap-s3", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 18.9);
+      
+      // SEAM — s3→s4 : cut-the-curve LEFT (cut @26.6)
+      tl.to("#wrap-s3", { xPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 26.26);
+      tl.set("#wrap-s3", { autoAlpha: 0 }, 26.6);
+      tl.fromTo("#wrap-s4", { xPercent: 10, autoAlpha: 0.35 }, { xPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 26.6);
+      
+      // SEAM — s4→s5 : cut-the-curve UP (cut @34.6)
+      tl.to("#wrap-s4", { yPercent: -12, autoAlpha: 0, duration: 0.34, ease: "power3.in" }, 34.26);
+      tl.set("#wrap-s4", { autoAlpha: 0 }, 34.6);
+      tl.fromTo("#wrap-s5", { yPercent: 10, autoAlpha: 0.35 }, { yPercent: 0, autoAlpha: 1, duration: 0.42, ease: "power4.out", immediateRender: false }, 34.6);
+      
+      // SEAM — s5→s6 : zoom-through Z+ (cut @39.35)
+      tl.to("#wrap-s5", { scale: 1.18, filter: "blur(14px)", duration: 0.21, ease: "power3.in" }, 39.14);
+      tl.to("#wrap-s5", { autoAlpha: 0, duration: 0.21, ease: "none" }, 39.14);
+      tl.set("#wrap-s5", { autoAlpha: 0 }, 39.35);
+      tl.fromTo("#wrap-s6", { autoAlpha: 0.15, scale: 0.78, filter: "blur(14px)" }, { autoAlpha: 1, scale: 1.0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", immediateRender: false }, 39.35);
+      
+      // </seams:auto>
     })();
   </script>
 </body>

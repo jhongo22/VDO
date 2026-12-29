@@ -8,13 +8,13 @@
       overflow: hidden;
       pointer-events: none;
     }
-    /* Safe zone universal: x 90-990, y 120-1600 -> captions sit at y 1310-1490 */
+    /* Safe zone universal: x 90-990, y 120-1600 -> captions sit cleanly at y 1350-1520 */
     #cap-stage {
       position: absolute;
       left: 90px;
-      top: 1310px;
+      top: 1350px;
       width: 900px;
-      height: 180px;
+      height: 170px;
     }
     .cap-page {
       position: absolute;
@@ -24,7 +24,7 @@
       align-items: center;
       align-content: center;
       justify-content: center;
-      gap: 14px 22px;
+      gap: 12px 20px;
       text-align: center;
       opacity: 0;
       visibility: hidden;
@@ -35,16 +35,16 @@
       border-radius: 16px;
       font-family: 'InterTight', sans-serif;
       font-weight: 800;
-      font-size: 56px;
+      font-size: 54px;
       line-height: 1.05;
       letter-spacing: -0.02em;
       color: #FFFFFF;
-      background-color: rgba(15, 23, 42, 0.88);
-      box-shadow: 0 10px 26px -10px rgba(0, 0, 0, 0.45);
+      background-color: rgba(15, 23, 42, 0.90);
+      box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.45);
       transform-origin: center center;
     }
     .cap-word.jade-base {
-      background-color: rgba(18, 27, 23, 0.92);
+      background-color: rgba(18, 27, 23, 0.94);
       border: 1px solid rgba(164, 206, 187, 0.30);
     }
   </style>
@@ -72,7 +72,6 @@
         merged.push({ w: w.w.replace(/\.\.\./g, '…'), s: w.s, e: w.e });
       }
 
-      // Break cleanly into 3-word max readable karaoke pages
       const pages = [];
       let cur = [];
       for (let i = 0; i < merged.length; i++) {
@@ -100,8 +99,8 @@
 
         const pageEl = document.createElement('div');
         pageEl.className = 'cap-page';
-        const isJadeWorld = pg[0].s >= 37.35;
-        const baseBg = isJadeWorld ? 'rgba(18, 27, 23, 0.92)' : 'rgba(15, 23, 42, 0.88)';
+        const isJadeWorld = pg[0].s >= 37.00;
+        const baseBg = isJadeWorld ? 'rgba(18, 27, 23, 0.94)' : 'rgba(15, 23, 42, 0.90)';
 
         const spans = pg.map((tok) => {
           const el = document.createElement('span');
@@ -112,20 +111,19 @@
         });
         stage.appendChild(pageEl);
 
-        // 100% seek-safe visibility window via tl.set (zero innerHTML mutation!)
         tl.set(pageEl, { autoAlpha: 1 }, pStart);
         tl.set(pageEl, { autoAlpha: 0 }, pEnd);
 
         spans.forEach((el, idx) => {
           const tok = pg[idx];
           const clean = tok.w.replace(/[.,?!:…]/g, '');
-          let hiBg = isJadeWorld ? '#55d099' : '#4F46E5';
+          let hiBg = isJadeWorld ? '#55D099' : '#4338CA';
           let hiFg = isJadeWorld ? '#050706' : '#FFFFFF';
           if (!isJadeWorld && RED_WORDS.test(clean)) {
-            hiBg = '#E11D48';
+            hiBg = '#BE123C';
             hiFg = '#FFFFFF';
           } else if (!isJadeWorld && JADE_WORDS.test(clean)) {
-            hiBg = '#55d099';
+            hiBg = '#55D099';
             hiFg = '#050706';
           }
           const tOn = Math.max(pStart, tok.s);

@@ -31,15 +31,15 @@ Eres la **directora de producción** de `VDO`. Recibes una idea, tema o guion y 
 3. **Estilos Directos Independientes (100% propios, sin depender de `.agents/kit/lemo-styles/`):**
    Si el usuario invoca uno de estos estilos (por ejemplo `/videos-explicativos /teardown ...` o directo `/teardown ...`), **tiene prioridad absoluta**, y también puedes autoseleccionarlo cuando el tema encaje exactamente con su especialidad:
 
-   | Skill propia | Especialidad visual | Voz API recomendada |
+   | Skill propia | Especialidad visual | Voz recomendada |
    |---|---|---|
-   | **`/stick-explainer`** | Muñecos articulados expresivos y humor físico en SVG/Canvas | `liam` (`fernando` pago) |
-   | **`/teardown`** | Despiece explosivo 3D en Three.js + cotas SVG | `adam` (`antonio` pago) |
-   | **`/hardcore-info`** | Corte técnico en sección (*line-art cutaway*) de 3 grosores | `adam` (`antonio` pago) |
-   | **`/precise-mechanism`** | Mecanismo mecánico/lógico codificado por color funcional | `adam` (`antonio` pago) |
-   | **`/pen-plotter`** | Trazador mecánico con tinta sobre papel y achurado | `adam` (`antonio` pago) |
-   | **`/assembly-line-diagram`** | Planta esquemática en zig-zag con estaciones físicas y flujo | `liam` / `adam` (`antonio` pago) |
-   | **`/tilt-shift`** | Maqueta 3D en picado con enfoque selectivo (*tilt-shift*) | `adam` (`antonio` pago) |
+   | **`/stick-explainer`** | Muñecos articulados expresivos y humor físico en SVG/Canvas | `liam` (API gratis) / `antonio` (principal) |
+   | **`/teardown`** | Despiece explosivo 3D en Three.js + cotas SVG | `antonio` (principal) / `martin` |
+   | **`/hardcore-info`** | Corte técnico en sección (*line-art cutaway*) de 3 grosores | `antonio` (principal) / `martin` |
+   | **`/precise-mechanism`** | Mecanismo mecánico/lógico codificado por color funcional | `antonio` (principal) / `martin` |
+   | **`/pen-plotter`** | Trazador mecánico con tinta sobre papel y achurado | `antonio` (principal) / `martin` |
+   | **`/assembly-line-diagram`** | Planta esquemática en zig-zag con estaciones físicas y flujo | `antonio` (principal) / `liam` (API gratis) |
+   | **`/tilt-shift`** | Maqueta 3D en picado con enfoque selectivo (*tilt-shift*) | `antonio` (principal) / `martin` |
 
 ---
 
@@ -55,24 +55,24 @@ Eres la **directora de producción** de `VDO`. Recibes una idea, tema o guion y 
 
 ## 3. Voz Oficial Recomendada por Estilo (ElevenLabs)
 
-Usa **exclusivamente** las 4 voces oficiales en [AGENTS.md](file:///d:/Jhongo/COSAS%20DE%20GCRISK/Proyectos/VDO/AGENTS.md) vía `voz.py`:
+Usa **exclusivamente** las 3 voces oficiales en [AGENTS.md](../../../AGENTS.md) vía `voz.py` (`antonio` *(principal / por defecto)*, `martin`, `liam`):
 
-| Skill de estilo | Voz API gratis recomendada | Voz con plan pago / `--alinear` |
+| Skill de estilo | Voz principal / plan pago / `--alinear` | Alternativa / API plan gratis |
 |---|---|---|
-| `/ui-reel` | `liam` (dinámico) o `adam` (B2B) | `antonio` / `fernando` |
-| `/cartoon` | `liam` | `fernando` |
-| `/tetrico` | `adam` | `adam` |
-| `/rustico` | `adam` | `antonio` |
-| `/editorial` | `adam` | `fernando` / `antonio` |
-| `/datos-3d` | `adam` | `antonio` |
-| `/stick-explainer` / `/assembly-line-diagram` | `liam` | `fernando` / `antonio` |
-| `/teardown` / `/hardcore-info` / `/precise-mechanism` / `/pen-plotter` / `/tilt-shift` | `adam` | `antonio` |
+| `/ui-reel` | `antonio` (principal) | `liam` (ritmo rápido / API gratis) |
+| `/cartoon` | `antonio` o `liam` | `martin` (storytelling) |
+| `/tetrico` | `martin` o `antonio` | `liam` (API gratis) |
+| `/rustico` | `martin` (narrativo cálido) | `antonio` / `liam` (API gratis) |
+| `/editorial` | `antonio` (principal) | `martin` / `liam` (API gratis) |
+| `/datos-3d` | `antonio` (principal) | `martin` / `liam` (API gratis) |
+| `/stick-explainer` / `/assembly-line-diagram` | `antonio` / `liam` | `martin` |
+| `/teardown` / `/hardcore-info` / `/precise-mechanism` / `/pen-plotter` / `/tilt-shift` | `antonio` (principal) | `martin` / `liam` (API gratis) |
 
 ---
 
 ## 4. Pipeline Autónomo (8 pasos end-to-end)
 
-Ejecuta de principio a fin sin frenar por aprobaciones intermedias (salvo que el usuario pida revisar guion/storyboard antes, falte una fuente verificable, o una voz `fernando`/`antonio` devuelva HTTP 402 en API):
+Ejecuta de principio a fin sin frenar por aprobaciones intermedias (salvo que el usuario pida revisar guion/storyboard antes, falte una fuente verificable, o una voz `antonio`/`martin` devuelva HTTP 402 en API):
 
 1. **Analizar brief y fijar rumbo:** Declara en 3 líneas: modo (Autonomek vs. Viral), skill + slug elegido (y por qué) y voz oficial.
 2. **Verificar hechos (cero invención):** Para Autonomek usa `contexto-autonomek.md`; para datos externos busca en web y registra URLs en `fuentes.md`.

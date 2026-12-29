@@ -1,6 +1,6 @@
 # Vector, 3D Exploded, Map, Physics & Stick-Figure Explainers (HyperFrames)
 
-Cinco estilos narrativos y técnicos adaptados 100% como composiciones **HyperFrames** (GSAP + SVG / Three.js determinista), listos para combinar con las 4 voces oficiales de Autonomek (`voz.py`).
+Cinco estilos narrativos y técnicos adaptados 100% como composiciones **HyperFrames** (GSAP + SVG / Three.js determinista), listos para combinar con las 3 voces oficiales de Autonomek (`voz.py`).
 
 ---
 
@@ -27,4 +27,4 @@ Cinco estilos narrativos y técnicos adaptados 100% como composiciones **HyperFr
   - Toda caída o salto usa **`FX.squashImpact`** + nube de polvo SVG o `FX.speedLines`.
   - Los golpes e ideas disparan **`FX.burst`** junto a la cabeza o el objeto afectado.
   - Caminata determinista basada en tiempo de timeline (`stride = Math.sin(t * freq)` solo mientras se desplaza entre `tA` y `tB`, **pies plantados cuando habla quieto**).
-  - **Voz en Autonomek:** usa `videos-explicativos-claude/scripts/voz.py` con `--voz liam` o `--voz fernando` (ritmo ágil), jamás voces externas fuera de política ni motores fuera de HyperFrames.
+  - **Voz en Autonomek:** usa `videos-explicativos-claude/scripts/voz.py` con `--voz antonio`, `--voz liam` o `--voz martin`, jamás voces externas fuera de política ni motores fuera de HyperFrames.

@@ -46,7 +46,7 @@ Muestra el interior real de un objeto, máquina o infraestructura mediante **pla
 
 ## 5. Voz Oficial, Foley y Audio
 
-- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `adam` en API gratuita o `antonio` con plan pago/`--alinear`.
+- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `antonio` (principal) o `martin` con plan pago/`--alinear`; `liam` si necesitas API gratuita.
 - **Mezcla y foley:** procesa con `.agents/skills/videos-explicativos-claude/scripts/mezcla.py` (`−14 LUFS`, `musica_db <= -21`). Usa sonidos secos y precisos: corte limpio al abrir la sección, clics técnicos en cada cota y zumbido o pulso suave en el flujo interior.
 
 ---

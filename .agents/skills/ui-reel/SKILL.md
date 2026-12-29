@@ -22,8 +22,8 @@ Lee siempre [references/componentes-ui-y-estilos.md](references/componentes-ui-y
 
 ## 2. Voz Oficial Recomendada (ElevenLabs)
 
-- **API gratis:** `liam` (ritmo ágil y social) o `adam` (autoridad B2B directa).
-- **Plan pago / `--alinear`:** `antonio` o `fernando`.
+- **Principal / plan pago / `--alinear`:** `antonio` (claridad B2B/SaaS y autoridad ejecutiva; [enlace](https://elevenlabs.io/voices/htFfPSZGJwjBv1CL0aMD)).
+- **Alternativa / API gratis:** `liam` (ritmo ágil y social).
 
 ---
 

@@ -55,7 +55,7 @@ Convierte ciudades, rutas logísticas, barrios comerciales o procesos masivos en
 
 ## 5. Voz Oficial, Foley y Audio
 
-- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `adam` en API gratuita o `antonio` con plan pago/`--alinear`.
+- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `antonio` (principal) o `martin` con plan pago/`--alinear`; `liam` si necesitas API gratuita.
 - **Mezcla y foley:** procesa con `.agents/skills/videos-explicativos-claude/scripts/mezcla.py` (`−14 LUFS`, `musica_db <= -21`). Acompaña con ambiente sutil de ciudad distante o tráfico rítmico, un suave cambio de tono al hacer *zoom-in* y pops limpios al aparecer marcadores sobre los edificios.
 
 ---

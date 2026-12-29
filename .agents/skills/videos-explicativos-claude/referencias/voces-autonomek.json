@@ -1,5 +1,5 @@
 {
-  "por_defecto_api": "adam",
+  "por_defecto_api": "antonio",
   "modelo": "eleven_multilingual_v2",
   "ajustes": {
     "stability": 0.45,
@@ -9,41 +9,37 @@
     "speed": 1.0
   },
   "voces": {
-    "fernando": {
-      "id": "dlGxemPxFMTY7iXagmOj",
-      "nombre": "Fernando Martínez",
-      "acento": "Latinoamérica",
-      "perfil": "Rápido, persuasivo, ritmo ágil para Reels",
-      "api_plan_gratis": false,
-      "web_plan_gratis": true,
-      "ideal_para": ["reels", "vox-explainer", "storytelling"]
-    },
     "antonio": {
       "id": "htFfPSZGJwjBv1CL0aMD",
       "nombre": "Antonio",
+      "principal": true,
       "acento": "Latinoamérica",
-      "perfil": "Seguro, amable, claro y conversacional",
+      "perfil": "Seguro, amable, claro, conversacional y con autoridad ejecutiva",
+      "url": "https://elevenlabs.io/voices/htFfPSZGJwjBv1CL0aMD",
       "api_plan_gratis": false,
       "web_plan_gratis": true,
-      "ideal_para": ["explicativo", "b2b", "institucional"]
+      "ideal_para": ["explicativo", "b2b", "institucional", "ui-reel", "datos-3d", "editorial", "cta"]
+    },
+    "martin": {
+      "id": "Wl3O9lmFSMgGFTTwuS6f",
+      "nombre": "Martín Álvarez",
+      "principal": false,
+      "acento": "Latinoamérica",
+      "perfil": "Cercano, narrativo, cálido y conversacional",
+      "url": "https://elevenlabs.io/voices/Wl3O9lmFSMgGFTTwuS6f",
+      "api_plan_gratis": false,
+      "web_plan_gratis": true,
+      "ideal_para": ["storytelling", "editorial", "rustico", "tetrico"]
     },
     "liam": {
       "id": "TX3LPaxmHKxFdv7VOQHJ",
       "nombre": "Liam",
+      "principal": false,
       "acento": "Multilingüe (ES vía eleven_multilingual_v2)",
       "perfil": "Joven, enérgico, estilo redes sociales",
       "api_plan_gratis": true,
       "web_plan_gratis": true,
-      "ideal_para": ["stick-figure", "reels", "social-media"]
-    },
-    "adam": {
-      "id": "pNInz6obpgDQGcFmaJgB",
-      "nombre": "Adam",
-      "acento": "Multilingüe (ES vía eleven_multilingual_v2)",
-      "perfil": "Firme, directo, autoridad ejecutiva y documental",
-      "api_plan_gratis": true,
-      "web_plan_gratis": true,
-      "ideal_para": ["explicativo-viegas", "vox-explainer", "cta"]
+      "ideal_para": ["stick-figure", "cartoon", "reels", "social-media"]
     }
   }
 }

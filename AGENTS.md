@@ -85,19 +85,18 @@ Escritas 100% desde cero para HyperFrames (`1080×1920`, `60 fps`) + ElevenLabs,
 
 ## 4. Voces oficiales para videos y Reels (ElevenLabs)
 
-Todo video, Reel, explainer o animación con locución de **Autonomek** en este repositorio **DEBE** usar exclusivamente una de estas **4 voces oficiales** (fuente única en `.agents/skills/videos-explicativos-claude/referencias/voces-autonomek.json`):
+Todo video, Reel, explainer o animación con locución de **Autonomek** en este repositorio **DEBE** usar exclusivamente una de estas **3 voces oficiales** (fuente única en `.agents/skills/videos-explicativos-claude/referencias/voces-autonomek.json`):
 
-| Alias | Nombre completo | Voice ID | Estilo / uso recomendado | API Plan Gratis |
-|---|---|---|---|---|
-| `fernando` | **Fernando Martínez** | `dlGxemPxFMTY7iXagmOj` | Rápido, persuasivo, ritmo ágil para Reels, Vox y storytelling LatAm | No (`HTTP 402`), gratis en `elevenlabs.io` + `--alinear` |
-| `antonio` | **Antonio** | `htFfPSZGJwjBv1CL0aMD` | Seguro, amable, claro y conversacional LatAm para explicativos B2B | No (`HTTP 402`), gratis en `elevenlabs.io` + `--alinear` |
-| `liam` | **Liam** | `TX3LPaxmHKxFdv7VOQHJ` | Joven, enérgico, estilo social media / stick-figure (`eleven_multilingual_v2`) | Sí (`--voz liam`) |
-| `adam` | **Adam** *(por defecto API)* | `pNInz6obpgDQGcFmaJgB` | Firme, directo, autoridad ejecutiva y documental (`eleven_multilingual_v2`) | Sí (`--voz adam`) |
+| Alias | Nombre completo | Voice ID | Enlace ElevenLabs | Estilo / uso recomendado | API Plan Gratis |
+|---|---|---|---|---|---|
+| `antonio` | **Antonio** *(principal / por defecto)* | `htFfPSZGJwjBv1CL0aMD` | https://elevenlabs.io/voices/htFfPSZGJwjBv1CL0aMD | Seguro, amable, claro y conversacional LatAm; voz principal para explicativos B2B, UI/SaaS, datos 3D, ingeniería y editorial | No (`HTTP 402`), gratis en `elevenlabs.io` + `--alinear` |
+| `martin` | **Martín Álvarez** | `Wl3O9lmFSMgGFTTwuS6f` | https://elevenlabs.io/voices/Wl3O9lmFSMgGFTTwuS6f | Cercano, narrativo, cálido y conversacional LatAm para storytelling, rústico, editorial, tétrico y documentales | No (`HTTP 402`), gratis en `elevenlabs.io` + `--alinear` |
+| `liam` | **Liam** | `TX3LPaxmHKxFdv7VOQHJ` | — | Joven, enérgico, estilo social media / cartoon / stick-figure (`eleven_multilingual_v2`) | Sí (`--voz liam`) |
 
 ### Reglas operativas de voz e identidad
-1. **Con cuenta ElevenLabs de pago (Starter o superior):** cualquiera de los 4 alias (`--voz fernando`, `--voz antonio`, `--voz liam`, `--voz adam`) funciona directo vía `voz.py --api`.
-2. **Con cuenta ElevenLabs gratuita:** usa `--voz liam` o `--voz adam` cuando necesites generación automática por API; si el video requiere `fernando` o `antonio`, genera el `.mp3` desde `elevenlabs.io` web y sincronízalo con `voz.py <proyecto> --alinear <archivo.mp3>`.
-3. **Prohibido en entregas finales:** nunca usar `Eric`, ni voces fuera de estas 4 (salvo indicación explícita del usuario), ni voz del sistema Windows (`--prueba`).
+1. **Voz principal y cuenta ElevenLabs de pago (Starter o superior):** la voz principal por defecto es **`antonio`** (`htFfPSZGJwjBv1CL0aMD`). Cualquiera de los 3 alias (`--voz antonio`, `--voz martin`, `--voz liam`) funciona directo vía `voz.py --api`.
+2. **Con cuenta ElevenLabs gratuita:** si `antonio` o `martin` devuelven `HTTP 402` en la API, genera el `.mp3` desde su enlace en `elevenlabs.io` web ([Antonio](https://elevenlabs.io/voices/htFfPSZGJwjBv1CL0aMD) / [Martín Álvarez](https://elevenlabs.io/voices/Wl3O9lmFSMgGFTTwuS6f)) y sincronízalo con `voz.py <proyecto> --alinear <archivo.mp3>`; para generación automática directa por API gratis usa `--voz liam`.
+3. **Prohibido en entregas finales:** nunca usar `adam`, `Eric`, ni voces fuera de estas 3 (salvo indicación explícita del usuario), ni voz del sistema Windows (`--prueba`).
 4. **Consultar listado oficial desde CLI:**
    `python ".agents/skills/videos-explicativos-claude/scripts/voz.py" --listar-voces`
 5. **Identidad de marca por defecto para Autonomek:** `branding/03-mineral-jade` (`#050706`, `#0b100e`, `#121b17`, `#a4cebb`, `#2c7052`, `#55d099`) e isotipo Keystone `A` desde archivo oficial (nunca redibujado a mano).

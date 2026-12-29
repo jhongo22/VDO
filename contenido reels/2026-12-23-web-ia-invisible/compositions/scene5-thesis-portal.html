@@ -1,0 +1,203 @@
+<template>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    #s5-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #ECEFF4;
+      font-family: 'InterTight', sans-serif;
+    }
+    #s5-cam {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 48%;
+    }
+    /* Light world: "Bonita = solo diseño" */
+    #s5-light-world {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(880px 720px at 50% 44%, rgba(255, 255, 255, 0.96) 0%, rgba(236, 239, 244, 0) 70%),
+        #ECEFF4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 90px 260px;
+      text-align: center;
+    }
+    .s5-mask {
+      overflow: hidden;
+      padding: 6px 0;
+    }
+    .s5-l-big {
+      font-weight: 800;
+      font-size: 132px;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: #0F172A;
+    }
+    .s5-l-sub {
+      position: relative;
+      display: inline-block;
+      margin-top: 18px;
+      font-weight: 800;
+      font-size: 86px;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #475569;
+    }
+    .s5-strike {
+      position: absolute;
+      left: -8px;
+      right: -8px;
+      top: 52%;
+      height: 11px;
+      border-radius: 99px;
+      background: #BE123C;
+      transform-origin: 0% 50%;
+    }
+    /* Dark Mineral Jade Portal Layer (expands via clip-path circle) */
+    #s5-portal {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(920px 840px at 50% 44%, rgba(44, 112, 82, 0.42) 0%, rgba(5, 7, 6, 0) 68%),
+        #050706;
+      clip-path: circle(0% at 50% 46%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0 84px 260px;
+      text-align: center;
+      z-index: 20;
+    }
+    #s5-d-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(85, 208, 153, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(85, 208, 153, 0.08) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+    .s5-d-big {
+      position: relative;
+      z-index: 2;
+      font-weight: 800;
+      font-size: 138px;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      color: #F1F6F3;
+    }
+    .s5-d-accent {
+      position: relative;
+      display: inline-block;
+      z-index: 2;
+      margin-top: 18px;
+      font-weight: 800;
+      font-size: 98px;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      color: #55D099;
+    }
+    .s5-under {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -8px;
+      height: 10px;
+      border-radius: 99px;
+      background: #55D099;
+      transform-origin: 0% 50%;
+    }
+    .s5-ring-flash {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 24px;
+      height: 24px;
+      margin: -12px 0 0 -12px;
+      border-radius: 50%;
+      border: 4px solid #55D099;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 25;
+    }
+  </style>
+
+  <div id="s5-root" data-composition-id="scene5" data-start="34.60" data-duration="4.75" data-width="1080" data-height="1920">
+    <svg id="fx-s5" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:40;"></svg>
+    <div id="s5-cam">
+      <div id="s5-light-world">
+        <div class="s5-mask"><div id="s5-l1" class="s5-l-big">Bonita</div></div>
+        <div class="s5-mask"><div id="s5-l2" class="s5-l-sub">= solo diseño<div id="s5-st" class="s5-strike"></div></div></div>
+      </div>
+
+      <div id="s5-portal">
+        <div id="s5-d-grid"></div>
+        <div class="s5-mask"><div id="s5-d1" class="s5-d-big">Vender</div></div>
+        <div class="s5-mask"><div id="s5-d2" class="s5-d-accent">= Ingeniería<div id="s5-un" class="s5-under"></div></div></div>
+      </div>
+
+      <div id="s5-pring" class="s5-ring-flash"></div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fx = FX.ensureLayer('#s5-root', 'fx-s5', 1080, 1920);
+      gsap.set('#s5-st', { scaleX: 0, autoAlpha: 0 });
+      gsap.set('#s5-un', { scaleX: 0, autoAlpha: 0 });
+
+      // Masked type rise (ZERO blur-in!) for "Una web bonita es solo un diseño."
+      tl.fromTo('#s5-l1', { yPercent: 112 }, { yPercent: 0, duration: 0.44, ease: curve('kit.reveal') }, 0.08);
+      tl.fromTo('#s5-l2', { yPercent: 112 }, { yPercent: 0, duration: 0.48, ease: curve('kit.reveal') }, 0.85);
+      // Crimson strike through "solo diseño" right on "diseño." @ local 1.62
+      tl.set('#s5-st', { autoAlpha: 1 }, 1.58);
+      tl.to('#s5-st', { scaleX: 1, duration: 0.28, ease: curve('kit.whip') }, 1.58);
+      FX.cameraPunch(tl, '#s5-cam', 1.60, { scale: 1.04, returnScale: 1.0, intensity: 6, duration: 0.26, seed: 83 });
+
+      // Portal / Mask Dive (#18): explosive shift from Light -> Mineral Jade #050706 @ local 2.40
+      FX.speedLines(tl, fx, 2.38, { mode: 'radial', count: 24, color: '#55D099', opacity: 0.42, duration: 0.42, cx: 540, cy: 883, seed: 88 });
+      tl.fromTo('#s5-portal',
+        { clipPath: 'circle(0% at 50% 46%)' },
+        { clipPath: 'circle(140% at 50% 46%)', duration: 0.56, ease: curve('kit.whip') },
+        2.36
+      );
+      tl.set('#s5-pring', { autoAlpha: 1 }, 2.36);
+      tl.fromTo('#s5-pring',
+        { scale: 1, opacity: 0.95 },
+        { scale: 72, opacity: 0, duration: 0.60, ease: curve('kit.land') },
+        2.36
+      );
+
+      // Inside Mineral Jade world: "Vender = Ingeniería" (both visible by master 37.8s!)
+      tl.fromTo('#s5-d1', { yPercent: 112 }, { yPercent: 0, duration: 0.38, ease: curve('kit.reveal') }, 2.66);
+      tl.fromTo('#s5-d2', { yPercent: 112 }, { yPercent: 0, duration: 0.42, ease: curve('kit.reveal') }, 2.86);
+
+      // Impact right on "ingeniería" @ local 3.43
+      tl.set('#s5-un', { autoAlpha: 1 }, 3.40);
+      tl.to('#s5-un', { scaleX: 1, duration: 0.30, ease: curve('kit.whip') }, 3.40);
+      FX.burst(tl, fx, 540, 860, 3.44, { count: 16, radius: 290, innerRadius: 90, colors: ['#55D099', '#A4CEBB', '#FFFFFF'], duration: 0.48, seed: 91 });
+      FX.shockwave(tl, fx, 540, 860, 3.44, { rings: 2, fromR: 60, toR: 380, color: '#55D099', strokeWidth: 6, duration: 0.52 });
+      FX.cameraPunch(tl, '#s5-cam', 3.44, { scale: 1.06, returnScale: 1.0, intensity: 8, duration: 0.32, seed: 92 });
+
+      // Gentle Z-forward build into Z+ zoom-through seam @ 4.75 (master 39.35)
+      tl.to('#s5-d-grid', { y: -32, duration: 2.3, ease: 'none' }, 2.40);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene5'] = tl;
+    })();
+  </script>
+</template>

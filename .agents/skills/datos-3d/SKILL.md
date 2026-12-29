@@ -19,8 +19,8 @@ Convierte conceptos técnicos, geografías, arquitecturas y cifras complejas en 
 
 ## 2. Voz Oficial Recomendada (ElevenLabs)
 
-- **API gratis:** `adam` (precisión técnica, documental y autoridad).
-- **Plan pago / `--alinear`:** `antonio` (explicativo B2B claro) o `fernando`.
+- **Principal / plan pago / `--alinear`:** `antonio` (precisión técnica y explicativo B2B claro; [enlace](https://elevenlabs.io/voices/htFfPSZGJwjBv1CL0aMD)).
+- **Alternativa / API gratis:** `martin` (Martín Álvarez; [enlace](https://elevenlabs.io/voices/Wl3O9lmFSMgGFTTwuS6f)) o `liam` (API gratis).
 
 ---
 

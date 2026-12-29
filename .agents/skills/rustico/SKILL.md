@@ -19,8 +19,8 @@ Da textura física real a historias con alma: **papel, fibra, tinta, madera tall
 
 ## 2. Voz Oficial Recomendada (ElevenLabs)
 
-- **API gratis:** `adam` (cálido, firme y narrativo para historia, ciencia o cultura).
-- **Plan pago / `--alinear`:** `antonio` (amable y conversacional) o `fernando`.
+- **Principal / plan pago / `--alinear`:** `martin` (Martín Álvarez, cálido y narrativo; [enlace](https://elevenlabs.io/voices/Wl3O9lmFSMgGFTTwuS6f)) o `antonio` (amable y conversacional; [enlace](https://elevenlabs.io/voices/htFfPSZGJwjBv1CL0aMD)).
+- **Alternativa / API gratis:** `liam` (si requieres generación directa en plan gratuito).
 
 ---
 

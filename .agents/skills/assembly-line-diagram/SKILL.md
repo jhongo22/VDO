@@ -46,7 +46,7 @@ Explica procesos paso a paso convirtiéndolos en una **planta esquemática en mo
 
 ## 5. Voz Oficial, Foley y Audio
 
-- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `liam` (dinámico) o `adam` (B2B) en API gratuita; `antonio` o `fernando` con plan pago/`--alinear`.
+- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `antonio` (principal, plan pago/`--alinear`) o `liam` (dinámico / API gratis); alternativa `martin`.
 - **Mezcla y foley:** procesa con `.agents/skills/videos-explicativos-claude/scripts/mezcla.py` (`−14 LUFS`, `musica_db <= -21`). Sincroniza sellos neumáticos, zumbido suave de banda, clics de clasificación y alertas de atasco exactamente con el cuadro de impacto.
 
 ---

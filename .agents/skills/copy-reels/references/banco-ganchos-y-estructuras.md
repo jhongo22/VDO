@@ -112,7 +112,7 @@ Elige según el objetivo real de la pieza:
 
 1. **Números y símbolos en palabras:** escribe `"cero coma seis segundos"`, `"veinticinco horas"`, `"mil quinientos dólares"`, `"catorce por ciento"`.
 2. **Dominios hablados:** `"autonomek punto com"`.
-3. **Longitud de frase:** máximo `12–15` palabras por oración. Frases cortas suenan ágiles y con autoridad en `adam`, `liam`, `fernando` y `antonio`.
+3. **Longitud de frase:** máximo `12–15` palabras por oración. Frases cortas suenan ágiles y con autoridad en `antonio`, `martin` y `liam`.
 4. **Puntuación para respirar:** usa puntos seguidos en vez de encadenar 4 comas.
 5. **Cero `n8n`:** si el guion comercial menciona automatización, usa `"automatización"`, `"motor de integración"` o `"conexiones directas"`.
 6. **Control post-`voz.py`:** confirma que la velocidad quede entre `2.4 y 3.0` palabras/s; si queda lenta o pasada de tiempo, recorta palabras de relleno en `voz.txt`, nunca aceleres artificialmente el audio.

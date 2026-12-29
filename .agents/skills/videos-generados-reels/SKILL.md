@@ -19,7 +19,7 @@ This skill is the creative direction. The technical side of HyperFrames (composi
   - `motion-doctrine` (velocity-matched transitions via `cut-the-curve` / `seam-stamp.mjs`)
   - `motion-designer` (`motion-kit.js` curves + `fx-kit.js` procedural `FX.burst`, `FX.shockwave`, `FX.squashImpact`, `FX.cameraPunch`, `FX.speedLines`)
   - `short-form-retention` (frame-0 hook, 2–4 s pattern interrupts, 9:16 safe area & word-timed `captions.html`)
-- **Shared Audio Backbone (no duplicate audio engine):** For Autonomek or Spanish voiceovers, reuse `../videos-explicativos-claude/scripts/voz.py` (with the 4 official ElevenLabs voices in `VDO/AGENTS.md`: `fernando`, `antonio`, `liam`, `adam`), `../videos-explicativos-claude/scripts/mezcla.py` (`-14 LUFS`), and the SFX/music library in `../videos-explicativos-claude/musica/`.
+- **Shared Audio Backbone (no duplicate audio engine):** For Autonomek or Spanish voiceovers, reuse `../videos-explicativos-claude/scripts/voz.py` (with the 3 official ElevenLabs voices in `VDO/AGENTS.md`: `antonio` [default], `martin`, `liam`), `../videos-explicativos-claude/scripts/mezcla.py` (`-14 LUFS`), and the SFX/music library in `../videos-explicativos-claude/musica/`.
 
 For this kind of video, four defaults of this skill replace the official skill's general ones, because the person asked for a finished cartoon from a short idea:
 
@@ -111,7 +111,7 @@ Write the narration line by line into `script.json` (format in `references/voice
 
 ### 4. Voice it and measure it
 
-- **Autonomek / Spanish official pipeline (recommended):** Use `../videos-explicativos-claude/scripts/voz.py` so every video respects the 4 official ElevenLabs voices (`fernando`, `antonio`, `liam`, `adam` — see `VDO/AGENTS.md`) and outputs `assets/voz/voz.wav`, `assets/voz/timeline.json` and `assets/voz/timeline.js`. Then mix music + SFX at `-14 LUFS` with `../videos-explicativos-claude/scripts/mezcla.py` using SFX from `../videos-explicativos-claude/musica/sfx/`.
+- **Autonomek / Spanish official pipeline (recommended):** Use `../videos-explicativos-claude/scripts/voz.py` so every video respects the 3 official ElevenLabs voices (`antonio` [default], `martin`, `liam` — see `VDO/AGENTS.md`) and outputs `assets/voz/voz.wav`, `assets/voz/timeline.json` and `assets/voz/timeline.js`. Then mix music + SFX at `-14 LUFS` with `../videos-explicativos-claude/scripts/mezcla.py` using SFX from `../videos-explicativos-claude/musica/sfx/`.
 - **Non-Autonomek fallback:** Use `/media-use` (`npx hyperframes tts` / `npx hyperframes transcribe`) or user-supplied takes in `assets/voice/`.
 
 The voice is the clock. Every beat's start, camera move, character gesture and `FX.*` hit come from real word timestamps (`timeline.json` / `voice_timing.json`), never from guesses based on word count.

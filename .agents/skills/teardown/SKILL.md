@@ -56,7 +56,7 @@ Abre un producto, dispositivo o arquitectura técnica en el espacio 3D para reve
 
 ## 5. Voz Oficial, Foley y Audio
 
-- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `adam` en API gratuita o `antonio` con plan pago/`--alinear`.
+- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `antonio` (principal) o `martin` con plan pago/`--alinear`; `liam` si necesitas API gratuita.
 - **Mezcla y foley:** mezcla con `.agents/skills/videos-explicativos-claude/scripts/mezcla.py` (`−14 LUFS`, `musica_db <= -21`). Usa clics mecánicos limpios al desprender capas, *whoosh* suave en los *push-in* de cámara y un encaje sólido al cerrar el ensamblaje.
 
 ---

@@ -1,0 +1,4280 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 8
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": false,
+    "errorCount": 6,
+    "warningCount": 43,
+    "infoCount": 24,
+    "findings": [
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 4.219,
+        "selector": "div.s1-btn-pri",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 320.29,
+          "top": 619.12,
+          "right": 487.27,
+          "bottom": 648.15,
+          "width": 166.98,
+          "height": 29.03
+        },
+        "containerSelector": "#s1-stamp",
+        "text": "Descubrir más",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 320.29,
+          "y": 619.12,
+          "width": 166.98,
+          "height": 29.03
+        },
+        "firstSeen": 4.219,
+        "lastSeen": 5.01,
+        "occurrences": 4,
+        "heldMs": 790.9999999999994,
+        "times": [
+          4.219,
+          4.483,
+          4.746,
+          5.01
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 4.219,
+        "selector": "div.s1-btn-sec",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 569.47,
+          "top": 619.45,
+          "right": 765.9,
+          "bottom": 648.71,
+          "width": 196.43,
+          "height": 29.26
+        },
+        "containerSelector": "#s1-stamp",
+        "text": "Ver presentación",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 569.47,
+          "y": 619.45,
+          "width": 196.43,
+          "height": 29.26
+        },
+        "firstSeen": 4.219,
+        "lastSeen": 5.01,
+        "occurrences": 4,
+        "heldMs": 790.9999999999994,
+        "times": [
+          4.219,
+          4.483,
+          4.746,
+          5.01
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 7.867,
+        "selector": "div.s1-hero-sub",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 298,
+          "top": 335.45,
+          "right": 792.89,
+          "bottom": 388.55,
+          "width": 494.89,
+          "height": 53.1
+        },
+        "containerSelector": "#s1-stamp",
+        "text": "Soluciones integrales de excelencia diseñadas para llevar tu visión al siguiente nivel.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 298,
+          "y": 335.45,
+          "width": 494.89,
+          "height": 53.1
+        },
+        "firstSeen": 4.219,
+        "lastSeen": 8.965,
+        "occurrences": 20,
+        "heldMs": 4746,
+        "times": [
+          4.219,
+          4.483,
+          4.746,
+          5.01,
+          5.274,
+          5.537,
+          5.801,
+          6.065,
+          6.328,
+          6.592,
+          6.856,
+          7.12,
+          7.383,
+          7.647,
+          7.867,
+          7.911,
+          8.174,
+          8.438,
+          8.702,
+          8.965
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "error",
+        "time": 23.6,
+        "selector": "div.s3-safari-top > span:nth-of-type(1)",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 453.87,
+          "top": 229.16,
+          "right": 644.83,
+          "bottom": 254.47,
+          "width": 190.96,
+          "height": 25.31
+        },
+        "containerSelector": "div.s3-island",
+        "text": "tu-empresa-ia.site",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.59,
+        "lifetime": {
+          "start": 18.9,
+          "end": 26.599999999999998
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 453.87,
+          "y": 229.16,
+          "width": 190.96,
+          "height": 25.31
+        },
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 26.632,
+        "selector": "div.s4-f-bar > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 313.92,
+          "top": 230.16,
+          "right": 521.28,
+          "bottom": 255.12,
+          "width": 207.36,
+          "height": 24.96
+        },
+        "containerSelector": "span.s4-b-warn",
+        "text": "tu-empresa-ia.site",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 313.92,
+          "y": 230.16,
+          "width": 207.36,
+          "height": 24.96
+        },
+        "firstSeen": 26.632,
+        "lastSeen": 27.16,
+        "occurrences": 3,
+        "heldMs": 527.9999999999986,
+        "times": [
+          26.632,
+          26.896,
+          27.16
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "error",
+        "time": 26.632,
+        "selector": "div.s4-f-title",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 267.89,
+          "top": 405.94,
+          "right": 1028.1,
+          "bottom": 553.2,
+          "width": 760.21,
+          "height": 147.26
+        },
+        "containerSelector": "#s4-i1 > div:nth-of-type(1)",
+        "text": "Impulsamos el futuro de tu transformación",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 267.89,
+          "y": 405.94,
+          "width": 760.21,
+          "height": 147.26
+        },
+        "firstSeen": 26.632,
+        "lastSeen": 27.16,
+        "occurrences": 3,
+        "heldMs": 527.9999999999986,
+        "times": [
+          26.632,
+          26.896,
+          27.16
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "warning",
+        "time": 2.622,
+        "selector": "#s1-sheen",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": -446.61,
+          "top": 140.79,
+          "right": 183.8,
+          "bottom": 1198.6,
+          "width": 630.41,
+          "height": 1057.81
+        },
+        "containerSelector": "div.s1-site",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 70.39,
+          "top": 258.65,
+          "right": 1019.84,
+          "bottom": 964.36,
+          "width": 949.44,
+          "height": 705.71
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": -446.61,
+          "y": 140.79,
+          "width": 630.41,
+          "height": 1057.81
+        },
+        "firstSeen": 2.622,
+        "lastSeen": 7.867,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 39.333,
+        "selector": "#s5-l1",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 345.2,
+          "top": 682.88,
+          "right": 734.79,
+          "bottom": 832.82,
+          "width": 389.59,
+          "height": 149.94
+        },
+        "containerSelector": "#s5-d1",
+        "text": "Bonita",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5-thesis-portal.html",
+        "bbox": {
+          "x": 345.2,
+          "y": 682.88,
+          "width": 389.59,
+          "height": 149.94
+        },
+        "firstSeen": 38.235,
+        "lastSeen": 39.333,
+        "occurrences": 3,
+        "heldMs": 43.99999999999693,
+        "times": [
+          38.235,
+          39.289,
+          39.333
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "warning",
+        "time": 39.333,
+        "selector": "#s5-l2",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 274.81,
+          "top": 850.85,
+          "right": 805.18,
+          "bottom": 961.16,
+          "width": 530.37,
+          "height": 110.31
+        },
+        "containerSelector": "#s5-d2",
+        "text": "= solo diseño",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5-thesis-portal.html",
+        "bbox": {
+          "x": 274.81,
+          "y": 850.85,
+          "width": 530.37,
+          "height": 110.31
+        },
+        "firstSeen": 38.235,
+        "lastSeen": 39.333,
+        "occurrences": 3,
+        "heldMs": 43.99999999999693,
+        "times": [
+          38.235,
+          39.289,
+          39.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "warning",
+        "time": 44.578,
+        "selector": "#s6-sheen",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1049.42,
+          "top": 27.54,
+          "right": 1616.58,
+          "bottom": 970.46,
+          "width": 567.17,
+          "height": 942.91
+        },
+        "containerSelector": "#s6-console",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 72,
+          "top": 198,
+          "right": 1008,
+          "bottom": 754,
+          "width": 936,
+          "height": 556
+        },
+        "overflow": {
+          "right": 608.58,
+          "top": 170.46,
+          "bottom": 216.46
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 1049.42,
+          "y": 27.54,
+          "width": 567.17,
+          "height": 942.91
+        },
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "div.s1-addr > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 405.84,
+          "y": 216.89,
+          "width": 213.98,
+          "height": 27.39
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 405.84,
+          "top": 216.89,
+          "right": 619.82,
+          "bottom": 244.28,
+          "width": 213.98,
+          "height": 27.39
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "tu-empresa-ia.site",
+        "message": "<span> \"tu-empresa-ia.site\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 7.867,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867
+        ]
+      },
+      {
+        "selector": "div.s1-ai-tag",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 858.05,
+          "y": 216.2,
+          "width": 115.49,
+          "height": 21.84
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 858.05,
+          "top": 216.2,
+          "right": 973.54,
+          "bottom": 238.04,
+          "width": 115.49,
+          "height": 21.84
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Hecha con IA",
+        "message": "<div> \"Hecha con IA\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 7.867,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867
+        ]
+      },
+      {
+        "selector": "div.s1-nav-links > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 870.79,
+          "y": 291.87,
+          "width": 97.44,
+          "height": 26.55
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 870.79,
+          "top": 291.87,
+          "right": 968.23,
+          "bottom": 318.42,
+          "width": 97.44,
+          "height": 26.55
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Contacto",
+        "message": "<span> \"Contacto\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 7.867,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867
+        ]
+      },
+      {
+        "selector": "div.s1-hero-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 183.46,
+          "y": 359.12,
+          "width": 719.79,
+          "height": 140.86
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 183.46,
+          "top": 359.12,
+          "right": 903.25,
+          "bottom": 499.98,
+          "width": 719.79,
+          "height": 140.86
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Impulsamos el futuro de tu transformación",
+        "message": "<div> \"Impulsamos el futuro de tu transformación\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 7.867,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867
+        ]
+      },
+      {
+        "selector": "#clip-captions",
+        "dataAttributes": {
+          "data-composition-file": "compositions/captions.html",
+          "data-composition-id": "captions",
+          "data-track-kind": "captions",
+          "data-track-index": "2",
+          "data-start": "0",
+          "data-width": "1080",
+          "data-height": "1920",
+          "data-hf-authored-duration": "47.2"
+        },
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 250.38,
+          "y": 1401.52,
+          "width": 573.79,
+          "height": 65.26
+        },
+        "time": 2.622,
+        "rect": {
+          "left": 250.38,
+          "top": 1401.52,
+          "right": 824.17,
+          "bottom": 1466.78,
+          "width": 573.79,
+          "height": 65.26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "artificial quedó muy",
+        "message": "<div> \"artificial quedó muy\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 2.622,
+        "lastSeen": 44.578,
+        "occurrences": 9,
+        "heldMs": 0,
+        "times": [
+          2.622,
+          7.867,
+          13.111,
+          18.356,
+          23.6,
+          28.844,
+          34.089,
+          39.333,
+          44.578
+        ]
+      },
+      {
+        "selector": "div.s1-logo > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 255.43,
+          "y": 162.77,
+          "width": 136.26,
+          "height": 27.5
+        },
+        "time": 7.867,
+        "rect": {
+          "left": 255.43,
+          "top": 162.77,
+          "right": 391.69,
+          "bottom": 190.27,
+          "width": 136.26,
+          "height": 27.5
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "NovaSynergy",
+        "message": "<span> \"NovaSynergy\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.867,
+        "lastSeen": 7.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.867
+        ]
+      },
+      {
+        "selector": "div.s1-nav-links > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 637.03,
+          "y": 165.95,
+          "width": 43.57,
+          "height": 19.97
+        },
+        "time": 7.867,
+        "rect": {
+          "left": 637.03,
+          "top": 165.95,
+          "right": 680.6,
+          "bottom": 185.92,
+          "width": 43.57,
+          "height": 19.97
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Inicio",
+        "message": "<span> \"Inicio\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.867,
+        "lastSeen": 7.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.867
+        ]
+      },
+      {
+        "selector": "div.s1-nav-links > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 702.25,
+          "y": 165.74,
+          "width": 75.81,
+          "height": 20.08
+        },
+        "time": 7.867,
+        "rect": {
+          "left": 702.25,
+          "top": 165.74,
+          "right": 778.06,
+          "bottom": 185.82,
+          "width": 75.81,
+          "height": 20.08
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Servicios",
+        "message": "<span> \"Servicios\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.867,
+        "lastSeen": 7.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.867
+        ]
+      },
+      {
+        "selector": "#s1-r1 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 811.32,
+          "y": 839.9,
+          "width": 148.63,
+          "height": 32.65
+        },
+        "time": 7.867,
+        "rect": {
+          "left": 811.32,
+          "top": 839.9,
+          "right": 959.95,
+          "bottom": 872.55,
+          "width": 148.63,
+          "height": 32.65
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Sin oferta",
+        "message": "<div> \"Sin oferta\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.867,
+        "lastSeen": 7.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.867
+        ]
+      },
+      {
+        "selector": "#s1-r2 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 780.93,
+          "y": 988.03,
+          "width": 178.33,
+          "height": 32.79
+        },
+        "time": 7.867,
+        "rect": {
+          "left": 780.93,
+          "top": 988.03,
+          "right": 959.26,
+          "bottom": 1020.82,
+          "width": 178.33,
+          "height": 32.79
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0 resultados",
+        "message": "<div> \"0 resultados\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.867,
+        "lastSeen": 7.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.867
+        ]
+      },
+      {
+        "selector": "#s1-r3 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 810.95,
+          "y": 1134.52,
+          "width": 148.85,
+          "height": 32.77
+        },
+        "time": 7.867,
+        "rect": {
+          "left": 810.95,
+          "top": 1134.52,
+          "right": 959.8,
+          "bottom": 1167.29,
+          "width": 148.85,
+          "height": 32.77
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "No te cita",
+        "message": "<div> \"No te cita\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 7.867,
+        "lastSeen": 7.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.867
+        ]
+      },
+      {
+        "selector": "#s2-prompt-txt",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-empty-copy.html",
+        "bbox": {
+          "x": 101.66,
+          "y": 78.45,
+          "width": 407.35,
+          "height": 33.19
+        },
+        "time": 13.111,
+        "rect": {
+          "left": 101.66,
+          "top": 78.45,
+          "right": 509.01,
+          "bottom": 111.64,
+          "width": 407.35,
+          "height": 33.19
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Crea una web para mi empresa",
+        "message": "<span> \"Crea una web para mi empresa\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.111,
+        "lastSeen": 18.356,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "selector": "#s2-timer",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-empty-copy.html",
+        "bbox": {
+          "x": 905.1,
+          "y": 72.15,
+          "width": 103,
+          "height": 45.78
+        },
+        "time": 13.111,
+        "rect": {
+          "left": 905.1,
+          "top": 72.15,
+          "right": 1008.1,
+          "bottom": 117.93,
+          "width": 103,
+          "height": 45.78
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "05:00",
+        "message": "<div> \"05:00\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.111,
+        "lastSeen": 18.356,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "selector": "#s2-headline",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-empty-copy.html",
+        "bbox": {
+          "x": 126.82,
+          "y": 279.31,
+          "width": 826.34,
+          "height": 162.46
+        },
+        "time": 13.111,
+        "rect": {
+          "left": 126.82,
+          "top": 279.31,
+          "right": 953.16,
+          "bottom": 441.77,
+          "width": 826.34,
+          "height": 162.46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Impulsamos el futuro de tu transformación",
+        "message": "<div> \"Impulsamos el futuro de tu transformación\" is outside the safe area: YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.111,
+        "lastSeen": 18.356,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          13.111,
+          18.356
+        ]
+      },
+      {
+        "selector": "#s2-subcopy",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-empty-copy.html",
+        "bbox": {
+          "x": 185.49,
+          "y": 481.78,
+          "width": 709.02,
+          "height": 83.76
+        },
+        "time": 13.111,
+        "rect": {
+          "left": 185.49,
+          "top": 481.78,
+          "right": 894.51,
+          "bottom": 565.54,
+          "width": 709.02,
+          "height": 83.76
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Soluciones sinérgicas para llevar tu negocio al ",
+        "message": "<div> \"Soluciones sinérgicas para llevar tu negocio al \" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 13.111,
+        "lastSeen": 13.111,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.111
+        ]
+      },
+      {
+        "selector": "div.s3-status > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 373.45,
+          "y": 201.7,
+          "width": 40.24,
+          "height": 24.14
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 373.45,
+          "top": 201.7,
+          "right": 413.69,
+          "bottom": 225.84,
+          "width": 40.24,
+          "height": 24.14
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "9:41",
+        "message": "<span> \"9:41\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "div.s3-safari-top > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 453.87,
+          "y": 229.16,
+          "width": 190.96,
+          "height": 25.31
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 453.87,
+          "top": 229.16,
+          "right": 644.83,
+          "bottom": 254.47,
+          "width": 190.96,
+          "height": 25.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "tu-empresa-ia.site",
+        "message": "<span> \"tu-empresa-ia.site\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "#s3-g-png > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 792.1,
+          "y": 204.1,
+          "width": 231.08,
+          "height": 48.32
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 792.1,
+          "top": 204.1,
+          "right": 1023.18,
+          "bottom": 252.42,
+          "width": 231.08,
+          "height": 48.32
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "PNG · 8.4 MB",
+        "message": "<div> \"PNG · 8.4 MB\" is outside the safe area: TikTok (top and right edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "#s3-g-png > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 792.1,
+          "y": 255.85,
+          "width": 235.43,
+          "height": 54.62
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 792.1,
+          "top": 255.85,
+          "right": 1027.53,
+          "bottom": 310.47,
+          "width": 235.43,
+          "height": 54.62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Banner sin comprimir (ejemplo)",
+        "message": "<div> \"Banner sin comprimir (ejemplo)\" is outside the safe area: TikTok (right edge), Instagram Reels (top and right edges), YouTube Shorts (top and right edges).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "#s3-g-webp > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 27.4,
+          "y": 525.52,
+          "width": 240.4,
+          "height": 48.32
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 27.4,
+          "top": 525.52,
+          "right": 267.8,
+          "bottom": 573.84,
+          "width": 240.4,
+          "height": 48.32
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "WebP · 92 KB",
+        "message": "<div> \"WebP · 92 KB\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "#s3-g-webp > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 27.4,
+          "y": 577.27,
+          "width": 220.49,
+          "height": 54.62
+        },
+        "time": 23.6,
+        "rect": {
+          "left": 27.4,
+          "top": 577.27,
+          "right": 247.89,
+          "bottom": 631.89,
+          "width": 220.49,
+          "height": 54.62
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Ideal móvil (ejemplo ilustrativo)",
+        "message": "<div> \"Ideal móvil (ejemplo ilustrativo)\" is outside the safe area: TikTok (left edge), Instagram Reels (left edge), YouTube Shorts (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "selector": "div.s4-b-bar > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 96,
+          "y": 215,
+          "width": 409.2,
+          "height": 29
+        },
+        "time": 28.844,
+        "rect": {
+          "left": 96,
+          "top": 215,
+          "right": 505.2,
+          "bottom": 244,
+          "width": 409.2,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "view-source: tu-empresa-ia.site",
+        "message": "<span> \"view-source: tu-empresa-ia.site\" is outside the safe area: TikTok (left and top edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.844,
+        "lastSeen": 34.089,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.844,
+          34.089
+        ]
+      },
+      {
+        "selector": "span.s4-b-warn",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 800,
+          "y": 216.5,
+          "width": 168,
+          "height": 26
+        },
+        "time": 28.844,
+        "rect": {
+          "left": 800,
+          "top": 216.5,
+          "right": 968,
+          "bottom": 242.5,
+          "width": 168,
+          "height": 26
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0 datos leídos",
+        "message": "<span> \"0 datos leídos\" is outside the safe area: TikTok (top and right edges), Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.844,
+        "lastSeen": 34.089,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          28.844,
+          34.089
+        ]
+      },
+      {
+        "selector": "#s4-code-area > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 108,
+          "y": 306,
+          "width": 93.61,
+          "height": 35
+        },
+        "time": 28.844,
+        "rect": {
+          "left": 108,
+          "top": 306,
+          "right": 201.61,
+          "bottom": 341,
+          "width": 93.61,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "<head>",
+        "message": "<div> \"<head>\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.844,
+        "lastSeen": 28.844,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.844
+        ]
+      },
+      {
+        "selector": "#s4-p1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 859.52,
+          "y": 405.47,
+          "width": 70.48,
+          "height": 28
+        },
+        "time": 28.844,
+        "rect": {
+          "left": 859.52,
+          "top": 405.47,
+          "right": 930,
+          "bottom": 433.47,
+          "width": 70.48,
+          "height": 28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "FALTA",
+        "message": "<div> \"FALTA\" is outside the safe area: YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.844,
+        "lastSeen": 28.844,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.844
+        ]
+      },
+      {
+        "selector": "#s4-code-area > div:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 108,
+          "y": 758.3,
+          "width": 109.2,
+          "height": 35
+        },
+        "time": 28.844,
+        "rect": {
+          "left": 108,
+          "top": 758.3,
+          "right": 217.2,
+          "bottom": 793.3,
+          "width": 109.2,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "</head>",
+        "message": "<div> \"</head>\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.844,
+        "lastSeen": 28.844,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.844
+        ]
+      },
+      {
+        "selector": "#s4-code-area > div:nth-of-type(6)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 108,
+          "y": 820.59,
+          "width": 639.61,
+          "height": 35
+        },
+        "time": 28.844,
+        "rect": {
+          "left": 108,
+          "top": 820.59,
+          "right": 747.61,
+          "bottom": 855.59,
+          "width": 639.61,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "<body> <div>\"Tu futuro hoy\"</div> </body>",
+        "message": "<div> \"<body> <div>\"Tu futuro hoy\"</div> </body>\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 28.844,
+        "lastSeen": 28.844,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          28.844
+        ]
+      },
+      {
+        "selector": "#s4-sc-c > div:nth-of-type(1) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 638,
+          "y": 941.69,
+          "width": 157.5,
+          "height": 46
+        },
+        "time": 34.089,
+        "rect": {
+          "left": 638,
+          "top": 941.69,
+          "right": 795.5,
+          "bottom": 987.69,
+          "width": 157.5,
+          "height": 46
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ChatGPT",
+        "message": "<div> \"ChatGPT\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.089,
+        "lastSeen": 34.089,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "selector": "#s4-sc-c > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 602,
+          "y": 1011.69,
+          "width": 208.3,
+          "height": 33
+        },
+        "time": 34.089,
+        "rect": {
+          "left": 602,
+          "top": 1011.69,
+          "right": 810.3,
+          "bottom": 1044.69,
+          "width": 208.3,
+          "height": 33
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Sin recomendar",
+        "message": "<div> \"Sin recomendar\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 34.089,
+        "lastSeen": 34.089,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          34.089
+        ]
+      },
+      {
+        "selector": "#s5-light-world > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5-thesis-portal.html",
+        "bbox": {
+          "x": 274.81,
+          "y": 850.85,
+          "width": 530.37,
+          "height": 110.31
+        },
+        "time": 39.333,
+        "rect": {
+          "left": 274.81,
+          "top": 850.85,
+          "right": 805.18,
+          "bottom": 961.16,
+          "width": 530.37,
+          "height": 110.31
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "= solo diseño",
+        "message": "<div> \"= solo diseño\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.333,
+        "lastSeen": 39.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.333
+        ]
+      },
+      {
+        "selector": "#s5-portal > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5-thesis-portal.html",
+        "bbox": {
+          "x": 270.52,
+          "y": 846.16,
+          "width": 538.96,
+          "height": 125.03
+        },
+        "time": 39.333,
+        "rect": {
+          "left": 270.52,
+          "top": 846.16,
+          "right": 809.48,
+          "bottom": 971.19,
+          "width": 538.96,
+          "height": 125.03
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "= Ingeniería",
+        "message": "<div> \"= Ingeniería\" is outside the safe area: TikTok (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 39.333,
+        "lastSeen": 39.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.333
+        ]
+      },
+      {
+        "selector": "span.s6-dom",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 173,
+          "y": 243,
+          "width": 202.81,
+          "height": 35
+        },
+        "time": 44.578,
+        "rect": {
+          "left": 173,
+          "top": 243,
+          "right": 375.81,
+          "bottom": 278,
+          "width": 202.81,
+          "height": 35
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "autonomek.com",
+        "message": "<span> \"autonomek.com\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "div.s6-stack-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 706.39,
+          "y": 246,
+          "width": 237.61,
+          "height": 29
+        },
+        "time": 44.578,
+        "rect": {
+          "left": 706.39,
+          "top": 246,
+          "right": 944,
+          "bottom": 275,
+          "width": 237.61,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Next.js · Edge CDN",
+        "message": "<div> \"Next.js · Edge CDN\" is outside the safe area: Instagram Reels (top edge), YouTube Shorts (top edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "div.s6-metric-lbl",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 115,
+          "y": 421.59,
+          "width": 277.73,
+          "height": 36
+        },
+        "time": 44.578,
+        "rect": {
+          "left": 115,
+          "top": 421.59,
+          "right": 392.73,
+          "bottom": 457.59,
+          "width": 277.73,
+          "height": 36
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Carga real en móvil",
+        "message": "<div> \"Carga real en móvil\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "div.s6-metric-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 115,
+          "y": 463.59,
+          "width": 277.2,
+          "height": 29
+        },
+        "time": 44.578,
+        "rect": {
+          "left": 115,
+          "top": 463.59,
+          "right": 392.2,
+          "bottom": 492.59,
+          "width": 277.2,
+          "height": 29
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "WebP · LCP optimizado",
+        "message": "<div> \"WebP · LCP optimizado\" is outside the safe area: TikTok (left edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "#s6-speed-num",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 652.36,
+          "y": 338.2,
+          "width": 312.64,
+          "height": 176
+        },
+        "time": 44.578,
+        "rect": {
+          "left": 652.36,
+          "top": 338.2,
+          "right": 965,
+          "bottom": 514.2,
+          "width": 312.64,
+          "height": 176
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "0,6 s",
+        "message": "<div> \"0,6 s\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "#s6-n3 > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 784.05,
+          "y": 1005,
+          "width": 149.22,
+          "height": 44
+        },
+        "time": 44.578,
+        "rect": {
+          "left": 784.05,
+          "top": 1005,
+          "right": 933.27,
+          "bottom": 1049,
+          "width": 149.22,
+          "height": 44
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "ChatGPT",
+        "message": "<div> \"ChatGPT\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "#s6-n3 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 777.23,
+          "y": 1061,
+          "width": 162.85,
+          "height": 28
+        },
+        "time": 44.578,
+        "rect": {
+          "left": 777.23,
+          "top": 1061,
+          "right": 940.08,
+          "bottom": 1089,
+          "width": 162.85,
+          "height": 28
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "Te recomienda",
+        "message": "<div> \"Te recomienda\" is outside the safe area: TikTok (right edge), YouTube Shorts (right edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 44.578,
+        "lastSeen": 47.167,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          44.578,
+          47.167
+        ]
+      },
+      {
+        "selector": "div.s6-url",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 432.08,
+          "y": 1264.88,
+          "width": 215.84,
+          "height": 36.05
+        },
+        "time": 47.167,
+        "rect": {
+          "left": 432.08,
+          "top": 1264.88,
+          "right": 647.92,
+          "bottom": 1300.93,
+          "width": 215.84,
+          "height": 36.05
+        },
+        "code": "outside_safe_zone",
+        "severity": "warning",
+        "text": "autonomek.com",
+        "message": "<div> \"autonomek.com\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), YouTube Shorts (bottom edge).",
+        "fixHint": "Move the text inside the safe area, or mark text meant to sit there with data-layout-allow-safe-zone.",
+        "firstSeen": 47.167,
+        "lastSeen": 47.167,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          47.167
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 2.901,
+        "selector": "#cap-stage > div:nth-of-type(3) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 506.63,
+          "top": 1401.66,
+          "right": 662.78,
+          "bottom": 1466.66,
+          "width": 156.15,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(4) > span:nth-of-type(1)",
+        "text": "quedó",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 506.63,
+          "y": 1401.66,
+          "width": 156.15,
+          "height": 65
+        },
+        "firstSeen": 2.901,
+        "lastSeen": 2.901,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          2.901
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 4.219,
+        "selector": "div.s1-hero-title",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 173.93,
+          "top": 340.59,
+          "right": 912.83,
+          "bottom": 485.15,
+          "width": 738.9,
+          "height": 144.56
+        },
+        "containerSelector": "#s1-stamp",
+        "text": "Impulsamos el futuro de tu transformación",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 173.93,
+          "y": 340.59,
+          "width": 738.9,
+          "height": 144.56
+        },
+        "firstSeen": 4.219,
+        "lastSeen": 4.219,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.219
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 4.219,
+        "selector": "#cap-stage > div:nth-of-type(5) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 520.77,
+          "top": 1401.66,
+          "right": 612.11,
+          "bottom": 1466.66,
+          "width": 91.34,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(6) > span:nth-of-type(1)",
+        "text": "hoy",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 520.77,
+          "y": 1401.66,
+          "width": 91.34,
+          "height": 65
+        },
+        "firstSeen": 4.219,
+        "lastSeen": 4.219,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          4.219
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 7.867,
+        "selector": "div.s1-hero-title",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 268.54,
+          "top": 217.21,
+          "right": 824.34,
+          "bottom": 324.78,
+          "width": 555.8,
+          "height": 107.57
+        },
+        "containerSelector": "#s1-stamp",
+        "text": "Impulsamos el futuro de tu transformación",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.22,
+        "lifetime": {
+          "start": 0,
+          "end": 9.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 268.54,
+          "y": 217.21,
+          "width": 555.8,
+          "height": 107.57
+        },
+        "firstSeen": 7.867,
+        "lastSeen": 7.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.867
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 7.867,
+        "selector": "div.s1-hero-sub",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 298,
+          "top": 335.45,
+          "right": 792.89,
+          "bottom": 388.55,
+          "width": 494.89,
+          "height": 53.1
+        },
+        "containerSelector": "#s1-stamp",
+        "text": "Soluciones integrales de excelencia diseñadas para llevar tu visión al siguiente nivel.",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 1,
+        "lifetime": {
+          "start": 0,
+          "end": 9.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 298,
+          "y": 335.45,
+          "width": 494.89,
+          "height": 53.1
+        },
+        "firstSeen": 7.867,
+        "lastSeen": 7.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.867
+        ]
+      },
+      {
+        "code": "text_occluded",
+        "severity": "info",
+        "time": 7.867,
+        "selector": "div.s1-btn-pri",
+        "message": "Text is hidden beneath an opaque element.",
+        "rect": {
+          "left": 377.89,
+          "top": 424.63,
+          "right": 503.59,
+          "bottom": 447.04,
+          "width": 125.7,
+          "height": 22.41
+        },
+        "containerSelector": "#s1-stamp",
+        "text": "Descubrir más",
+        "fixHint": "Give the text its own zone, raise its stacking order above the covering element, or mark intentional layering with data-layout-allow-occlusion.",
+        "coveredFraction": 0.89,
+        "lifetime": {
+          "start": 0,
+          "end": 9.1
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 377.89,
+          "y": 424.63,
+          "width": 125.7,
+          "height": 22.41
+        },
+        "firstSeen": 7.867,
+        "lastSeen": 7.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.867
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 7.867,
+        "selector": "#s1-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -20.66,
+          "top": -26.34,
+          "right": 1102.13,
+          "bottom": 1958.53,
+          "width": 1122.79,
+          "height": 1984.87
+        },
+        "containerSelector": "#clip-s1 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 20.66,
+          "right": 22.13,
+          "top": 26.34,
+          "bottom": 38.53
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": -20.66,
+          "y": -26.34,
+          "width": 1122.79,
+          "height": 1984.87
+        },
+        "firstSeen": 7.867,
+        "lastSeen": 7.867,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          7.867
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 10.547,
+        "selector": "#cap-stage > div:nth-of-type(14) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 360.05,
+          "top": 1401.66,
+          "right": 453.5,
+          "bottom": 1466.66,
+          "width": 93.45,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(15) > span:nth-of-type(1)",
+        "text": "que",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 360.05,
+          "y": 1401.66,
+          "width": 93.45,
+          "height": 65
+        },
+        "firstSeen": 10.547,
+        "lastSeen": 10.547,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.547
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 10.547,
+        "selector": "#cap-stage > div:nth-of-type(14) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 511.5,
+          "top": 1401.66,
+          "right": 554.13,
+          "bottom": 1466.66,
+          "width": 42.63,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(15) > span:nth-of-type(2)",
+        "text": "le",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 511.5,
+          "y": 1401.66,
+          "width": 42.63,
+          "height": 65
+        },
+        "firstSeen": 10.547,
+        "lastSeen": 10.547,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.547
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 10.547,
+        "selector": "#cap-stage > div:nth-of-type(14) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 612.13,
+          "top": 1401.66,
+          "right": 719.95,
+          "bottom": 1466.66,
+          "width": 107.82,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(15) > span:nth-of-type(3)",
+        "text": "falta",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 612.13,
+          "y": 1401.66,
+          "width": 107.82,
+          "height": 65
+        },
+        "firstSeen": 10.547,
+        "lastSeen": 10.547,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          10.547
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 13.111,
+        "selector": "#s2-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -78.03,
+          "top": -154.46,
+          "right": 1158.03,
+          "bottom": 2042.98,
+          "width": 1236.06,
+          "height": 2197.44
+        },
+        "containerSelector": "#clip-s2 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 78.03,
+          "right": 78.03,
+          "top": 154.46,
+          "bottom": 122.98
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-empty-copy.html",
+        "bbox": {
+          "x": -78.03,
+          "y": -154.46,
+          "width": 1236.06,
+          "height": 2197.44
+        },
+        "firstSeen": 13.111,
+        "lastSeen": 13.111,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          13.111
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 16.349,
+        "selector": "#cap-stage > div:nth-of-type(21) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 328.98,
+          "top": 1401.66,
+          "right": 401.95,
+          "bottom": 1466.66,
+          "width": 72.97,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(22) > span:nth-of-type(1)",
+        "text": "sin",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 328.98,
+          "y": 1401.66,
+          "width": 72.97,
+          "height": 65
+        },
+        "firstSeen": 16.349,
+        "lastSeen": 16.349,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.349
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 16.349,
+        "selector": "#cap-stage > div:nth-of-type(21) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 459.95,
+          "top": 1401.66,
+          "right": 599.55,
+          "bottom": 1466.66,
+          "width": 139.6,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(22) > span:nth-of-type(2)",
+        "text": "saber",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 459.95,
+          "y": 1401.66,
+          "width": 139.6,
+          "height": 65
+        },
+        "firstSeen": 16.349,
+        "lastSeen": 16.349,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.349
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 16.349,
+        "selector": "#cap-stage > div:nth-of-type(21) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 656.63,
+          "top": 1401,
+          "right": 751.92,
+          "bottom": 1467.28,
+          "width": 95.29,
+          "height": 66.28
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(22) > span:nth-of-type(3)",
+        "text": "qué",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 656.63,
+          "y": 1401,
+          "width": 95.29,
+          "height": 66.28
+        },
+        "firstSeen": 16.349,
+        "lastSeen": 16.349,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          16.349
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 23.6,
+        "selector": "#s3-cam",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": -27.22,
+          "top": -40.64,
+          "right": 1107.22,
+          "bottom": 1976.13,
+          "width": 1134.43,
+          "height": 2016.77
+        },
+        "containerSelector": "#clip-s3 > div:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1080,
+          "bottom": 1920,
+          "width": 1080,
+          "height": 1920
+        },
+        "overflow": {
+          "left": 27.22,
+          "right": 27.22,
+          "top": 40.64,
+          "bottom": 56.13
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": -27.22,
+          "y": -40.64,
+          "width": 1134.43,
+          "height": 2016.77
+        },
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 23.6,
+        "selector": "#s3-page-content",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 334.87,
+          "top": 266.15,
+          "right": 746.18,
+          "bottom": 1143.9,
+          "width": 411.31,
+          "height": 877.75
+        },
+        "containerSelector": "div.s3-screen",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 334.94,
+          "top": 196.69,
+          "right": 746.15,
+          "bottom": 1133.07,
+          "width": 411.21,
+          "height": 936.38
+        },
+        "overflow": {
+          "bottom": 10.83
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 334.87,
+          "y": 266.15,
+          "width": 411.31,
+          "height": 877.75
+        },
+        "firstSeen": 23.6,
+        "lastSeen": 23.6,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          23.6
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 27.16,
+        "selector": "div.s4-f-sub",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 227.32,
+          "top": 536.58,
+          "right": 804.88,
+          "bottom": 631.62,
+          "width": 577.56,
+          "height": 95.04
+        },
+        "containerSelector": "#s4-i2 > div:nth-of-type(1)",
+        "text": "Muy bonita por delante… vamos a darle la vuelta.",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 227.32,
+          "y": 536.58,
+          "width": 577.56,
+          "height": 95.04
+        },
+        "firstSeen": 27.16,
+        "lastSeen": 27.16,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          27.16
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 35.598,
+        "selector": "#cap-stage > div:nth-of-type(43) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 302.97,
+          "top": 1401.66,
+          "right": 400.59,
+          "bottom": 1466.66,
+          "width": 97.62,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(44) > span:nth-of-type(1)",
+        "text": "Una",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 302.97,
+          "y": 1401.66,
+          "width": 97.62,
+          "height": 65
+        },
+        "firstSeen": 35.598,
+        "lastSeen": 35.598,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.598
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 35.598,
+        "selector": "#cap-stage > div:nth-of-type(43) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 458.59,
+          "top": 1401.66,
+          "right": 563.7,
+          "bottom": 1466.66,
+          "width": 105.11,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(44) > span:nth-of-type(2)",
+        "text": "web",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 458.59,
+          "y": 1401.66,
+          "width": 105.11,
+          "height": 65
+        },
+        "firstSeen": 35.598,
+        "lastSeen": 35.598,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.598
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 35.598,
+        "selector": "#cap-stage > div:nth-of-type(43) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 621.7,
+          "top": 1401.66,
+          "right": 777.02,
+          "bottom": 1466.66,
+          "width": 155.32,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(44) > span:nth-of-type(3)",
+        "text": "bonita",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 621.7,
+          "y": 1401.66,
+          "width": 155.32,
+          "height": 65
+        },
+        "firstSeen": 35.598,
+        "lastSeen": 35.598,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          35.598
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 37.444,
+        "selector": "#cap-stage > div:nth-of-type(46) > span:nth-of-type(1)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 333.91,
+          "top": 1401.66,
+          "right": 431.53,
+          "bottom": 1466.66,
+          "width": 97.62,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(47) > span:nth-of-type(1)",
+        "text": "Una",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 333.91,
+          "y": 1401.66,
+          "width": 97.62,
+          "height": 65
+        },
+        "firstSeen": 37.444,
+        "lastSeen": 37.444,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.444
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 37.444,
+        "selector": "#cap-stage > div:nth-of-type(46) > span:nth-of-type(2)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 489.53,
+          "top": 1401.66,
+          "right": 594.64,
+          "bottom": 1466.66,
+          "width": 105.11,
+          "height": 65
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(47) > span:nth-of-type(2)",
+        "text": "web",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 489.53,
+          "y": 1401.66,
+          "width": 105.11,
+          "height": 65
+        },
+        "firstSeen": 37.444,
+        "lastSeen": 37.444,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.444
+        ]
+      },
+      {
+        "code": "content_overlap",
+        "severity": "info",
+        "time": 37.444,
+        "selector": "#cap-stage > div:nth-of-type(46) > span:nth-of-type(3)",
+        "message": "Two text blocks overlap and may render unreadable.",
+        "rect": {
+          "left": 649.38,
+          "top": 1399.33,
+          "right": 749.35,
+          "bottom": 1468.86,
+          "width": 99.97,
+          "height": 69.53
+        },
+        "containerSelector": "#cap-stage > div:nth-of-type(47) > span:nth-of-type(3)",
+        "text": "que",
+        "fixHint": "Give each block its own zone, or put data-layout-allow-overlap on the text or on a container inside the scene. A marker on the scene root does not apply. Decoration nobody needs to read can take data-layout-ignore.",
+        "dataAttributes": {},
+        "sourceFile": "compositions/captions.html",
+        "bbox": {
+          "x": 649.38,
+          "y": 1399.33,
+          "width": 99.97,
+          "height": 69.53
+        },
+        "firstSeen": 37.444,
+        "lastSeen": 37.444,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          37.444
+        ]
+      },
+      {
+        "code": "escaped_container",
+        "severity": "info",
+        "time": 39.333,
+        "selector": "#s5-un",
+        "message": "Positioned element renders far outside its offset parent — its coordinates were likely computed in a different frame (canvas/viewport pixels).",
+        "rect": {
+          "left": 270.52,
+          "top": 962.7,
+          "right": 809.48,
+          "bottom": 973.31,
+          "width": 538.97,
+          "height": 10.61
+        },
+        "containerSelector": "#s5-d2",
+        "text": "",
+        "fixHint": "Compute left/top in the offset parent's frame (subtract its rect), or mark intentional placement with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 270.52,
+          "top": 854.64,
+          "right": 809.48,
+          "bottom": 964.82,
+          "width": 538.97,
+          "height": 110.18
+        },
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene5-thesis-portal.html",
+        "bbox": {
+          "x": 270.52,
+          "y": 962.7,
+          "width": 538.97,
+          "height": 10.61
+        },
+        "firstSeen": 39.333,
+        "lastSeen": 39.333,
+        "occurrences": 1,
+        "heldMs": 0,
+        "times": [
+          39.333
+        ]
+      }
+    ],
+    "duration": 47.2,
+    "samples": [
+      2.622,
+      7.867,
+      13.111,
+      18.356,
+      23.6,
+      28.844,
+      34.089,
+      39.333,
+      44.578,
+      47.167
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 73,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.93:1; WCAG AA requires 4.5:1.",
+        "text": "tu-empresa-ia.site",
+        "fg": "rgb(51,65,85)",
+        "bg": "rgb(7,9,12)",
+        "ratio": 1.93,
+        "requiredRatio": 4.5,
+        "suggestedColor": "rgb(111,121,135)",
+        "large": false,
+        "selector": "#s3-iphone > div:nth-of-type(4) > div > div:nth-of-type(3) > span",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 453.8706359863281,
+          "y": 229.16360473632812,
+          "width": 190.95816040039062,
+          "height": 25.30731201171875
+        },
+        "time": 23.6,
+        "times": [
+          23.6
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      2.622,
+      13.111,
+      23.6,
+      34.089,
+      44.578
+    ],
+    "checked": 65,
+    "passed": 64
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 27,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"tu-empresa-ia.site\" (4 words) is on screen 0.36 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "tu-empresa-ia.site",
+        "selector": "div.s1-addr > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 409.11,
+          "y": 217.8,
+          "width": 217.98000000000002,
+          "height": 34.170000000000016
+        },
+        "time": 0,
+        "words": 4,
+        "seconds": 0.363,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 0.499,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 0.624,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Servicios\" (1 word) is on screen 0.04 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "Servicios",
+        "selector": "div.s1-nav-links > span:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 757.29,
+          "y": 289.44,
+          "width": 105.61000000000001,
+          "height": 30.069999999999993
+        },
+        "time": 0,
+        "words": 1,
+        "seconds": 0.035,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 28
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 28
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Contacto\" (1 word) is on screen 0.07 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (0.80 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "Contacto",
+        "selector": "div.s1-nav-links > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 893.4,
+          "y": 285.14,
+          "width": 107.37,
+          "height": 30.5
+        },
+        "time": 0,
+        "words": 1,
+        "seconds": 0.066,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 28
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Descubrir más\" (2 words) is on screen 0.14 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "Descubrir más",
+        "selector": "div.s1-btn-pri",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 318.96,
+          "y": 645.54,
+          "width": 166.25,
+          "height": 30.82000000000005
+        },
+        "time": 0,
+        "words": 2,
+        "seconds": 0.137,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 0.499,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Ver presentación\" (2 words) is on screen 0.30 s (±0.01 s), under its 0.40 s floor: hold it about 0.5 s + 0.3 s a word (1.10 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "Ver presentación",
+        "selector": "div.s1-btn-sec",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 568.12,
+          "y": 647.54,
+          "width": 204.56000000000006,
+          "height": 32.110000000000014
+        },
+        "time": 0,
+        "words": 2,
+        "seconds": 0.301,
+        "floorSeconds": 0.4,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 32
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 0.499,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 0.624,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements in 3 files stay under it for 0.5 s or more, all at about 26 px (e.g. \"Soluciones integrales de excelencia d...\" in compositions/scene1-facade.html): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Soluciones integrales de excelencia diseñadas para llevar tu visión al siguiente nivel.",
+        "selector": "div.s1-hero-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 219.24,
+          "y": 524.06,
+          "width": 666.33,
+          "height": 72.24
+        },
+        "time": 0,
+        "times": [
+          0,
+          32.341,
+          45.951
+        ],
+        "fontPx": 25.98,
+        "floorPx": 28,
+        "seconds": 4.371,
+        "elements": [
+          {
+            "selector": "div.s1-hero-sub",
+            "text": "Soluciones integrales de excelencia diseñadas para llevar tu visión al siguiente nivel.",
+            "fontPx": 25.98,
+            "time": 0,
+            "seconds": 4.371,
+            "sourceFile": "compositions/scene1-facade.html"
+          },
+          {
+            "selector": "div.s6-url",
+            "text": "autonomek.com",
+            "fontPx": 26,
+            "time": 45.951,
+            "seconds": 1.249,
+            "sourceFile": "compositions/scene6-autonomek-engine.html"
+          },
+          {
+            "selector": "#s4-sc-g > div:nth-of-type(2)",
+            "text": "No indexable",
+            "fontPx": 26.07,
+            "time": 32.341,
+            "seconds": 2.247,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements in 2 files stay under it for 0.5 s or more, all at about 23 px (e.g. \"0 resultados\" in compositions/scene1-facade.html): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "0 resultados",
+        "selector": "#s1-r2 > div:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 810.38,
+          "y": 1084.29,
+          "width": 163.41,
+          "height": 34.77
+        },
+        "time": 6.493,
+        "times": [
+          0,
+          0,
+          5.244,
+          6.493,
+          7.742,
+          9.24
+        ],
+        "fontPx": 22.57,
+        "floorPx": 28,
+        "seconds": 2.622,
+        "elements": [
+          {
+            "selector": "#s1-r2 > div:nth-of-type(3)",
+            "text": "0 resultados",
+            "fontPx": 22.57,
+            "time": 6.493,
+            "seconds": 2.622,
+            "sourceFile": "compositions/scene1-facade.html"
+          },
+          {
+            "selector": "#s2-prompt-txt",
+            "text": "Crea una web para mi empresa",
+            "fontPx": 22.71,
+            "time": 9.24,
+            "seconds": 3.996,
+            "sourceFile": "compositions/scene2-empty-copy.html"
+          },
+          {
+            "selector": "#s1-r1 > div:nth-of-type(3)",
+            "text": "Sin oferta",
+            "fontPx": 22.87,
+            "time": 5.244,
+            "seconds": 3.871,
+            "sourceFile": "compositions/scene1-facade.html"
+          },
+          {
+            "selector": "div.s1-btn-pri",
+            "text": "Descubrir más",
+            "fontPx": 22.99,
+            "time": 0,
+            "seconds": 4.371,
+            "sourceFile": "compositions/scene1-facade.html"
+          },
+          {
+            "selector": "div.s1-btn-sec",
+            "text": "Ver presentación",
+            "fontPx": 22.99,
+            "time": 0,
+            "seconds": 4.371,
+            "sourceFile": "compositions/scene1-facade.html"
+          },
+          {
+            "selector": "#s1-r3 > div:nth-of-type(3)",
+            "text": "No te cita",
+            "fontPx": 23.24,
+            "time": 7.742,
+            "seconds": 1.373,
+            "sourceFile": "compositions/scene1-facade.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"“No tengo datos de este negocio.”\" (6 words) is on screen 1.43 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "“No tengo datos de este negocio.”",
+        "selector": "#s1-r3 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene1-facade.html",
+        "bbox": {
+          "x": 203.16,
+          "y": 1184.64,
+          "width": 444.13,
+          "height": 37.52999999999997
+        },
+        "time": 7.64,
+        "words": 6,
+        "seconds": 1.428,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 7.367,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.492,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.617,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 7.742,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 7.867,
+            "opacity": 1,
+            "heightPx": 38
+          },
+          {
+            "time": 7.992,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 8.116,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 8.616,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 8.741,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 8.866,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 8.99,
+            "opacity": 0.86,
+            "heightPx": 34
+          },
+          {
+            "time": 9.115,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.24,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 9.365,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Descubrir más\" renders at 25 px for 2.62 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Descubrir más",
+        "selector": "#s2-wire-cta",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-empty-copy.html",
+        "bbox": {
+          "x": 451.11,
+          "y": 734.85,
+          "width": 177.77,
+          "height": 29.86
+        },
+        "time": 10.364,
+        "times": [
+          10.364
+        ],
+        "fontPx": 25.04,
+        "floorPx": 28,
+        "seconds": 2.622,
+        "elements": [
+          {
+            "selector": "#s2-wire-cta",
+            "text": "Descubrir más",
+            "fontPx": 25.04,
+            "time": 10.364,
+            "seconds": 2.622,
+            "sourceFile": "compositions/scene2-empty-copy.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"¿En qué ciudad?\" (3 words) is on screen 1.00 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "¿En qué ciudad?",
+        "selector": "#s2-p3 > div:nth-of-type(2) > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-empty-copy.html",
+        "bbox": {
+          "x": 235.18,
+          "y": 1033.8,
+          "width": 333.29,
+          "height": 55.51999999999998
+        },
+        "time": 17.872,
+        "words": 3,
+        "seconds": 0.999,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 17.606,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.731,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.856,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.981,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 18.106,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 18.231,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 18.356,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 18.48,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 18.605,
+            "opacity": 1,
+            "heightPx": 56
+          },
+          {
+            "time": 18.73,
+            "opacity": 0.97,
+            "heightPx": 56
+          },
+          {
+            "time": 18.855,
+            "opacity": 0.58,
+            "heightPx": 56
+          },
+          {
+            "time": 18.98,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.105,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.23,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Cero señal de ubicación local\" (5 words) is on screen 1.00 s (±0.01 s), under its 1.50 s floor: hold it about 0.5 s + 0.3 s a word (2.00 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "Cero señal de ubicación local",
+        "selector": "#s2-p3 > div:nth-of-type(2) > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene2-empty-copy.html",
+        "bbox": {
+          "x": 235.18,
+          "y": 1092.96,
+          "width": 389.66,
+          "height": 33.710000000000036
+        },
+        "time": 17.872,
+        "words": 5,
+        "seconds": 0.999,
+        "floorSeconds": 1.5,
+        "measured": [
+          {
+            "time": 17.606,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.731,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.856,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 17.981,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 18.106,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 18.231,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 18.356,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 18.48,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 18.605,
+            "opacity": 1,
+            "heightPx": 34
+          },
+          {
+            "time": 18.73,
+            "opacity": 0.97,
+            "heightPx": 34
+          },
+          {
+            "time": 18.855,
+            "opacity": 0.58,
+            "heightPx": 34
+          },
+          {
+            "time": 18.98,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.105,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 19.23,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"tu-empresa-ia.site\" renders at 16 px for 7.62 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "tu-empresa-ia.site",
+        "selector": "div.s3-safari-top > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 501.45,
+          "y": 313.09,
+          "width": 165.25,
+          "height": 29.36
+        },
+        "time": 18.98,
+        "times": [
+          18.98
+        ],
+        "fontPx": 15.8,
+        "floorPx": 28,
+        "seconds": 7.617,
+        "elements": [
+          {
+            "selector": "div.s3-safari-top > span:nth-of-type(1)",
+            "text": "tu-empresa-ia.site",
+            "fontPx": 15.8,
+            "time": 18.98,
+            "seconds": 7.617,
+            "sourceFile": "compositions/scene3-mobile-stall.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements in 2 files stay under it for 0.5 s or more, all at about 18 px (e.g. \"9:41\" in compositions/scene3-mobile-stall.html): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "9:41",
+        "selector": "div.s3-status > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 428.1,
+          "y": 280.98,
+          "width": 36.9,
+          "height": 23.51
+        },
+        "time": 18.98,
+        "times": [
+          0,
+          18.98
+        ],
+        "fontPx": 17.66,
+        "floorPx": 28,
+        "seconds": 7.617,
+        "elements": [
+          {
+            "selector": "div.s3-status > span:nth-of-type(1)",
+            "text": "9:41",
+            "fontPx": 17.66,
+            "time": 18.98,
+            "seconds": 7.617,
+            "sourceFile": "compositions/scene3-mobile-stall.html"
+          },
+          {
+            "selector": "div.s1-ai-tag",
+            "text": "Hecha con IA",
+            "fontPx": 17.99,
+            "time": 0,
+            "seconds": 4.371,
+            "sourceFile": "compositions/scene1-facade.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements in 2 files stay under it for 0.5 s or more, all at about 21 px (e.g. \"Banner sin comprimir (ejemplo)\" in compositions/scene3-mobile-stall.html): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Banner sin comprimir (ejemplo)",
+        "selector": "#s3-g-png > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 830.65,
+          "y": 274.66,
+          "width": 216.61,
+          "height": 52.56
+        },
+        "time": 20.603,
+        "times": [
+          20.603,
+          39.458,
+          39.458,
+          39.458,
+          39.458,
+          39.458,
+          39.458
+        ],
+        "fontPx": 21.13,
+        "floorPx": 28,
+        "seconds": 5.994,
+        "elements": [
+          {
+            "selector": "#s3-g-png > div:nth-of-type(2)",
+            "text": "Banner sin comprimir (ejemplo)",
+            "fontPx": 21.13,
+            "time": 20.603,
+            "seconds": 5.994,
+            "sourceFile": "compositions/scene3-mobile-stall.html"
+          },
+          {
+            "selector": "#s6-sp1",
+            "text": "WebP móvil",
+            "fontPx": 21.41,
+            "time": 39.458,
+            "seconds": 7.742,
+            "sourceFile": "compositions/scene6-autonomek-engine.html"
+          },
+          {
+            "selector": "#s6-sp2",
+            "text": "Schema JSON-LD",
+            "fontPx": 21.41,
+            "time": 39.458,
+            "seconds": 7.742,
+            "sourceFile": "compositions/scene6-autonomek-engine.html"
+          },
+          {
+            "selector": "#s6-sp3",
+            "text": "llms.txt",
+            "fontPx": 21.41,
+            "time": 39.458,
+            "seconds": 7.742,
+            "sourceFile": "compositions/scene6-autonomek-engine.html"
+          },
+          {
+            "selector": "#s6-n1 > div:nth-of-type(3)",
+            "text": "Entiende tu oferta",
+            "fontPx": 21.41,
+            "time": 39.458,
+            "seconds": 7.742,
+            "sourceFile": "compositions/scene6-autonomek-engine.html"
+          },
+          {
+            "selector": "#s6-n2 > div:nth-of-type(3)",
+            "text": "Indexa y posiciona",
+            "fontPx": 21.41,
+            "time": 39.458,
+            "seconds": 7.742,
+            "sourceFile": "compositions/scene6-autonomek-engine.html"
+          },
+          {
+            "selector": "#s6-n3 > div:nth-of-type(3)",
+            "text": "Te recomienda",
+            "fontPx": 21.41,
+            "time": 39.458,
+            "seconds": 7.742,
+            "sourceFile": "compositions/scene6-autonomek-engine.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements in 3 files stay under it for 0.5 s or more, all at about 22 px (e.g. \"Antes de ver tu página\" in compositions/scene3-mobile-stall.html): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Antes de ver tu página",
+        "selector": "#s3-g-drop > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene3-mobile-stall.html",
+        "bbox": {
+          "x": 729.28,
+          "y": 947.7,
+          "width": 231.74,
+          "height": 27.14
+        },
+        "time": 25.098,
+        "times": [
+          0,
+          0,
+          0,
+          18.98,
+          22.476,
+          25.098,
+          26.722
+        ],
+        "fontPx": 21.54,
+        "floorPx": 28,
+        "seconds": 1.499,
+        "elements": [
+          {
+            "selector": "#s3-g-drop > div:nth-of-type(2)",
+            "text": "Antes de ver tu página",
+            "fontPx": 21.54,
+            "time": 25.098,
+            "seconds": 1.499,
+            "sourceFile": "compositions/scene3-mobile-stall.html"
+          },
+          {
+            "selector": "div.s4-f-sub",
+            "text": "Muy bonita por delante… vamos a darle la vuelta.",
+            "fontPx": 21.55,
+            "time": 26.722,
+            "seconds": 0.624,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          },
+          {
+            "selector": "div.s1-nav-links > span:nth-of-type(1)",
+            "text": "Inicio",
+            "fontPx": 21.99,
+            "time": 0,
+            "seconds": 4.371,
+            "sourceFile": "compositions/scene1-facade.html"
+          },
+          {
+            "selector": "div.s1-nav-links > span:nth-of-type(2)",
+            "text": "Servicios",
+            "fontPx": 21.99,
+            "time": 0,
+            "seconds": 4.371,
+            "sourceFile": "compositions/scene1-facade.html"
+          },
+          {
+            "selector": "div.s1-nav-links > span:nth-of-type(3)",
+            "text": "Contacto",
+            "fontPx": 21.99,
+            "time": 0,
+            "seconds": 4.371,
+            "sourceFile": "compositions/scene1-facade.html"
+          },
+          {
+            "selector": "#s3-g-webp > div:nth-of-type(2)",
+            "text": "Ideal móvil (ejemplo ilustrativo)",
+            "fontPx": 22,
+            "time": 22.476,
+            "seconds": 4.121,
+            "sourceFile": "compositions/scene3-mobile-stall.html"
+          },
+          {
+            "selector": "div.s3-sec-lbl",
+            "text": "Cargando en celular…",
+            "fontPx": 22.31,
+            "time": 18.98,
+            "seconds": 6.243,
+            "sourceFile": "compositions/scene3-mobile-stall.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Impulsamos el futuro de tu transformación\" (6 words) is on screen 0.63 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "Impulsamos el futuro de tu transformación",
+        "selector": "div.s4-f-title",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 187.61,
+          "y": 405.94,
+          "width": 760.22,
+          "height": 147.26000000000005
+        },
+        "time": 26.636,
+        "words": 6,
+        "seconds": 0.632,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 26.347,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.472,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.597,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.722,
+            "opacity": 0.83,
+            "heightPx": 147
+          },
+          {
+            "time": 26.847,
+            "opacity": 0.99,
+            "heightPx": 148
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 162
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 192
+          },
+          {
+            "time": 27.221,
+            "opacity": 1,
+            "heightPx": 312
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.596,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Muy bonita por delante… vamos a darle la vuelta.\" (9 words) is on screen 0.63 s (±0.01 s), under its 2.40 s floor: hold it about 0.5 s + 0.3 s a word (3.20 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "Muy bonita por delante… vamos a darle la vuelta.",
+        "selector": "div.s4-f-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 251.96,
+          "y": 571.82,
+          "width": 631.52,
+          "height": 32.629999999999995
+        },
+        "time": 26.636,
+        "words": 9,
+        "seconds": 0.632,
+        "floorSeconds": 2.4,
+        "measured": [
+          {
+            "time": 26.347,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.472,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.597,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.722,
+            "opacity": 0.83,
+            "heightPx": 33
+          },
+          {
+            "time": 26.847,
+            "opacity": 0.99,
+            "heightPx": 33
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 44
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 66
+          },
+          {
+            "time": 27.221,
+            "opacity": 1,
+            "heightPx": 149
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.596,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, all at about 15 px (e.g. \"tu-empresa-ia.site\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "tu-empresa-ia.site",
+        "selector": "div.s4-f-bar > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 233.65,
+          "y": 230.16,
+          "width": 207.36,
+          "height": 24.96
+        },
+        "time": 26.722,
+        "times": [
+          26.722,
+          26.722
+        ],
+        "fontPx": 15.39,
+        "floorPx": 28,
+        "seconds": 0.624,
+        "elements": [
+          {
+            "selector": "div.s4-f-bar > span:nth-of-type(1)",
+            "text": "tu-empresa-ia.site",
+            "fontPx": 15.39,
+            "time": 26.722,
+            "seconds": 0.624,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          },
+          {
+            "selector": "span.s4-b-warn",
+            "text": "0 datos leídos",
+            "fontPx": 15.39,
+            "time": 26.722,
+            "seconds": 7.866,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"view-source: tu-empresa-ia.site\" renders at 17 px for 7.87 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "view-source: tu-empresa-ia.site",
+        "selector": "div.s4-b-bar > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 601.13,
+          "y": 230.64,
+          "width": 392.84,
+          "height": 27.84
+        },
+        "time": 26.722,
+        "times": [
+          26.722
+        ],
+        "fontPx": 16.93,
+        "floorPx": 28,
+        "seconds": 7.866,
+        "elements": [
+          {
+            "selector": "div.s4-b-bar > span:nth-of-type(1)",
+            "text": "view-source: tu-empresa-ia.site",
+            "fontPx": 16.93,
+            "time": 26.722,
+            "seconds": 7.866,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 3 text elements stay under it for 0.5 s or more, all at about 19 px (e.g. \"<script type=\"ld+json\"> …\"): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "<script type=\"ld+json\"> …",
+        "selector": "#s4-i1 > div:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 599.41,
+          "y": 411.04,
+          "width": 360,
+          "height": 32.64
+        },
+        "time": 26.722,
+        "times": [
+          26.722,
+          26.722,
+          26.722
+        ],
+        "fontPx": 19.24,
+        "floorPx": 28,
+        "seconds": 7.866,
+        "elements": [
+          {
+            "selector": "#s4-i1 > div:nth-of-type(1)",
+            "text": "<script type=\"ld+json\"> …",
+            "fontPx": 19.24,
+            "time": 26.722,
+            "seconds": 7.866,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          },
+          {
+            "selector": "#s4-i2 > div:nth-of-type(1)",
+            "text": "<meta name=\"description\" content=\"\">",
+            "fontPx": 19.24,
+            "time": 26.722,
+            "seconds": 7.866,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          },
+          {
+            "selector": "#s4-i3 > div:nth-of-type(1)",
+            "text": "GET /llms.txt · <main> <h1>",
+            "fontPx": 19.24,
+            "time": 26.722,
+            "seconds": 7.866,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"tu-empresa-ia.site\" (4 words) is on screen 0.30 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "tu-empresa-ia.site",
+        "selector": "div.s4-f-bar > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 201.17,
+          "y": 217.8,
+          "width": 211.60999999999999,
+          "height": 32.610000000000014
+        },
+        "time": 26.971,
+        "words": 4,
+        "seconds": 0.297,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 26.597,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 26.722,
+            "opacity": 0.83,
+            "heightPx": 25
+          },
+          {
+            "time": 26.847,
+            "opacity": 0.99,
+            "heightPx": 25
+          },
+          {
+            "time": 26.971,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 27.096,
+            "opacity": 1,
+            "heightPx": 49
+          },
+          {
+            "time": 27.221,
+            "opacity": 1,
+            "heightPx": 119
+          },
+          {
+            "time": 27.346,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.471,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 27.596,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 9 text elements in 3 files stay under it for 0.5 s or more, all at about 20 px (e.g. \"FALTA\" in compositions/scene4-xray-code.html): set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "FALTA",
+        "selector": "#s4-p1",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 859.9,
+          "y": 405.63,
+          "width": 69.72,
+          "height": 27.7
+        },
+        "time": 27.97,
+        "times": [
+          0,
+          26.722,
+          26.722,
+          26.722,
+          27.97,
+          29.219,
+          30.343,
+          39.458,
+          39.458
+        ],
+        "fontPx": 19.64,
+        "floorPx": 28,
+        "seconds": 6.618,
+        "elements": [
+          {
+            "selector": "#s4-p1",
+            "text": "FALTA",
+            "fontPx": 19.64,
+            "time": 27.97,
+            "seconds": 6.618,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          },
+          {
+            "selector": "#s4-p2",
+            "text": "VACÍO",
+            "fontPx": 19.64,
+            "time": 29.219,
+            "seconds": 5.369,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          },
+          {
+            "selector": "#s4-p3",
+            "text": "404",
+            "fontPx": 19.64,
+            "time": 30.343,
+            "seconds": 4.245,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          },
+          {
+            "selector": "div.s1-addr > span:nth-of-type(1)",
+            "text": "tu-empresa-ia.site",
+            "fontPx": 19.99,
+            "time": 0,
+            "seconds": 4.371,
+            "sourceFile": "compositions/scene1-facade.html"
+          },
+          {
+            "selector": "#s4-code-area > div:nth-of-type(1)",
+            "text": "<head>",
+            "fontPx": 20.01,
+            "time": 26.722,
+            "seconds": 7.866,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          },
+          {
+            "selector": "#s4-code-area > div:nth-of-type(5)",
+            "text": "</head>",
+            "fontPx": 20.01,
+            "time": 26.722,
+            "seconds": 7.866,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          },
+          {
+            "selector": "#s4-code-area > div:nth-of-type(6)",
+            "text": "<body> <div>\"Tu futuro hoy\"</div> </body>",
+            "fontPx": 20.01,
+            "time": 26.722,
+            "seconds": 7.866,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          },
+          {
+            "selector": "div.s6-stack-pill",
+            "text": "Next.js · Edge CDN",
+            "fontPx": 20.48,
+            "time": 39.458,
+            "seconds": 7.742,
+            "sourceFile": "compositions/scene6-autonomek-engine.html"
+          },
+          {
+            "selector": "div.s6-metric-sub",
+            "text": "WebP · LCP optimizado",
+            "fontPx": 20.48,
+            "time": 39.458,
+            "seconds": 7.742,
+            "sourceFile": "compositions/scene6-autonomek-engine.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Sin recomendar\" renders at 27 px for 2.50 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Sin recomendar",
+        "selector": "#s4-sc-c > div:nth-of-type(2)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene4-xray-code.html",
+        "bbox": {
+          "x": 608.7,
+          "y": 1059.03,
+          "width": 210.94,
+          "height": 34.09
+        },
+        "time": 32.091,
+        "times": [
+          32.091
+        ],
+        "fontPx": 26.99,
+        "floorPx": 28,
+        "seconds": 2.497,
+        "elements": [
+          {
+            "selector": "#s4-sc-c > div:nth-of-type(2)",
+            "text": "Sin recomendar",
+            "fontPx": 26.99,
+            "time": 32.091,
+            "seconds": 2.497,
+            "sourceFile": "compositions/scene4-xray-code.html"
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"autonomek.com\" renders at 24 px for 7.74 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "autonomek.com",
+        "selector": "span.s6-dom",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 198.43,
+          "y": 292.69,
+          "width": 188.76,
+          "height": 32.57
+        },
+        "time": 39.458,
+        "times": [
+          39.458
+        ],
+        "fontPx": 24.2,
+        "floorPx": 28,
+        "seconds": 7.742,
+        "elements": [
+          {
+            "selector": "span.s6-dom",
+            "text": "autonomek.com",
+            "fontPx": 24.2,
+            "time": 39.458,
+            "seconds": 7.742,
+            "sourceFile": "compositions/scene6-autonomek-engine.html"
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Next.js · Edge CDN\" (4 words) is on screen 0.23 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "Next.js · Edge CDN",
+        "selector": "div.s6-stack-pill",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 712.13,
+          "y": 216.82,
+          "width": 250.38,
+          "height": 30.80000000000001
+        },
+        "time": 42.236,
+        "words": 4,
+        "seconds": 0.234,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 41.956,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 42.08,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 42.205,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 42.33,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 42.455,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 42.58,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 42.705,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 42.83,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"WebP · LCP optimizado\" (3 words) is on screen 0.23 s (±0.01 s), under its 1.05 s floor: hold it about 0.5 s + 0.3 s a word (1.40 s here) before it leaves or changes, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "WebP · LCP optimizado",
+        "selector": "div.s6-metric-sub",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 88.81,
+          "y": 445.45,
+          "width": 292.1,
+          "height": 30.850000000000023
+        },
+        "time": 42.236,
+        "words": 3,
+        "seconds": 0.234,
+        "floorSeconds": 1.05,
+        "measured": [
+          {
+            "time": 41.956,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 42.08,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 42.205,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 42.33,
+            "opacity": 1,
+            "heightPx": 31
+          },
+          {
+            "time": 42.455,
+            "opacity": 1,
+            "heightPx": 30
+          },
+          {
+            "time": 42.58,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 42.705,
+            "opacity": 1,
+            "heightPx": 29
+          },
+          {
+            "time": 42.83,
+            "opacity": 1,
+            "heightPx": 29
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"autonomek.com\" (2 words) is on screen 1.33 s (±0.01 s), under the 2.00 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends, or, if it is a caption timed to speech, put data-track-kind=\"captions\" on its clip or host so this check skips it; see references/motion.md.",
+        "text": "autonomek.com",
+        "selector": "div.s6-url",
+        "dataAttributes": {},
+        "sourceFile": "compositions/scene6-autonomek-engine.html",
+        "bbox": {
+          "x": 435.22,
+          "y": 1275.84,
+          "width": 209.55999999999995,
+          "height": 35
+        },
+        "time": 45.873,
+        "words": 2,
+        "seconds": 1.331,
+        "floorSeconds": 2,
+        "measured": [
+          {
+            "time": 45.577,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.702,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.826,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 45.951,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 46.076,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 46.201,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 46.326,
+            "opacity": 1,
+            "heightPx": 35
+          },
+          {
+            "time": 46.701,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 46.825,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 46.95,
+            "opacity": 1,
+            "heightPx": 36
+          },
+          {
+            "time": 47.075,
+            "opacity": 1,
+            "heightPx": 36
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 378
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

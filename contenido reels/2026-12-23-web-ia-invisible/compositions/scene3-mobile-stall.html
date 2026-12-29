@@ -1,0 +1,421 @@
+<template>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    #s3-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        radial-gradient(880px 760px at 50% 34%, rgba(255, 255, 255, 0.95) 0%, rgba(236, 239, 244, 0) 68%),
+        radial-gradient(600px 520px at 18% 72%, rgba(190, 18, 60, 0.08) 0%, transparent 70%),
+        #ECEFF4;
+      font-family: 'Inter', sans-serif;
+    }
+    #s3-cam {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      transform-origin: 50% 42%;
+    }
+    #s3-phone-stage {
+      position: absolute;
+      left: 326px;
+      top: 204px;
+      width: 428px;
+      height: 926px;
+      perspective: 1500px;
+    }
+    /* Authentic 9:19.5 Titanium iPhone chassis */
+    #s3-iphone {
+      position: relative;
+      width: 428px;
+      height: 926px;
+      border-radius: 62px;
+      background: linear-gradient(145deg, #4B5563 0%, #94A3B8 24%, #1E293B 62%, #64748B 100%);
+      padding: 7px;
+      box-shadow:
+        0 48px 98px -22px rgba(15, 23, 42, 0.42),
+        0 18px 34px -14px rgba(15, 23, 42, 0.22);
+      transform-origin: 50% 50%;
+    }
+    .s3-btn-vol1, .s3-btn-vol2, .s3-btn-pwr {
+      position: absolute;
+      background: #475569;
+      border-radius: 4px;
+    }
+    .s3-btn-vol1 { left: -6px; top: 204px; width: 6px; height: 64px; }
+    .s3-btn-vol2 { left: -6px; top: 288px; width: 6px; height: 64px; }
+    .s3-btn-pwr  { right: -6px; top: 244px; width: 6px; height: 98px; }
+    .s3-bezel {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 60px;
+      background: #07090C;
+      padding: 13px;
+      overflow: hidden;
+    }
+    .s3-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 48px;
+      background: #FFFFFF;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .s3-island {
+      position: absolute;
+      left: 50%;
+      top: 14px;
+      width: 136px;
+      height: 36px;
+      margin-left: -68px;
+      border-radius: 99px;
+      background: #07090C;
+      z-index: 25;
+    }
+    .s3-status {
+      height: 64px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 19px;
+      font-weight: 700;
+      color: #0F172A;
+    }
+    .s3-safari-top {
+      height: 50px;
+      margin: 0 14px 8px;
+      border-radius: 14px;
+      background: #F1F5F9;
+      padding: 0 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      color: #334155;
+      font-weight: 600;
+    }
+    #s3-back-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0F172A;
+      position: relative;
+    }
+    .s3-load-rail {
+      height: 5px;
+      width: 100%;
+      background: #E2E8F0;
+      position: relative;
+      overflow: hidden;
+    }
+    #s3-load-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 24%;
+      background: #2563EB;
+      transform-origin: 0% 50%;
+    }
+    #s3-page-content {
+      position: relative;
+      flex: 1;
+      padding: 26px 24px 70px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      background: #FFFFFF;
+    }
+    .s3-hero-frame {
+      position: relative;
+      width: 100%;
+      height: 292px;
+      border-radius: 20px;
+      background: #E2E8F0;
+      overflow: hidden;
+    }
+    #s3-hero-slice {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 0%;
+      background: linear-gradient(125deg, #312E81 0%, #4F46E5 55%, #0284C7 100%);
+      overflow: hidden;
+    }
+    .s3-skel-bar {
+      position: absolute;
+      left: 24px;
+      right: 24px;
+      height: 22px;
+      border-radius: 8px;
+      background: #CBD5E1;
+    }
+    .s3-timer-wrap {
+      margin: 8px auto 0;
+      text-align: center;
+    }
+    #s3-sec-num {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 98px;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: #D97706;
+    }
+    .s3-sec-lbl {
+      margin-top: 8px;
+      font-size: 24px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .s3-spinner {
+      margin: 10px auto 0;
+      width: 58px;
+      height: 58px;
+    }
+    .s3-skel-card {
+      height: 76px;
+      border-radius: 16px;
+      background: #F1F5F9;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .s3-home-ind {
+      position: absolute;
+      left: 50%;
+      bottom: 14px;
+      width: 152px;
+      height: 6px;
+      margin-left: -76px;
+      border-radius: 99px;
+      background: #0F172A;
+    }
+    /* Tap indicator */
+    #s3-tap {
+      position: absolute;
+      left: 16px;
+      top: 64px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(190, 18, 60, 0.28);
+      border: 4px solid #BE123C;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 30;
+    }
+    /* Liquid Glass readout plaques */
+    .s3-glass {
+      position: absolute;
+      padding: 22px 26px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px) saturate(140%);
+      box-shadow:
+        0 26px 52px -18px rgba(15, 23, 42, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      opacity: 0;
+      visibility: hidden;
+      z-index: 28;
+    }
+    #s3-g-png {
+      right: 26px;
+      top: 214px;
+      width: 300px;
+    }
+    #s3-g-webp {
+      left: 26px;
+      top: 520px;
+      width: 294px;
+      background: rgba(11, 16, 14, 0.94);
+      color: #F1F6F3;
+      box-shadow: 0 28px 54px -18px rgba(5, 7, 6, 0.42);
+    }
+    #s3-g-drop {
+      right: 28px;
+      top: 862px;
+      width: 360px;
+      background: #BE123C;
+      color: #FFFFFF;
+      box-shadow: 0 28px 56px -16px rgba(190, 18, 60, 0.48);
+    }
+    .s3-g-val {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+    .s3-g-sub {
+      margin-top: 6px;
+      font-size: 22px;
+      font-weight: 500;
+      color: #475569;
+    }
+    #s3-g-webp .s3-g-val { color: #55D099; }
+    #s3-g-webp .s3-g-sub { color: #A4CEBB; }
+    #s3-g-drop .s3-g-sub { color: #FFE4E6; }
+  </style>
+
+  <div id="s3-root" data-composition-id="scene3" data-start="18.90" data-duration="7.70" data-width="1080" data-height="1920">
+    <svg id="fx-s3" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:40;"></svg>
+    <div id="s3-cam">
+      <div id="s3-phone-stage">
+        <div id="s3-iphone" data-ui="true">
+          <div class="s3-btn-vol1"></div>
+          <div class="s3-btn-vol2"></div>
+          <div class="s3-btn-pwr"></div>
+          <div class="s3-bezel">
+            <div class="s3-screen">
+              <div class="s3-island"></div>
+              <div class="s3-status">
+                <span>9:41</span>
+                <svg width="64" height="18" viewBox="0 0 64 18" fill="#0F172A">
+                  <rect x="0" y="10" width="5" height="7" rx="1"/>
+                  <rect x="7" y="7" width="5" height="10" rx="1"/>
+                  <rect x="14" y="4" width="5" height="13" rx="1"/>
+                  <rect x="21" y="1" width="5" height="16" rx="1"/>
+                  <rect x="34" y="3" width="24" height="12" rx="3" fill="none" stroke="#0F172A" stroke-width="2"/>
+                  <rect x="37" y="6" width="16" height="6" rx="1"/>
+                  <rect x="60" y="6.5" width="2.5" height="5" rx="1"/>
+                </svg>
+              </div>
+              <div class="s3-safari-top">
+                <div id="s3-back-btn">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                </div>
+                <span style="flex:1; text-align:center; font-family:'JetBrainsMono', monospace; font-size:14px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">tu-empresa-ia.site</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="2.3" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+              </div>
+              <div class="s3-load-rail"><div id="s3-load-fill"></div></div>
+
+              <div id="s3-tap"></div>
+
+              <div id="s3-page-content">
+                <div class="s3-hero-frame">
+                  <div class="s3-skel-bar" style="top:136px; width:74%"></div>
+                  <div class="s3-skel-bar" style="top:174px; width:50%; background:#DDE3EC"></div>
+                  <div id="s3-hero-slice"></div>
+                </div>
+
+                <div class="s3-timer-wrap">
+                  <div id="s3-sec-num">0.0 s</div>
+                  <div class="s3-sec-lbl">Cargando en celular…</div>
+                </div>
+
+                <svg id="s3-spin" class="s3-spinner" viewBox="0 0 50 50">
+                  <circle cx="25" cy="25" r="20" fill="none" stroke="#E2E8F0" stroke-width="5"/>
+                  <path d="M25 5a20 20 0 0 1 20 20" fill="none" stroke="#BE123C" stroke-width="5" stroke-linecap="round"/>
+                </svg>
+
+                <div class="s3-skel-card">
+                  <div style="height:14px; width:72%; border-radius:6px; background:#CBD5E1"></div>
+                  <div style="height:12px; width:46%; border-radius:6px; background:#DDE3EC"></div>
+                </div>
+                <div class="s3-skel-card">
+                  <div style="height:14px; width:62%; border-radius:6px; background:#CBD5E1"></div>
+                  <div style="height:12px; width:38%; border-radius:6px; background:#DDE3EC"></div>
+                </div>
+              </div>
+
+              <div class="s3-home-ind"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s3-g-png" class="s3-glass" data-ui="true">
+        <div class="s3-g-val" style="color:#BE123C">PNG · 8.4 MB</div>
+        <div class="s3-g-sub">Banner sin comprimir (ejemplo)</div>
+      </div>
+
+      <div id="s3-g-webp" class="s3-glass" data-ui="true">
+        <div class="s3-g-val">WebP · 92 KB</div>
+        <div class="s3-g-sub">Ideal móvil (ejemplo ilustrativo)</div>
+      </div>
+
+      <div id="s3-g-drop" class="s3-glass" data-ui="true">
+        <div class="s3-g-val">−50% se va</div>
+        <div class="s3-g-sub">Antes de ver tu página</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fx = FX.ensureLayer('#s3-root', 'fx-s3', 1080, 1920);
+
+      // 3D iPhone entrance glide & continuous slow orbit
+      tl.fromTo('#s3-iphone',
+        { rotateY: 16, rotateX: 5, scale: 0.94, y: 36 },
+        { rotateY: -3, rotateX: 2, scale: 1.0, y: 0, duration: 5.2, ease: curve('kit.land') },
+        0
+      );
+      tl.to('#s3-cam', { scale: 1.055, duration: 5.6, ease: curve('kit.drift') }, 0.2);
+
+      // Stuck blue loading bar & struggling hero slice (never finishes!)
+      tl.fromTo('#s3-load-fill', { width: '4%' }, { width: '26%', duration: 2.2, ease: curve('kit.land') }, 0.1);
+      tl.to('#s3-load-fill', { width: '34%', duration: 3.4, ease: 'none' }, 2.3);
+      tl.to('#s3-hero-slice', { height: '24%', duration: 4.9, ease: curve('kit.land') }, 0.2);
+
+      // Spinner turns relentlessly (seek-safe pure rotation tween)
+      tl.fromTo('#s3-spin', { rotation: 0 }, { rotation: 1620, duration: 5.8, ease: 'none', transformOrigin: '50% 50%' }, 0);
+
+      // Giant timer 0.0 s -> 4.6 s (turns crimson past 2.4 s)
+      FX.counterRoll(tl, '#s3-sec-num', 0, 4.6, 0.20, {
+        duration: 5.30,
+        decimals: 1,
+        ease: 'none',
+        formatter: (v) => v.toFixed(1) + ' s'
+      });
+      tl.to('#s3-sec-num', { color: '#BE123C', duration: 0.35 }, 2.55);
+
+      // "sin comprimir" @ local 1.73 -> pop PNG 8.4 MB glass card
+      tl.set('#s3-g-png', { autoAlpha: 1 }, 1.65);
+      tl.fromTo('#s3-g-png', { x: 110, scale: 0.88, rotate: 4 }, { x: 0, scale: 1, rotate: 0, duration: 0.42, ease: curve('kit.land') }, 1.65);
+      FX.squashImpact(tl, '#s3-g-png', 1.98, { dropY: 0, scaleX: 1.07, scaleY: 0.93, duration: 0.24, transformOrigin: '50% 50%' });
+      FX.shockwave(tl, fx, 832, 340, 1.85, { rings: 1, fromR: 25, toR: 150, color: '#BE123C', strokeWidth: 5, duration: 0.38 });
+
+      // "WebP" @ local 3.58 -> pop WebP 92 KB comparison card opposite
+      tl.set('#s3-g-webp', { autoAlpha: 1 }, 3.45);
+      tl.fromTo('#s3-g-webp', { x: -110, scale: 0.88, rotate: -3 }, { x: 0, scale: 1, rotate: 0, duration: 0.42, ease: curve('kit.land') }, 3.45);
+      FX.burst(tl, fx, 240, 620, 3.60, { count: 12, radius: 135, colors: ['#55D099', '#A4CEBB', '#0F172A'], duration: 0.42, seed: 55 });
+
+      // "la mitad se sale" @ local 5.94 -> tap Safari back button & swipe page off!
+      tl.set('#s3-tap', { autoAlpha: 1 }, 5.82);
+      tl.fromTo('#s3-tap', { scale: 0.5 }, { scale: 1.35, opacity: 0, duration: 0.38, ease: curve('kit.land') }, 5.82);
+      FX.cameraPunch(tl, '#s3-cam', 5.88, { scale: 1.075, returnScale: 1.0, intensity: 9, duration: 0.30, seed: 59 });
+      tl.to('#s3-page-content', { x: 420, opacity: 0.15, duration: 0.42, ease: curve('kit.leave') }, 5.92);
+
+      // Stark drop-off plaque slams in @ local 6.08
+      tl.set('#s3-g-drop', { autoAlpha: 1 }, 6.08);
+      tl.fromTo('#s3-g-drop', { y: 90, x: 40, scale: 0.90, rotate: 2 }, { y: 0, x: 0, scale: 1, rotate: 0, duration: 0.38, ease: curve('kit.land') }, 6.08);
+      FX.burst(tl, fx, 790, 920, 6.18, { count: 12, radius: 140, colors: ['#BE123C', '#FFFFFF'], duration: 0.42, seed: 61 });
+
+      // Subtle motion to the seam @ 7.70
+      tl.to('#s3-iphone', { rotateY: -9, duration: 1.4, ease: curve('kit.drift') }, 6.20);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene3'] = tl;
+    })();
+  </script>
+</template>

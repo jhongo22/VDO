@@ -42,7 +42,7 @@ Construye cada escena como si un **brazo mecánico con estilógrafos reales** es
 
 ## 5. Voz Oficial, Foley y Audio
 
-- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `adam` en API gratuita o `antonio` con plan pago/`--alinear`.
+- **Voz oficial (ElevenLabs vía `.agents/skills/videos-explicativos-claude/scripts/voz.py`):** usa `antonio` (principal) o `martin` con plan pago/`--alinear`; `liam` si necesitas API gratuita.
 - **Mezcla y foley:** usa `.agents/skills/videos-explicativos-claude/scripts/mezcla.py` (`−14 LUFS`, `musica_db <= -21`). El foley ideal incluye roce fino de plumilla sobre papel, clics mecánicos cortos al cambiar de tinta y un *whoosh* sutil en el alejamiento final (si hace falta foley específico, sintetízalo determinista en `assets/sfx/`).
 
 ---

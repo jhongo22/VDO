@@ -19,8 +19,8 @@ Explica ideas complejas, noticias, opiniones contrarian y frameworks con **jerar
 
 ## 2. Voz Oficial Recomendada (ElevenLabs)
 
-- **API gratis:** `adam` (autoridad periodística/editorial directa) o `liam` (ritmo rápido de redes).
-- **Plan pago / `--alinear`:** `fernando` (ágil para *Vox* / opinión) o `antonio` (explicativo claro).
+- **Principal / plan pago / `--alinear`:** `antonio` (autoridad editorial/B2B clara; [enlace](https://elevenlabs.io/voices/htFfPSZGJwjBv1CL0aMD)).
+- **Alternativa / API gratis:** `martin` (Martín Álvarez, storytelling; [enlace](https://elevenlabs.io/voices/Wl3O9lmFSMgGFTTwuS6f)) o `liam` (ritmo rápido de redes / API gratis).
 
 ---
 

@@ -1,0 +1,383 @@
+<template>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    #s4-root {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        radial-gradient(960px 760px at 50% 18%, rgba(255, 255, 255, 0.94) 0%, rgba(236, 239, 244, 0) 68%),
+        radial-gradient(760px 640px at 78% 72%, rgba(190, 18, 60, 0.08) 0%, transparent 72%),
+        #ECEFF4;
+      font-family: 'Inter', sans-serif;
+    }
+    #s4-cam {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      perspective: 1650px;
+      transform-origin: 50% 42%;
+    }
+    #s4-flip-wrap {
+      position: absolute;
+      left: 70px;
+      top: 196px;
+      width: 940px;
+      height: 820px;
+      transform-style: preserve-3d;
+      transform-origin: 50% 50%;
+    }
+    .s4-face {
+      position: absolute;
+      inset: 0;
+      width: 940px;
+      height: 820px;
+      border-radius: 28px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+    }
+    /* Front face: the glossy AI website facade */
+    #s4-front {
+      background: #FFFFFF;
+      box-shadow: 0 42px 92px -24px rgba(15, 23, 42, 0.28);
+      display: flex;
+      flex-direction: column;
+    }
+    .s4-f-bar {
+      height: 64px;
+      background: #F4F6FA;
+      border-bottom: 1px solid #DDE3EC;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .s4-f-dot { width: 14px; height: 14px; border-radius: 50%; }
+    .s4-f-body {
+      flex: 1;
+      padding: 76px 58px;
+      background:
+        radial-gradient(640px 400px at 78% 18%, rgba(56, 189, 248, 0.20) 0%, transparent 70%),
+        radial-gradient(540px 340px at 18% 28%, rgba(79, 70, 229, 0.16) 0%, transparent 70%),
+        #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 24px;
+    }
+    .s4-f-title {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 68px;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #0F172A;
+    }
+    .s4-f-sub {
+      font-size: 28px;
+      color: #475569;
+      max-width: 660px;
+    }
+    .s4-f-banner {
+      margin-top: 24px;
+      width: 100%;
+      height: 220px;
+      border-radius: 22px;
+      background: linear-gradient(125deg, #312E81 0%, #4F46E5 55%, #0284C7 100%);
+    }
+    /* Back face: hollow HTML DevTools X-Ray */
+    #s4-back {
+      transform: rotateY(180deg);
+      background: #0B1120;
+      box-shadow: 0 46px 104px -22px rgba(2, 6, 23, 0.56);
+      display: flex;
+      flex-direction: column;
+      color: #E2E8F0;
+    }
+    .s4-b-bar {
+      height: 68px;
+      background: #111A2E;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 0 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 22px;
+      color: #94A3B8;
+    }
+    .s4-b-warn {
+      padding: 6px 16px;
+      border-radius: 99px;
+      background: rgba(244, 63, 94, 0.18);
+      color: #FDA4AF;
+      font-weight: 700;
+      font-size: 20px;
+    }
+    #s4-code-area {
+      position: relative;
+      flex: 1;
+      padding: 40px 38px;
+      font-family: 'JetBrainsMono', monospace;
+      font-size: 26px;
+      line-height: 1.55;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .s4-cl {
+      color: #64748B;
+      white-space: nowrap;
+    }
+    .s4-issue {
+      position: relative;
+      height: 108px;
+      padding: 0 24px;
+      border-radius: 16px;
+      background: rgba(30, 41, 59, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      z-index: 2;
+    }
+    .s4-code-txt {
+      font-size: 25px;
+      color: #CBD5E1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .s4-pill {
+      padding: 10px 18px;
+      border-radius: 12px;
+      background: #BE123C;
+      color: #FFFFFF;
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 23px;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+      opacity: 0;
+      transform: scale(0.8);
+    }
+    /* Glass Focus magnifying bar gliding down the 3 HTML rows */
+    #s4-lens {
+      position: absolute;
+      left: 26px;
+      right: 26px;
+      top: 104px;
+      height: 124px;
+      border-radius: 18px;
+      background: rgba(244, 63, 94, 0.10);
+      border: 2px solid rgba(251, 113, 133, 0.72);
+      box-shadow:
+        0 18px 36px -14px rgba(190, 18, 60, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 5;
+    }
+    /* Scanner beam overlay during Perspective Shift */
+    #s4-scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 68px;
+      height: 10px;
+      background: linear-gradient(90deg, transparent, #F43F5E 25%, #FB7185 50%, #F43F5E 75%, transparent);
+      box-shadow: 0 0 28px 6px rgba(244, 63, 94, 0.55);
+      opacity: 0;
+      z-index: 10;
+    }
+    /* Scanner result cards below tilted code plate */
+    #s4-scanners {
+      position: absolute;
+      left: 74px;
+      top: 930px;
+      width: 932px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      z-index: 25;
+    }
+    .s4-scard {
+      padding: 28px 30px;
+      border-radius: 24px;
+      background: #0F172A;
+      color: #F8FAFC;
+      box-shadow: 0 28px 58px -18px rgba(15, 23, 42, 0.48);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .s4-srow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .s4-sname {
+      font-family: 'InterTight', sans-serif;
+      font-weight: 800;
+      font-size: 38px;
+      letter-spacing: -0.02em;
+    }
+    .s4-sfail {
+      display: inline-flex;
+      align-self: flex-start;
+      padding: 10px 20px;
+      border-radius: 12px;
+      background: rgba(244, 63, 94, 0.20);
+      color: #FDA4AF;
+      font-size: 27px;
+      font-weight: 700;
+    }
+  </style>
+
+  <div id="s4-root" data-composition-id="scene4" data-start="26.60" data-duration="8.00" data-width="1080" data-height="1920">
+    <svg id="fx-s4" viewBox="0 0 1080 1920" preserveAspectRatio="xMidYMid slice" data-layout-ignore="true" data-layout-allow-overflow="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden;z-index:40;"></svg>
+    <div id="s4-cam">
+      <div id="s4-flip-wrap">
+        <div id="s4-front" class="s4-face" data-ui="true">
+          <div class="s4-f-bar">
+            <div class="s4-f-dot" style="background:#FF5F57"></div>
+            <div class="s4-f-dot" style="background:#FEBC2E"></div>
+            <div class="s4-f-dot" style="background:#28C840"></div>
+            <span style="margin-left:14px; font-family:'JetBrainsMono', monospace; font-size:20px; color:#475569">tu-empresa-ia.site</span>
+          </div>
+          <div class="s4-f-body">
+            <div class="s4-f-title">Impulsamos el futuro de tu transformación</div>
+            <div class="s4-f-sub">Muy bonita por delante… vamos a darle la vuelta.</div>
+            <div class="s4-f-banner"></div>
+          </div>
+        </div>
+
+        <div id="s4-back" class="s4-face" data-ui="true">
+          <div class="s4-b-bar">
+            <span>view-source: tu-empresa-ia.site</span>
+            <span class="s4-b-warn">0 datos leídos</span>
+          </div>
+          <div id="s4-code-area">
+            <div class="s4-cl">&lt;head&gt;</div>
+
+            <div id="s4-i1" class="s4-issue">
+              <div class="s4-code-txt">&lt;script type="ld+json"&gt; …</div>
+              <div id="s4-p1" class="s4-pill">FALTA</div>
+            </div>
+
+            <div id="s4-i2" class="s4-issue">
+              <div class="s4-code-txt">&lt;meta name="description" content=""&gt;</div>
+              <div id="s4-p2" class="s4-pill">VACÍO</div>
+            </div>
+
+            <div id="s4-i3" class="s4-issue">
+              <div class="s4-code-txt">GET /llms.txt · &lt;main&gt; &lt;h1&gt;</div>
+              <div id="s4-p3" class="s4-pill">404</div>
+            </div>
+
+            <div class="s4-cl">&lt;/head&gt;</div>
+            <div class="s4-cl">&lt;body&gt; &lt;div&gt;"Tu futuro hoy"&lt;/div&gt; &lt;/body&gt;</div>
+
+            <div id="s4-lens"></div>
+          </div>
+          <div id="s4-scan-beam"></div>
+        </div>
+      </div>
+
+      <div id="s4-scanners">
+        <div id="s4-sc-g" class="s4-scard" data-ui="true">
+          <div class="s4-srow">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#93C5FD" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <div class="s4-sname">Google</div>
+          </div>
+          <div class="s4-sfail">No indexable</div>
+        </div>
+
+        <div id="s4-sc-c" class="s4-scard" data-ui="true">
+          <div class="s4-srow">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#55D099" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            <div class="s4-sname">ChatGPT</div>
+          </div>
+          <div class="s4-sfail">Sin recomendar</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script src="assets/motion-kit.js"></script>
+  <script src="assets/fx-kit.js"></script>
+  <script>
+    (function () {
+      const { curve } = MotionKit;
+      const tl = gsap.timeline({ paused: true });
+      const fx = FX.ensureLayer('#s4-root', 'fx-s4', 1080, 1920);
+
+      // Signature 3D Card-Flip (0 -> 180 deg) revealing raw empty code
+      FX.speedLines(tl, fx, 0.25, { mode: 'horizontal', dir: -1, count: 16, color: '#4338CA', opacity: 0.22, duration: 0.36, seed: 71 });
+      tl.fromTo('#s4-flip-wrap',
+        { rotateY: 0, scale: 0.96 },
+        { rotateY: 180, scale: 1.0, duration: 0.92, ease: curve('kit.whip') },
+        0.18
+      );
+      tl.set('#s4-front', { autoAlpha: 0 }, 0.64);
+
+      // Glass Focus lens slides cleanly across the 3 HTML rows
+      tl.fromTo('#s4-lens', { opacity: 0, y: 0 }, { opacity: 1, y: 0, duration: 0.25, ease: curve('kit.land') }, 1.12);
+
+      // Row 1: "datos estructurados" @ local 1.18
+      tl.to('#s4-p1', { opacity: 1, scale: 1, duration: 0.26, ease: curve('kit.land') }, 1.24);
+      tl.to('#s4-i1', { backgroundColor: 'rgba(190,18,60,0.22)', duration: 0.22 }, 1.24);
+      FX.shockwave(tl, fx, 872, 420, 1.28, { rings: 1, fromR: 18, toR: 110, color: '#F43F5E', strokeWidth: 5, duration: 0.34 });
+
+      // Row 2: "metadatos" @ local 2.46
+      tl.to('#s4-lens', { y: 130, duration: 0.38, ease: curve('kit.heavy') }, 2.24);
+      tl.to('#s4-p2', { opacity: 1, scale: 1, duration: 0.26, ease: curve('kit.land') }, 2.48);
+      tl.to('#s4-i2', { backgroundColor: 'rgba(190,18,60,0.22)', duration: 0.22 }, 2.48);
+      FX.shockwave(tl, fx, 872, 550, 2.52, { rings: 1, fromR: 18, toR: 110, color: '#F43F5E', strokeWidth: 5, duration: 0.34 });
+
+      // Row 3: "estructura limpia" @ local 3.62
+      tl.to('#s4-lens', { y: 260, duration: 0.38, ease: curve('kit.heavy') }, 3.44);
+      tl.to('#s4-p3', { opacity: 1, scale: 1, duration: 0.26, ease: curve('kit.land') }, 3.66);
+      tl.to('#s4-i3', { backgroundColor: 'rgba(190,18,60,0.22)', duration: 0.22 }, 3.66);
+      FX.burst(tl, fx, 872, 680, 3.70, { count: 10, radius: 115, colors: ['#F43F5E', '#FDA4AF', '#FFFFFF'], duration: 0.38, seed: 74 });
+
+      // Perspective Shift + Scan Beam for "Google y ChatGPT lean tus servicios y te recomienden"
+      tl.to('#s4-lens', { opacity: 0, duration: 0.2 }, 4.50);
+      tl.to('#s4-flip-wrap', {
+        rotateY: 166,
+        rotateX: 7,
+        scale: 0.87,
+        y: -58,
+        duration: 0.62,
+        ease: curve('kit.heavy')
+      }, 4.58);
+
+      // Animated crimson scan beam sweeps top-to-bottom across the hollow code
+      tl.set('#s4-scan-beam', { opacity: 1 }, 4.82);
+      tl.fromTo('#s4-scan-beam', { y: 0 }, { y: 720, duration: 1.55, ease: curve('kit.whip') }, 4.82);
+      tl.to('#s4-scan-beam', { opacity: 0, duration: 0.2 }, 6.38);
+
+      // Google @ local 4.76 ("Google")
+      tl.set('#s4-sc-g', { autoAlpha: 1 }, 4.82);
+      tl.fromTo('#s4-sc-g', { y: 110, x: -30, scale: 0.92 }, { y: 0, x: 0, scale: 1, duration: 0.44, ease: curve('kit.land') }, 4.82);
+
+      // ChatGPT @ local 5.32 ("ChatGPT")
+      tl.set('#s4-sc-c', { autoAlpha: 1 }, 5.36);
+      tl.fromTo('#s4-sc-c', { y: 110, x: 30, scale: 0.92 }, { y: 0, x: 0, scale: 1, duration: 0.44, ease: curve('kit.land') }, 5.36);
+      FX.cameraPunch(tl, '#s4-cam', 5.44, { scale: 1.045, returnScale: 1.0, intensity: 7, duration: 0.30, seed: 79 });
+
+      // Continuous subtle tilt into upward cut @ 8.00
+      tl.to('#s4-scanners', { y: -18, duration: 1.6, ease: curve('kit.drift') }, 6.20);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines['scene4'] = tl;
+    })();
+  </script>
+</template>

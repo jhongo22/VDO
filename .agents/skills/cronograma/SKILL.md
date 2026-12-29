@@ -2,7 +2,7 @@
 name: cronograma
 description: >
   Runbook operativo completo del sistema de cronograma y backlog de videos de Autonomek sobre Notion + Google Drive + carpeta local videos/.
-  Úsala siempre que el usuario mencione /cronograma, pida actualizar Notion o Drive, agregar o priorizar ideas de contenido, programar la parrilla diaria (3 videos/día), o inmediatamente después de terminar de renderizar cualquier video en VDO para subirlo a Drive y registrar sus 2 opciones de pie de video en Notion.
+  Úsala siempre que el usuario mencione /cronograma, pida actualizar Notion o Drive, agregar o priorizar ideas de contenido, programar la parrilla diaria (2 videos/día), o inmediatamente después de terminar de renderizar cualquier video en VDO para subirlo a Drive y registrar sus 2 opciones de pie de video en Notion.
 ---
 
 # Sistema de Cronograma de Videos · `/cronograma`
@@ -71,7 +71,7 @@ Esta skill documenta el sistema completo de organización, almacenamiento y publ
 | `Estilo sugerido` | `SELECT` | Mismos 14 estilos visuales que `Base de Videos` |
 | `Sub-estilo / Notas` | `TEXT` | Slug o notas visuales (ej. `swiss-motion`, `rubber-hose`, `corte técnico`) |
 | `Tipo / Venta` | `SELECT` | `Educativo puro (0% venta)`, `Criterio / Autoridad`, `Educativo + mención sutil`, `Comercial Autonomek` |
-| `Voz sugerida` | `SELECT` | `adam`, `liam`, `antonio`, `fernando` |
+| `Voz sugerida` | `SELECT` | `antonio`, `martin`, `liam` |
 | `Enfoque / Ángulo` | `TEXT` | Ángulo central, metáfora o estructura narrativa |
 | `Fuente base` | `URL` | URL de artículo o referencia técnica (si aplica) |
 | `Video generado` | `RELATION` | Relación a la fila creada en `Base de Videos` cuando la idea se produce |
@@ -181,17 +181,21 @@ Busca la idea en `collection://4445f52c-a4b0-81b0-8371-000b085f030e` y actualíz
 
 ---
 
-## 4. Flujo C · Planificar la Parrilla Diaria (3 videos/día)
+## 4. Flujo C · Planificar la Parrilla Diaria (2 videos/día)
 
 Cuando el usuario pida programar o llenar el calendario de los próximos días:
 1. Consulta en `Base de Videos` todas las filas con `Estado = "Listo para subir"` (y revisa la última fecha ya programada).
-2. Distribuye **3 videos por día** usando los 3 turnos exactos:
-   - `1 - Mañana (9:00)`
-   - `2 - Tarde (14:00)`
-   - `3 - Noche (19:00)`
+2. Distribuye **2 videos por día** usando los turnos exactos disponibles (`1 - Mañana (9:00)`, `2 - Tarde (14:00)`, `3 - Noche (19:00)`), siguiendo la rotación semanal de 7 días para cubrir los **13 estilos** sin repetir estilo consecutivo:
+   - Día 1: `Hardcore Info` + `Assembly-Line`
+   - Día 2: `Datos 3D` + `Tétrico / Suspenso`
+   - Día 3: `Pen-Plotter` + `Precise Mechanism`
+   - Día 4: `Teardown 3D` + `Rústico / Artesanal`
+   - Día 5: `UI Reel` + `Cartoon 2D`
+   - Día 6: `Tilt-Shift 3D` + `Stick Explainer`
+   - Día 7: `Editorial` + `UI Reel`
 3. **Regla de variedad en parrilla:**
-   - No colocar el mismo `Estilo` en dos turnos consecutivos.
-   - En lo posible, usar 3 `Pilar` distintos dentro del mismo día (ej. mañana educativo/criterio, tarde caso práctico o comparativa, noche dato/sistema).
+   - No colocar el mismo `Estilo` en dos turnos consecutivos (ni entre el último turno de un día y el primero del siguiente).
+   - En lo posible, usar 2 `Pilar` distintos dentro del mismo día.
 4. Actualiza cada fila con `Fecha` (`date:Fecha:start`, `date:Fecha:is_datetime: 0`), `Turno` y `Estado = "Programado"`.
 5. El Apps Script moverá los `.mp4` en Drive a la carpeta `Programado` en ≤5 minutos. Si el usuario pide ver el cambio al instante, ejecuta `gdrive mutate mv <FILE_ID> 1H5_Jie2KAoM2zGAmNh2g7V6cXaBsK04D` (con pausa de `2 s` entre archivos).
 

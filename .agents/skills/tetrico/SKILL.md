@@ -20,7 +20,8 @@ Crea tensión real mediante **atmósfera, iluminación motivada, vacío espacial
 
 ## 2. Voz Oficial Recomendada (ElevenLabs)
 
-- **API gratis y plan pago:** `adam` (grave, directo, firme y con autoridad tensa para suspenso, advertencias críticas o misterio).
+- **Principal / plan pago / `--alinear`:** `martin` (Martín Álvarez, narrativo tenso; [enlace](https://elevenlabs.io/voices/Wl3O9lmFSMgGFTTwuS6f)) o `antonio` (directo y firme; [enlace](https://elevenlabs.io/voices/htFfPSZGJwjBv1CL0aMD)).
+- **Alternativa / API gratis:** `liam` (si requieres generación directa en plan gratuito).
 
 ---
 
@@ -60,4 +61,4 @@ Crea tensión real mediante **atmósfera, iluminación motivada, vacío espacial
 ## 5. Contrato de Ejecución (100% HyperFrames)
 
 - Para slugs de Lemo-Opuscar, lee `.agents/kit/lemo-styles/styles/<slug>/STYLE.md` y aplica [puente-lemo-hyperframes.md](file:///d:/Jhongo/COSAS%20DE%20GCRISK/Proyectos/VDO/.agents/skills/videos-explicativos/references/puente-lemo-hyperframes.md).
-- Nunca copies ni corras el renderer Playwright ni `Kokoro` de Lemo. Todo corre en HyperFrames `1080×1920`, `60 fps`, con `voz.py` (`adam`), `mezcla.py` (`−14 LUFS`, foley en `assets/sfx/` si hace falta zumbido/VHS/radar) y el QA gate obligatorio (`check`, `snapshot` gancho/review inspeccionados, `render`, `look.py`, `audio`).
+- Nunca copies ni corras el renderer Playwright ni `Kokoro` de Lemo. Todo corre en HyperFrames `1080×1920`, `60 fps`, con `voz.py` (`martin` o `antonio`), `mezcla.py` (`−14 LUFS`, foley en `assets/sfx/` si hace falta zumbido/VHS/radar) y el QA gate obligatorio (`check`, `snapshot` gancho/review inspeccionados, `render`, `look.py`, `audio`).

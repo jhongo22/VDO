@@ -152,8 +152,13 @@ def resolver_voz(voz_arg):
     voces = cat.get('voces') or {}
     norm = (voz_arg or '').strip().lower()
     if not norm:
-        norm = (cat.get('por_defecto_api') or 'adam').strip().lower()
-    alias_extra = {'fernando martinez': 'fernando', 'fernando martínez': 'fernando'}
+        norm = (cat.get('por_defecto_api') or 'antonio').strip().lower()
+    alias_extra = {
+        'martin alvarez': 'martin',
+        'martín álvarez': 'martin',
+        'martin álvarez': 'martin',
+        'martín alvarez': 'martin',
+    }
     clave = alias_extra.get(norm, norm)
     if clave in voces:
         info = voces[clave]
@@ -161,7 +166,7 @@ def resolver_voz(voz_arg):
     for k, info in voces.items():
         if info.get('id') == voz_arg or (info.get('nombre') or '').strip().lower() == norm:
             return info['id'], info.get('nombre', k), k
-    return (voz_arg or 'pNInz6obpgDQGcFmaJgB'), voz_arg, None
+    return (voz_arg or 'htFfPSZGJwjBv1CL0aMD'), voz_arg, None
 
 
 def listar_voces_oficiales():
@@ -170,11 +175,12 @@ def listar_voces_oficiales():
     if not voces:
         print('No se encontró referencias/voces-autonomek.json')
         return
-    por_def = cat.get('por_defecto_api', 'adam')
+    por_def = cat.get('por_defecto_api', 'antonio')
     print(f'Voces oficiales de Autonomek (por defecto API: {por_def}):')
     for k, v in voces.items():
         api_txt = 'API plan gratis OK' if v.get('api_plan_gratis') else 'API paga / Web elevenlabs.io + --alinear'
-        print(f"  - {k:9s} | {v.get('nombre'):18s} | {v.get('id')} | {api_txt} | {v.get('perfil')}")
+        etiqueta = f"{v.get('nombre')} (principal)" if v.get('principal') else v.get('nombre')
+        print(f"  - {k:9s} | {etiqueta:26s} | {v.get('id')} | {api_txt} | {v.get('perfil')}")
 
 
 def desde_api(proy, texto, voz, modelo, ajustes):
@@ -190,10 +196,10 @@ def desde_api(proy, texto, voz, modelo, ajustes):
         except Exception: msg = raw
         extra = ''
         if e.code == 402 and 'library voices' in msg.lower():
-            extra = ('\n  En el plan gratuito de ElevenLabs la API solo permite las voces premade oficiales '
-                     '(--voz liam TX3LPaxmHKxFdv7VOQHJ o --voz adam pNInz6obpgDQGcFmaJgB).\n'
-                     '  Para usar Fernando Martínez o Antonio en plan gratuito, genera el audio en elevenlabs.io '
-                     'y sincronízalo con: voz.py <proyecto> --alinear <archivo.mp3>.')
+            extra = ('\n  En el plan gratuito de ElevenLabs la API solo permite la voz premade oficial '
+                     '(--voz liam TX3LPaxmHKxFdv7VOQHJ).\n'
+                     '  Para usar Antonio (htFfPSZGJwjBv1CL0aMD) o Martín Álvarez (Wl3O9lmFSMgGFTTwuS6f) en plan gratuito, '
+                     'genera el audio en elevenlabs.io y sincronízalo con: voz.py <proyecto> --alinear <archivo.mp3>.')
         sys.exit(f'✗ ElevenLabs devolvió HTTP {e.code} ({voice_name}): {msg}{extra}')
     print(f'✓ Voz ElevenLabs: {voice_name} ({voice_id})')
     tmp = pathlib.Path(tempfile.gettempdir()) / 'voz-eleven.json'; tmp.write_text(json.dumps(d), encoding='utf-8')
@@ -296,9 +302,9 @@ def alinear(proy, texto, audio):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('proyecto', nargs='?'); ap.add_argument('--elevenlabs'); ap.add_argument('--api', action='store_true'); ap.add_argument('--alinear')
-    ap.add_argument('--prueba', action='store_true'); ap.add_argument('--permitir-prueba', action='store_true'); ap.add_argument('--voz', default='adam'); ap.add_argument('--modelo', default='eleven_multilingual_v2')
+    ap.add_argument('--prueba', action='store_true'); ap.add_argument('--permitir-prueba', action='store_true'); ap.add_argument('--voz', default='antonio'); ap.add_argument('--modelo', default='eleven_multilingual_v2')
     ap.add_argument('--estabilidad', type=float, default=0.45); ap.add_argument('--parecido', type=float, default=0.8); ap.add_argument('--estilo', type=float, default=0.25)
-    ap.add_argument('--listar-voces', action='store_true', help='Muestra las 4 voces oficiales de Autonomek y sale.')
+    ap.add_argument('--listar-voces', action='store_true', help='Muestra las 3 voces oficiales de Autonomek y sale.')
     a = ap.parse_args()
     if a.listar_voces:
         listar_voces_oficiales()
@@ -314,8 +320,8 @@ if __name__ == '__main__':
     elif a.prueba:
         # La voz del sistema solo sirve para ensayar el ritmo: nunca para un vídeo que se publica
         if os.environ.get('VIEGAS_SOLO_ELEVENLABS') == '1' or not a.permitir_prueba:
-            sys.exit('ERROR: aquí no se usa la voz del sistema. Usa una de las 4 voces oficiales de Autonomek '
-                     '(--api --voz liam/adam o --alinear con Fernando Martínez / Antonio desde elevenlabs.io). '
+            sys.exit('ERROR: aquí no se usa la voz del sistema. Usa una de las 3 voces oficiales de Autonomek '
+                     '(--api --voz antonio/martin/liam, o --alinear con Antonio / Martín Álvarez desde elevenlabs.io). '
                      'Si solo quieres ensayar el ritmo, añade --permitir-prueba.')
         if sys.platform == 'win32': prueba_windows(proy, texto)
         else:

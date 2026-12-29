@@ -183,7 +183,6 @@ El registro maestro vive en `referencias/voces-autonomek.json` y se aplica en to
 
 | Alias | Nombre | Voice ID | Acento / Perfil | Uso en plan gratuito |
 |---|---|---|---|---|
-| `fernando` | **Fernando Martínez** | `dlGxemPxFMTY7iXagmOj` | Latinoamérica · Rápido, persuasivo | `elevenlabs.io` + `voz.py --alinear` (o API en plan pago) |
-| `antonio` | **Antonio** | `htFfPSZGJwjBv1CL0aMD` | Latinoamérica · Seguro, claro, conversacional | `elevenlabs.io` + `voz.py --alinear` (o API en plan pago) |
-| `liam` | **Liam** | `TX3LPaxmHKxFdv7VOQHJ` | Multilingüe ES · Joven, enérgico (Reels / stick-figure) | Directo por API (`--voz liam`) |
-| `adam` | **Adam** *(por defecto API)* | `pNInz6obpgDQGcFmaJgB` | Multilingüe ES · Firme, directo, documental | Directo por API (`--voz adam`) |
+| `antonio` | **Antonio** *(principal / por defecto)* | `htFfPSZGJwjBv1CL0aMD` | Latinoamérica · Seguro, claro, conversacional, autoridad ejecutiva | `elevenlabs.io` + `voz.py --alinear` (o API en plan pago) |
+| `martin` | **Martín Álvarez** | `Wl3O9lmFSMgGFTTwuS6f` | Latinoamérica · Cercano, narrativo, cálido y conversacional | `elevenlabs.io` + `voz.py --alinear` (o API en plan pago) |
+| `liam` | **Liam** | `TX3LPaxmHKxFdv7VOQHJ` | Multilingüe ES · Joven, enérgico (Reels / cartoon / stick-figure) | Directo por API (`--voz liam`) |

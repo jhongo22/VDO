@@ -16,4 +16,4 @@ Estilo documental editorial (`30–60 s`) ideal para explicar **por qué ocurre 
 - **Logos a sangre dentro de su tarjeta:** un logo minúsculo flotando en un recuadro enorme luce roto; llénalo con margen equilibrado o úsalo como sello oficial (`fetch_logo.mjs`).
 - **Retículas simétricas y datos con fuente:** nunca muestres un número o cita sin fuente real verificada (`fuentes.md`).
 - **Subrayado resaltador (`Highlighter`) y sello de pluma:** usa `FX.accentUnderline` en `#F2C230` (modo `multiply` o detrás del texto) en el instante exacto en que el narrador enfatiza el dato.
-- **Voz:** narrativa clara y autoritativa (`adam` o `antonio` en Autonomek), con música sutil debajo (`-21 dB`) para que la voz domine siempre.
+- **Voz:** narrativa clara y autoritativa (`antonio` o `martin` en Autonomek), con música sutil debajo (`-21 dB`) para que la voz domine siempre.
